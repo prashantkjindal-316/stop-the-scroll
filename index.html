@@ -388,6 +388,70 @@ html.st-lock, html.st-lock body { overflow: hidden; }
 }
 .st-f[hidden] { display: none; }
 .st .st-x { color: var(--ink); display: grid; place-items: center; line-height: 1; padding: 0; }
+.st-detect { font-size: 13px; color: var(--ink-3); margin: -6px 0 12px; }
+
+/* Gallery */
+.st-gtools { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.st-fams { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-fam, .st-fmt button, .st-seg button { border: 1px solid var(--line); background: rgba(255,255,255,.04); border-radius: 999px; padding: 8px 12px; font: 600 12.5px var(--f-body); cursor: pointer; transition: background .25s, color .25s; }
+.st-fam[aria-pressed="true"], .st-fmt button[aria-pressed="true"], .st-seg button[aria-pressed="true"] { background: #EEEDF7; color: #04050A; border-color: #EEEDF7; }
+.st-fmt, .st-seg { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
+.st-fmt button, .st-seg button { border: 0; }
+.st-gnote { margin: 0 0 16px; }
+.st-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.st-g { position: relative; padding: 0; border: 0; background: rgba(255,255,255,.04); border-radius: 12px; cursor: pointer; aspect-ratio: 4 / 5; overflow: hidden; transition: transform .45s var(--ease), box-shadow .45s; }
+.fmt-1-1 .st-g { aspect-ratio: 1; } .fmt-9-16 .st-g { aspect-ratio: 9 / 16; }
+.st-g canvas { width: 100%; height: 100%; display: block; }
+.st-g:hover, .st-g:focus-visible { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 40px color-mix(in srgb, var(--st-a) 30%, transparent); }
+.st-gn { position: absolute; left: 8px; right: 8px; bottom: 8px; font: 600 11px/1.2 var(--f-body); color: #fff; background: rgba(8,8,14,.72); backdrop-filter: blur(6px); padding: 6px 8px; border-radius: 8px; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; text-align: left; }
+.st-g:hover .st-gn, .st-g:focus-visible .st-gn { opacity: 1; transform: none; }
+
+/* Editor, subscribe, save sheets */
+.st-ed, .st-sub, .st-save { position: fixed; inset: 0; z-index: 5; background: rgba(4,5,10,.82); backdrop-filter: blur(10px); display: grid; place-items: center; padding: 18px; }
+.st-ed[hidden], .st-sub[hidden], .st-save[hidden] { display: none; }
+.st-ed-in { width: min(1040px, 100%); max-height: 100%; overflow: auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: 28px; background: #0A0B14; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--line); padding: 24px; animation: stIn .5s var(--ease) both; }
+.st-ed-view canvas { width: 100%; height: auto; max-height: 70vh; object-fit: contain; display: block; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+.st-ed-nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 14px; }
+.st-ed-nav button, .st-ed-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--ink); font-size: 18px; cursor: pointer; }
+.st-ed-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.st-ed-h { font: 300 26px/1.1 var(--f-head); letter-spacing: -.02em; margin: 6px 0 0; }
+.st-ed-g { margin-bottom: 16px; display: block; } .st-ed-g > .mono { display: block; margin-bottom: 8px; }
+.st-ed-g[hidden] { display: none; }
+.st-sws { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-sw { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.15); cursor: pointer; position: relative; padding: 0; }
+.st-sw[aria-pressed="true"] { box-shadow: 0 0 0 3px #04050A, 0 0 0 5px #EEEDF7; }
+.st-sw.brand::after { content: '★'; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 12px; }
+.st-sw.pick { display: grid; place-items: center; background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); overflow: hidden; }
+.st-sw.pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.st-sw.pick span { color: #fff; font-weight: 800; text-shadow: 0 1px 3px #000; pointer-events: none; }
+.st-ed-act { display: flex; gap: 10px; margin-top: 6px; } .st-ed-act .btn { flex: 1; padding: 14px 16px; font-size: 13px; }
+.st-sub-in, .st-save-in { position: relative; width: min(760px, 100%); max-height: 100%; overflow: auto; background: #0A0B14; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--line); padding: 28px; animation: stIn .5s var(--ease) both; }
+.st-sub-in > .st-ed-x, .st-save-in > .st-ed-x { position: absolute; top: 16px; right: 16px; }
+.st-subts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+.st-subt { display: grid; gap: 6px; padding: 16px; border-radius: 14px; text-decoration: none; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--line); transition: transform .3s var(--ease), box-shadow .3s; }
+.st-subt:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1.5px #25D366, 0 0 30px rgba(37,211,102,.25); }
+.st-subt b { font: 700 16px var(--f-head); } .st-subt em { font: 700 20px var(--f-head); font-style: normal; } .st-subt em small { font: 400 11px var(--f-mono); color: var(--ink-3); }
+.st-subt span { font-size: 12.5px; color: var(--ink-3); line-height: 1.45; } .st-subt i { font-style: normal; font-weight: 700; color: #4BE38A; font-size: 13px; }
+.st-code { display: flex; gap: 10px; align-items: flex-end; } .st-code .st-f { flex: 1; margin: 0; } .st-code .btn { padding: 13px 20px; }
+#stCodeMsg { min-height: 1.2em; font-size: 14px; margin: 10px 0 0; } #stCodeMsg.ok { color: #7DF2B9; } #stCodeMsg.bad { color: #FF9BB0; }
+.st-save-in img { display: block; max-width: 100%; max-height: 64vh; margin: 14px auto 0; border-radius: 10px; }
+
+/* WhatsApp button */
+.wa-fab { position: fixed; right: 18px; bottom: 18px; z-index: 70; display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px 12px 12px; border-radius: 999px; background: #25D366; color: #06210F; text-decoration: none; font: 700 14px var(--f-body); box-shadow: 0 10px 30px rgba(37,211,102,.35); transition: transform .3s var(--ease), box-shadow .3s; }
+.wa-fab svg { width: 26px; height: 26px; }
+.wa-fab:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(37,211,102,.5); }
+html.locked .wa-fab { opacity: 0; pointer-events: none; }
+
+@media (max-width: 960px) {
+  .st-ed { padding: 0; align-items: stretch; } .st-sub, .st-save { padding: 10px; }
+  .st-ed-in { grid-template-columns: 1fr; border-radius: 0; padding: 16px; gap: 16px; }
+  .st-ed-view canvas { max-height: 52vh; width: auto; max-width: 100%; margin: 0 auto; }
+  .st-subts { grid-template-columns: 1fr; }
+  .st-gal { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .st-gn { opacity: 1; transform: none; font-size: 10px; }
+  .wa-fab span { display: none; } .wa-fab { padding: 12px; }
+  .st-code { flex-direction: column; align-items: stretch; }
+}
 
 </style>
 </head>
@@ -544,7 +608,7 @@ html.st-lock, html.st-lock body { overflow: hidden; }
     </header>
     <div class="st-grid">
       <form class="st-form" id="stForm" novalidate>
-        <fieldset class="st-fs"><legend><i>01</i> What kind of business</legend><div id="stNiches" class="chips"></div></fieldset>
+        <fieldset class="st-fs"><legend><i>01</i> What kind of business</legend><p class="st-detect" id="stDetect" aria-live="polite">Type your business name below and we will pick this for you.</p><div id="stNiches" class="chips"></div></fieldset>
         <fieldset class="st-fs"><legend><i>02</i> The brief</legend>
           <label class="st-f"><span>Business name</span><input name="business" maxlength="80" autocomplete="organization" required></label>
           <label class="st-f"><span>Area and city</span><input name="city" maxlength="60" required></label>
@@ -560,9 +624,44 @@ html.st-lock, html.st-lock body { overflow: hidden; }
       </form>
       <div class="st-out" id="stOut" aria-live="polite"></div>
     </div>
+    <div class="st-ed" id="stEd" hidden role="dialog" aria-modal="true" aria-labelledby="stEdName">
+      <div class="st-ed-in">
+        <div class="st-ed-view"><canvas id="stEdCanvas" width="540" height="675" role="img" aria-label="Design preview"></canvas>
+          <div class="st-ed-nav"><button type="button" data-nav="-1" aria-label="Previous design">←</button><span class="mono" id="stEdNum"></span><button type="button" data-nav="1" aria-label="Next design">→</button></div></div>
+        <div class="st-ed-side">
+          <div class="st-ed-top"><div><p class="mono">Make it yours</p><h3 id="stEdName" class="st-ed-h"></h3></div><button type="button" class="st-ed-x" data-ed-close aria-label="Close the editor">×</button></div>
+          <div class="st-ed-g"><span class="mono">Colour</span><div class="st-sws" id="stSw"></div></div>
+          <div class="st-ed-g" id="stMode"><span class="mono">Background</span><div class="st-seg"><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button></div></div>
+          <label class="st-f st-ed-g" id="stFontRow"><span>Font style</span><select id="stFont"></select></label>
+          <label class="st-f"><span>Headline <small>empty = your offer</small></span><input id="stTHead" maxlength="80"></label>
+          <label class="st-f"><span>Button text</span><input id="stTCta" maxlength="30"></label>
+          <div class="st-ed-act"><button type="button" class="btn" id="stDlBtn"><span>Download</span></button><button type="button" class="btn ghost" id="stReset"><span>Reset</span></button></div>
+          <p class="st-small" id="stDlNote"></p>
+        </div>
+      </div>
+    </div>
+    <div class="st-sub" id="stSub" hidden role="dialog" aria-modal="true" aria-labelledby="stSubH">
+      <div class="st-sub-in">
+        <button type="button" class="st-ed-x" data-sub-close aria-label="Close">×</button>
+        <p class="eyebrow">Subscribe</p>
+        <h3 class="st-h3" id="stSubH">Your free sample is used. <span class="hi">Get them all.</span></h3>
+        <p class="st-small">Pick a plan and message us on WhatsApp. We make and run your ads every month, and send you a code that unlocks every download here.</p>
+        <div class="st-subts" id="stSubTiers"></div>
+        <form class="st-code" id="stCodeForm"><label class="st-f"><span>Already paid? Enter your unlock code</span><input id="stCode" autocomplete="off" autocapitalize="characters" placeholder="ADS-XXXX-XXXX"></label><button class="btn" type="submit"><span>Unlock</span></button></form>
+        <p id="stCodeMsg" role="status"></p>
+      </div>
+    </div>
+    <div class="st-save" id="stSave" hidden role="dialog" aria-modal="true" aria-label="Save your design">
+      <div class="st-save-in"><button type="button" class="st-ed-x" data-save-close aria-label="Close">×</button>
+        <p class="st-small">Press and hold the image (phone) or right-click it and choose Save image (computer).</p><img alt=""></div>
+    </div>
   </div>
 </div>
 
+<a class="wa-fab" href="https://wa.me/917016401347?text=Hi%2C%20I%20saw%20Ad%20Studio%20and%20want%20to%20know%20more%20about%20the%20ad%20plans." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg>
+  <span>Chat on WhatsApp</span>
+</a>
 <script>
 /* Ad painter. Draws the seven Ad Studio designs for ten kinds of local business onto a 2D canvas,
    so the WebGL tunnel can use them as textures. Sample businesses are fictional. */
@@ -998,7 +1097,9 @@ html.st-lock, html.st-lock body { overflow: hidden; }
   /* Paints one ad. opts.frame (default true) wraps it in the glossy screen bezel used in the 3D scene. */
   function paintTile(ctx, W, H, tile, over, opts) {
     var n = NICHES[tile.niche], p = n.pal, b = briefFor(tile.niche, over), c = copyFor(tile.niche);
-    var P = { A: rgb(p[0]), L: rgb(p[1]), D: rgb(p[2]) };
+    var P = { A: rgb(p[0]), L: rgb(p[1]), D: rgb(p[2]), W: rgb(p[3]) };
+    var ed = (opts && opts.edits) || {};
+    if (ed.accent && /^#[0-9a-f]{6}$/i.test(ed.accent)) { P.A = rgb(ed.accent); P.L = lighten(P.A, 0.5); P.D = darken(P.A, 0.72); P.W = lighten(P.A, 0.93); }
     var framed = !opts || opts.frame !== false;
     ctx.save(); ctx.textBaseline = 'top'; ctx.textAlign = 'left';
     var r = { x: 0, y: 0, w: W, h: H, r: 0 };
@@ -1009,8 +1110,13 @@ html.st-lock, html.st-lock body { overflow: hidden; }
     var s = r.w / 400, key = 0; for (var i = 0; i < tile.niche.length; i++) key = key * 31 + tile.niche.charCodeAt(i);
     var R = rand(Math.abs(key) + tile.design * 977 + 7);
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, r.w, r.h);
-    SC[DESIGNS[tile.design].id](ctx, r.w, r.h, P, b, c, n, s, R, tile);
-    fx(ctx, r.w, r.h, s);
+    if (tile.design >= 7 && window.SP && SP.themed) SP.themed(ctx, r.w, r.h, P, b, c, n, R, tile, ed);
+    else { SC[DESIGNS[tile.design % 7].id](ctx, r.w, r.h, P, b, c, n, s, R, tile); fx(ctx, r.w, r.h, s); }
+    if (ed.mark) {
+      var ms = Math.min(r.w / 400, r.h / 500); ctx.font = font(600, 10 * ms, F.h); var mt = 'Made with Ad Studio', mw = ctx.measureText(mt).width + 18 * ms;
+      ctx.globalAlpha = 0.85; rr(ctx, r.w - mw - 10 * ms, 10 * ms, mw, 20 * ms, 10 * ms); ctx.fillStyle = 'rgba(10,10,16,.7)'; ctx.fill();
+      ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(mt, r.w - mw - 1 * ms, 20.5 * ms); ctx.textBaseline = 'top';
+    }
     if (framed) glass(ctx, r.w, r.h, s);
     ctx.restore(); ctx.restore();
   }
@@ -1022,6 +1128,8 @@ html.st-lock, html.st-lock body { overflow: hidden; }
       for (k = 0; k < 40; k++) t.push({ niche: ORDER[k % 10], design: (Math.floor(k / 10) * 3 + k % 10) % 7 });
       t[0] = { niche: 'dental', design: 0 };
     }
+    /* Mix in the light and colourful styles so the wall is not only dark. Slots 0-13 keep the seven neon designs. */
+    for (k = 14; k < 40; k++) if (k % 2 === 0) t[k] = { niche: t[k].niche, design: 7 + ((k * 37 + (niche ? niche.length * 11 : 0)) % 104) };
     return t;
   }
   function paintAtlas(canvas, tiles, cols, tw, th, over) {
@@ -1034,7 +1142,419 @@ html.st-lock, html.st-lock body { overflow: hidden; }
     });
   }
 
-  window.SP = { NICHES: NICHES, ORDER: ORDER, TYPES: TYPES, DESIGNS: DESIGNS, copyFor: copyFor, briefFor: briefFor, paintTile: paintTile, makeTiles: makeTiles, paintAtlas: paintAtlas, area: area, initial: initial };
+
+  /* Guess the kind of business from what the owner typed. Returns a niche id, or '' when unsure. */
+  var KEYS = {
+    dental: ['dental', 'dentist', 'tooth', 'teeth', 'smile', 'orthodont', 'implant', 'braces'],
+    skin: ['skin', 'derma', 'aesthetic', 'cosmetolog', 'laser', 'hair transplant', 'glow'],
+    physio: ['physio', 'rehab', 'chiropract', 'pain relief', 'sports injury', 'posture'],
+    builder: ['homes', 'builder', 'developer', 'construction', 'residency', 'heights', 'towers', 'apartment', 'villa', 'township', 'infra', 'bhk', 'flats'],
+    agent: ['realty', 'realtor', 'real estate', 'property', 'properties', 'estate agent', 'broker', 'rent', 'resale'],
+    tuition: ['tuition', 'coaching', 'classes', 'academy', 'tutor', 'school', 'iit', 'neet', 'jee', 'learning centre', 'learning center'],
+    online: ['online', 'course', 'bootcamp', 'e-learning', 'webinar', 'coding', 'masterclass', 'digital skills'],
+    restaurant: ['restaurant', 'kitchen', 'dhaba', 'biryani', 'thali', 'diner', 'bistro', 'grill', 'tandoor', 'food', 'eatery', 'pizza'],
+    cafe: ['cafe', 'café', 'coffee', 'brew', 'bakery', 'tea', 'chai', 'patisserie', 'roastery'],
+    salon: ['salon', 'spa', 'beauty', 'parlour', 'parlor', 'hair', 'nail', 'makeup', 'barber', 'grooming', 'bridal']
+  };
+  var STRONG = { online: ['online', 'course'], skin: ['skin'], cafe: ['cafe', 'café', 'coffee'], salon: ['salon'] };
+  function detectNiche(text) {
+    var t = ' ' + String(text || '').toLowerCase().replace(/[^a-z0-9é ]+/g, ' ') + ' ', best = '', top = 0;
+    Object.keys(KEYS).forEach(function (n) {
+      var sc = 0;
+      KEYS[n].forEach(function (k) { if (t.indexOf(k) >= 0) sc += 1 + (STRONG[n] && STRONG[n].indexOf(k) >= 0 ? 1 : 0) + (t.indexOf(' ' + k) >= 0 ? 0.5 : 0); });
+      if (sc > top) { top = sc; best = n; }
+    });
+    return best;
+  }
+
+  window.SP = { NICHES: NICHES, ORDER: ORDER, TYPES: TYPES, DESIGNS: DESIGNS, copyFor: copyFor, briefFor: briefFor, paintTile: paintTile, makeTiles: makeTiles, paintAtlas: paintAtlas, area: area, initial: initial, detectNiche: detectNiche,
+    _h: { font: font, F: F, rgb: rgb, css: css, mixc: mixc, lighten: lighten, darken: darken, rr: rr, wrap: wrap, fit: fit, draw: draw, art: art, paths: paths, spacing: spacing, area: area, initial: initial, audienceLine: audienceLine, big: big, slug: slug, glowSpot: glowSpot, patterns: patterns } };
+})();
+
+</script>
+<script>
+/* 104 themed ad designs: 8 style families x 13 layouts, painted in the business's own colours.
+   Families follow current design styles (editorial, Swiss grid, bento, neo-brutal, soft clay, grain gradient,
+   luxury minimal, festive); layouts are original. Uses the helpers painter.js exposes as SP._h. */
+(function () {
+  'use strict';
+  var SP = window.SP; if (!SP || !SP._h) return;
+  var H = SP._h, F = H.F, font = H.font, css = H.css, mixc = H.mixc, lighten = H.lighten, darken = H.darken, rr = H.rr;
+  var BLACK = [14, 14, 18], WHITE = [255, 255, 255];
+  function lum(c) { return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255; }
+  function on(c) { return lum(c) > 0.58 ? [17, 17, 22] : [255, 255, 255]; }
+  function deep(c, t) { return lum(c) > 0.45 ? darken(c, t == null ? 0.35 : t) : c; }
+
+  var PAIRS = [null,
+    { h: F.s, hw: 500, b: F.h, it: true },
+    { h: F.d, hw: 400, b: F.h, caps: true },
+    { h: '"Bricolage Grotesque"', hw: 800, b: F.b },
+    { h: F.h, hw: 800, b: F.h }];
+  var FONT_NAMES = ['Style default', 'Elegant serif', 'Tall bold', 'Friendly round', 'Clean sans'];
+
+  /* ---------- Families: each returns colours, fonts and how cards and backgrounds look ---------- */
+  var FAM = [
+    { id: 'editorial', label: 'Editorial', dark: false, theme: function (P, dk) {
+      return { bg: dk ? [20, 18, 16] : [244, 239, 230], ink: dk ? [240, 234, 224] : [26, 24, 22], acc: dk ? lighten(P.A, 0.2) : deep(P.A, 0.15),
+        hf: F.s, hw: 500, it: true, bf: F.h, r: 0, card: 'rule', caps: false, paper: true };
+    } },
+    { id: 'swiss', label: 'Swiss grid', dark: false, theme: function (P, dk) {
+      return { bg: dk ? [12, 12, 14] : [250, 250, 248], ink: dk ? [250, 250, 250] : [12, 12, 14], acc: P.A, hf: F.h, hw: 800, bf: F.h, r: 0, card: 'flat', grid: true, tight: true };
+    } },
+    { id: 'bento', label: 'Bento cards', dark: false, theme: function (P, dk) {
+      return { bg: dk ? [17, 18, 22] : [236, 238, 242], ink: dk ? [245, 246, 250] : [20, 22, 28], acc: P.A, hf: F.b, hw: 800, bf: F.b, r: 26, card: 'bento',
+        cardBg: dk ? [30, 32, 38] : [255, 255, 255] };
+    } },
+    { id: 'brutal', label: 'Neo-brutal', dark: false, theme: function (P, dk) {
+      return { bg: dk ? [24, 22, 30] : mixc(P.W || lighten(P.A, 0.9), [255, 236, 120], 0.35), ink: dk ? [255, 255, 255] : [10, 10, 10], acc: P.A, hf: F.d, hw: 400, bf: F.h, r: 10, card: 'brutal',
+        cardBg: dk ? [40, 38, 50] : [255, 255, 255], caps: true, line: dk ? [255, 255, 255] : [10, 10, 10] };
+    } },
+    { id: 'clay', label: 'Soft pastel', dark: false, theme: function (P, dk) {
+      return { bg: dk ? darken(P.A, 0.78) : lighten(P.A, 0.86), bg2: dk ? darken(P.A, 0.6) : lighten(P.L, 0.55), ink: dk ? [250, 248, 255] : darken(P.A, 0.72), acc: P.A,
+        hf: '"Bricolage Grotesque"', hw: 800, bf: F.b, r: 30, card: 'clay', cardBg: dk ? darken(P.A, 0.55) : lighten(P.A, 0.95), blobs: true };
+    } },
+    { id: 'grain', label: 'Grain gradient', dark: true, theme: function (P, dk) {
+      return { bg: dk ? darken(P.A, 0.82) : lighten(P.A, 0.82), ink: dk ? [255, 255, 255] : darken(P.A, 0.8), acc: dk ? lighten(P.L, 0.2) : deep(P.A, 0.2), hf: F.h, hw: 700, bf: F.h, r: 22,
+        card: 'glass', mesh: true, light: !dk };
+    } },
+    { id: 'luxury', label: 'Luxury minimal', dark: true, theme: function (P, dk) {
+      var gold = mixc(P.L, [214, 182, 120], 0.55);
+      return { bg: dk ? [11, 11, 12] : [247, 244, 238], ink: dk ? [244, 240, 232] : [22, 20, 18], acc: dk ? gold : darken(gold, 0.35), hf: F.s, hw: 500, bf: F.h, r: 0, card: 'outline',
+        caps: true, wide: true };
+    } },
+    { id: 'festive', label: 'Festive', dark: true, theme: function (P, dk) {
+      var base = dk ? darken(mixc(P.A, [150, 20, 60], 0.45), 0.45) : [255, 241, 222];
+      return { bg: base, ink: dk ? [255, 246, 228] : [70, 20, 30], acc: dk ? [255, 196, 70] : [214, 80, 30], acc2: dk ? lighten(P.A, 0.3) : P.A, hf: '"Bricolage Grotesque"', hw: 800, bf: F.b, r: 18,
+        card: 'gold', pattern: true };
+    } }
+  ];
+  var LAYOUTS = ['Big offer', 'Split', 'Stamp', 'Stacked', 'Frame', 'Quote', 'Steps', 'Map pin', 'Tag', 'Ticket', 'Circle', 'Bottom bar', 'Grid'];
+
+  /* ---------- Shared drawing ---------- */
+  function bgPaint(ctx, w, h, T, P, R, s) {
+    ctx.fillStyle = css(T.bg); ctx.fillRect(0, 0, w, h);
+    if (T.mesh) {
+      [[0.15, 0.1, P.A], [0.9, 0.35, mixc(P.L, [150, 110, 255], 0.5)], [0.3, 0.95, mixc(P.A, [255, 90, 150], 0.4)]].forEach(function (g) {
+        var gr = ctx.createRadialGradient(w * g[0], h * g[1], 0, w * g[0], h * g[1], w * 0.95);
+        gr.addColorStop(0, css(T.light ? lighten(g[2], 0.35) : g[2], T.light ? 0.7 : 0.75)); gr.addColorStop(1, css(g[2], 0));
+        ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+      });
+      grain(ctx, w, h, 0.22);
+    }
+    if (T.blobs) {
+      ctx.save(); ctx.filter = 'blur(' + Math.round(30 * s) + 'px)';
+      ctx.fillStyle = css(T.bg2, 0.9); ctx.beginPath(); ctx.arc(w * 0.85, h * 0.12, w * 0.38, 0, 6.3); ctx.fill();
+      ctx.fillStyle = css(lighten(P.L, 0.2), 0.55); ctx.beginPath(); ctx.arc(w * 0.08, h * 0.82, w * 0.34, 0, 6.3); ctx.fill();
+      ctx.restore();
+    }
+    if (T.grid) {
+      ctx.strokeStyle = css(T.ink, 0.08); ctx.lineWidth = 1 * s;
+      for (var x = 1; x < 6; x++) { ctx.beginPath(); ctx.moveTo(w * x / 6, 0); ctx.lineTo(w * x / 6, h); ctx.stroke(); }
+    }
+    if (T.paper) grain(ctx, w, h, 0.12);
+    if (T.pattern) festivePattern(ctx, w, h, T, s);
+    if (T.card === 'outline') { ctx.strokeStyle = css(T.acc, 0.7); ctx.lineWidth = 1 * s; ctx.strokeRect(14 * s, 14 * s, w - 28 * s, h - 28 * s); }
+  }
+  function grain(ctx, w, h, a) {
+    var pt = H.patterns(ctx); ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = a; ctx.fillStyle = pt.noise; ctx.fillRect(0, 0, w, h); ctx.restore();
+  }
+  function festivePattern(ctx, w, h, T, s) {
+    ctx.save(); ctx.strokeStyle = css(T.acc, 0.35); ctx.fillStyle = css(T.acc, 0.35); ctx.lineWidth = 1.2 * s;
+    function mandala(cx, cy, r) {
+      for (var k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(cx, cy, r * (0.4 + k * 0.3), 0, 6.3); ctx.stroke(); }
+      for (var i = 0; i < 16; i++) { var a = i / 16 * 6.2832; ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * r * 0.7, cy + Math.sin(a) * r * 0.7, r * 0.18, r * 0.07, a, 0, 6.3); ctx.stroke(); }
+    }
+    mandala(0, 0, w * 0.32); mandala(w, h, w * 0.36);
+    for (var x = 10 * s; x < w; x += 18 * s) { ctx.beginPath(); ctx.arc(x, h - 8 * s, 2.2 * s, 0, 6.3); ctx.fill(); ctx.beginPath(); ctx.arc(x + 9 * s, 8 * s, 2.2 * s, 0, 6.3); ctx.fill(); }
+    ctx.restore();
+  }
+  function card(ctx, x, y, w, h, T, s, fill) {
+    var r = T.r * s, bgc = fill || T.cardBg || lighten(T.bg, 0.5);
+    ctx.save();
+    if (T.card === 'brutal') { rr(ctx, x + 6 * s, y + 6 * s, w, h, r); ctx.fillStyle = css(T.line); ctx.fill(); rr(ctx, x, y, w, h, r); ctx.fillStyle = css(bgc); ctx.fill(); ctx.lineWidth = 2.5 * s; ctx.strokeStyle = css(T.line); ctx.stroke(); }
+    else if (T.card === 'bento') { rr(ctx, x, y, w, h, r); ctx.shadowColor = 'rgba(0,0,0,.08)'; ctx.shadowBlur = 20 * s; ctx.shadowOffsetY = 6 * s; ctx.fillStyle = css(bgc); ctx.fill(); }
+    else if (T.card === 'clay') { rr(ctx, x, y, w, h, r); ctx.shadowColor = css(darken(T.acc, 0.4), 0.25); ctx.shadowBlur = 30 * s; ctx.shadowOffsetY = 14 * s; ctx.fillStyle = css(bgc); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5 * s; ctx.stroke(); }
+    else if (T.card === 'glass') { rr(ctx, x, y, w, h, r); ctx.fillStyle = T.light ? 'rgba(255,255,255,.45)' : 'rgba(255,255,255,.1)'; ctx.fill(); ctx.strokeStyle = T.light ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,.28)'; ctx.lineWidth = 1 * s; ctx.stroke(); }
+    else if (T.card === 'gold') { rr(ctx, x, y, w, h, r); ctx.fillStyle = css(fill || mixc(T.bg, T.ink, 0.06)); ctx.fill(); ctx.strokeStyle = css(T.acc); ctx.lineWidth = 2 * s; ctx.stroke(); rr(ctx, x + 5 * s, y + 5 * s, w - 10 * s, h - 10 * s, Math.max(0, r - 5 * s)); ctx.lineWidth = 0.8 * s; ctx.stroke(); }
+    else if (T.card === 'rule' || T.card === 'outline') { if (fill) { ctx.fillStyle = css(fill); ctx.fillRect(x, y, w, h); } ctx.strokeStyle = css(T.card === 'rule' ? T.ink : T.acc, T.card === 'rule' ? 0.85 : 0.8); ctx.lineWidth = 1 * s; ctx.strokeRect(x, y, w, h); }
+    else { ctx.fillStyle = css(fill || T.acc); ctx.fillRect(x, y, w, h); }
+    ctx.restore();
+  }
+  function cardInk(T, fill) {
+    var bgc = fill || (T.card === 'glass' || T.card === 'rule' || T.card === 'outline' ? T.bg : T.card === 'gold' ? mixc(T.bg, T.ink, 0.06) : T.cardBg || T.acc);
+    if (fill && (T.card === 'rule' || T.card === 'outline')) bgc = fill;
+    return T.card === 'glass' ? T.ink : on(bgc);
+  }
+  function head(ctx, T, text, x, y, maxW, size, maxLines, maxH, align, color, opts) {
+    opts = opts || {};
+    var t = H.fit(ctx, T.caps || opts.caps ? String(text).toUpperCase() : text, maxW, size, T.hw, T.hf, maxLines, size * 0.4, T.tight ? 0.98 : 1.06, maxH, T.it && !opts.noIt);
+    ctx.save(); if (T.tight) H.spacing(ctx, -size * 0.02); if (T.wide) H.spacing(ctx, size * 0.06);
+    ctx.fillStyle = css(color || T.ink); H.draw(ctx, t, x, y, align); ctx.restore();
+    return t;
+  }
+  function body(ctx, T, text, x, y, maxW, size, maxLines, align, color, alpha) {
+    var t = H.wrap(ctx, text, maxW, size, 500, T.bf, maxLines, size * 0.75, 1.4);
+    ctx.fillStyle = css(color || T.ink, alpha == null ? 0.78 : alpha); H.draw(ctx, t, x, y, align); return t;
+  }
+  function label(ctx, T, text, x, y, s, align, color, maxW) {
+    ctx.save(); H.spacing(ctx, 1.4 * s); ctx.font = font(500, 9.5 * s, F.m); ctx.fillStyle = css(color || T.ink, 0.65); ctx.textAlign = align || 'left';
+    var t = String(text || '').toUpperCase(); if (maxW) while (t.length > 3 && ctx.measureText(t).width > maxW) t = t.slice(0, -2) + '…';
+    ctx.fillText(t, x, y); ctx.restore();
+  }
+  function button(ctx, T, text, x, y, s, align, fill, ink) {
+    ctx.save(); ctx.font = font(700, 13.5 * s, T.bf);
+    var tw = ctx.measureText(text + '  →').width, pw = tw + 36 * s, ph = 40 * s, px = align === 'center' ? x - pw / 2 : align === 'right' ? x - pw : x;
+    var f = fill || T.acc, r = T.card === 'brutal' ? 8 * s : T.r === 0 ? 0 : ph / 2;
+    if (T.card === 'brutal') { rr(ctx, px + 4 * s, y + 4 * s, pw, ph, r); ctx.fillStyle = css(T.line); ctx.fill(); }
+    rr(ctx, px, y, pw, ph, r); ctx.fillStyle = css(f); ctx.fill();
+    if (T.card === 'brutal') { ctx.lineWidth = 2 * s; ctx.strokeStyle = css(T.line); ctx.stroke(); }
+    ctx.fillStyle = css(ink || on(f)); ctx.textBaseline = 'middle'; ctx.fillText(text + '  →', px + 18 * s, y + ph / 2 + 0.5 * s);
+    ctx.restore(); return { x: px, w: pw, h: ph };
+  }
+  function icon(ctx, n, cx, cy, size, color, s, fill) { H.art(ctx, n.art, cx, cy, size, css(color), 3.2 * s * size / 120, fill ? css(fill) : null); }
+  function brandRow(ctx, T, b, P, x, y, s, color) {
+    ctx.save(); ctx.fillStyle = css(T.acc); ctx.beginPath(); ctx.arc(x + 11 * s, y + 11 * s, 11 * s, 0, 6.3); ctx.fill();
+    ctx.fillStyle = css(on(T.acc)); ctx.font = font(800, 11 * s, F.h); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(H.initial(b.business), x + 11 * s, y + 11.5 * s);
+    ctx.textAlign = 'left'; ctx.fillStyle = css(color || T.ink); ctx.font = font(700, 12.5 * s, T.bf); ctx.fillText(b.business, x + 30 * s, y + 11.5 * s); ctx.restore();
+  }
+  function rera(ctx, T, b, w, y, s, color) { if (b.rera) label(ctx, T, 'RERA ' + b.rera, w / 2, y, s, 'center', color); }
+
+  /* ---------- Layouts. Positions are fractions of the height so 1:1 and 9:16 also work. ---------- */
+  var L = [];
+  L[0] = function (ctx, w, h, T, P, b, c, n, s) { // Big offer
+    var m = 26 * s; brandRow(ctx, T, b, P, m, m, s); label(ctx, T, 'Sponsored', w - m, m + 6 * s, s, 'right');
+    icon(ctx, n, w - m - 40 * s, h * 0.2, 70 * s, T.acc, s);
+    var sub = H.wrap(ctx, 'For ' + H.audienceLine(b), w - 2 * m, 13 * s, 500, T.bf, 2, 10 * s, 1.4);
+    var btnY = h - m - 40 * s - (b.rera ? 14 * s : 0), t = head(ctx, T, H.big(b), m, h * 0.3, w - 2 * m, 62 * s, 4, btnY - 30 * s - h * 0.3 - sub.h, 'left');
+    body(ctx, T, sub.lines.join(' '), m, h * 0.3 + t.h + 14 * s, w - 2 * m, 13 * s, 2, 'left');
+    button(ctx, T, b.cta || c.cta, m, btnY, s, 'left');
+    rera(ctx, T, b, w, h - 18 * s, s);
+  };
+  L[1] = function (ctx, w, h, T, P, b, c, n, s) { // Split
+    var top = h * 0.48, m = 24 * s, f = T.card === 'glass' || T.card === 'rule' || T.card === 'outline' ? mixc(T.bg, T.acc, 0.22) : T.acc;
+    ctx.fillStyle = css(f); ctx.fillRect(0, 0, w, top);
+    if (T.card === 'brutal') { ctx.fillStyle = css(T.line); ctx.fillRect(0, top - 1.5 * s, w, 3 * s); }
+    icon(ctx, n, w / 2, top * 0.52, Math.min(top * 0.62, w * 0.45), on(f), s);
+    label(ctx, T, H.area(b.city), m, m, s, 'left', on(f));
+    var t = head(ctx, T, H.big(b), m, top + 22 * s, w - 2 * m, 40 * s, 3, h - top - 130 * s, 'left');
+    body(ctx, T, c.a, m, top + 30 * s + t.h, w - 2 * m, 12.5 * s, 2, 'left');
+    button(ctx, T, b.cta || c.cta, m, h - 62 * s, s, 'left'); label(ctx, T, b.business, w - m, h - 46 * s, s, 'right', null, w * 0.4);
+    rera(ctx, T, b, w, h - 16 * s, s);
+  };
+  L[2] = function (ctx, w, h, T, P, b, c, n, s) { // Stamp
+    var m = 26 * s, cx = w * 0.72, cy = h * 0.2, r = w * 0.19;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.22);
+    ctx.fillStyle = css(T.acc); ctx.beginPath();
+    for (var i = 0; i < 48; i++) { var a = i / 48 * 6.2832, rad = i % 2 ? r : r * 0.9; ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = css(on(T.acc), 0.7); ctx.lineWidth = 1.2 * s; ctx.beginPath(); ctx.arc(0, 0, r * 0.74, 0, 6.3); ctx.stroke();
+    var st = H.fit(ctx, (b.cta || c.cta).toUpperCase(), r * 1.2, 15 * s, 800, F.h, 3, 9 * s, 1.05, r * 1.0);
+    ctx.fillStyle = css(on(T.acc)); H.draw(ctx, st, 0, -st.h / 2, 'center'); ctx.restore();
+    label(ctx, T, b.business, m, m + 4 * s, s, 'left', null, w * 0.45);
+    var t = head(ctx, T, H.big(b), m, h * 0.42, w - 2 * m, 54 * s, 4, h * 0.82 - 70 * s - h * 0.42, 'left');
+    ctx.fillStyle = css(T.acc); ctx.fillRect(m, h * 0.42 + t.h + 12 * s, 54 * s, 4 * s);
+    body(ctx, T, 'For ' + H.audienceLine(b) + '.', m, h * 0.42 + t.h + 26 * s, w - 2 * m, 13 * s, 2, 'left');
+    rera(ctx, T, b, w, h - 20 * s, s);
+  };
+  L[3] = function (ctx, w, h, T, P, b, c, n, s) { // Stacked
+    var m = 24 * s, words = String(H.big(b)).split(/\s+/), lines = [], cur = '';
+    words.forEach(function (wd) { if ((cur + ' ' + wd).trim().length > 11 && cur) { lines.push(cur); cur = wd; } else cur = (cur + ' ' + wd).trim(); });
+    if (cur) lines.push(cur); lines = lines.slice(0, 5);
+    var avail = h * 0.74 - 70 * s, size = Math.min(76 * s, avail / lines.length / 1.02);
+    lines.forEach(function (ln, i) {
+      ctx.save(); ctx.font = font(T.hw, size, T.hf, T.it && i % 2 === 1); var tw = ctx.measureText(T.caps ? ln.toUpperCase() : ln).width;
+      var sc = Math.min(1, (w - 2 * m) / tw); ctx.translate(m, 70 * s + i * size * 1.02); ctx.scale(sc, 1);
+      if (i % 2 === 1) { ctx.fillStyle = css(T.acc); } else ctx.fillStyle = css(T.ink);
+      ctx.textBaseline = 'top'; ctx.fillText(T.caps ? ln.toUpperCase() : ln, 0, 0); ctx.restore();
+    });
+    brandRow(ctx, T, b, P, m, 24 * s, s);
+    button(ctx, T, b.cta || c.cta, m, h - 64 * s, s, 'left'); label(ctx, T, H.area(b.city), w - m, h - 48 * s, s, 'right', null, w * 0.35);
+    rera(ctx, T, b, w, h - 16 * s, s);
+  };
+  L[4] = function (ctx, w, h, T, P, b, c, n, s) { // Frame
+    var m = 30 * s;
+    ctx.save(); ctx.strokeStyle = css(T.acc); ctx.lineWidth = 2 * s; ctx.strokeRect(m, m, w - 2 * m, h - 2 * m);
+    ctx.fillStyle = css(T.bg); var lab = b.business.toUpperCase(); ctx.font = font(700, 11 * s, F.h); var lw = ctx.measureText(lab).width + 20 * s;
+    ctx.fillRect(w / 2 - lw / 2, m - 8 * s, lw, 16 * s); ctx.restore();
+    label(ctx, T, b.business, w / 2, m - 5 * s, s, 'center', T.ink, w * 0.7);
+    icon(ctx, n, w / 2, h * 0.24, 58 * s, T.acc, s);
+    var t = head(ctx, T, H.big(b), w / 2, h * 0.36, w - 2 * m - 40 * s, 44 * s, 4, h * 0.36, 'center');
+    body(ctx, T, c.a, w / 2, h * 0.36 + t.h + 14 * s, w - 2 * m - 50 * s, 12.5 * s, 2, 'center');
+    button(ctx, T, b.cta || c.cta, w / 2, h - m - 62 * s, s, 'center');
+    label(ctx, T, H.area(b.city) + (b.rera ? ' · RERA ' + b.rera : ''), w / 2, h - m - 14 * s, s, 'center', null, w - 2 * m - 20 * s);
+  };
+  L[5] = function (ctx, w, h, T, P, b, c, n, s) { // Quote
+    var m = 30 * s;
+    ctx.save(); ctx.font = font(500, 180 * s, F.s); ctx.fillStyle = css(T.acc, 0.9); ctx.textBaseline = 'top'; ctx.fillText('“', m - 8 * s, h * 0.04); ctx.restore();
+    var t = head(ctx, T, c.edit, m, h * 0.3, w - 2 * m, 40 * s, 4, h * 0.34, 'left', null, { noIt: false });
+    ctx.fillStyle = css(T.ink, 0.25); ctx.fillRect(m, h * 0.3 + t.h + 18 * s, w - 2 * m, 1 * s);
+    var o = body(ctx, T, H.big(b) + '.', m, h * 0.3 + t.h + 32 * s, w - 2 * m, 15 * s, 2, 'left', T.ink, 0.9);
+    brandRow(ctx, T, b, P, m, h - 66 * s, s);
+    label(ctx, T, (b.cta || c.cta) + ' →', w - m, h - 59 * s, s, 'right', T.acc);
+    rera(ctx, T, b, w, h - 18 * s, s);
+  };
+  L[6] = function (ctx, w, h, T, P, b, c, n, s) { // Steps
+    var m = 22 * s;
+    label(ctx, T, b.business, m, m + 2 * s, s, 'left', null, w * 0.6);
+    var t = head(ctx, T, 'How it works', m, h * 0.1, w - 2 * m, 46 * s, 2, h * 0.16, 'left');
+    var y = h * 0.1 + t.h + 18 * s, ch = (h * 0.8 - 66 * s - y) / 3 - 10 * s;
+    c.steps.forEach(function (stp, i) {
+      var fill = i === 1 ? T.acc : null; card(ctx, m, y, w - 2 * m, ch, T, s, fill);
+      var ink = fill ? on(fill) : cardInk(T);
+      ctx.fillStyle = css(fill ? ink : T.acc); ctx.font = font(800, Math.min(34 * s, ch * 0.6), T.hf); ctx.textBaseline = 'middle'; ctx.fillText('0' + (i + 1), m + 16 * s, y + ch / 2);
+      ctx.textBaseline = 'top'; var tl = H.wrap(ctx, stp, w - 2 * m - 90 * s, 15 * s, 700, T.bf, 2, 11 * s, 1.25);
+      ctx.fillStyle = css(ink); H.draw(ctx, tl, m + 78 * s, y + ch / 2 - tl.h / 2);
+      y += ch + 10 * s;
+    });
+    button(ctx, T, b.cta || c.cta, m, h - 58 * s, s, 'left'); label(ctx, T, H.big(b), w - m, h - 42 * s, s, 'right', null, w * 0.42);
+    rera(ctx, T, b, w, h - 12 * s, s);
+  };
+  L[7] = function (ctx, w, h, T, P, b, c, n, s, R) { // Map pin
+    var mh = h * 0.56; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, mh); ctx.clip();
+    ctx.fillStyle = css(mixc(T.bg, T.acc, 0.1)); ctx.fillRect(0, 0, w, mh);
+    ctx.strokeStyle = css(T.ink, 0.12); ctx.lineWidth = 6 * s; ctx.lineCap = 'round';
+    for (var i = 0; i < 7; i++) { ctx.beginPath(); var x = R() * w; ctx.moveTo(x, -5); ctx.lineTo(x + (R() - 0.5) * w * 0.4, mh + 5); ctx.stroke(); var y = R() * mh; ctx.beginPath(); ctx.moveTo(-5, y); ctx.lineTo(w + 5, y + (R() - 0.5) * mh * 0.4); ctx.stroke(); }
+    ctx.strokeStyle = css(T.acc, 0.5); ctx.lineWidth = 12 * s; ctx.beginPath(); ctx.moveTo(-10, mh * 0.8); ctx.bezierCurveTo(w * 0.3, mh * 0.4, w * 0.6, mh * 0.9, w + 10, mh * 0.3); ctx.stroke();
+    ctx.restore();
+    var cx = w * 0.55, cy = mh * 0.5;
+    ctx.fillStyle = css(T.acc, 0.18); ctx.beginPath(); ctx.arc(cx, cy + 20 * s, 40 * s, 0, 6.3); ctx.fill();
+    ctx.save(); ctx.translate(cx - 26 * s, cy - 30 * s); ctx.scale(52 * s / 64, 52 * s / 64); ctx.fillStyle = css(T.acc); ctx.fill(H.paths('pin')[0]); ctx.fillStyle = '#fff'; ctx.fill(H.paths('pin')[1]); ctx.restore();
+    if (T.card === 'brutal') { ctx.fillStyle = css(T.line); ctx.fillRect(0, mh - 1.5 * s, w, 3 * s); }
+    var m = 24 * s; label(ctx, T, 'Near you', m, mh + 20 * s, s, 'left', T.acc);
+    var t = head(ctx, T, H.area(b.city), m, mh + 38 * s, w - 2 * m, 50 * s, 2, h * 0.17, 'left', null, { caps: true });
+    body(ctx, T, b.business + ' · ' + H.big(b), m, mh + 46 * s + t.h, w - 2 * m, 13 * s, 2, 'left');
+    button(ctx, T, b.cta || c.cta, m, h - 58 * s, s, 'left'); rera(ctx, T, b, w, h - 12 * s, s);
+  };
+  L[8] = function (ctx, w, h, T, P, b, c, n, s) { // Tag
+    var m = 26 * s, tx = m, ty = h * 0.2, tw = w - 2 * m, th = h * 0.46;
+    ctx.save(); ctx.translate(w / 2, ty + th / 2); ctx.rotate(-0.05); ctx.translate(-w / 2, -(ty + th / 2));
+    ctx.beginPath(); ctx.moveTo(tx + 50 * s, ty); ctx.lineTo(tx + tw, ty); ctx.lineTo(tx + tw, ty + th); ctx.lineTo(tx + 50 * s, ty + th); ctx.lineTo(tx, ty + th / 2); ctx.closePath();
+    if (T.card === 'brutal') { ctx.save(); ctx.translate(6 * s, 6 * s); ctx.fillStyle = css(T.line); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle = css(T.acc); ctx.fill(); if (T.card === 'brutal') { ctx.lineWidth = 2.5 * s; ctx.strokeStyle = css(T.line); ctx.stroke(); }
+    ctx.fillStyle = css(T.bg); ctx.beginPath(); ctx.arc(tx + 34 * s, ty + th / 2, 9 * s, 0, 6.3); ctx.fill();
+    var ink = on(T.acc), t = H.fit(ctx, (T.caps ? H.big(b).toUpperCase() : H.big(b)), tw - 90 * s, 44 * s, T.hw, T.hf, 4, 18 * s, 1.04, th - 40 * s, T.it);
+    ctx.fillStyle = css(ink); H.draw(ctx, t, tx + 64 * s, ty + th / 2 - t.h / 2); ctx.restore();
+    brandRow(ctx, T, b, P, m, m, s);
+    body(ctx, T, 'For ' + H.audienceLine(b) + '.', m, h * 0.72, w - 2 * m, 13 * s, 2, 'left');
+    button(ctx, T, b.cta || c.cta, m, h - 62 * s, s, 'left'); rera(ctx, T, b, w, h - 14 * s, s);
+  };
+  L[9] = function (ctx, w, h, T, P, b, c, n, s) { // Ticket
+    var m = 24 * s, x = m, y = h * 0.14, tw = w - 2 * m, th = h * 0.66, cut = th * 0.68;
+    var tf = T.card === 'glass' ? null : T.cardBg || mixc(T.bg, T.acc, T.card === 'flat' ? 0.14 : 0.08);
+    card(ctx, x, y, tw, th, T, s, tf);
+    ctx.save(); ctx.fillStyle = css(T.bg); [x, x + tw].forEach(function (cx) { ctx.beginPath(); ctx.arc(cx, y + cut, 12 * s, 0, 6.3); ctx.fill(); });
+    ctx.setLineDash([5 * s, 6 * s]); ctx.strokeStyle = css(tf ? on(tf) : T.ink, 0.35); ctx.lineWidth = 1.2 * s; ctx.beginPath(); ctx.moveTo(x + 18 * s, y + cut); ctx.lineTo(x + tw - 18 * s, y + cut); ctx.stroke(); ctx.restore();
+    var ink = tf ? (T.card === 'gold' ? cardInk(T, tf) : on(tf)) : T.ink;
+    label(ctx, T, 'Your pass · ' + b.business, x + 20 * s, y + 20 * s, s, 'left', ink, tw - 40 * s);
+    head(ctx, T, H.big(b), x + 20 * s, y + 42 * s, tw - 40 * s, 40 * s, 4, cut - 64 * s, 'left', ink);
+    label(ctx, T, H.area(b.city), x + 20 * s, y + cut + 22 * s, s, 'left', ink);
+    ctx.fillStyle = css(ink, 0.8); for (var i = 0; i < 26; i++) ctx.fillRect(x + tw - 20 * s - i * 4.2 * s, y + cut + 18 * s, (i % 3 ? 1.6 : 2.8) * s, th - cut - 36 * s);
+    button(ctx, T, b.cta || c.cta, w / 2, h - 62 * s, s, 'center'); rera(ctx, T, b, w, h - 14 * s, s);
+  };
+  L[10] = function (ctx, w, h, T, P, b, c, n, s) { // Circle
+    var cx = w / 2, cy = h * 0.3, r = Math.min(w * 0.3, h * 0.22);
+    ctx.save(); if (T.card === 'clay' || T.card === 'bento') { ctx.shadowColor = css(darken(T.acc, 0.4), 0.3); ctx.shadowBlur = 40 * s; ctx.shadowOffsetY = 16 * s; }
+    ctx.fillStyle = css(T.acc); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.3); ctx.fill(); ctx.restore();
+    if (T.card === 'brutal') { ctx.lineWidth = 3 * s; ctx.strokeStyle = css(T.line); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.3); ctx.stroke(); }
+    ctx.strokeStyle = css(T.acc, 0.35); ctx.lineWidth = 1 * s; ctx.beginPath(); ctx.arc(cx, cy, r * 1.22, 0, 6.3); ctx.stroke();
+    icon(ctx, n, cx, cy, r * 1.05, on(T.acc), s);
+    var t = head(ctx, T, H.big(b), cx, h * 0.56, w - 60 * s, 42 * s, 3, h * 0.2, 'center');
+    body(ctx, T, b.business + ' · ' + H.area(b.city), cx, h * 0.56 + t.h + 12 * s, w - 60 * s, 12.5 * s, 2, 'center');
+    button(ctx, T, b.cta || c.cta, cx, h - 66 * s, s, 'center'); rera(ctx, T, b, w, h - 16 * s, s);
+  };
+  L[11] = function (ctx, w, h, T, P, b, c, n, s) { // Bottom bar
+    var bar = h * 0.36, by = h - bar, m = 24 * s;
+    icon(ctx, n, w * 0.5, (by) * 0.5 + 10 * s, Math.min(by * 0.6, w * 0.55), T.acc, s, mixc(T.bg, T.acc, 0.12));
+    label(ctx, T, b.business, m, m, s, 'left', null, w * 0.6); label(ctx, T, 'Sponsored', w - m, m, s, 'right');
+    var f = T.card === 'glass' ? mixc(T.bg, [0, 0, 0], 0.4) : T.card === 'rule' || T.card === 'outline' ? T.ink : T.acc;
+    ctx.fillStyle = css(f); ctx.fillRect(0, by, w, bar);
+    if (T.card === 'brutal') { ctx.fillStyle = css(T.line); ctx.fillRect(0, by, w, 3 * s); }
+    var ink = on(f), t = head(ctx, T, H.big(b), m, by + 20 * s, w - 2 * m, 36 * s, 3, bar - 86 * s, 'left', ink);
+    button(ctx, T, b.cta || c.cta, m, h - 58 * s, s, 'left', ink, on(ink));
+    label(ctx, T, H.area(b.city), w - m, h - 42 * s, s, 'right', ink, w * 0.35); rera(ctx, T, b, w, h - 12 * s, s, ink);
+  };
+  L[12] = function (ctx, w, h, T, P, b, c, n, s) { // Grid
+    var m = 16 * s, g = 10 * s, cw = (w - 2 * m - g) / 2, top = 16 * s, ch = (h - 2 * m - g - 2 * top) / 2 - 6 * s;
+    var y0 = m + top, fills = [T.acc, null, null, T.card === 'glass' || T.card === 'rule' || T.card === 'outline' ? null : mixc(T.acc, T.bg, 0.75)];
+    label(ctx, T, b.business + ' · ' + H.area(b.city), m, m - 2 * s, s, 'left', null, w - 2 * m);
+    var boxes = [[m, y0], [m + cw + g, y0], [m, y0 + ch + g], [m + cw + g, y0 + ch + g]];
+    boxes.forEach(function (bx, i) { card(ctx, bx[0], bx[1], cw, ch, T, s, fills[i]); });
+    icon(ctx, n, boxes[0][0] + cw / 2, boxes[0][1] + ch / 2, Math.min(cw, ch) * 0.62, on(T.acc), s);
+    var ink1 = cardInk(T, fills[1]);
+    head(ctx, T, H.big(b), boxes[1][0] + 14 * s, boxes[1][1] + 14 * s, cw - 28 * s, 26 * s, 5, ch - 28 * s, 'left', ink1);
+    var ink2 = cardInk(T, fills[2]);
+    label(ctx, T, 'Ask us', boxes[2][0] + 14 * s, boxes[2][1] + 14 * s, s, 'left', T.acc);
+    var q = H.wrap(ctx, c.q, cw - 28 * s, 16 * s, 700, T.bf, 4, 11 * s, 1.25); ctx.fillStyle = css(ink2); H.draw(ctx, q, boxes[2][0] + 14 * s, boxes[2][1] + 34 * s);
+    var ink3 = cardInk(T, fills[3]), ct = H.wrap(ctx, (b.cta || c.cta) + ' →', cw - 28 * s, 17 * s, 800, T.bf, 3, 11 * s, 1.2);
+    ctx.fillStyle = css(ink3); H.draw(ctx, ct, boxes[3][0] + 14 * s, boxes[3][1] + ch - 14 * s - ct.h);
+    rera(ctx, T, b, w, h - m - 6 * s, s);
+  };
+
+  /* ---------- Catalogue and entry ---------- */
+  var CATALOG = [];
+  SP.DESIGNS.forEach(function (d, i) { CATALOG.push({ id: i, family: 'neon', layout: i, name: 'Neon screen · ' + d.name, dark: true }); });
+  FAM.forEach(function (f, fi) { LAYOUTS.forEach(function (l, li) { CATALOG.push({ id: 7 + fi * LAYOUTS.length + li, family: f.id, layout: li, name: f.label + ' · ' + l, dark: f.dark }); }); });
+  var FAMILIES = [{ id: 'neon', label: 'Neon screen', dark: true }].concat(FAM.map(function (f) { return { id: f.id, label: f.label, dark: f.dark }; }));
+
+  function themed(ctx, w, h, P, b, c, n, R, tile, ed) {
+    var k = tile.design - 7, f = FAM[Math.floor(k / LAYOUTS.length)], li = k % LAYOUTS.length;
+    if (!f) return;
+    var dk = ed && ed.mode ? ed.mode === 'dark' : f.dark;
+    var T = f.theme(P, dk), pair = PAIRS[(ed && ed.font) | 0];
+    if (pair) { T.hf = pair.h; T.hw = pair.hw; T.it = !!pair.it; T.caps = !!pair.caps; T.bf = pair.b; }
+    var s = Math.min(w / 400, h / 500);
+    ctx.save(); ctx.textBaseline = 'top';
+    bgPaint(ctx, w, h, T, P, R, s);
+    var ox = (w - 400 * s) / 2; ctx.translate(Math.max(0, ox), 0);
+    L[li](ctx, Math.min(w, 400 * s), h, T, P, b, c, n, s, R);
+    ctx.restore();
+  }
+  SP.themed = themed; SP.CATALOG = CATALOG; SP.FAMILIES = FAMILIES; SP.LAYOUTS = LAYOUTS; SP.FONT_NAMES = FONT_NAMES;
+  SP.isDark = function (id, ed) { var d = CATALOG[id]; return ed && ed.mode ? ed.mode === 'dark' : !!(d && d.dark); };
+  SP.paintDesign = function (ctx, W, H2, tile, over, edits) {
+    var o = {}, k; edits = edits || {}; for (k in over || {}) o[k] = over[k];
+    if (edits.headline) o.headline = edits.headline; if (edits.cta) o.cta = edits.cta;
+    SP.paintTile(ctx, W, H2, tile, o, { frame: false, edits: edits });
+  };
+})();
+
+</script>
+<script>
+/* Generated by tools/make-codes.mjs. Salted hashes only. */
+window.ADS_CODE_SALT = "adstudio-2026|";
+window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d222ce2f8b98","20aa8ddf021f22e8c6cc7151eb9f666341686d085f50eb5127772db44eb32ccb","4c60602a23f592eb130728411e882d63910378fd9f86eda619ab6f7eab8d01f0","369c04fab2f49e56b17026c0815ade92b9446bd31db69eb340f73ca098532175","9bb9cc2a68b76336ee2413cc397c1cdf5db0f9c4ef8bdd135d67ddf9a82ef0f0","bb58182536d5e42f9ed533cf89122fcddccc15934e5be7a78fef6e2caf50a3b4","ef36d68c3044e9527877987013bb89f5df28dc41f5b920316216dc3b826a449a","a8e3937d2f713f62b7a6de148ec2c3cb9bcafa210f96afcca97858e553db1bc1","a101e5b402eee97319f87f5e5c68d1ef12da852a323eac302ea1559aabefb455","c7eb573611910c235abf337c273ecd2eb28fe7fe4350fe3d092f414ff49576e6","55017c43e125a1446f7a9030660b1b99cfed91b491c8d5d8317d2228a70bc2a7","f487087641b021a9ebb013d8c40e331dc6cff3691a586085e7f107d496c6a13f","92a037cb63276dba7b4f12b08f7fa12408c999fe297f418c3574d278aff3359c","87598aab60215c78968d3248bb3ffd5ed026e6a9ce5869cd14ae7c6b58d02cc0","917a480d9a9f00ea14d53e9e627488cac662376e352ac563697d22e07a988f62","8016436508d1ac8e28d9039d8954f99ae533b097d9d22e1fb9490a7375595820","28205dadf4b54a4d5761ccf0e233686bda6b9f1b8386e9f032648fe2178f45d1","059638a6fc3112700ecf12e06cf09b82e769083098e94983af60f83ed060e92e","77a62f7cd1311acd67beae4b4f75bc8ae35901498664ec9cf17cd0bff5386330","3e00ddc3131a289cc399392eb91c8434458ddc3d0328446e30cc6c3e5b141285"];
+
+</script>
+<script>
+/* Free sample and unlock codes. One free download per device; a code from Prashant unlocks the rest.
+   This stops casual use only: anyone can still screenshot a design. */
+(function () {
+  'use strict';
+  var mem = {};
+  function get(k) { try { var v = localStorage.getItem(k); return v == null ? mem[k] || null : v; } catch (e) { return mem[k] || null; } }
+  function set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} }
+  var FREE = 'adstudio.free.used', OPEN = 'adstudio.unlocked';
+  function norm(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function sha(text) {
+    var data = new TextEncoder().encode(text);
+    return crypto.subtle.digest('SHA-256', data).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  window.Unlock = {
+    canDownloadFree: function () { return !get(FREE); },
+    useFree: function () { set(FREE, '1'); },
+    isUnlocked: function () { return get(OPEN) === '1'; },
+    tryCode: function (code) {
+      var n = norm(code);
+      if (n.length < 8 || !window.crypto || !crypto.subtle) return Promise.resolve(false);
+      return sha((window.ADS_CODE_SALT || '') + n).then(function (h) {
+        var ok = (window.ADS_CODE_HASHES || []).indexOf(h) >= 0;
+        if (ok) set(OPEN, '1');
+        return ok;
+      }, function () { return false; });
+    }
+  };
 })();
 
 </script>
@@ -1613,6 +2133,10 @@ html.st-lock, html.st-lock body { overflow: hidden; }
     $('#endBody').textContent = S.business
       ? 'That is ' + S.business + ' in a real ad layout. Fill in the rest in the studio and get the whole pack: feed ads, story, carousel, WhatsApp replies and a month of posts.'
       : 'Fill in your details in the studio and get the whole pack: feed ads, story, carousel, WhatsApp replies and a month of posts.';
+    if (!S.nicheManual) {
+      var guess = SP.detectNiche(S.business + ' ' + S.offer);
+      if (guess && guess !== S.niche) { var ch = $('.chip[data-niche="' + guess + '"]', chips); if (ch) ch.click(); }
+    }
     if (T) repaintSoon(220); else drawFallback();
     SFX.tick();
   }
@@ -1621,6 +2145,7 @@ html.st-lock, html.st-lock body { overflow: hidden; }
   /* ---------- Business chips ---------- */
   chips.addEventListener('click', function (e) {
     var b = e.target.closest('.chip'); if (!b) return;
+    if (e.isTrusted) S.nicheManual = true;
     S.niche = b.dataset.niche || '';
     $$('.chip', chips).forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
     $('#worldHint').textContent = S.niche ? 'Showing seven designs for ' + SP.NICHES[S.niche].label.toLowerCase() + '.' : 'Showing all ten.';
@@ -1666,7 +2191,7 @@ html.st-lock, html.st-lock body { overflow: hidden; }
     $('#ovCta').textContent = c.cta;
     var aud = String(b.audience); if (aud.toLowerCase().indexOf(SP.area(b.city).toLowerCase()) < 0) aud += ' in ' + SP.area(b.city);
     $('#ovCap').textContent = b.offer + ' for ' + aud + '. ' + c.a;
-    $('#ovDesign').textContent = SP.DESIGNS[tile.design].name; $('#ovNiche').textContent = SP.NICHES[tile.niche].label + (S.business ? '' : ' · sample');
+    $('#ovDesign').textContent = SP.CATALOG ? SP.CATALOG[tile.design].name : SP.DESIGNS[tile.design % 7].name; $('#ovNiche').textContent = SP.NICHES[tile.niche].label + (S.business ? '' : ' · sample');
     var wasHidden = ov.hidden;
     ov.hidden = false; lastFocus = wasHidden ? document.activeElement : lastFocus;
     requestAnimationFrame(function () { ov.classList.add('open'); });
@@ -2535,7 +3060,15 @@ window.ADB = {
     st.tier = t;
     $$('input[name="tier"]', root).forEach(function (r) { r.checked = r.value === t; });
   }
-  nicheBox.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) { setNiche(b.dataset.n); SFX.tick(); } });
+  nicheBox.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) { st.manual = true; setNiche(b.dataset.n); SFX.tick(); } });
+  /* Pick the business kind from what the owner types, until they choose one themselves. */
+  function autoDetect() {
+    if (st.manual) return;
+    var n = SP.detectNiche(form.business.value + ' ' + form.offer.value);
+    var hint = $('#stDetect', root);
+    if (n && n !== st.niche) { setNiche(n); if (hint) hint.textContent = 'Looks like ' + SP.NICHES[n].label.toLowerCase() + '. Tap another if not.'; }
+  }
+  form.business.addEventListener('input', autoDetect); form.offer.addEventListener('input', autoDetect);
   $('#stTiers', root).addEventListener('change', function (e) { if (e.target.name === 'tier') { st.tier = e.target.value; SFX.tick(); } });
   form.addEventListener('input', function () { if (!st.pack) paintPreviewSoon(); });
 
@@ -2578,7 +3111,7 @@ window.ADB = {
   }
 
   /* ---------- Results ---------- */
-  var TABS = [['ads', 'Ads'], ['wa', 'WhatsApp'], ['cal', 'Post plan'], ['lead', 'Lead form'], ['notes', 'Checks']];
+  var TABS = [['designs', 'Designs (' + SP.CATALOG.length + ')'], ['ads', 'Your ads'], ['wa', 'WhatsApp'], ['cal', 'Post plan'], ['lead', 'Lead form'], ['notes', 'Checks']];
   function render(pack) {
     st.pack = pack;
     var b = pack.brief, counts = { OK: 0, REVIEW: 0, BLOCK: 0 };
@@ -2595,7 +3128,8 @@ window.ADB = {
       '<div class="st-tabs" role="tablist">' + tabs.map(function (t, i) {
         return '<button role="tab" type="button" id="tab-' + t[0] + '" aria-controls="pan-' + t[0] + '" aria-selected="' + (i ? 'false' : 'true') + '" tabindex="' + (i ? -1 : 0) + '">' + t[1] + '</button>';
       }).join('') + '</div>' +
-      '<div class="st-pan" role="tabpanel" id="pan-ads" aria-labelledby="tab-ads"><div class="st-ads"></div></div>' +
+      '<div class="st-pan" role="tabpanel" id="pan-designs" aria-labelledby="tab-designs">' + galleryHtml() + '</div>' +
+      '<div class="st-pan" role="tabpanel" id="pan-ads" aria-labelledby="tab-ads" hidden><div class="st-ads"></div></div>' +
       '<div class="st-pan" role="tabpanel" id="pan-wa" aria-labelledby="tab-wa" hidden>' + waHtml(pack) + '</div>' +
       '<div class="st-pan" role="tabpanel" id="pan-cal" aria-labelledby="tab-cal" hidden>' + calHtml(pack) + '</div>' +
       (pack.leadForm.length ? '<div class="st-pan" role="tabpanel" id="pan-lead" aria-labelledby="tab-lead" hidden>' + leadHtml(pack) + '</div>' : '') +
@@ -2619,6 +3153,7 @@ window.ADB = {
       SP.paintTile(c.getContext('2d'), c.width, c.height, { niche: st.niche, design: designFor(v.angle, i) }, overFrom(b, v));
     });
     root.classList.add('has-pack');
+    initGallery();
     out.scrollTop = 0;
     if (matchMedia('(max-width: 960px)').matches) out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
@@ -2707,6 +3242,147 @@ window.ADB = {
     }, function (x) { btn.disabled = false; btn.classList.remove('busy'); err.textContent = String(x && x.message || x); });
   });
 
+
+  /* ---------- Gallery of all designs, editor, download, subscribe ---------- */
+  var WA = '917016401347';
+  var FMT = { '4:5': [1080, 1350], '1:1': [1080, 1080], '9:16': [1080, 1920] };
+  st.fmt = '4:5'; st.fam = 'all'; st.edits = {};
+  var io = null;
+  function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
+  function galleryHtml() {
+    var chips = [['all', 'All'], ['light', 'Light'], ['dark', 'Dark']].concat(SP.FAMILIES.map(function (f) { return [f.id, f.label]; }));
+    return '<div class="st-gtools"><div class="st-fams" role="group" aria-label="Style">' + chips.map(function (c) {
+        return '<button type="button" class="st-fam" data-fam="' + c[0] + '" aria-pressed="' + (c[0] === st.fam) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>' +
+      '<div class="st-fmt" role="group" aria-label="Size">' + Object.keys(FMT).map(function (f) {
+        return '<button type="button" data-fmt="' + f + '" aria-pressed="' + (f === st.fmt) + '">' + (f === '4:5' ? 'Post' : f === '1:1' ? 'Square' : 'Story') + '</button>'; }).join('') + '</div></div>' +
+      '<p class="st-small st-gnote">Tap any design to change its colours, words and font, then download it. Your first download is free.</p>' +
+      '<div class="st-gal" id="stGal"></div>';
+  }
+  function famOk(d) { return st.fam === 'all' || (st.fam === 'dark' ? SP.isDark(d.id, st.edits[d.id]) : st.fam === 'light' ? !SP.isDark(d.id, st.edits[d.id]) : d.family === st.fam); }
+  function thumbSize() { var f = FMT[st.fmt]; return [240, Math.round(240 * f[1] / f[0])]; }
+  function galOver() { var b = brief(); return overFrom(b, null); }
+  function paintThumb(el) {
+    var id = +el.dataset.id, sz = thumbSize(), c = el.querySelector('canvas');
+    if (!c) { c = canvasFor(sz[0], sz[1]); el.insertBefore(c, el.firstChild); }
+    SP.paintDesign(c.getContext('2d'), c.width, c.height, { niche: st.niche, design: id }, galOver(), st.edits[id]);
+    el.dataset.painted = '1';
+  }
+  function initGallery() {
+    var gal = $('#stGal', out); if (!gal) return;
+    if (io) io.disconnect();
+    gal.className = 'st-gal fmt-' + st.fmt.replace(':', '-');
+    gal.innerHTML = SP.CATALOG.filter(famOk).map(function (d) {
+      return '<button type="button" class="st-g" data-id="' + d.id + '" aria-label="' + esc(d.name) + ', edit and download"><span class="st-gn">' + esc(d.name) + '</span></button>';
+    }).join('');
+    var items = $$('.st-g', gal);
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target.dataset.painted) { paintThumb(e.target); io.unobserve(e.target); } }); }, { root: null, rootMargin: '300px' });
+      items.forEach(function (it) { io.observe(it); });
+    } else items.forEach(paintThumb);
+  }
+  out.addEventListener('click', function (e) {
+    var fb = e.target.closest('.st-fam'); if (fb) { st.fam = fb.dataset.fam; $$('.st-fam', out).forEach(function (x) { x.setAttribute('aria-pressed', x === fb); }); initGallery(); SFX.tick(); return; }
+    var fm = e.target.closest('[data-fmt]'); if (fm) { st.fmt = fm.dataset.fmt; $$('[data-fmt]', out).forEach(function (x) { x.setAttribute('aria-pressed', x === fm); }); initGallery(); SFX.tick(); return; }
+    var g = e.target.closest('.st-g'); if (g) openEditor(+g.dataset.id);
+  });
+
+  /* Editor */
+  var ed = $('#stEd', root), edC = $('#stEdCanvas', root), cur = { id: 7 };
+  var SWATCH = ['#0EA5A4', '#2F6FED', '#6D4AFF', '#DB5C86', '#D9480F', '#0F766E', '#111111', '#C8A24A'];
+  $('#stSw', ed).innerHTML = '<button type="button" class="st-sw brand" data-c="" aria-label="Your brand colour"></button>' +
+    SWATCH.map(function (c) { return '<button type="button" class="st-sw" data-c="' + c + '" style="background:' + c + '" aria-label="Colour ' + c + '"></button>'; }).join('') +
+    '<label class="st-sw pick" aria-label="Pick any colour"><input type="color" id="stPick" value="#6D4AFF"><span>+</span></label>';
+  $('#stFont', ed).innerHTML = SP.FONT_NAMES.map(function (f, i) { return '<option value="' + i + '">' + esc(f) + '</option>'; }).join('');
+  function curEdits() { return st.edits[cur.id] || (st.edits[cur.id] = {}); }
+  function paintEditor() {
+    var f = FMT[st.fmt], w = 540, h = Math.round(540 * f[1] / f[0]);
+    if (edC.width !== w || edC.height !== h) { edC.width = w; edC.height = h; }
+    SP.paintDesign(edC.getContext('2d'), w, h, { niche: st.niche, design: cur.id }, galOver(), curEdits());
+    var d = SP.CATALOG[cur.id]; $('#stEdName', ed).textContent = d.name; $('#stEdNum', ed).textContent = (cur.id + 1) + ' / ' + SP.CATALOG.length;
+    $('#stMode', ed).hidden = cur.id < 7; $('#stFontRow', ed).hidden = cur.id < 7;
+    var e = curEdits(), b = brief();
+    $$('.st-sw:not(.pick)', ed).forEach(function (x) { x.setAttribute('aria-pressed', (x.dataset.c || '') === (e.accent || '')); });
+    $('.st-sw.brand', ed).style.background = SP.NICHES[st.niche].pal[0];
+    $$('[data-mode]', ed).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.mode === (SP.isDark(cur.id, e) ? 'dark' : 'light')); });
+    $('#stFont', ed).value = e.font || 0;
+    $('#stTHead', ed).placeholder = b.offer || SP.NICHES[st.niche].brief.offer; $('#stTHead', ed).value = e.headline || '';
+    $('#stTCta', ed).placeholder = SP.copyFor(st.niche).cta; $('#stTCta', ed).value = e.cta || '';
+    updateDl();
+  }
+  var edLast = null;
+  function openEditor(id) {
+    cur.id = id; edLast = document.activeElement; ed.hidden = false; paintEditor(); SFX.pop();
+    requestAnimationFrame(function () { ed.classList.add('open'); $('.st-ed-x', ed).focus({ preventScroll: true }); });
+  }
+  function closeEditor() { ed.classList.remove('open'); ed.hidden = true; var g = $('.st-g[data-id="' + cur.id + '"]', out); if (g) paintThumb(g); if (edLast && edLast.focus) edLast.focus({ preventScroll: true }); }
+  ed.addEventListener('click', function (e) {
+    if (e.target.closest('[data-ed-close]')) { closeEditor(); return; }
+    var sw = e.target.closest('.st-sw:not(.pick)'); if (sw) { curEdits().accent = sw.dataset.c || undefined; paintEditor(); SFX.tick(); return; }
+    var md = e.target.closest('[data-mode]'); if (md) { curEdits().mode = md.dataset.mode; paintEditor(); SFX.tick(); return; }
+    var nv = e.target.closest('[data-nav]'); if (nv) {
+      var list = SP.CATALOG.filter(famOk).map(function (d) { return d.id; }), i = list.indexOf(cur.id);
+      var carry = curEdits(); cur.id = list[(i + (+nv.dataset.nav) + list.length) % list.length];
+      if (!st.edits[cur.id]) st.edits[cur.id] = { accent: carry.accent, headline: carry.headline, cta: carry.cta };
+      paintEditor(); SFX.tick(); return;
+    }
+    if (e.target.closest('#stReset')) { st.edits[cur.id] = {}; paintEditor(); return; }
+    if (e.target.closest('#stDlBtn')) download();
+  });
+  $('#stPick', ed).addEventListener('input', function (e) { curEdits().accent = e.target.value; paintEditor(); });
+  $('#stFont', ed).addEventListener('change', function (e) { curEdits().font = +e.target.value; paintEditor(); });
+  $('#stTHead', ed).addEventListener('input', function (e) { curEdits().headline = e.target.value.slice(0, 80) || undefined; paintEditor(); });
+  $('#stTCta', ed).addEventListener('input', function (e) { curEdits().cta = e.target.value.slice(0, 30) || undefined; paintEditor(); });
+  function updateDl() {
+    var U = window.Unlock, note = $('#stDlNote', ed);
+    if (U.isUnlocked()) note.textContent = 'Unlocked: download as many as you like.';
+    else if (U.canDownloadFree()) note.textContent = 'Your first download is free (with a small Ad Studio mark).';
+    else note.textContent = 'Free sample used. Subscribe to download the rest.';
+  }
+
+  /* Download: full size, mark on the free sample, subscribe sheet after that */
+  function download() {
+    var U = window.Unlock;
+    if (!U.isUnlocked() && !U.canDownloadFree()) { openSub(); return; }
+    var f = FMT[st.fmt], c = document.createElement('canvas'); c.width = f[0]; c.height = f[1];
+    var e = {}, k, src = curEdits(); for (k in src) e[k] = src[k]; e.mark = !U.isUnlocked();
+    SP.paintDesign(c.getContext('2d'), c.width, c.height, { niche: st.niche, design: cur.id }, galOver(), e);
+    var name = 'ad-' + (brief().business || SP.NICHES[st.niche].brief.business).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + (cur.id + 1) + '.png';
+    var framed = false; try { framed = window.self !== window.top; } catch (x) { framed = true; }
+    if (!U.isUnlocked()) U.useFree();
+    if (framed) { showSave(c.toDataURL('image/png'), name); }
+    else c.toBlob(function (blob) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    }, 'image/png');
+    SFX.chime && SFX.chime(); updateDl();
+  }
+  function showSave(url, name) {
+    var box = $('#stSave', root); box.hidden = false;
+    $('img', box).src = url; $('img', box).alt = name;
+  }
+  $('#stSave', root).addEventListener('click', function (e) { if (e.target.closest('[data-save-close]')) $('#stSave', root).hidden = true; });
+
+  /* Subscribe sheet */
+  var sub = $('#stSub', root);
+  function openSub() {
+    var b = brief(), name = b.business || 'my business';
+    $('#stSubTiers', sub).innerHTML = STATUS.tiers.map(function (t) {
+      var msg = 'Hi, I tried Ad Studio for ' + name + (b.city ? ' (' + b.city + ')' : '') + ' and want the ' + t.label + ' plan (' + (PRICE[t.id] || '') + ' a month). Please send me the payment details and my unlock code.';
+      return '<a class="st-subt" target="_blank" rel="noopener" href="' + waLink(msg) + '"><b>' + esc(t.label) + '</b><em>' + (PRICE[t.id] || '') + '<small> / month</small></em>' +
+        '<span>' + t.variants + ' ads a month, done for you · ' + t.calendar + '-day post plan · unlimited downloads here</span><i>Choose on WhatsApp →</i></a>';
+    }).join('');
+    $('#stCodeMsg', sub).textContent = ''; sub.hidden = false; SFX.pop();
+    requestAnimationFrame(function () { $('#stCode', sub).focus({ preventScroll: true }); });
+  }
+  sub.addEventListener('click', function (e) { if (e.target.closest('[data-sub-close]')) sub.hidden = true; });
+  $('#stCodeForm', sub).addEventListener('submit', function (e) {
+    e.preventDefault(); var msg = $('#stCodeMsg', sub);
+    window.Unlock.tryCode($('#stCode', sub).value).then(function (ok) {
+      if (ok) { msg.textContent = 'Unlocked. Every download is now yours, without the mark.'; msg.className = 'ok'; SFX.chime && SFX.chime(); updateDl(); setTimeout(function () { sub.hidden = true; }, 1400); }
+      else { msg.textContent = 'That code did not work. Check it, or ask on WhatsApp.'; msg.className = 'bad'; SFX.thud(); }
+    });
+  });
+
   /* ---------- Open and close ---------- */
   function open(opts) {
     opts = opts || {};
@@ -2739,7 +3415,12 @@ window.ADB = {
   root.addEventListener('click', function (e) { if (e.target.closest('[data-st-close]')) close(); });
   addEventListener('keydown', function (e) {
     if (root.hidden) return;
-    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Escape') {
+      if (!$('#stSave', root).hidden) { $('#stSave', root).hidden = true; return; }
+      if (!sub.hidden) { sub.hidden = true; return; }
+      if (!ed.hidden) { closeEditor(); return; }
+      close(); return;
+    }
     if (e.key === 'Tab') {
       var f = $$('button:not([disabled]), a[href], input, select, summary, [tabindex="0"]', wrap).filter(function (x) { return x.offsetParent !== null; });
       if (!f.length) return;
