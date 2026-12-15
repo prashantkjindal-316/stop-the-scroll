@@ -521,6 +521,20 @@ body[data-sec="end"] { --sec-c: #FF8A4C; --sec-c2: #FF4F9A; }
 .strip-head { width: min(760px, 100%); margin-bottom: 26px; }
 .strip-head .strip-tools { margin-bottom: 0; }
 
+/* ---------- Websites section ---------- */
+body[data-sec="website"] { --sec-c: #3FB6FF; --sec-c2: #FF9A3D; }
+.web-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
+.web .field { margin-bottom: 16px; }
+.web-list { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+.web-list li { padding-left: 16px; border-left: 2px solid color-mix(in srgb, var(--sec-c) 70%, transparent); }
+.web-list b { display: block; font-size: 15px; } .web-list small { display: block; color: var(--ink-2); font-size: 13px; line-height: 1.45; margin-top: 2px; }
+.web-plans { font-size: 14px; line-height: 1.55; color: var(--ink-2); padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.05); margin: 0 0 18px; }
+.web-plans b { color: var(--ink); }
+.web .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 640px) { .web-list { grid-template-columns: 1fr; } }
+.panel, .plan { background: rgba(9,10,18,.86); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+.field[hidden] { display: none; }
+
 </style>
 </head>
 <body>
@@ -549,6 +563,7 @@ body[data-sec="end"] { --sec-c: #FF8A4C; --sec-c2: #FF4F9A; }
     <a href="#name" data-roll>Try it</a>
     <a href="#worlds" data-roll>Businesses</a>
     <a href="#designs" data-roll>Designs</a>
+    <a href="#website" data-roll>Websites</a>
     <a href="#packages" data-roll>Packages</a>
   </nav>
   <div class="nav-r">
@@ -630,24 +645,50 @@ body[data-sec="end"] { --sec-c: #FF8A4C; --sec-c2: #FF4F9A; }
     </div>
   </section>
 
+  <section id="website" class="sec left">
+    <div class="panel wide web" data-reveal>
+      <p class="eyebrow">Websites</p>
+      <h2 class="h-l" data-split>Your website, <b class="hi">built or upgraded.</b></h2>
+      <p class="body">Ads work better when they land somewhere good. We build you a fast, mobile-first website, or upgrade the one you have, as part of your plan.</p>
+      <div class="web-pick" role="group" aria-label="What do you need?">
+        <button type="button" class="chip" data-web="new" aria-pressed="true">I need a new website</button>
+        <button type="button" class="chip" data-web="upgrade" aria-pressed="false">Upgrade my current site</button>
+      </div>
+      <label class="field" id="webUrlField" hidden><span>Your current website</span><input id="webUrl" type="url" inputmode="url" maxlength="120" placeholder="e.g. www.yourbusiness.in" autocomplete="url" spellcheck="false"></label>
+      <ul class="web-list">
+        <li><b>Built for phones first</b><small>Loads fast on mobile data, looks right on every screen.</small></li>
+        <li><b>WhatsApp and call buttons</b><small>One tap from the page to a chat with you.</small></li>
+        <li><b>Map, hours and area</b><small>People see where you are and when you are open.</small></li>
+        <li><b>Enquiry form</b><small>Leads from your ads land straight in your inbox or WhatsApp.</small></li>
+        <li><b>Google basics</b><small>Page titles, descriptions and your Google Business link set up.</small></li>
+        <li><b>Your words, checked</b><small>Same rules as the ads: no invented claims or numbers.</small></li>
+      </ul>
+      <p class="web-plans"><b>In your plan:</b> Starter gets a free website check. Growth includes a one-page website, new or upgraded. Premium includes a full website of up to 5 pages with monthly updates.</p>
+      <div class="ctas">
+        <a class="btn" id="webWa" href="https://wa.me/917016401347" target="_blank" rel="noopener"><span data-roll>Ask about my website</span></a>
+        <a class="btn ghost" href="https://www.prashantkjindal.com" target="_blank" rel="noopener"><span data-roll>See a site we built</span></a>
+      </div>
+    </div>
+  </section>
+
   <section id="packages" class="sec center">
     <p class="eyebrow" data-reveal>Packages</p>
     <h2 class="h-l" data-split>Pick how much you <b class="hi">want done.</b></h2>
     <div class="plans">
       <article class="plan" data-reveal>
         <h3>Starter</h3><div class="price"><b>₹4,999</b><span>per month</span></div><p>Try it with one offer.</p>
-        <ul><li>4 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>2 WhatsApp follow-ups</li><li>12-day post calendar</li><li>Every line checked</li></ul>
+        <ul><li>4 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>2 WhatsApp follow-ups</li><li>Free website check</li><li>12-day post calendar</li><li>Every line checked</li></ul>
         <a class="btn ghost" href="#studio" data-studio data-tier="starter"><span data-roll>Start with Starter</span></a>
       </article>
       <article class="plan pop" data-reveal>
         <span class="tag">Recommended</span>
         <h3>Growth</h3><div class="price"><b>₹9,999</b><span>per month</span></div><p>Ads plus a lead form, for a steady flow of enquiries.</p>
-        <ul><li>6 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>3 WhatsApp follow-ups</li><li>Instant lead form</li><li>20-day post calendar</li><li>Every line checked</li></ul>
+        <ul><li>6 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>3 WhatsApp follow-ups</li><li>Instant lead form</li><li>One-page website, new or upgraded</li><li>20-day post calendar</li><li>Every line checked</li></ul>
         <a class="btn" href="#studio" data-studio data-tier="growth"><span data-roll>Start with Growth</span></a>
       </article>
       <article class="plan" data-reveal>
-        <h3>Premium</h3><div class="price"><b>₹17,999</b><span>per month</span></div><p>The whole month handled.</p>
-        <ul><li>8 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>5 WhatsApp follow-ups</li><li>Instant lead form</li><li>30-day post calendar</li><li>Every line checked</li></ul>
+        <h3>Premium</h3><div class="price"><b>₹17,999</b><span>per month</span></div><p>The whole month handled, website included.</p>
+        <ul><li>8 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>5 WhatsApp follow-ups</li><li>Instant lead form</li><li>Full website up to 5 pages, with monthly updates</li><li>30-day post calendar</li><li>Every line checked</li></ul>
         <a class="btn ghost" href="#studio" data-studio data-tier="premium"><span data-roll>Start with Premium</span></a>
       </article>
     </div>
@@ -2489,6 +2530,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     designs: [[0.055, 0.025, 0.08], [0.66, 0.14, 0.46], [0.6, 0.38, 0.08]],
     strip: [[0.06, 0.04, 0.07], [0.7, 0.34, 0.1], [0.5, 0.12, 0.5]],
     checks: [[0.02, 0.055, 0.065], [0.05, 0.5, 0.44], [0.32, 0.5, 0.1]],
+    website: [[0.03, 0.04, 0.09], [0.1, 0.42, 0.62], [0.62, 0.3, 0.12]],
     packages: [[0.03, 0.035, 0.1], [0.16, 0.28, 0.72], [0.6, 0.14, 0.44]],
     end: [[0.075, 0.035, 0.05], [0.76, 0.32, 0.16], [0.6, 0.16, 0.5]]
   };
@@ -2586,6 +2628,29 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     SFX.tick();
   }
   nameIn.addEventListener('input', onInput); offerIn.addEventListener('input', onInput);
+
+  /* ---------- Website: new or upgrade, sent to WhatsApp ---------- */
+  var WEB = { mode: 'new', url: '' }; window.__web = WEB;
+  var webPick = $('.web-pick'), webUrl = $('#webUrl'), webWa = $('#webWa');
+  function webLink() {
+    var who = S.business || 'my business';
+    var msg = WEB.mode === 'upgrade'
+      ? 'Hi, I want to upgrade the website for ' + who + (WEB.url ? ' (' + WEB.url + ')' : '') + '. Which plan covers it?'
+      : 'Hi, I need a new website for ' + who + '. Which plan covers it?';
+    webWa.href = 'https://wa.me/917016401347?text=' + encodeURIComponent(msg);
+  }
+  if (webPick) {
+    webPick.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-web]'); if (!b) return;
+      WEB.mode = b.dataset.web;
+      $$('[data-web]', webPick).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      $('#webUrlField').hidden = WEB.mode !== 'upgrade';
+      if (WEB.mode === 'upgrade') webUrl.focus({ preventScroll: true });
+      webLink(); SFX.tick();
+    });
+    webUrl.addEventListener('input', function () { WEB.url = webUrl.value.trim(); webLink(); });
+    nameIn.addEventListener('input', webLink); webLink();
+  }
 
   /* ---------- Business chips ---------- */
   chips.addEventListener('click', function (e) {
@@ -2712,7 +2777,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
   }
 
   /* ---------- Section progress (from scroll position, not observers) ---------- */
-  var secs = {}; ['hero', 'name', 'worlds', 'designs', 'strip', 'checks', 'packages', 'end'].forEach(function (id) { secs[id] = $('#' + id); });
+  var secs = {}; ['hero', 'name', 'worlds', 'designs', 'strip', 'checks', 'website', 'packages', 'end'].forEach(function (id) { secs[id] = $('#' + id); });
   function activeSection() {
     var best = 'hero';
     for (var id in secs) { if (!secs[id]) continue; var r = secs[id].getBoundingClientRect(); if (r.top < H * 0.5 && r.bottom > H * 0.5) best = id; }
@@ -3984,12 +4049,14 @@ window.ADB = {
 
   /* Subscribe sheet */
   var sub = $('#stSub', root);
+  var WEBLINE = { starter: 'free website check', growth: 'one-page website, new or upgraded', premium: 'full website up to 5 pages' };
   function openSub() {
     var b = brief(), name = b.business || 'my business';
     $('#stSubTiers', sub).innerHTML = STATUS.tiers.map(function (t) {
-      var msg = 'Hi, I tried Ad Studio for ' + name + (b.city ? ' (' + b.city + ')' : '') + ' and want the ' + t.label + ' plan (' + (PRICE[t.id] || '') + ' a month). Please send me the payment details and my unlock code.';
+      var web = window.__web && window.__web.mode === 'upgrade' ? ' Please include upgrading my website' + (window.__web.url ? ' (' + window.__web.url + ')' : '') + '.' : '';
+      var msg = 'Hi, I tried Ad Studio for ' + name + (b.city ? ' (' + b.city + ')' : '') + ' and want the ' + t.label + ' plan (' + (PRICE[t.id] || '') + ' a month).' + web + ' Please send me the payment details and my unlock code.';
       return '<a class="st-subt" target="_blank" rel="noopener" href="' + waLink(msg) + '"><b>' + esc(t.label) + '</b><em>' + (PRICE[t.id] || '') + '<small> / month</small></em>' +
-        '<span>' + t.variants + ' ads a month, done for you · ' + t.calendar + '-day post plan · unlimited downloads here</span><i>Choose on WhatsApp →</i></a>';
+        '<span>' + t.variants + ' ads a month, done for you · ' + t.calendar + '-day post plan · ' + (WEBLINE[t.id] || '') + ' · unlimited downloads here</span><i>Choose on WhatsApp →</i></a>';
     }).join('');
     $('#stCodeMsg', sub).textContent = ''; sub.hidden = false; SFX.pop();
     requestAnimationFrame(function () { $('#stCode', sub).focus({ preventScroll: true }); });
