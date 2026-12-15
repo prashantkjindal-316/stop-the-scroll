@@ -126,6 +126,107 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 }
 @media (prefers-reduced-motion: reduce) { [data-r] { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 @media (max-width: 760px) { #gl { opacity: .5; } }
+
+/* ---------- Photo heroes ---------- */
+.hero-split .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.ph { margin: 0; position: relative; justify-self: end; width: min(500px, 100%); }
+.ph img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--rad); box-shadow: 0 40px 90px -30px color-mix(in srgb, var(--shadow) 55%, transparent); }
+.ph[data-shape="arch"] img { border-radius: 999px 999px var(--rad) var(--rad); }
+.ph[data-shape="tilt"]::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border-radius: var(--rad); background: var(--acc2); transform: rotate(3deg); z-index: -1; }
+.ph[data-shape="tilt"] img { transform: rotate(-2deg); }
+.ph[data-shape="soft"]::before { content: ''; position: absolute; inset: -14px; border-radius: calc(var(--rad) + 14px); border: 1px solid var(--line2); z-index: -1; }
+.badge { position: absolute; left: -22px; bottom: 28px; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 16px; font: 600 13.5px/1.3 var(--fb);
+  background: color-mix(in srgb, var(--bg) 88%, transparent); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 20px 50px -20px rgba(0,0,0,.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); max-width: 260px; }
+.badge i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 5px color-mix(in srgb, var(--acc) 22%, transparent); }
+.hero-full { position: relative; isolation: isolate; overflow: hidden; }
+.hero-full::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--ph) center / cover no-repeat; filter: var(--phf, none); transform: scale(1.04); }
+.hero-full::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--bg) 6%, color-mix(in srgb, var(--bg) 78%, transparent) 42%, color-mix(in srgb, var(--bg) 18%, transparent) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 28%); }
+.hero-full .badge { left: auto; right: max(24px, calc(50% - 570px)); bottom: 40px; }
+.slash { position: absolute; right: -10%; top: 0; bottom: 0; width: 38%; background: var(--acc); transform: skewX(-14deg); mix-blend-mode: multiply; opacity: .55; z-index: -1; }
+.ticker { position: relative; z-index: 1; overflow: hidden; border-block: 1px solid var(--line); background: color-mix(in srgb, var(--acc) 8%, var(--bg)); }
+.ticker div { display: flex; gap: 48px; width: max-content; padding: 12px 0; animation: tick 30s linear infinite; font: 600 13px/1 var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+.ticker span::before { content: '●'; margin-right: 14px; font-size: 8px; vertical-align: middle; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---------- Gallery ---------- */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; }
+.gallery figure { margin: 0; text-align: left; }
+.gallery figure:nth-child(2) { transform: translateY(46px); }
+.gallery .im { overflow: hidden; border-radius: var(--rad); }
+.gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.gallery figure:hover img { transform: scale(1.06); }
+.gallery figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); } .gallery figcaption b { display: block; color: var(--ink); font-size: 16px; }
+
+/* ---------- Tools ---------- */
+.tool { width: 100%; display: grid; gap: 18px; text-align: left; }
+.tool.two { grid-template-columns: 1.15fr .85fr; align-items: start; }
+.th { font: 700 19px/1.3 var(--fb); margin: 0 0 14px; }
+.lbl { display: block; font: 600 11px/1 var(--fm); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 6px 0 10px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.seg button { font: 600 13.5px/1 var(--fb); padding: 11px 14px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+.seg button:hover { border-color: var(--acc); } .seg button:active { transform: scale(.96); }
+.seg button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); border-color: var(--acc); }
+.result { border-radius: calc(var(--rad) * .7); padding: 18px; background: color-mix(in srgb, var(--acc) 10%, var(--bg)); border: 1px solid color-mix(in srgb, var(--acc) 35%, var(--line)); margin: 6px 0 16px; transition: transform .3s; }
+.result p { margin: 6px 0; color: var(--muted); } .result small { color: var(--muted); font-size: 13px; }
+.result.nudge { animation: nudge .5s; } @keyframes nudge { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.ticks { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14.5px; } .ticks li::before { content: '✓'; color: var(--acc); font-weight: 800; margin-right: 8px; }
+.note { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+.sep { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+.big { font: var(--hw) clamp(30px, 4vw, 44px)/1.1 var(--fh); font-style: var(--hst); color: var(--acc); font-variant-numeric: tabular-nums; }
+.range { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
+.range b { color: var(--ink); font-variant-numeric: tabular-nums; } .range input { grid-column: 1 / -1; width: 100%; accent-color: var(--acc); }
+.range input[type=number] { font: 600 16px var(--fb); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line2); background: transparent; color: var(--ink); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* dental arch */
+.arch { width: 100%; max-width: 360px; display: block; margin: 0 auto 6px; }
+.arch rect { fill: #FFFFFF; stroke: color-mix(in srgb, var(--acc) 45%, #B9CFCC); stroke-width: 1.5; transition: fill .3s, stroke .3s; }
+.arch rect.hot { fill: #FFD9D2; stroke: #E2553B; animation: throb 1.4s ease-in-out infinite; transform-box: fill-box; }
+.arch rect.gone { fill: none; stroke-dasharray: 3 3; }
+.arch .gumline { stroke: #F7CDD3; transition: stroke .3s; } .arch .gumline.hot { stroke: #F08A7A; }
+@keyframes throb { 50% { fill: #FFB4A6; } }
+/* restaurant menu */
+.mitem { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px dashed var(--line2); }
+.mitem b { font-family: var(--fh); font-style: var(--hst); font-weight: var(--hw); font-size: 19px; } .mitem small { display: block; color: var(--muted); font-size: 13.5px; } .chili { font-size: 12px; }
+.veg { display: inline-grid; place-items: center; width: 15px; height: 15px; border: 1.5px solid #2E9E52; border-radius: 3px; vertical-align: -2px; }
+.veg::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #2E9E52; }
+.veg.nv { border-color: #D2452F; } .veg.nv::after { background: #D2452F; border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.add { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--acc); background: transparent; color: var(--acc); font-size: 20px; cursor: pointer; transition: background .2s, color .2s; }
+.add:hover { background: var(--acc); color: var(--on-acc); } .add.pop1 { animation: pop1 .35s; } @keyframes pop1 { 50% { transform: scale(1.25); } }
+.ord { display: grid; gap: 8px; margin-bottom: 14px; min-height: 40px; } .oline { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; }
+.oline button, .step-n button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line2); background: transparent; color: var(--ink); cursor: pointer; }
+.step-n { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; } .step-n output { font: 700 22px var(--fb); min-width: 28px; text-align: center; } .step-n button { width: 38px; height: 38px; font-size: 18px; }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+/* timetable and week */
+.ttwrap { overflow-x: auto; }
+.tt { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 13px; }
+.tt th { font: 600 11px var(--fm); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; padding: 6px 4px; white-space: nowrap; }
+.tt td { padding: 11px 6px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 5%, transparent); text-align: center; color: var(--muted); }
+.tt td.on { background: var(--acc); color: var(--on-acc); font-weight: 700; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.week div { padding: 10px 6px; border-radius: 12px; background: color-mix(in srgb, var(--acc) 18%, transparent); text-align: center; min-height: 74px; }
+.week div.rest { background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--muted); }
+.week b { display: block; font-size: 13px; } .week small { font-size: 11.5px; line-height: 1.25; display: block; margin-top: 4px; }
+/* floor plan */
+.plan svg { width: 100%; height: auto; display: block; }
+.plan rect.rm { fill: color-mix(in srgb, var(--acc) 7%, transparent); stroke: var(--line2); stroke-width: 2; cursor: pointer; transition: fill .2s; }
+.plan rect.rm:hover, .plan rect.rm.on { fill: color-mix(in srgb, var(--acc) 34%, transparent); stroke: var(--acc); }
+.plan text { fill: var(--ink); font: 600 11px var(--fb); pointer-events: none; }
+
+@media (max-width: 900px) {
+  .hero-split .wrap { grid-template-columns: 1fr; } .ph { justify-self: center; width: min(440px, 100%); } .ph img { aspect-ratio: 4 / 3.4; }
+  .badge { left: 12px; } .tool.two { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; } .gallery figure:nth-child(2) { transform: none; } .gallery figure:nth-child(3) { display: none; }
+  .hero-full::after { background: linear-gradient(0deg, var(--bg) 22%, color-mix(in srgb, var(--bg) 72%, transparent) 60%, color-mix(in srgb, var(--bg) 35%, transparent)); }
+  .hero-full .badge { display: none; }
+}
+@media (max-width: 600px) { .week small { font-size: 10px; } .tool .panel { padding: 20px; } .seg button { padding: 10px 12px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .ticker div, .arch rect.hot { animation: none; } }
+.sec.solid { background: var(--bg); position: relative; z-index: 2; }
+.plan svg { max-height: 330px; margin: 0 auto 4px; }
+.arch rect.gone { stroke: var(--acc); stroke-width: 2; }
+.tool > * { min-width: 0; } .seg { min-width: 0; }
+@media (max-width: 600px) { .tt { font-size: 11.5px; border-spacing: 3px; } .tt td { padding: 9px 3px; } .week { gap: 4px; } .week div { padding: 8px 2px; } }
+@media (max-width: 900px) { .ph[data-shape="tilt"]::before { inset: 12px 0 -12px 12px; } .ph[data-shape="tilt"] img { transform: none; } }
 </style>
 </head>
 <body>
@@ -133,19 +234,22 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <canvas id="gl" aria-hidden="true"></canvas>
 <header class="top">
   <a class="logo" href="#top"><i aria-hidden="true"></i>Pearl Dental Studio</a>
-  <nav aria-label="Sections"><a href="#about">About</a><a href="#services">Services</a><a href="#visit">Visit</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Sections"><a href="#tool">Book</a><a href="#about">About</a><a href="#services">Services</a><a href="#visit">Visit</a><a href="#faq">FAQ</a></nav>
   <button class="btn sm" type="button" data-act="Book a visit">Book a visit</button>
 </header>
 <main id="top">
-  <section class="sec" data-morph="0" data-side="right">
+  <section class="sec hero-split" data-morph="0" data-side="right">
+    
     <div class="wrap"><div class="col">
       <p class="eyebrow" data-r>Dental care in Kalyani Nagar</p>
       <h1 data-r style="--d:.08s">Calm visits. <span class="hl">Confident</span> smiles.</h1>
       <p class="lede" data-r style="--d:.16s">Check-ups, cleaning, braces and implants, explained before anything starts. Book on WhatsApp and pick a time that suits you.</p>
       <div class="row" data-r style="--d:.24s"><button class="btn" type="button" data-act="Book a visit">Book a visit <b>→</b></button><button class="btn ghost" type="button" data-act="WhatsApp">Chat on WhatsApp</button></div>
       <div class="chips" data-r style="--d:.32s"><span>Evening slots</span><span>Kids welcome</span><span>Explained before we begin</span></div>
-    </div></div>
+    </div><figure class="ph" data-shape="soft" data-r style="--d:.2s"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=72" alt="A bright, modern dental treatment room" width="500" height="625" fetchpriority="high"><figcaption class="badge"><i></i>Sterilised instruments for every patient</figcaption></figure></div>
+    
   </section>
+  
 
   <section class="sec" id="about" data-morph="1" data-side="left">
     <div class="wrap"><div class="col panel" data-r>
@@ -161,6 +265,20 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="head" data-r><p class="eyebrow">Services</p><h2>What we can do for you</h2></div>
       <div class="grid"><article class="card" data-r style="--d:0s"><span class="n">01</span><h3>Check-up and cleaning</h3><p>A full check, a clean and a plan, in one visit.</p></article><article class="card" data-r style="--d:0.08s"><span class="n">02</span><h3>Braces and aligners</h3><p>Clear aligners or braces, with a free first consult.</p></article><article class="card" data-r style="--d:0.16s"><span class="n">03</span><h3>Implants</h3><p>Replace a missing tooth with a fixed, natural-looking one.</p></article><article class="card" data-r style="--d:0s"><span class="n">04</span><h3>Root canal</h3><p>Done under local anaesthetic, with follow-up included.</p></article><article class="card" data-r style="--d:0.08s"><span class="n">05</span><h3>Kids dentistry</h3><p>A friendly first visit to make kids comfortable.</p></article><article class="card" data-r style="--d:0.16s"><span class="n">06</span><h3>Whitening</h3><p>Safe, dentist-supervised whitening options.</p></article></div>
       <div class="tiles" data-r><button class="tile" type="button" data-act="Book a visit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Book a visit</button><button class="tile" type="button" data-act="Call us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call us</button><button class="tile" type="button" data-act="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l1.3-3.6A8 8 0 1 1 8 19Z"/><path d="M9 10h6M9 13h4"/></svg>WhatsApp</button><button class="tile" type="button" data-act="Directions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>Directions</button><button class="tile" type="button" data-act="Treatments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Treatments</button><button class="tile" type="button" data-act="Ask a question"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></svg>Ask a question</button></div>
+    </div>
+  </section>
+
+  <section class="sec solid" id="tool" data-morph="3" data-side="center">
+    <div class="wrap" style="flex-direction:column;align-items:center">
+      <div class="head" data-r><p class="eyebrow">Book in a minute</p><h2>Tell us what hurts. Pick a time.</h2><p class="lede">Choose what is bothering you to see the likely visit, then request a slot. It works like the booking on a real clinic site.</p></div>
+      <div id="toolMount" style="width:100%"></div>
+    </div>
+  </section>
+
+  <section class="sec solid" data-morph="2" data-side="center">
+    <div class="wrap" style="flex-direction:column;align-items:center">
+      <div class="head" data-r><p class="eyebrow">Gallery</p><h2>Inside the studio</h2></div>
+      <div class="gallery"><figure data-r style="--d:0s"><div class="im"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=72" alt="Dental mirror and tools during a check-up" loading="lazy" width="350" height="467"></div><figcaption><b>Check-ups</b>Explained on screen</figcaption></figure><figure data-r style="--d:0.1s"><div class="im"><img src="https://images.unsplash.com/photo-1643660526741-094639fbe53a?auto=format&fit=crop&w=700&q=72" alt="Treatment chair in a calm room" loading="lazy" width="350" height="467"></div><figcaption><b>Calm rooms</b>Made for nervous patients</figcaption></figure><figure data-r style="--d:0.2s"><div class="im"><img src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?auto=format&fit=crop&w=700&q=72" alt="Two dentists treating a patient" loading="lazy" width="350" height="467"></div><figcaption><b>Treatment</b>Planned with you first</figcaption></figure></div>
     </div>
   </section>
 
@@ -201,7 +319,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div></div>
   </section>
 </main>
-<footer><div class="wrap"><span>Pearl Dental Studio is a fictional business. This is a sample website made by Ad Studio.</span><a href="../index.html#samples">See all sample websites</a></div></footer>
+<footer><div class="wrap"><span>Pearl Dental Studio is a fictional business. This is a sample website made by Ad Studio. Photos: Unsplash.</span><a href="../index.html#samples">See all sample websites</a></div></footer>
 
 <div class="sample" role="region" aria-label="About this sample"><span>Sample website <em>· dental clinic · by Ad Studio</em></span><a class="btn sm" href="https://wa.me/917016401347?text=Hi%2C%20I%20saw%20the%20dental%20clinic%20sample%20website%20(Pearl%20Dental%20Studio)%20on%20Ad%20Studio.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Get this for my business</a></div>
 <aside class="pop" id="pop" aria-live="polite"><button class="x" type="button" aria-label="Close">✕</button><h4>Want this website for your business?</h4><p>Built for your dental clinic, with your name, photos and offers. Included in the Growth and Premium plans.</p><div class="row"><a class="btn sm" href="https://wa.me/917016401347?text=Hi%2C%20I%20saw%20the%20dental%20clinic%20sample%20website%20(Pearl%20Dental%20Studio)%20on%20Ad%20Studio.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn sm ghost" href="../index.html#packages">See plans</a></div></aside>
@@ -378,9 +496,215 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   window.Morph.SHAPES = SHAPES;
 })();
 </script>
+<script>/* One interactive tool per sample website. Each renders into #toolMount and ends in ctx.ask(),
+   which shows what the owner would receive on WhatsApp. No prices, reviews or results are invented. */
+(function () {
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var seg = function (g, items, multi, sel) {
+    return '<div class="seg" role="group"' + (multi ? ' data-multi="1"' : '') + '>' + items.map(function (it, i) {
+      var v = Array.isArray(it) ? it[0] : it, l = Array.isArray(it) ? it[1] : it;
+      return '<button type="button" data-g="' + g + '" data-v="' + esc(v) + '" aria-pressed="' + (sel === i ? 'true' : 'false') + '">' + esc(l) + '</button>';
+    }).join('') + '</div>';
+  };
+  var days = function (g) {
+    var out = [], d = new Date(), wk = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    for (var i = 0; i < 6; i++) { var x = new Date(d.getTime() + i * 864e5); out.push([wk[x.getDay()] + ' ' + x.getDate(), i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : wk[x.getDay()] + ' ' + x.getDate()]); }
+    return seg(g, out, false, 1);
+  };
+  var pick = function (root, g) { return [].map.call(root.querySelectorAll('[data-g="' + g + '"][aria-pressed="true"]'), function (b) { return b.dataset.v; }); };
+  var lbl = function (t) { return '<span class="lbl">' + esc(t) + '</span>'; };
+  var inr = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
+
+  function wire(root, onChange) {
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-g]'); if (!b || !root.contains(b)) return;
+      var box = b.parentElement, multi = box.dataset.multi;
+      if (!multi) box.querySelectorAll('[data-g]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', multi && b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      onChange && onChange(b.dataset.g);
+    });
+  }
+
+  var T = {};
+
+  /* Dental: say what hurts, see the likely visit, request a slot */
+  T.dental = function (root, ctx) {
+    var C = {
+      pain: ['Toothache', 'A check-up first. If the nerve is involved, a filling or root canal.', [11]],
+      sens: ['Sensitive to cold', 'A check-up and a desensitising treatment, plus the right toothpaste.', [2, 3, 4, 9, 10, 11]],
+      gums: ['Bleeding gums', 'A deep cleaning (scaling) and simple home-care tips.', [5, 6, 7, 8], 'gum'],
+      missing: ['Missing tooth', 'An implant or bridge consultation. We show you both options.', [12], 'gone'],
+      crooked: ['Crooked teeth', 'A braces or clear-aligner consultation. The first consult is free.', [5, 6, 7, 8]],
+      stains: ['Stains', 'A cleaning first, then whitening if you still want it.', [4, 5, 6, 7, 8, 9]]
+    };
+    var teeth = ''; for (var i = 0; i < 14; i++) { var a = Math.PI * (0.08 + 0.84 * i / 13), x = 160 - Math.cos(a) * 128, y = 150 - Math.sin(a) * 110, w = i > 3 && i < 10 ? 20 : 26;
+      teeth += '<rect data-t="' + i + '" x="' + (x - w / 2).toFixed(1) + '" y="' + (y - 14).toFixed(1) + '" width="' + w + '" height="28" rx="9" transform="rotate(' + ((a * 180 / Math.PI) - 90).toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>'; }
+    root.innerHTML = '<div class="tool two">' +
+      '<div class="panel" data-r><h3 class="th">What is bothering you?</h3>' + seg('c', Object.keys(C).map(function (k) { return [k, C[k][0]]; }), false, 0) +
+      '<svg class="arch" viewBox="0 0 320 170" aria-hidden="true"><path class="gumline" d="M28 162 A 132 116 0 0 1 292 162" fill="none" stroke-width="34" stroke-linecap="round"/>' + teeth + '</svg>' +
+      '<div class="result" id="dRes" aria-live="polite"></div></div>' +
+      '<div class="panel" data-r style="--d:.1s"><h3 class="th">Pick a time</h3>' + lbl('Day') + days('d') + lbl('Time of day') + seg('t', ['Morning', 'Afternoon', 'Evening'], false, 2) +
+      '<button class="btn" type="button" id="dGo">Request this slot <b>→</b></button><p class="note">The clinic gets this on WhatsApp and confirms the exact time.</p></div></div>';
+    var res = root.querySelector('#dRes');
+    var show = function () {
+      var k = pick(root, 'c')[0], c = C[k];
+      root.querySelectorAll('.arch rect').forEach(function (r) { r.setAttribute('class', c[2].indexOf(+r.dataset.t) > -1 ? (c[3] === 'gone' ? 'gone' : 'hot') : ''); });
+      root.querySelector('.gumline').setAttribute('class', 'gumline' + (c[3] === 'gum' ? ' hot' : ''));
+      res.innerHTML = '<b>Likely visit: ' + esc(c[0].toLowerCase()) + '</b><p>' + esc(c[1]) + '</p><small>A dentist confirms this at your visit.</small>';
+    };
+    wire(root, function (g) { if (g === 'c') show(); }); show();
+    root.querySelector('#dGo').onclick = function () {
+      var line = C[pick(root, 'c')[0]][0] + ', ' + pick(root, 'd')[0] + ', ' + pick(root, 't')[0].toLowerCase();
+      ctx.ask('Slot requested', 'On your own website, this request reaches you on WhatsApp straight away: "' + line + '". Want this for your clinic?', 'I tried the slot picker (' + line + ').');
+    };
+  };
+
+  /* Restaurant: menu with veg marks, add dishes, hold a table */
+  T.restaurant = function (root, ctx) {
+    var M = {
+      'From the tandoor': [['Paneer tikka', 'Smoky cottage cheese, mint chutney', 1, 2], ['Tandoori chicken', 'Overnight marinade, clay-oven charred', 0, 2], ['Malai broccoli', 'Cream, cheese and cardamom', 1, 1], ['Seekh kebab', 'Hand-minced, fresh off the skewer', 0, 2]],
+      'Curries': [['Dal makhani', 'Black lentils, slow-simmered overnight', 1, 1], ['Butter chicken', 'Tomato, butter and fenugreek', 0, 1], ['Kadai paneer', 'Peppers, onions, crushed coriander', 1, 2], ['Rogan josh', 'Kashmiri chilli, tender lamb', 0, 3]],
+      'Breads and rice': [['Butter naan', 'Straight from the clay', 1, 0], ['Garlic naan', 'With fresh coriander', 1, 0], ['Lachha paratha', 'Flaky, layered, crisp', 1, 0], ['Jeera rice', 'Basmati with cumin', 1, 0]],
+      'Desserts': [['Gulab jamun', 'Warm, with rose syrup', 1, 0], ['Kesar kulfi', 'Saffron and pistachio', 1, 0], ['Phirni', 'Set in clay pots', 1, 0]]
+    };
+    var cats = Object.keys(M), order = {};
+    root.innerHTML = '<div class="tool two">' +
+      '<div class="panel" data-r><h3 class="th">The menu</h3>' + seg('m', cats, false, 0) + '<div id="rMenu"></div>' +
+      '<p class="note"><span class="veg"></span> Vegetarian &nbsp; <span class="veg nv"></span> Non-vegetarian &nbsp; 🌶 spice level</p></div>' +
+      '<div class="panel" data-r style="--d:.1s"><h3 class="th">Your order</h3><div id="rOrd" class="ord"><small>Tap + on any dish.</small></div><button class="btn" type="button" id="rGo" disabled>Order on WhatsApp <b>→</b></button>' +
+      '<hr class="sep"><h3 class="th">Or hold a table</h3>' + lbl('Guests') + '<div class="step-n"><button type="button" data-n="-1" aria-label="Fewer guests">−</button><output id="rN">2</output><button type="button" data-n="1" aria-label="More guests">+</button></div>' +
+      lbl('Day') + days('d') + lbl('Time') + seg('t', ['12:30 pm', '1:30 pm', '7:30 pm', '8:30 pm', '9:30 pm'], false, 2) + '<button class="btn ghost" type="button" id="rBook">Hold my table <b>→</b></button></div></div>';
+    var menu = root.querySelector('#rMenu'), ord = root.querySelector('#rOrd'), go = root.querySelector('#rGo');
+    var draw = function () { menu.innerHTML = M[pick(root, 'm')[0]].map(function (d) {
+      return '<div class="mitem"><span class="veg' + (d[2] ? '' : ' nv') + '" title="' + (d[2] ? 'Vegetarian' : 'Non-vegetarian') + '"></span><div><b>' + esc(d[0]) + ' <small class="chili">' + '🌶'.repeat(d[3]) + '</small></b><small>' + esc(d[1]) + '</small></div><button type="button" class="add" data-add="' + esc(d[0]) + '" aria-label="Add ' + esc(d[0]) + '">+</button></div>'; }).join(''); };
+    var list = function () { var k = Object.keys(order); go.disabled = !k.length;
+      ord.innerHTML = k.length ? k.map(function (n) { return '<div class="oline"><span>' + esc(n) + '</span><span><button type="button" data-rm="' + esc(n) + '" aria-label="Remove one">−</button> ' + order[n] + '</span></div>'; }).join('') : '<small>Tap + on any dish.</small>';
+      go.innerHTML = 'Order on WhatsApp' + (k.length ? ' (' + k.reduce(function (s, n) { return s + order[n]; }, 0) + ')' : '') + ' <b>→</b>'; };
+    wire(root, function (g) { if (g === 'm') draw(); }); draw();
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-add]'), r = e.target.closest('[data-rm]'), n = e.target.closest('[data-n]');
+      if (a) { order[a.dataset.add] = (order[a.dataset.add] || 0) + 1; list(); a.classList.remove('pop1'); void a.offsetWidth; a.classList.add('pop1'); }
+      if (r) { if (!--order[r.dataset.rm]) delete order[r.dataset.rm]; list(); }
+      if (n) { var o = root.querySelector('#rN'); o.textContent = Math.max(1, Math.min(20, +o.textContent + +n.dataset.n)); }
+    });
+    go.onclick = function () { var line = Object.keys(order).map(function (n) { return order[n] + ' × ' + n; }).join(', ');
+      ctx.ask('Order ready', 'On your own website, this order lands in your WhatsApp: "' + line + '". Want this for your restaurant?', 'I tried the menu order (' + line + ').'); };
+    root.querySelector('#rBook').onclick = function () { var line = root.querySelector('#rN').textContent + ' guests, ' + pick(root, 'd')[0] + ', ' + pick(root, 't')[0];
+      ctx.ask('Table request sent', 'On your own website, this booking reaches you on WhatsApp: "' + line + '". Want this for your restaurant?', 'I tried the table booking (' + line + ').'); };
+  };
+
+  /* Coaching: find your batch, see its week, book a demo */
+  T.coaching = function (root, ctx) {
+    var B = { '9-10': 'Foundation batch', '11': 'Two-year batch', '12': 'One-year batch', 'drop': 'Repeater batch' };
+    var S = { jee: ['Physics', 'Chemistry', 'Maths'], neet: ['Biology', 'Physics', 'Chemistry'], boards: ['Maths', 'Science', 'English'] };
+    var G = { jee: 'JEE Main and Advanced', neet: 'NEET', boards: 'Boards and Olympiads' };
+    root.innerHTML = '<div class="tool two">' +
+      '<div class="panel" data-r><h3 class="th">Find your batch</h3>' + lbl('I am in') + seg('c', [['9-10', 'Class 9–10'], ['11', 'Class 11'], ['12', 'Class 12'], ['drop', 'Taking a drop year']], false, 1) +
+      lbl('Preparing for') + seg('g', [['jee', 'JEE'], ['neet', 'NEET'], ['boards', 'Boards / Olympiad']], false, 0) + '<div class="result" id="cRes" aria-live="polite"></div></div>' +
+      '<div class="panel" data-r style="--d:.1s"><h3 class="th">A typical week</h3><div class="ttwrap"><table class="tt" id="cTT"></table></div>' +
+      '<p class="note">Sunday is for the weekly test review and doubt desk.</p><button class="btn" type="button" id="cGo">Book a free demo class <b>→</b></button></div></div>';
+    var show = function () {
+      var c = pick(root, 'c')[0], g = pick(root, 'g')[0], s = S[g];
+      root.querySelector('#cRes').innerHTML = '<b>' + B[c] + ' · ' + G[g] + '</b><ul class="ticks"><li>' + s.join(', ') + ' taught concept-first</li><li>A short test every week, with one-to-one feedback</li><li>Daily doubt desk with teachers</li><li>Progress updates for parents</li></ul>';
+      var wk = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], plan = [s[0], s[1], s[2], s[0], s[1], 'Test'];
+      root.querySelector('#cTT').innerHTML = '<tr>' + wk.map(function (d) { return '<th>' + d + '</th>'; }).join('') + '</tr><tr>' + plan.map(function (p) { return '<td' + (p === 'Test' ? ' class="on"' : '') + '>' + p + '</td>'; }).join('') + '</tr>';
+    };
+    wire(root, show); show();
+    root.querySelector('#cGo').onclick = function () { var line = B[pick(root, 'c')[0]] + ', ' + G[pick(root, 'g')[0]];
+      ctx.ask('Demo class requested', 'On your own website, parents and students send this straight to your WhatsApp: "Free demo for the ' + line + '". Want this for your institute?', 'I tried the batch finder (' + line + ').'); };
+  };
+
+  /* Real estate: floor plans you can tap, and an EMI calculator */
+  T.realestate = function (root, ctx) {
+    var P = {
+      '2': [['Living and dining', 10, 10, 190, 150, 'Opens to the balcony, light from two sides'], ['Kitchen', 200, 10, 110, 90, 'Separate utility corner'], ['Bedroom 1', 10, 160, 150, 130, 'Attached bath, wardrobe wall'], ['Bedroom 2', 160, 160, 150, 130, 'Fits a study desk'], ['Bath', 200, 100, 110, 60, 'Common bathroom'], ['Balcony', 10, 290, 300, 40, 'Full-width sit-out']],
+      '3': [['Living and dining', 10, 10, 200, 150, 'Opens to the balcony, light from two sides'], ['Kitchen', 210, 10, 120, 90, 'With a utility balcony'], ['Bedroom 1', 10, 160, 130, 130, 'Attached bath, wardrobe wall'], ['Bedroom 2', 140, 160, 110, 130, 'Attached bath'], ['Bedroom 3', 250, 160, 80, 130, 'Kids room or home office'], ['Bath', 210, 100, 120, 60, 'Common bathroom'], ['Balcony', 10, 290, 320, 40, 'Full-width sit-out']]
+    };
+    root.innerHTML = '<div class="tool two">' +
+      '<div class="panel" data-r><h3 class="th">Floor plans</h3>' + seg('p', [['2', '2 BHK'], ['3', '3 BHK']], false, 0) + '<div class="plan" id="eP"></div><p class="note" id="eRoom">Tap a room to see what it offers.</p>' +
+      '<button class="btn ghost" type="button" id="ePlan">Get this plan on WhatsApp <b>→</b></button></div>' +
+      '<div class="panel" data-r style="--d:.1s"><h3 class="th">EMI calculator</h3>' +
+      '<label class="range">Loan amount <b id="eAv"></b><input id="eA" type="range" min="1000000" max="20000000" step="100000" value="6000000"></label>' +
+      '<label class="range">Interest rate (example) <b id="eRv"></b><input id="eR" type="range" min="6" max="12" step="0.05" value="8.5"></label>' +
+      '<label class="range">Years <b id="eYv"></b><input id="eY" type="range" min="5" max="30" step="1" value="20"></label>' +
+      '<div class="result"><small>Monthly EMI</small><div class="big" id="eEmi"></div><small id="eTot"></small></div>' +
+      '<p class="note">Enter your own numbers. Your bank sets the actual rate.</p><button class="btn" type="button" id="eGo">Book a site visit <b>→</b></button></div></div>';
+    var draw = function () {
+      var p = pick(root, 'p')[0], w = p === '3' ? 340 : 320;
+      root.querySelector('#eP').innerHTML = '<svg viewBox="0 0 ' + w + ' 340" role="img" aria-label="' + p + ' BHK floor plan">' + P[p].map(function (r, i) {
+        return '<g><rect class="rm" data-i="' + i + '" x="' + r[1] + '" y="' + r[2] + '" width="' + r[3] + '" height="' + r[4] + '" rx="4"/><text x="' + (r[1] + r[3] / 2) + '" y="' + (r[2] + r[4] / 2 + 4) + '" text-anchor="middle">' + r[0] + '</text></g>'; }).join('') + '</svg>';
+    };
+    var emi = function () {
+      var A = +root.querySelector('#eA').value, R = +root.querySelector('#eR').value, Y = +root.querySelector('#eY').value, r = R / 1200, n = Y * 12, e = A * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+      root.querySelector('#eAv').textContent = inr(A); root.querySelector('#eRv').textContent = R.toFixed(2) + '%'; root.querySelector('#eYv').textContent = Y;
+      root.querySelector('#eEmi').textContent = inr(e); root.querySelector('#eTot').textContent = 'Total interest over ' + Y + ' years: ' + inr(e * n - A);
+    };
+    wire(root, function (g) { if (g === 'p') { draw(); root.querySelector('#eRoom').textContent = 'Tap a room to see what it offers.'; } }); draw(); emi();
+    root.querySelectorAll('input[type=range]').forEach(function (i) { i.addEventListener('input', emi); });
+    root.addEventListener('click', function (e) { var r = e.target.closest('rect.rm'); if (!r) return;
+      root.querySelectorAll('rect.rm').forEach(function (x) { x.classList.toggle('on', x === r); });
+      var d = P[pick(root, 'p')[0]][+r.dataset.i]; root.querySelector('#eRoom').innerHTML = '<b>' + esc(d[0]) + ':</b> ' + esc(d[5]); });
+    root.querySelector('#ePlan').onclick = function () { var line = pick(root, 'p')[0] + ' BHK floor plan';
+      ctx.ask('Plan requested', 'On your own website, buyers ask for this in one tap and you reply on WhatsApp: "Please send the ' + line + ' and price list". Want this for your project?', 'I tried the floor plan viewer (' + line + ').'); };
+    root.querySelector('#eGo').onclick = function () { var line = pick(root, 'p')[0] + ' BHK, budget around ' + inr(+root.querySelector('#eA').value);
+      ctx.ask('Site visit requested', 'On your own website, this lead reaches you on WhatsApp with the budget already filled in: "' + line + '". Want this for your project?', 'I tried the EMI calculator (' + line + ').'); };
+  };
+
+  /* Salon: build your visit, see the time it takes, pick a stylist */
+  T.salon = function (root, ctx) {
+    var S = { Hair: [['Haircut and styling', 45], ['Blow-dry', 30], ['Global colour', 120], ['Highlights', 150], ['Hair spa', 60]], Skin: [['Clean-up', 45], ['Facial', 60], ['Threading', 15], ['Waxing', 45]],
+      Bridal: [['Bridal trial', 90], ['Party make-up', 60], ['Saree draping', 30]], Men: [['Men\'s haircut', 30], ['Beard styling', 20]] };
+    root.innerHTML = '<div class="tool two">' +
+      '<div class="panel" data-r><h3 class="th">Build your visit</h3>' + Object.keys(S).map(function (k) { return lbl(k) + seg('s', S[k].map(function (x) { return [x[0] + '|' + x[1], x[0]]; }), true, -1); }).join('') +
+      '<div class="result" id="sRes" aria-live="polite"></div></div>' +
+      '<div class="panel" data-r style="--d:.1s"><h3 class="th">When and with whom</h3>' + lbl('Stylist') + seg('w', ['Anyone free', 'Senior stylist', 'Colour expert'], false, 0) +
+      lbl('Day') + days('d') + lbl('Time') + seg('t', ['11 am', '1 pm', '3 pm', '5 pm', '7 pm'], false, 3) + '<button class="btn" type="button" id="sGo">Book on WhatsApp <b>→</b></button><p class="note">Times are about how long each service usually takes.</p></div></div>';
+    var sel = function () { return pick(root, 's').map(function (v) { var p = v.split('|'); return [p[0], +p[1]]; }); };
+    var show = function () { var s = sel(), m = s.reduce(function (a, x) { return a + x[1]; }, 0);
+      root.querySelector('#sRes').innerHTML = s.length ? '<b>' + s.length + ' service' + (s.length > 1 ? 's' : '') + ' · about ' + (m >= 60 ? Math.floor(m / 60) + ' h ' : '') + (m % 60 ? m % 60 + ' min' : '') + '</b><p>' + esc(s.map(function (x) { return x[0]; }).join(', ')) + '</p>' : '<b>Pick one or more services</b><p>We add up how long your visit takes.</p>'; };
+    wire(root, function (g) { if (g === 's') show(); }); show();
+    root.querySelector('#sGo').onclick = function () { var s = sel(); if (!s.length) { root.querySelector('#sRes').classList.add('nudge'); setTimeout(function () { root.querySelector('#sRes').classList.remove('nudge'); }, 600); return; }
+      var line = s.map(function (x) { return x[0]; }).join(', ') + '; ' + pick(root, 'w')[0].toLowerCase() + ', ' + pick(root, 'd')[0] + ' ' + pick(root, 't')[0];
+      ctx.ask('Booking request sent', 'On your own website, this arrives on your WhatsApp ready to confirm: "' + line + '". Want this for your salon?', 'I tried the visit builder (' + line + ').'); };
+  };
+
+  /* Gym: pick a goal, see a week, filter the class timetable, check BMI */
+  T.gym = function (root, ctx) {
+    var G = { fat: ['Lose fat', ['Strength', 'HIIT', 'Rest', 'Strength', 'HIIT', 'Walk or yoga', 'Rest']], str: ['Build strength', ['Upper body', 'Lower body', 'Rest', 'Upper body', 'Lower body', 'Mobility', 'Rest']],
+      fit: ['Get fitter', ['Full body', 'Cardio', 'Rest', 'Full body', 'Group class', 'Yoga', 'Rest']], new: ['Just starting', ['Intro session', 'Rest', 'Full body', 'Rest', 'Full body', 'Walk', 'Rest']] };
+    var C = ['Strength', 'HIIT', 'Yoga', 'Zumba'], slots = ['6 am', '7 am', '6 pm', '7 pm', '8 pm'];
+    root.innerHTML = '<div class="tool two">' +
+      '<div class="panel" data-r><h3 class="th">Your goal</h3>' + seg('g', Object.keys(G).map(function (k) { return [k, G[k][0]]; }), false, 0) + '<div class="week" id="gW"></div>' +
+      '<h3 class="th" style="margin-top:22px">Class timetable</h3>' + seg('c', C, false, 0) + '<div class="ttwrap"><table class="tt" id="gTT"></table></div></div>' +
+      '<div class="panel" data-r style="--d:.1s"><h3 class="th">Quick BMI check</h3><div class="pair"><label class="range">Height (cm)<input id="gH" type="number" inputmode="numeric" min="120" max="220" value="170"></label><label class="range">Weight (kg)<input id="gK" type="number" inputmode="numeric" min="30" max="200" value="72"></label></div>' +
+      '<div class="result"><small>Your BMI</small><div class="big" id="gB"></div><small id="gBc"></small></div><p class="note">BMI is only a starting point. A coach checks more at your free body check.</p>' +
+      '<button class="btn" type="button" id="gGo">Start my free trial week <b>→</b></button></div></div>';
+    var show = function () {
+      var g = G[pick(root, 'g')[0]], wk = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      root.querySelector('#gW').innerHTML = g[1].map(function (d, i) { return '<div class="' + (d === 'Rest' ? 'rest' : '') + '"><b>' + wk[i] + '</b><small>' + d + '</small></div>'; }).join('');
+      var c = pick(root, 'c')[0], ci = C.indexOf(c), days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      root.querySelector('#gTT').innerHTML = '<tr><th></th>' + days.map(function (d) { return '<th>' + d + '</th>'; }).join('') + '</tr>' + slots.map(function (s, si) {
+        return '<tr><th>' + s + '</th>' + days.map(function (d, di) { return '<td' + ((si * 3 + di * 2 + ci) % 4 === 0 ? ' class="on">' + c : '>·') + '</td>'; }).join('') + '</tr>'; }).join('');
+    };
+    var bmi = function () { var h = +root.querySelector('#gH').value / 100, k = +root.querySelector('#gK').value, b = h > 0 ? k / (h * h) : 0;
+      root.querySelector('#gB').textContent = b ? b.toFixed(1) : '–';
+      root.querySelector('#gBc').textContent = !b ? '' : b < 18.5 ? 'Below the healthy range' : b < 25 ? 'In the healthy range' : b < 30 ? 'Above the healthy range' : 'Well above the healthy range'; };
+    wire(root, show); show(); bmi();
+    root.querySelectorAll('input[type=number]').forEach(function (i) { i.addEventListener('input', bmi); });
+    root.querySelector('#gGo').onclick = function () { var line = G[pick(root, 'g')[0]][0] + ', interested in ' + pick(root, 'c')[0] + ' classes';
+      ctx.ask('Trial week requested', 'On your own website, new members send this to your WhatsApp with their goal already filled in: "' + line + '". Want this for your gym?', 'I tried the goal planner (' + line + ').'); };
+  };
+
+  window.SiteTools = T;
+})();
+</script>
 <script>
 (function(){
   Morph({ canvas: document.getElementById('gl'), colors: ["#0E9C9A","#6A8DFF"], light: true, shapes: [{"type":"art","paths":["M20 8c-7 0-12 6-12 14 0 9 4 13 6 22 1.6 7 3 12 6.5 12 4 0 3.5-14 11.5-14s7.5 14 11.5 14c3.5 0 4.9-5 6.5-12 2-9 6-13 6-22 0-8-5-14-12-14-5 0-8 3-12 3s-7-3-12-3Z"],"fill":true,"depth":0.32},{"type":"sparkle"},{"type":"helix"},{"type":"sphere"}] });
+  var sheet=document.getElementById('sheet'), sp=document.getElementById('sheetP'), sh=document.getElementById('sheetH'), sa=sheet.querySelector('a'), last=null;
+  var BASE="Hi, I saw the dental clinic sample website (Pearl Dental Studio) on Ad Studio.";
+  function ask(title, body, detail){ last=document.activeElement; sh.textContent=title; sp.textContent=body; sa.href='https://wa.me/917016401347?text='+encodeURIComponent(BASE+(detail?' '+detail:'')+' I want a website like this for my business.'); sheet.hidden=false; sa.focus(); }
+  if (window.SiteTools && SiteTools['dental']) SiteTools['dental'](document.getElementById('toolMount'), { ask: ask });
   var R=[].slice.call(document.querySelectorAll('[data-r]'));
   function rev(){ for(var i=R.length-1;i>=0;i--){ if(R[i].getBoundingClientRect().top<innerHeight*.9){ R[i].classList.add('in'); R.splice(i,1); } } }
   var pop=document.getElementById('pop'), shown=sessionStorage.getItem('ads-pop-dental');
@@ -389,10 +713,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   requestAnimationFrame(tick); rev(); addEventListener('scroll', rev, { passive: true }); setTimeout(rev, 300);
   document.addEventListener('mouseout',function(e){ if(!e.relatedTarget && e.clientY<8) showPop(); });
   pop.querySelector('.x').addEventListener('click',function(){ pop.classList.remove('show'); });
-  var sheet=document.getElementById('sheet'), sp=document.getElementById('sheetP'), last=null;
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-act]');
-    if(b){ last=b; sp.textContent='On your own website, "'+b.dataset.act+'" would reach you directly: a booking, a call, a WhatsApp chat or directions. Want this website for your dental clinic?'; sheet.hidden=false; sheet.querySelector('a').focus(); return; }
+    if(b){ ask('This is a sample', 'On your own website, "'+b.dataset.act+'" would reach you directly: a booking, a call, a WhatsApp chat or directions. Want this website for your dental clinic?', ''); return; }
     if(e.target.closest('[data-close]')||e.target===sheet){ sheet.hidden=true; if(last) last.focus(); }
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden){ sheet.hidden=true; if(last) last.focus(); } });
