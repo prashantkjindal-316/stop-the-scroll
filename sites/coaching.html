@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex Academy · Sample website by Ad Studio</title>
+<meta name="description" content="A sample coaching institute website made by Ad Studio. The business is fictional.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F3FF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>:root{--bg:#F5F3FF;--ink:#1B1250;--muted:#544A86;--acc:#6D4AFF;--acc2:#FF9F1C;--on-acc:#FFFFFF;--line:rgba(27,18,80,.12);--line2:rgba(27,18,80,.3);--shadow:#6D4AFF;--fh:"Bricolage Grotesque", system-ui, sans-serif;--fb:"Figtree", system-ui, sans-serif;--fm:"JetBrains Mono",monospace;--hw:800;--hls:-0.03em;--hst:normal;--rad:24px;}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); overflow-x: clip; scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--fb); -webkit-font-smoothing: antialiased; line-height: 1.55; }
+a { color: inherit; }
+::selection { background: var(--acc); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 6px; }
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.bgwash { position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 60% at 80% 20%, color-mix(in srgb, var(--acc) 14%, transparent), transparent 70%),
+  radial-gradient(ellipse 60% 50% at 10% 90%, color-mix(in srgb, var(--acc2) 14%, transparent), transparent 70%), var(--bg); }
+main { position: relative; z-index: 1; }
+.wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+
+/* Header */
+.top { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 20; width: min(1180px, 100% - 24px); display: flex; align-items: center; gap: 18px;
+  padding: 10px 10px 10px 18px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 72%, transparent); border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.logo { display: flex; align-items: center; gap: 10px; font: 700 15px/1 var(--fb); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; margin-right: auto; }
+.logo i { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, var(--acc), var(--acc2)); box-shadow: 0 0 18px color-mix(in srgb, var(--acc) 50%, transparent); }
+.top nav { display: flex; gap: 22px; } .top nav a { text-decoration: none; font-size: 14px; color: var(--muted); } .top nav a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 14px 22px; font: 700 14px/1 var(--fb); letter-spacing: .04em; cursor: pointer; text-decoration: none;
+  background: var(--acc); color: var(--on-acc); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; box-shadow: 0 10px 30px color-mix(in srgb, var(--acc) 35%, transparent); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px color-mix(in srgb, var(--acc) 45%, transparent); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line2); }
+.btn.sm { padding: 11px 16px; font-size: 13px; }
+.btn b { font-weight: 400; transition: transform .3s; } .btn:hover b { transform: translateX(3px); }
+
+/* Sections */
+.sec { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 0; }
+.sec .wrap { display: flex; } .sec[data-side="right"] .wrap { justify-content: flex-start; } .sec[data-side="left"] .wrap { justify-content: flex-end; } .sec[data-side="center"] .wrap { justify-content: center; text-align: center; }
+.col { width: min(560px, 100%); }
+.eyebrow { font: 600 12px/1 var(--fm); letter-spacing: .22em; text-transform: uppercase; color: var(--acc); margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ''; width: 22px; height: 1.5px; background: currentColor; }
+.sec[data-side="center"] .eyebrow { justify-content: center; }
+h1 { font: var(--hw) clamp(44px, 6.6vw, 92px)/.98 var(--fh); letter-spacing: var(--hls); margin: 0 0 22px; font-style: var(--hst); }
+h2 { font: var(--hw) clamp(34px, 4.6vw, 64px)/1.02 var(--fh); letter-spacing: var(--hls); margin: 0 0 18px; font-style: var(--hst); }
+.caps { font-family: var(--fb); font-weight: 300; text-transform: uppercase; letter-spacing: .1em; font-style: normal; line-height: 1.12; }
+.caps b { font-weight: 800; }
+.hl { color: var(--acc); }
+.lede { font-size: clamp(17px, 1.35vw, 20px); color: var(--muted); margin: 0 0 28px; max-width: 46ch; }
+.sec[data-side="center"] .lede { margin-inline: auto; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.sec[data-side="center"] .row { justify-content: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.chips span { font-size: 13px; padding: 8px 13px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, transparent); border: 1px solid var(--line); }
+.panel { background: color-mix(in srgb, var(--bg) 78%, transparent); border: 1px solid var(--line); border-radius: var(--rad); padding: 34px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--shadow) 30%, transparent); }
+.points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
+.points li { padding-left: 18px; border-left: 2px solid var(--acc); } .points b { display: block; } .points small { color: var(--muted); font-size: 14px; }
+
+/* Services */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
+.card { position: relative; padding: 26px; border-radius: var(--rad); background: color-mix(in srgb, var(--bg) 82%, transparent); border: 1px solid var(--line); overflow: hidden;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transform: perspective(800px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)); transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+.card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--acc) 16%, transparent), transparent 60%); opacity: 0; transition: opacity .3s; }
+.card:hover { border-color: color-mix(in srgb, var(--acc) 50%, var(--line)); } .card:hover::after { opacity: 1; }
+.card .n { font: 600 12px/1 var(--fm); color: var(--acc); letter-spacing: .14em; }
+.card h3 { font: 700 20px/1.2 var(--fb); margin: 14px 0 8px; } .card p { margin: 0; color: var(--muted); font-size: 15px; }
+.head { width: 100%; margin-bottom: 30px; }
+
+/* Quick actions (service tiles, as on many Chinese brand sites) */
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; width: 100%; margin-top: 18px; }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 10px; border-radius: 18px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 80%, transparent);
+  cursor: pointer; font: 600 14px/1.2 var(--fb); color: var(--ink); text-align: center; transition: transform .3s, background .3s; }
+.tile:hover { transform: translateY(-4px); background: color-mix(in srgb, var(--acc) 14%, var(--bg)); }
+.tile svg { width: 28px; height: 28px; stroke: var(--acc); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Steps */
+.steps { display: grid; gap: 14px; margin-top: 10px; counter-reset: s; }
+.step { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; padding: 20px; border-radius: var(--rad); background: color-mix(in srgb, var(--bg) 80%, transparent); border: 1px solid var(--line); }
+.step i { font: var(--hw) 34px/1 var(--fh); color: var(--acc); font-style: normal; } .step b { display: block; font-size: 17px; } .step small { color: var(--muted); font-size: 14.5px; }
+
+/* FAQ */
+.faq { width: 100%; max-width: 760px; }
+.faq details { border-bottom: 1px solid var(--line); } .faq summary { cursor: pointer; list-style: none; padding: 20px 0; font: 600 18px/1.35 var(--fb); display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::after { content: '+'; color: var(--acc); font-size: 24px; line-height: 1; transition: transform .3s; } .faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary::-webkit-details-marker { display: none; } .faq p { margin: 0 0 20px; color: var(--muted); max-width: 62ch; }
+
+/* Visit */
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; align-items: stretch; }
+.map { border-radius: var(--rad); overflow: hidden; border: 1px solid var(--line); min-height: 300px; background: color-mix(in srgb, var(--ink) 5%, var(--bg)); position: relative; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kv { display: grid; gap: 14px; margin: 18px 0 24px; } .kv div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; } .kv dt { font: 600 12px/1.6 var(--fm); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); } .kv dd { margin: 0; }
+
+footer { position: relative; z-index: 1; padding: 50px 0 120px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+
+/* Reveal from scroll position */
+[data-r] { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+[data-r].in { opacity: 1; transform: none; }
+
+/* Sample bar, slide-in card and sheet: every button leads to a real conversation */
+.sample { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 999px;
+  background: #0E0F16; color: #F2F1F8; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 20px 60px rgba(0,0,0,.4); font: 500 13.5px/1.3 'Figtree', system-ui, sans-serif; width: max-content; max-width: calc(100% - 24px); }
+.sample em { font-style: normal; opacity: .7; } .sample .btn { background: #EEEDF7; color: #0E0F16; box-shadow: none; }
+.pop { position: fixed; right: 18px; bottom: 84px; z-index: 31; width: min(360px, calc(100% - 36px)); padding: 22px; border-radius: 20px; background: #0E0F16; color: #F2F1F8; border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 30px 80px rgba(0,0,0,.5); font-family: 'Figtree', system-ui, sans-serif; transform: translateY(20px); opacity: 0; pointer-events: none; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+.pop.show { transform: none; opacity: 1; pointer-events: auto; }
+.pop h4 { margin: 0 0 6px; font-size: 19px; } .pop p { margin: 0 0 16px; color: rgba(242,241,248,.72); font-size: 14.5px; }
+.pop .x { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: #fff; cursor: pointer; font-size: 16px; }
+.pop .btn { background: #25D366; color: #06230F; box-shadow: none; } .pop .btn.ghost { background: transparent; color: #F2F1F8; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.sheet { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(4,4,10,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); padding: 20px; }
+.sheet[hidden] { display: none; }
+.sheet .pop { position: relative; right: auto; bottom: auto; transform: none; opacity: 1; pointer-events: auto; width: min(420px, 100%); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr 1fr; } .tiles { grid-template-columns: repeat(3, 1fr); } .visit { grid-template-columns: 1fr; }
+  .top nav { display: none; }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; } .panel { padding: 24px; } .sec { padding: 100px 0; }
+  .sample { font-size: 12.5px; gap: 8px; padding-left: 14px; } .sample em { display: none; }
+  .top .btn { padding: 10px 14px; }
+  .kv div { grid-template-columns: 90px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { [data-r] { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+@media (max-width: 760px) { #gl { opacity: .5; } }
+</style>
+</head>
+<body>
+<div class="bgwash" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>Apex Academy</a>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#services">Services</a><a href="#visit">Visit</a><a href="#faq">FAQ</a></nav>
+  <button class="btn sm" type="button" data-act="Book a demo">Book a demo</button>
+</header>
+<main id="top">
+  <section class="sec" data-morph="0" data-side="right">
+    <div class="wrap"><div class="col">
+      <p class="eyebrow" data-r>JEE and NEET coaching in Kota</p>
+      <h1 data-r style="--d:.08s">Learn it once. <span class="hl">Keep it for good.</span></h1>
+      <p class="lede" data-r style="--d:.16s">Small batches, weekly tests with feedback and teachers who answer doubts the same day. Book a free demo class first.</p>
+      <div class="row" data-r style="--d:.24s"><button class="btn" type="button" data-act="Book a demo">Book a demo <b>→</b></button><button class="btn ghost" type="button" data-act="WhatsApp">Chat on WhatsApp</button></div>
+      <div class="chips" data-r style="--d:.32s"><span>Small batches</span><span>Weekly tests</span><span>Same-day doubt help</span></div>
+    </div></div>
+  </section>
+
+  <section class="sec" id="about" data-morph="1" data-side="left">
+    <div class="wrap"><div class="col panel" data-r>
+      <p class="eyebrow">Why people choose us</p>
+      <h2 class="caps">Step by step,<br><b>every week.</b></h2>
+      <p class="lede" style="margin-bottom:0">Every topic is taught, tested and reviewed in the same week, so gaps are found early and closed before the next chapter.</p>
+      <ul class="points"><li><b>Teach</b><small>Concepts first, then worked examples.</small></li><li><b>Test</b><small>A short test at the end of each week.</small></li><li><b>Review</b><small>One-to-one feedback on every test.</small></li></ul>
+    </div></div>
+  </section>
+
+  <section class="sec" id="services" data-morph="2" data-side="center">
+    <div class="wrap" style="flex-direction:column;align-items:center">
+      <div class="head" data-r><p class="eyebrow">Services</p><h2>What we can do for you</h2></div>
+      <div class="grid"><article class="card" data-r style="--d:0s"><span class="n">01</span><h3>JEE batch</h3><p>Physics, chemistry and maths for JEE Main and Advanced.</p></article><article class="card" data-r style="--d:0.08s"><span class="n">02</span><h3>NEET batch</h3><p>Biology, physics and chemistry with NEET-style tests.</p></article><article class="card" data-r style="--d:0.16s"><span class="n">03</span><h3>Class 11 foundation</h3><p>Strong basics before the two-year race.</p></article><article class="card" data-r style="--d:0s"><span class="n">04</span><h3>Doubt sessions</h3><p>Daily slots to clear doubts with teachers.</p></article><article class="card" data-r style="--d:0.08s"><span class="n">05</span><h3>Test series</h3><p>Full-length mock tests with detailed analysis.</p></article><article class="card" data-r style="--d:0.16s"><span class="n">06</span><h3>Parent updates</h3><p>Regular progress updates for parents.</p></article></div>
+      <div class="tiles" data-r><button class="tile" type="button" data-act="Book a demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Book a demo</button><button class="tile" type="button" data-act="Batches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Batches</button><button class="tile" type="button" data-act="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l1.3-3.6A8 8 0 1 1 8 19Z"/><path d="M9 10h6M9 13h4"/></svg>WhatsApp</button><button class="tile" type="button" data-act="Call us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call us</button><button class="tile" type="button" data-act="Visit the centre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>Visit the centre</button><button class="tile" type="button" data-act="Talk to a teacher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></svg>Talk to a teacher</button></div>
+    </div>
+  </section>
+
+  <section class="sec" data-morph="3" data-side="right">
+    <div class="wrap"><div class="col">
+      <p class="eyebrow" data-r>How it works</p>
+      <h2 data-r>Three easy steps</h2>
+      <div class="steps"><div class="step" data-r style="--d:0s"><i>01</i><div><b>Book a demo</b><small>Pick a free demo class that suits you.</small></div></div><div class="step" data-r style="--d:0.08s"><i>02</i><div><b>Meet the teachers</b><small>Ask anything, see how we teach.</small></div></div><div class="step" data-r style="--d:0.16s"><i>03</i><div><b>Pick your batch</b><small>Join the batch that fits your goal.</small></div></div></div>
+    </div></div>
+  </section>
+
+  <section class="sec" id="faq" data-morph="1" data-side="left">
+    <div class="wrap"><div class="col panel" data-r>
+      <p class="eyebrow">Questions</p>
+      <h2>Good to know</h2>
+      <div class="faq"><details><summary>Is the demo class free?</summary><p>Yes. Attend a demo first and decide after.</p></details><details><summary>How big are the batches?</summary><p>We keep batches small. Ask us for the current batch size.</p></details><details><summary>Do parents get updates?</summary><p>Yes, we share regular progress updates with parents.</p></details><details><summary>Is there hostel help?</summary><p>We can share nearby options. Message us for details.</p></details></div>
+    </div></div>
+  </section>
+
+  <section class="sec" id="visit" data-morph="2" data-side="center">
+    <div class="wrap" style="flex-direction:column">
+      <div class="head" data-r style="text-align:center"><p class="eyebrow" style="justify-content:center">Visit us</p><h2>Find us in Talwandi</h2></div>
+      <div class="visit">
+        <div class="panel" data-r>
+          <dl class="kv"><div><dt>Area</dt><dd>Talwandi, Kota</dd></div><div><dt>Hours</dt><dd>Your opening hours go here</dd></div><div><dt>Contact</dt><dd>WhatsApp and call buttons on every page</dd></div></dl>
+          <div class="row"><button class="btn" type="button" data-act="Directions">Get directions <b>→</b></button><button class="btn ghost" type="button" data-act="Call us">Call us</button></div>
+        </div>
+        <div class="map" data-r style="--d:.1s"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="rgba(27,18,80,.3)" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-10 80 C120 60 200 120 420 90"/><path d="M60 -10 L110 320"/><path d="M-10 220 C140 200 260 250 420 210"/><path d="M280 -10 C260 120 300 200 270 320"/></g><g stroke="rgba(27,18,80,.12)" stroke-width="4" fill="none"><path d="M-10 150 L420 140"/><path d="M190 -10 L200 320"/></g><path d="M200 150 m0 -34 c-14 0 -24 10 -24 24 c0 18 24 40 24 40 s24 -22 24 -40 c0 -14 -10 -24 -24 -24z" fill="#6D4AFF"/><circle cx="200" cy="140" r="8" fill="#F5F3FF"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-morph="0" data-side="center">
+    <div class="wrap"><div class="col" style="width:min(760px,100%)">
+      <p class="eyebrow" data-r>Ready when you are</p>
+      <h1 data-r>Your first class, <span class="hl">free.</span></h1>
+      <div class="row" data-r><button class="btn" type="button" data-act="Book a demo">Book a demo <b>→</b></button><button class="btn ghost" type="button" data-act="WhatsApp">Chat on WhatsApp</button></div>
+    </div></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Apex Academy is a fictional business. This is a sample website made by Ad Studio.</span><a href="../index.html#samples">See all sample websites</a></div></footer>
+
+<div class="sample" role="region" aria-label="About this sample"><span>Sample website <em>· coaching institute · by Ad Studio</em></span><a class="btn sm" href="https://wa.me/917016401347?text=Hi%2C%20I%20saw%20the%20coaching%20institute%20sample%20website%20(Apex%20Academy)%20on%20Ad%20Studio.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Get this for my business</a></div>
+<aside class="pop" id="pop" aria-live="polite"><button class="x" type="button" aria-label="Close">✕</button><h4>Want this website for your business?</h4><p>Built for your coaching institute, with your name, photos and offers. Included in the Growth and Premium plans.</p><div class="row"><a class="btn sm" href="https://wa.me/917016401347?text=Hi%2C%20I%20saw%20the%20coaching%20institute%20sample%20website%20(Apex%20Academy)%20on%20Ad%20Studio.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn sm ghost" href="../index.html#packages">See plans</a></div></aside>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetH"><div class="pop"><button class="x" type="button" aria-label="Close" data-close>✕</button><h4 id="sheetH">This is a sample</h4><p id="sheetP"></p><div class="row"><a class="btn sm" href="https://wa.me/917016401347?text=Hi%2C%20I%20saw%20the%20coaching%20institute%20sample%20website%20(Apex%20Academy)%20on%20Ad%20Studio.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Get this website</a><button class="btn sm ghost" type="button" data-close>Keep looking</button></div></div></div>
+
+<script>/* Particle morph: one fixed WebGL canvas of glowing points that changes shape as you scroll
+   (in the spirit of prashantkjindal.com). No libraries. Shapes come from SHAPES below or from 2D icon paths
+   given depth. Sections mark the shape with data-morph="k" and where it sits with data-side="left|right|center". */
+(function () {
+  'use strict';
+  var TAU = Math.PI * 2;
+  function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function gauss(R) { return (R() + R() + R() - 1.5) / 1.5; }
+
+  /* ---------- Shape generators: each returns Float32Array(n*3), roughly within radius 1.3 ---------- */
+  var SHAPES = {
+    art: function (n, R, o) { // a 2D icon path given depth, sampled from its drawn pixels
+      var S = 220, c = document.createElement('canvas'); c.width = c.height = S; var x = c.getContext('2d');
+      x.scale(S / 64, S / 64); x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = o.line || 3.2; x.strokeStyle = '#000'; x.fillStyle = '#000';
+      o.paths.forEach(function (d) { var p = new Path2D(d); if (o.fill) x.fill(p); x.stroke(p); });
+      var px = x.getImageData(0, 0, S, S).data, pts = [];
+      for (var i = 0; i < S * S; i++) if (px[i * 4 + 3] > 120) pts.push(i);
+      var out = new Float32Array(n * 3), dz = o.depth || 0.35;
+      for (var k = 0; k < n; k++) {
+        var id = pts[Math.floor(R() * pts.length)] || 0, u = (id % S + R()) / S, v = (Math.floor(id / S) + R()) / S;
+        out[k * 3] = (u - 0.5) * 2.5; out[k * 3 + 1] = -(v - 0.5) * 2.5; out[k * 3 + 2] = gauss(R) * dz;
+      }
+      return out;
+    },
+    sphere: function (n, R, o) {
+      var out = new Float32Array(n * 3), r = (o && o.r) || 1.1;
+      for (var k = 0; k < n; k++) { var u = R() * 2 - 1, a = R() * TAU, s = Math.sqrt(1 - u * u), rr = r * (0.97 + R() * 0.06);
+        out[k * 3] = Math.cos(a) * s * rr; out[k * 3 + 1] = u * rr; out[k * 3 + 2] = Math.sin(a) * s * rr; }
+      return out;
+    },
+    globe: function (n, R) { // latitude and longitude lines, like a wire globe
+      var out = new Float32Array(n * 3), r = 1.15;
+      for (var k = 0; k < n; k++) { var lat, lon;
+        if (R() < 0.5) { lat = (Math.floor(R() * 9) - 4) / 9 * Math.PI; lon = R() * TAU; } else { lon = Math.floor(R() * 14) / 14 * TAU; lat = (R() - 0.5) * Math.PI; }
+        out[k * 3] = Math.cos(lat) * Math.cos(lon) * r; out[k * 3 + 1] = Math.sin(lat) * r; out[k * 3 + 2] = Math.cos(lat) * Math.sin(lon) * r; }
+      return out;
+    },
+    torus: function (n, R, o) {
+      var out = new Float32Array(n * 3), A = (o && o.R) || 0.95, B = (o && o.r) || 0.28;
+      for (var k = 0; k < n; k++) { var u = R() * TAU, v = R() * TAU;
+        out[k * 3] = (A + B * Math.cos(v)) * Math.cos(u); out[k * 3 + 1] = (A + B * Math.cos(v)) * Math.sin(u) * 0.35 + B * Math.sin(v) * 0.9; out[k * 3 + 2] = (A + B * Math.cos(v)) * Math.sin(u); }
+      return out;
+    },
+    helix: function (n, R) { // double helix with rungs
+      var out = new Float32Array(n * 3);
+      for (var k = 0; k < n; k++) { var t = R(), a = t * TAU * 3, y = (t - 0.5) * 2.8, x, z, m = R();
+        if (m < 0.42) { x = Math.cos(a) * 0.6; z = Math.sin(a) * 0.6; } else if (m < 0.84) { x = Math.cos(a + Math.PI) * 0.6; z = Math.sin(a + Math.PI) * 0.6; }
+        else { var f = R() * 2 - 1, ra = Math.round(t * 36) / 36, aa = ra * TAU * 3; y = (ra - 0.5) * 2.8; x = Math.cos(aa) * 0.6 * f; z = Math.sin(aa) * 0.6 * f; }
+        out[k * 3] = x + gauss(R) * 0.03; out[k * 3 + 1] = y; out[k * 3 + 2] = z + gauss(R) * 0.03; }
+      return out;
+    },
+    wave: function (n, R) { // a rolling terrain
+      var out = new Float32Array(n * 3);
+      for (var k = 0; k < n; k++) { var x = R() * 3 - 1.5, z = R() * 2 - 1;
+        out[k * 3] = x; out[k * 3 + 2] = z; out[k * 3 + 1] = Math.sin(x * 2.6) * 0.18 + Math.cos(z * 3.1 + x) * 0.14 - 0.2; }
+      return out;
+    },
+    spiral: function (n, R) { // galaxy: spice swirl, ideas, stars
+      var out = new Float32Array(n * 3);
+      for (var k = 0; k < n; k++) { var arm = Math.floor(R() * 3), d = Math.pow(R(), 0.7) * 1.4, a = arm / 3 * TAU + d * 3.2 + gauss(R) * 0.25;
+        out[k * 3] = Math.cos(a) * d; out[k * 3 + 1] = gauss(R) * 0.08 * (1.4 - d); out[k * 3 + 2] = Math.sin(a) * d; }
+      return out;
+    },
+    city: function (n, R) { // a block of towers, points on their faces
+      var out = new Float32Array(n * 3), B = [], i, j;
+      var Rb = rnd(7); for (i = -2; i <= 2; i++) for (j = -2; j <= 2; j++) B.push([i * 0.42, j * 0.42, 0.3 + Math.pow(Rb(), 1.6) * 1.9 * (1 - (Math.abs(i) + Math.abs(j)) * 0.12)]);
+      for (var k = 0; k < n; k++) { var b = B[Math.floor(R() * B.length)], f = Math.floor(R() * 4), t = R() - 0.5, h = R() * b[2], x, z;
+        if (f < 2) { x = b[0] + (f ? 0.15 : -0.15); z = b[1] + t * 0.3; } else { z = b[1] + (f === 3 ? 0.15 : -0.15); x = b[0] + t * 0.3; }
+        if (R() < 0.08) { h = b[2]; x = b[0] + (R() - 0.5) * 0.3; z = b[1] + (R() - 0.5) * 0.3; }
+        var e = R(); if (e < 0.4) { x = b[0] + (R() < 0.5 ? -0.15 : 0.15); z = b[1] + (R() < 0.5 ? -0.15 : 0.15); } else if (e < 0.55) { h = Math.floor(R() * b[2] / 0.12) * 0.12; }
+        out[k * 3] = x; out[k * 3 + 1] = h - 1.05; out[k * 3 + 2] = z; }
+      return out;
+    },
+    stairs: function (n, R) { // steps rising: progress
+      var out = new Float32Array(n * 3), S = 7;
+      for (var k = 0; k < n; k++) { var s = Math.floor(R() * S), x = -1.2 + s * 0.38 + R() * 0.38, top = R() < 0.6;
+        out[k * 3] = x; out[k * 3 + 1] = -1 + s * 0.3 + (top ? 0.3 : R() * 0.3); out[k * 3 + 2] = (R() - 0.5) * 0.9; }
+      return out;
+    },
+    pulse: function (n, R) { // heartbeat line in a ring
+      var out = new Float32Array(n * 3);
+      for (var k = 0; k < n; k++) { var t = R(), x = (t - 0.5) * 3, y = 0, p = (t * 3) % 1;
+        if (p > 0.4 && p < 0.47) y = (p - 0.4) / 0.07 * 0.9; else if (p >= 0.47 && p < 0.55) y = 0.9 - (p - 0.47) / 0.08 * 1.5; else if (p >= 0.55 && p < 0.6) y = -0.6 + (p - 0.55) / 0.05 * 0.6;
+        out[k * 3] = x; out[k * 3 + 1] = y + gauss(R) * 0.025; out[k * 3 + 2] = gauss(R) * 0.12; }
+      return out;
+    },
+    sparkle: function (n, R) { // four-point stars at different sizes
+      var out = new Float32Array(n * 3), C = [[0, 0, 0, 1], [0.95, 0.7, -0.2, 0.42], [-0.9, -0.65, 0.2, 0.36]];
+      for (var k = 0; k < n; k++) { var c = C[R() < 0.6 ? 0 : R() < 0.5 ? 1 : 2], a = Math.floor(R() * 4) * Math.PI / 2, d = R(), w = (1 - d) * 0.22 * c[3];
+        var x = Math.cos(a) * d * c[3] * 1.1, y = Math.sin(a) * d * c[3] * 1.1, side = gauss(R) * w;
+        out[k * 3] = c[0] + x - Math.sin(a) * side; out[k * 3 + 1] = c[1] + y + Math.cos(a) * side; out[k * 3 + 2] = c[2] + gauss(R) * 0.08; }
+      return out;
+    }
+  };
+
+  function hex(h) { var v = parseInt(h.slice(1), 16); return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255]; }
+
+  var VS = 'attribute vec3 p;attribute float s;uniform mat4 m;uniform float sz;uniform float t;varying float vs;varying float vd;' +
+    'void main(){vec3 q=p+vec3(sin(t*.7+s*40.)*.012,cos(t*.9+s*30.)*.012,0.);vec4 c=m*vec4(q,1.);gl_Position=c;vd=c.w;vs=s;' +
+    'gl_PointSize=sz*(.55+fract(s*13.7))*(3.2/c.w);}';
+  var FS = 'precision highp float;uniform vec3 ca;uniform vec3 cb;uniform float al;uniform float t;varying float vs;varying float vd;' +
+    'void main(){vec2 d=gl_PointCoord-.5;float r=length(d);if(r>.5)discard;float a=smoothstep(.5,.0,r);' +
+    'float tw=.65+.35*sin(t*2.+vs*90.);vec3 c=mix(ca,cb,fract(vs*7.3));gl_FragColor=vec4(c,a*al*tw*clamp(3.8-vd*.6,.25,1.));}';
+
+  function mat(fov, asp, rx, ry, tx, dist) { // perspective * translate * rotateX * rotateY
+    var f = 1 / Math.tan(fov / 2), n = 0.1, fa = 50, cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry);
+    var Rm = [cy, sx * sy, -cx * sy, 0, 0, cx, sx, 0, sy, -sx * cy, cx * cy, 0, tx, 0, -dist, 1];
+    var P = [f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0], o = new Float32Array(16);
+    for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) { var v = 0; for (var k = 0; k < 4; k++) v += P[k * 4 + j] * Rm[i * 4 + k]; o[i * 4 + j] = v; }
+    return o;
+  }
+
+  window.Morph = function (opts) {
+    var canvas = opts.canvas, gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 760px)').matches;
+    if (!gl) { canvas.style.display = 'none'; return; }
+    var N = phone ? 5200 : 9000, R = rnd(1234);
+    var shapes = opts.shapes.map(function (sp) { return SHAPES[sp.type](N, rnd(99 + sp.type.length * 17), sp); });
+    var pos = new Float32Array(N * 3), seed = new Float32Array(N), delay = new Float32Array(N);
+    for (var i = 0; i < N; i++) { seed[i] = R(); delay[i] = R() * 0.35; }
+    function sh(code, type) { var s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); return s; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(VS, gl.VERTEX_SHADER)); gl.attachShader(pr, sh(FS, gl.FRAGMENT_SHADER)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); canvas.style.display = 'none'; return; } gl.useProgram(pr);
+    var bp = gl.createBuffer(), bs = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, bs); gl.bufferData(gl.ARRAY_BUFFER, seed, gl.STATIC_DRAW);
+    var ls = gl.getAttribLocation(pr, 's'); gl.enableVertexAttribArray(ls); gl.vertexAttribPointer(ls, 1, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
+    var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, 0, 0);
+    var U = {}; ['m', 'sz', 't', 'ca', 'cb', 'al'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    gl.uniform3fv(U.ca, hex(opts.colors[0])); gl.uniform3fv(U.cb, hex(opts.colors[1])); gl.uniform1f(U.al, opts.light ? 0.9 : 0.95);
+    gl.enable(gl.BLEND); if (opts.light) gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); else gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+    var dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 1.75), W = 1, H = 1;
+    function resize() { W = innerWidth; H = innerHeight; canvas.width = W * dpr; canvas.height = H * dpr; gl.viewport(0, 0, canvas.width, canvas.height); }
+    resize(); addEventListener('resize', resize);
+    var marks = [].slice.call(document.querySelectorAll('[data-morph]'));
+    var mx = 0, my = 0, tmx = 0, tmy = 0, cur = 0, side = 0, t0 = performance.now(), last = t0;
+    addEventListener('pointermove', function (e) { tmx = e.clientX / W - 0.5; tmy = e.clientY / H - 0.5; });
+    function target() {
+      var c = scrollY + H * 0.5, k = 0, f = 0, sd = 0;
+      var tops = marks.map(function (m) { var r = m.getBoundingClientRect(); return r.top + scrollY + r.height * 0.5; });
+      for (var i = 0; i < tops.length; i++) if (c >= tops[i]) k = i;
+      if (k < tops.length - 1 && c > tops[k]) f = Math.min(1, Math.max(0, (c - tops[k]) / (tops[k + 1] - tops[k])));
+      if (c < tops[0]) f = 0;
+      var a = +marks[k].dataset.morph, b = k < marks.length - 1 ? +marks[k + 1].dataset.morph : a;
+      var e = f < 0.3 ? 0 : f > 0.7 ? 1 : (f - 0.3) / 0.4;
+      var sideOf = function (m) { return m.dataset.side === 'left' ? -1 : m.dataset.side === 'right' ? 1 : 0; };
+      sd = sideOf(marks[k]) + (k < marks.length - 1 ? (sideOf(marks[k + 1]) - sideOf(marks[k])) * e : 0);
+      return { a: a, b: b, e: e, side: sd };
+    }
+    function frame(now) {
+      requestAnimationFrame(frame);
+      var dt = Math.min(0.05, (now - last) / 1000); last = now; if (document.hidden) return;
+      var t = (now - t0) / 1000, tg = target();
+      cur += (tg.e - cur) * (1 - Math.pow(0.002, dt)); side += (tg.side - side) * (1 - Math.pow(0.01, dt));
+      mx += (tmx - mx) * (1 - Math.pow(0.02, dt)); my += (tmy - my) * (1 - Math.pow(0.02, dt));
+      var A = shapes[tg.a] || shapes[0], B = shapes[tg.b] || A;
+      for (var i = 0; i < N; i++) {
+        var w = Math.min(1, Math.max(0, (cur - delay[i]) / 0.65)); w = w * w * (3 - 2 * w);
+        var j = i * 3; pos[j] = A[j] + (B[j] - A[j]) * w; pos[j + 1] = A[j + 1] + (B[j + 1] - A[j + 1]) * w; pos[j + 2] = A[j + 2] + (B[j + 2] - A[j + 2]) * w;
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);
+      var asp = W / H, spread = phone ? 0 : 1.15, spin = reduce ? 0 : Math.sin(t * 0.22) * 0.55;
+      gl.uniformMatrix4fv(U.m, false, mat(0.85, asp, 0.18 + my * 0.35, spin + mx * 0.6, side * spread * Math.min(asp, 1.8), phone ? 4.6 : 3.9));
+      gl.uniform1f(U.sz, (phone ? 5 : 6) * dpr * (opts.light ? 1.3 : 1)); gl.uniform1f(U.t, reduce ? 0 : t);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
+    }
+    requestAnimationFrame(frame);
+  };
+  window.Morph.SHAPES = SHAPES;
+})();
+</script>
+<script>
+(function(){
+  Morph({ canvas: document.getElementById('gl'), colors: ["#6D4AFF","#FF9F1C"], light: true, shapes: [{"type":"art","paths":["M32 16c-8-6-18-6-26-2v38c8-4 18-4 26 2 8-6 18-6 26-2V14c-8-4-18-4-26 2Z","M32 16v38"],"depth":0.3},{"type":"stairs"},{"type":"globe"},{"type":"sparkle"}] });
+  var R=[].slice.call(document.querySelectorAll('[data-r]'));
+  function rev(){ for(var i=R.length-1;i>=0;i--){ if(R[i].getBoundingClientRect().top<innerHeight*.9){ R[i].classList.add('in'); R.splice(i,1); } } }
+  var pop=document.getElementById('pop'), shown=sessionStorage.getItem('ads-pop-coaching');
+  function showPop(){ if(shown) return; shown='1'; try{sessionStorage.setItem('ads-pop-coaching','1');}catch(e){} pop.classList.add('show'); }
+  function tick(){ rev(); var p=scrollY/(document.documentElement.scrollHeight-innerHeight); if(p>.55) showPop(); requestAnimationFrame(tick); }
+  requestAnimationFrame(tick); rev(); addEventListener('scroll', rev, { passive: true }); setTimeout(rev, 300);
+  document.addEventListener('mouseout',function(e){ if(!e.relatedTarget && e.clientY<8) showPop(); });
+  pop.querySelector('.x').addEventListener('click',function(){ pop.classList.remove('show'); });
+  var sheet=document.getElementById('sheet'), sp=document.getElementById('sheetP'), last=null;
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]');
+    if(b){ last=b; sp.textContent='On your own website, "'+b.dataset.act+'" would reach you directly: a booking, a call, a WhatsApp chat or directions. Want this website for your coaching institute?'; sheet.hidden=false; sheet.querySelector('a').focus(); return; }
+    if(e.target.closest('[data-close]')||e.target===sheet){ sheet.hidden=true; if(last) last.focus(); }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden){ sheet.hidden=true; if(last) last.focus(); } });
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height; c.style.setProperty('--mx',x*100+'%'); c.style.setProperty('--my',y*100+'%'); c.style.setProperty('--rx',((.5-y)*6).toFixed(1)+'deg'); c.style.setProperty('--ry',((x-.5)*8).toFixed(1)+'deg'); });
+    c.addEventListener('pointerleave',function(){ c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+  });
+})();
+</script>
+</body>
+</html>
