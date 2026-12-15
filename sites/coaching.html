@@ -227,6 +227,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .tool > * { min-width: 0; } .seg { min-width: 0; }
 @media (max-width: 600px) { .tt { font-size: 11.5px; border-spacing: 3px; } .tt td { padding: 9px 3px; } .week { gap: 4px; } .week div { padding: 8px 2px; } }
 @media (max-width: 900px) { .ph[data-shape="tilt"]::before { inset: 12px 0 -12px 12px; } .ph[data-shape="tilt"] img { transform: none; } }
+.chips .offer { background: var(--acc); color: var(--on-acc); border-color: var(--acc); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -704,6 +705,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var sheet=document.getElementById('sheet'), sp=document.getElementById('sheetP'), sh=document.getElementById('sheetH'), sa=sheet.querySelector('a'), last=null;
   var BASE="Hi, I saw the coaching institute sample website (Apex Academy) on Ad Studio.";
   function ask(title, body, detail){ last=document.activeElement; sh.textContent=title; sp.textContent=body; sa.href='https://wa.me/917016401347?text='+encodeURIComponent(BASE+(detail?' '+detail:'')+' I want a website like this for my business.'); sheet.hidden=false; sa.focus(); }
+  /* Personal preview: ?n=name&a=area&o=offer from the Ad Studio match card */
+  var q=new URLSearchParams(location.search), qn=(q.get('n')||'').trim().slice(0,40), qa=(q.get('a')||'').trim().slice(0,48), qo=(q.get('o')||'').trim().slice(0,70);
+  if(qn||qa){ var NM="Apex Academy", AR="Talwandi, Kota", A1="Talwandi";
+    var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), tn, list=[]; while((tn=tw.nextNode())) list.push(tn);
+    list.forEach(function(t){ var v=t.nodeValue; if(qn) v=v.split(NM).join(qn); if(qa){ v=v.split(AR).join(qa); v=v.split(A1).join(qa.split(',')[0]); } if(v!==t.nodeValue) t.nodeValue=v; });
+    if(qn){ document.title=qn+' · Website preview by Ad Studio'; var fs=document.querySelector('footer span'); if(fs) fs.textContent='A preview made for '+qn+' by Ad Studio. Photos: Unsplash.';
+      var se=document.querySelector('.sample > span'); if(se) se.innerHTML=''; if(se) se.append('Preview for '+qn+' ', Object.assign(document.createElement('em'),{textContent:'· by Ad Studio'}));
+      BASE='Hi, I am from '+qn+(qa?' in '+qa:'')+'. I saw the coaching institute website preview made for my business on Ad Studio.'; } }
+  if(qo){ var ch=document.querySelector('.chips'); if(ch){ var sp=document.createElement('span'); sp.className='offer'; sp.textContent=qo; ch.prepend(sp); } }
   if (window.SiteTools && SiteTools['coaching']) SiteTools['coaching'](document.getElementById('toolMount'), { ask: ask });
   var R=[].slice.call(document.querySelectorAll('[data-r]'));
   function rev(){ for(var i=R.length-1;i>=0;i--){ if(R[i].getBoundingClientRect().top<innerHeight*.9){ R[i].classList.add('in'); R.splice(i,1); } } }
