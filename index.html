@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ad Studio · Stop the scroll</title>
 <meta name="claude:search" content="An immersive dark website for a done-for-you ad service for local businesses. You hold a button to stop a rushing feed, fly through a 3D tunnel of Instagram ad designs, type a business name to rewrite every ad, and pick from ten kinds of business and seven designs. It looks like an award-style WebGL studio site with iridescent chrome, glowing cards and drifting dust.">
-<meta name="description" content="Done-for-you Instagram and WhatsApp ad packs for clinics, real estate, coaching, restaurants, cafés and salons. Fly through the feed and put your own name in it.">
+<meta name="description" content="Done-for-you Instagram and WhatsApp ad packs for clinics, real estate, coaching, food, fitness, shops and local services. Fly through the feed and put your own name in it.">
 <meta name="theme-color" content="#04050A">
 <meta property="og:title" content="Ad Studio · Stop the scroll">
 <meta property="og:description" content="Ads your next customers stop for. Done-for-you ad packs for local businesses.">
@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='.55' stop-color='%23EC4B7E'/%3E%3Cstop offset='1' stop-color='%23FF9F43'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='20' y='14' width='24' height='30' rx='5' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M22 52h20' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@200;300;400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Shrikhand&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@200;300;400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root {
   --bg: #04050A; --ink: #EEEDF7; --ink-2: rgba(238,237,247,.72); --ink-3: rgba(238,237,247,.46); --line: rgba(255,255,255,.12);
@@ -398,13 +398,19 @@ html.st-lock, html.st-lock body { overflow: hidden; }
 .st-fmt, .st-seg { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
 .st-fmt button, .st-seg button { border: 0; }
 .st-gnote { margin: 0 0 16px; }
-.st-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
-.st-g { position: relative; padding: 0; border: 0; background: rgba(255,255,255,.04); border-radius: 12px; cursor: pointer; aspect-ratio: 4 / 5; overflow: hidden; transition: transform .45s var(--ease), box-shadow .45s; }
-.fmt-1-1 .st-g { aspect-ratio: 1; } .fmt-9-16 .st-g { aspect-ratio: 9 / 16; }
-.st-g canvas { width: 100%; height: 100%; display: block; }
-.st-g:hover, .st-g:focus-visible { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 40px color-mix(in srgb, var(--st-a) 30%, transparent); }
-.st-gn { position: absolute; left: 8px; right: 8px; bottom: 8px; font: 600 11px/1.2 var(--f-body); color: #fff; background: rgba(8,8,14,.72); backdrop-filter: blur(6px); padding: 6px 8px; border-radius: 8px; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; text-align: left; }
-.st-g:hover .st-gn, .st-g:focus-visible .st-gn { opacity: 1; transform: none; }
+.st-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+.fmt-1-91-1.st-gal { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+/* Each design sits on a neutral mid-grey mat with a light ring, so dark and light designs both stand out from the page. */
+.st-g { position: relative; padding: 6px; border: 0; background: #2A2B36; border-radius: 14px; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; gap: 6px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 10px 28px rgba(0,0,0,.35); transition: transform .45s var(--ease), box-shadow .45s; }
+.st-g canvas { width: 100%; height: auto; aspect-ratio: 4 / 5; display: block; border-radius: 9px; background: #fff; }
+.fmt-1-1 .st-g canvas { aspect-ratio: 1; } .fmt-9-16 .st-g canvas { aspect-ratio: 9 / 16; } .fmt-2-3 .st-g canvas { aspect-ratio: 2 / 3; } .fmt-1-91-1 .st-g canvas { aspect-ratio: 1200 / 628; }
+.st-g:not([data-painted]) { min-height: 220px; }
+.st-g:hover, .st-g:focus-visible { transform: translateY(-5px); box-shadow: 0 0 0 2px var(--st-a, #A58BFF), 0 20px 50px rgba(0,0,0,.5); }
+.st-gn { font: 600 12px/1.3 var(--f-body); color: #F4F3FA; padding: 2px 4px 2px; text-align: left; }
+.st-adt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 12px; width: 100%; }
+.st-adl { font: 500 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; }
+#pan-designs { background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(165,139,255,.10), transparent 70%); }
 
 /* Editor, subscribe, save sheets */
 .st-ed, .st-sub, .st-save { position: fixed; inset: 0; z-index: 5; background: rgba(4,5,10,.82); backdrop-filter: blur(10px); display: grid; place-items: center; padding: 18px; }
@@ -448,7 +454,7 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
   .st-ed-view canvas { max-height: 52vh; width: auto; max-width: 100%; margin: 0 auto; }
   .st-subts { grid-template-columns: 1fr; }
   .st-gal { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .st-gn { opacity: 1; transform: none; font-size: 10px; }
+  .st-gn { font-size: 11px; }
   .wa-fab span { display: none; } .wa-fab { padding: 12px; }
   .st-code { flex-direction: column; align-items: stretch; }
 }
@@ -470,10 +476,56 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
 .st-lang { display: block; margin-top: 8px; font-size: 12.5px; color: var(--ink-3); }
 .st-lang:empty { display: none; }
 
+/* ---------- Colour while scrolling: cursor light, section tints, design strip ---------- */
+#aura { position: fixed; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; transition: background-color 1.2s;
+  background: radial-gradient(520px circle at var(--ax, 50%) var(--ay, 40%), color-mix(in srgb, var(--sec-c) 22%, transparent), transparent 62%),
+    radial-gradient(ellipse 60% 45% at 100% 100%, color-mix(in srgb, var(--sec-c2) 18%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 0% 0%, color-mix(in srgb, var(--sec-c) 12%, transparent), transparent 70%); }
+body { --sec-c: #8B6CFF; --sec-c2: #2EC5C9; }
+body[data-sec="name"] { --sec-c: #FF6F8E; --sec-c2: #7C5CFF; }
+body[data-sec="worlds"] { --sec-c: #36D1C4; --sec-c2: #FFB547; }
+body[data-sec="designs"] { --sec-c: #FF5FB8; --sec-c2: #FFB020; }
+body[data-sec="strip"] { --sec-c: #FFA04D; --sec-c2: #E04FD0; }
+body[data-sec="checks"] { --sec-c: #2FE0B0; --sec-c2: #B6F04A; }
+body[data-sec="packages"] { --sec-c: #5C8DFF; --sec-c2: #FF5FA2; }
+body[data-sec="end"] { --sec-c: #FF8A4C; --sec-c2: #FF4F9A; }
+.panel, .plan { border-color: color-mix(in srgb, var(--sec-c) 38%, rgba(255,255,255,.1)); box-shadow: 0 30px 80px rgba(0,0,0,.4), 0 0 60px color-mix(in srgb, var(--sec-c) 14%, transparent); transition: border-color 1s, box-shadow 1s; }
+.panel .eyebrow, .sec > .eyebrow { color: color-mix(in srgb, var(--sec-c) 70%, #fff); transition: color 1s; }
+
+.strip { min-height: auto; padding-top: 140px; padding-bottom: 140px; gap: 6px; }
+.strip .body { max-width: 62ch; margin-inline: auto; }
+.strip-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 6px 0 26px; }
+.strip-rows { width: 100vw; margin: 0 -6vw 30px; display: flex; flex-direction: column; gap: 20px; pointer-events: auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.strip-row { overflow: hidden; }
+.strip-track { display: flex; gap: 18px; width: max-content; padding: 14px 0; animation: drift 70s linear infinite; }
+.strip-row.rev .strip-track { animation-direction: reverse; animation-duration: 80s; }
+.strip-rows:hover .strip-track, .strip-rows:focus-within .strip-track { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.strip-card { flex: none; width: 190px; padding: 6px 6px 8px; border: 0; border-radius: 14px; background: #F4F2EE; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.4), 0 18px 40px rgba(0,0,0,.45); transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .35s var(--ease), box-shadow .35s; }
+.strip-card:hover, .strip-card:focus-visible { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px) scale(1.04);
+  box-shadow: 0 0 0 2px var(--sec-c), 0 26px 60px rgba(0,0,0,.5), 0 0 50px color-mix(in srgb, var(--sec-c) 40%, transparent); }
+.strip-card canvas { width: 100%; aspect-ratio: 4 / 5; display: block; border-radius: 9px; }
+.strip-cap { font: 600 12px/1.2 var(--f-body); color: #1B1A22; text-align: left; padding: 0 2px; }
+.st-browse { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) {
+  .strip-track { animation: none; }
+  .strip-row { overflow-x: auto; }
+}
+@media (max-width: 640px) {
+  .strip-card { width: 150px; }
+  .strip { padding-top: 90px; padding-bottom: 90px; }
+}
+.strip-head { width: min(760px, 100%); margin-bottom: 26px; }
+.strip-head .strip-tools { margin-bottom: 0; }
+
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
+<div id="aura" aria-hidden="true"></div>
 
 <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="gate-in">
@@ -509,7 +561,7 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
   <section id="hero" class="sec hero">
     <p class="eyebrow" data-reveal>Done-for-you ads for local businesses</p>
     <h1 class="h-xl" data-split>Ads your next customers <b class="hi">stop</b> for.</h1>
-    <p class="lede" data-reveal>Instagram and WhatsApp ad packs for clinics, real estate, coaching, restaurants, cafés and salons. Every card flying past you is a real design from the studio. <span class="only-fine">Click one to open it.</span><span class="only-touch">Tap one to open it.</span></p>
+    <p class="lede" data-reveal>Instagram and WhatsApp ad packs for clinics, real estate, coaching, food, fitness, shops and local services. Every card flying past you is a real design from the studio. <span class="only-fine">Click one to open it.</span><span class="only-touch">Tap one to open it.</span></p>
     <div class="cue" data-reveal><span class="cue-line" aria-hidden="true"></span>Scroll to fly through the feed</div>
     <div id="fallback" class="fallback" hidden></div>
   </section>
@@ -527,7 +579,7 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
 
   <section id="worlds" class="sec right tall">
     <div class="panel wide" data-reveal>
-      <p class="eyebrow">Ten kinds of business</p>
+      <p class="eyebrow">22 kinds of business</p>
       <h2 class="h-l" data-split>Every business gets <b class="hi">its own look.</b></h2>
       <p class="body">Pick yours. The whole wall repaints in that brand's colours, drawings and words.</p>
       <div id="chips" class="chips" role="group" aria-label="Choose a kind of business"></div>
@@ -542,6 +594,25 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
       <p class="body"><span class="only-fine">Point at a design to light it up on the wall.</span><span class="only-touch">Tap a design to light it up on the wall.</span> Open it to see it full size.</p>
       <ol id="dlist" class="dlist"></ol>
     </div>
+  </section>
+
+  <section id="strip" class="sec center strip">
+    <div class="panel wide strip-head" data-reveal>
+    <p class="eyebrow">From the studio</p>
+    <h2 class="h-l" data-split>Two hundred more designs, <b class="hi">light, bold and bright.</b></h2>
+    <p class="body">Paper collage, lo-fi film, Neo Deco, circus stripes, holographic and earthy boho, plus Swiss, editorial and festive. Original designs, inspired by the 2026 trend reports from Canva and Pinterest. <span class="only-fine">Point to pause. Click</span><span class="only-touch">Tap</span> any design to make it yours.</p>
+    <div class="strip-tools" role="group" aria-label="Filter designs">
+      <button type="button" class="chip" data-src="" aria-pressed="true">All styles</button>
+      <button type="button" class="chip" data-src="canva" aria-pressed="false">Canva-style trends</button>
+      <button type="button" class="chip" data-src="pinterest" aria-pressed="false">Pinterest-style trends</button>
+      <button type="button" class="chip" data-src="studio" aria-pressed="false">Studio classics</button>
+    </div>
+    </div>
+    <div class="strip-rows" data-reveal>
+      <div class="strip-row"><div class="strip-track" id="stripA"></div></div>
+      <div class="strip-row rev"><div class="strip-track" id="stripB"></div></div>
+    </div>
+    <a class="btn" href="#studio" data-studio data-reveal><span data-roll>Browse all designs</span></a>
   </section>
 
   <section id="checks" class="sec right">
@@ -695,14 +766,30 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
     online:     { type: 'coaching', label: 'Online courses', art: 'laptop', pal: ['#0E7490', '#7EE7F5', '#0B1E2A', '#EEF9FC'], brief: { business: 'CodeSprint Academy', city: 'Hyderabad', offer: 'Free live demo class', audience: 'college students learning to code' } },
     restaurant: { type: 'hospitality', label: 'Restaurants', art: 'bowl', pal: ['#D9480F', '#FFC14D', '#3B1404', '#FFF5EA'], brief: { business: 'Spice Route Kitchen', city: 'Koramangala, Bengaluru', offer: 'Weekend thali for two', audience: 'families and friends' } },
     cafe:       { type: 'hospitality', label: 'Cafés', art: 'cup', pal: ['#7A4E2D', '#E9C46A', '#2E1B0E', '#FBF3E8'], brief: { business: 'Brew Lane Cafe', city: 'Bandra West, Mumbai', offer: 'Free cookie with every coffee this week', audience: 'students and remote workers' } },
-    salon:      { type: 'hospitality', label: 'Salons', art: 'scissors', pal: ['#B5179E', '#F5B4F0', '#3A0B33', '#FFF2FC'], brief: { business: 'Studio Luxe Salon', city: 'Salt Lake, Kolkata', offer: 'Free hair spa with any haircut', audience: 'people living in Salt Lake' } }
+    salon:      { type: 'hospitality', label: 'Salons', art: 'scissors', pal: ['#B5179E', '#F5B4F0', '#3A0B33', '#FFF2FC'], brief: { business: 'Studio Luxe Salon', city: 'Salt Lake, Kolkata', offer: 'Free hair spa with any haircut', audience: 'people living in Salt Lake' } },
+    gym:        { type: 'fitness', label: 'Gyms', art: 'dumbbell', pal: ['#E11D48', '#FDA4AF', '#3F0716', '#FFF1F3'], brief: { business: 'Iron Core Fitness', city: 'Vijay Nagar, Indore', offer: 'Free trial week', audience: 'people starting their fitness journey' } },
+    yoga:       { type: 'fitness', label: 'Yoga studios', art: 'lotus', pal: ['#65A30D', '#D9F99D', '#1A2E05', '#F7FEE7'], brief: { business: 'Prana Yoga Studio', city: 'Rajpur Road, Dehradun', offer: 'First yoga class free', audience: 'beginners and working adults' } },
+    jewellery:  { type: 'retail', label: 'Jewellers', art: 'ring', pal: ['#B45309', '#FCD34D', '#3B1D02', '#FFFBEB'], brief: { business: 'Swarn Jewellers', city: 'Karol Bagh, New Delhi', offer: 'New festive collection in store', audience: 'families shopping for weddings' } },
+    boutique:   { type: 'retail', label: 'Fashion boutiques', art: 'dress', pal: ['#9333EA', '#E9D5FF', '#2E0A4D', '#FAF5FF'], brief: { business: 'Mira Boutique', city: 'C-Scheme, Jaipur', offer: 'New kurta collection just in', audience: 'women who love ethnic wear' } },
+    mobile:     { type: 'retail', label: 'Mobile & electronics', art: 'phone', pal: ['#2563EB', '#93C5FD', '#0B1B44', '#EFF6FF'], brief: { business: 'Tech Point Mobiles', city: 'Ameerpet, Hyderabad', offer: 'Exchange your old phone in store', audience: 'students and young professionals' } },
+    bakery:     { type: 'retail', label: 'Bakeries & sweets', art: 'cake', pal: ['#DB2777', '#FBCFE8', '#4A0B26', '#FFF1F7'], brief: { business: 'Sugar Bloom Bakery', city: 'Aundh, Pune', offer: 'Custom birthday cakes, order on WhatsApp', audience: 'parents planning birthdays' } },
+    autoservice:{ type: 'services', label: 'Car service', art: 'car', pal: ['#EA580C', '#FDBA74', '#3A1404', '#FFF7ED'], brief: { business: 'QuickFix Car Care', city: 'Whitefield, Bengaluru', offer: 'Free car check-up with every service', audience: 'car owners nearby' } },
+    interior:   { type: 'services', label: 'Interior designers', art: 'sofa', pal: ['#0D9488', '#99F6E4', '#042F2C', '#F0FDFA'], brief: { business: 'Nest Interiors', city: 'Gachibowli, Hyderabad', offer: 'Free home design consultation', audience: 'new flat owners' } },
+    finance:    { type: 'services', label: 'CA & tax', art: 'chart', pal: ['#1E40AF', '#BFDBFE', '#0A1640', '#EFF4FF'], brief: { business: 'Mehta & Co. Tax Desk', city: 'Navrangpura, Ahmedabad', offer: 'Free first call for ITR filing help', audience: 'salaried people and small shops' } },
+    pets:       { type: 'services', label: 'Pet care', art: 'paw', pal: ['#CA8A04', '#FDE68A', '#3A2802', '#FEFCE8'], brief: { business: 'Happy Paws Pet Care', city: 'Kalyani Nagar, Pune', offer: 'Free grooming check for first-time visitors', audience: 'dog and cat parents' } },
+    travel:     { type: 'events', label: 'Travel agents', art: 'plane', pal: ['#0284C7', '#7DD3FC', '#062A40', '#F0F9FF'], brief: { business: 'Wanderlust Holidays', city: 'Sector 17, Chandigarh', offer: 'Plan your summer trip, free itinerary call', audience: 'families planning holidays' } },
+    wedding:    { type: 'events', label: 'Wedding & events', art: 'heart', pal: ['#BE123C', '#FECDD3', '#3F0614', '#FFF1F2'], brief: { business: 'Shubh Utsav Events', city: 'Civil Lines, Lucknow', offer: 'Free planning call for your wedding', audience: 'couples getting married this season' } }
   };
-  var ORDER = ['dental', 'skin', 'physio', 'builder', 'agent', 'tuition', 'online', 'restaurant', 'cafe', 'salon'];
+  var ORDER = ['dental', 'skin', 'physio', 'builder', 'agent', 'tuition', 'online', 'restaurant', 'cafe', 'salon', 'gym', 'yoga', 'jewellery', 'boutique', 'mobile', 'bakery', 'autoservice', 'interior', 'finance', 'pets', 'travel', 'wedding'];
   var TYPES = [
     { id: 'clinic', label: 'Clinics', niches: ['dental', 'skin', 'physio'] },
     { id: 'realestate', label: 'Real estate', niches: ['builder', 'agent'] },
     { id: 'coaching', label: 'Coaching', niches: ['tuition', 'online'] },
-    { id: 'hospitality', label: 'Food & beauty', niches: ['restaurant', 'cafe', 'salon'] }
+    { id: 'hospitality', label: 'Food & beauty', niches: ['restaurant', 'cafe', 'salon'] },
+    { id: 'fitness', label: 'Fitness', niches: ['gym', 'yoga'] },
+    { id: 'retail', label: 'Shops', niches: ['jewellery', 'boutique', 'mobile', 'bakery'] },
+    { id: 'services', label: 'Services', niches: ['autoservice', 'interior', 'finance', 'pets'] },
+    { id: 'events', label: 'Travel & events', niches: ['travel', 'wedding'] }
   ];
   var DESIGNS = [
     { id: 'spotlight', name: 'Bold offer', note: 'The offer, big. Built to stop the thumb.' },
@@ -718,10 +805,18 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
     clinic: { edit: 'Care that starts with listening.', q: 'Putting off that check-up?', a: 'Message us and we will find you a slot.', steps: ['Message us on WhatsApp', 'Pick a time that suits you', 'Walk in at your slot'], cta: 'Book on WhatsApp', meet: 'Meet the team' },
     realestate: { edit: 'Homes, chosen with patience.', q: 'Want the floor plans first?', a: 'Ask us and we will send them on WhatsApp.', steps: ['Tell us your budget', 'Get matching homes on WhatsApp', 'Book a site visit'], cta: 'Book a site visit', meet: 'Meet your advisor' },
     coaching: { edit: 'Learning that actually sticks.', q: 'Worried about the next exam?', a: 'Come and see how we teach first.', steps: ['Book a demo class', 'Meet the teachers', 'Pick the batch that fits'], cta: 'Book a demo', meet: 'Meet the teachers' },
-    hospitality: { edit: 'Made for long evenings.', q: 'Plans for this weekend?', a: 'Message us to book a table.', steps: ['Message us on WhatsApp', 'Pick your table and time', 'Come hungry'], cta: 'Reserve a table', meet: 'Meet the kitchen' }
+    hospitality: { edit: 'Made for long evenings.', q: 'Plans for this weekend?', a: 'Message us to book a table.', steps: ['Message us on WhatsApp', 'Pick your table and time', 'Come hungry'], cta: 'Reserve a table', meet: 'Meet the kitchen' },
+    fitness: { edit: 'Start small. Keep showing up.', q: 'Been meaning to start?', a: 'Come in for a trial and see how it feels.', steps: ['Message us on WhatsApp', 'Pick a trial slot', 'Train with a coach'], cta: 'Book a free trial', meet: 'Meet the coaches' },
+    retail: { edit: 'Picked by hand, made to last.', q: 'Looking for something special?', a: 'Message us and we will send photos on WhatsApp.', steps: ['See the collection on WhatsApp', 'Reserve what you like', 'Pick it up in store'], cta: 'See the collection', meet: 'Meet the owners' },
+    services: { edit: 'Done right, the first time.', q: 'Need it sorted this week?', a: 'Tell us what you need and get a call back.', steps: ['Message us on WhatsApp', 'Tell us what you need', 'We fix a time that suits you'], cta: 'Get a call back', meet: 'Meet the team' },
+    events: { edit: 'Every detail, taken care of.', q: 'Planning something big?', a: 'Tell us your dates and we will plan it with you.', steps: ['Share your dates', 'Get a free plan on WhatsApp', 'Relax, we handle the rest'], cta: 'Plan it with us', meet: 'Meet the planners' }
   };
   var OVER = {
     cafe: { edit: 'Your new favourite corner.', q: 'Need a place to work today?', a: 'Come in and find your corner.', steps: ['Find us on Maps', 'Grab a seat by the window', 'Order at the counter'], cta: 'Find us on Maps', meet: 'Meet the baristas' },
+    yoga: { edit: 'Breathe in. Slow down.', q: 'Stiff back from long days?', a: 'Try a beginner class with us.', steps: ['Message us on WhatsApp', 'Pick a morning or evening batch', 'Bring a mat, we do the rest'], cta: 'Book a free class', meet: 'Meet the teachers' },
+    bakery: { edit: 'Baked fresh every morning.', q: 'Birthday coming up?', a: 'Tell us the theme and we will bake it.', steps: ['Send your idea on WhatsApp', 'Pick size and flavour', 'Collect or get it delivered'], cta: 'Order on WhatsApp', meet: 'Meet the bakers' },
+    travel: { edit: 'Trips planned around you.', q: 'Where to this holiday?', a: 'Tell us your dates for a free itinerary.', steps: ['Share your dates and budget', 'Get a free plan on WhatsApp', 'Pack your bags'], cta: 'Get a free itinerary', meet: 'Meet your trip planner' },
+    finance: { edit: 'Your paperwork, handled calmly.', q: 'Filing deadline close?', a: 'Message us for a free first call.', steps: ['Message us on WhatsApp', 'Share your documents safely', 'We file and confirm'], cta: 'Book a free call', meet: 'Meet the CA' },
     salon: { edit: 'Look after yourself, properly.', q: 'Time for a fresh look?', a: 'Message us to book a chair.', steps: ['Message us on WhatsApp', 'Pick your stylist and time', 'Sit back and relax'], cta: 'Book a slot', meet: 'Meet the stylists' }
   };
   function copyFor(n) { var c = {}, t = COPY[NICHES[n].type], o = OVER[n] || {}, k; for (k in t) c[k] = t[k]; for (k in o) c[k] = o[k]; return c; }
@@ -739,7 +834,19 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
     cup: ['M10 26h36v14a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14Z', 'M46 30h4a6 6 0 0 1 0 12h-5', 'M20 8c-3 5 3 7 0 12M30 8c-3 5 3 7 0 12'],
     scissors: ['M8 46a8 8 0 1 0 16 0a8 8 0 1 0 -16 0', 'M8 18a8 8 0 1 0 16 0a8 8 0 1 0 -16 0', 'M22 42 56 10M22 22l34 32'],
     pin: ['M32 58S12 38 12 24a20 20 0 0 1 40 0c0 14-20 34-20 34Z', 'M25 24a7 7 0 1 0 14 0a7 7 0 1 0 -14 0'],
-    person: ['M21 22a11 11 0 1 0 22 0a11 11 0 1 0 -22 0', 'M10 60c2-13 11-20 22-20s20 7 22 20']
+    person: ['M21 22a11 11 0 1 0 22 0a11 11 0 1 0 -22 0', 'M10 60c2-13 11-20 22-20s20 7 22 20'],
+    dumbbell: ['M6 26v12M12 20v24M52 20v24M58 26v12', 'M12 32h40'],
+    lotus: ['M32 50C22 42 22 26 32 14c10 12 10 28 0 36Z', 'M32 50C20 50 10 42 8 30c10 0 20 6 24 20Z', 'M32 50c12 0 22-8 24-20-10 0-20 6-24 20Z', 'M12 56h40'],
+    ring: ['M14 42a18 18 0 1 0 36 0a18 18 0 1 0 -36 0', 'M24 14h16l5 8-13 10-13-10Z'],
+    dress: ['M24 6h16l-2 12 12 40H14l12-40Z', 'M26 18h12'],
+    phone: ['M20 6h24a4 4 0 0 1 4 4v44a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z', 'M28 50h8'],
+    cake: ['M10 34h44v22H10Z', 'M10 44c6 4 10-4 16 0s10-4 16 0 8 0 12-2', 'M22 34v-8M32 34v-8M42 34v-8', 'M22 18c-2-3 2-5 0-8M32 18c-2-3 2-5 0-8M42 18c-2-3 2-5 0-8'],
+    car: ['M8 40l6-14c1-3 3-4 6-4h24c3 0 5 1 6 4l6 14v12H8Z', 'M8 40h48', 'M14 52v4M50 52v4', 'M16 46h6M42 46h6'],
+    sofa: ['M10 30V22a6 6 0 0 1 6-6h32a6 6 0 0 1 6 6v8', 'M6 32a5 5 0 0 1 10 0v6h32v-6a5 5 0 0 1 10 0v14H6Z', 'M12 46v6M52 46v6'],
+    chart: ['M10 54h46', 'M16 54V38M28 54V28M40 54V34M52 54V16', 'M14 30l12-10 12 6 14-14'],
+    paw: ['M20 40c0-6 6-10 12-10s12 4 12 10-4 14-12 14-12-8-12-14Z', 'M14 24a4.5 5.5 0 1 0 9 0a4.5 5.5 0 1 0 -9 0', 'M24 14a4.5 5.5 0 1 0 9 0a4.5 5.5 0 1 0 -9 0', 'M33 14a4.5 5.5 0 1 0 9 0a4.5 5.5 0 1 0 -9 0', 'M43 24a4.5 5.5 0 1 0 9 0a4.5 5.5 0 1 0 -9 0'],
+    plane: ['M32 6c3 0 4 4 4 8v12l20 12v6l-20-6v12l6 4v4l-10-2-10 2v-4l6-4V38l-20 6v-6l20-12V14c0-4 1-8 4-8Z'],
+    heart: ['M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30Z']
   };
   var P2D = {};
   function paths(name) { if (!P2D[name]) P2D[name] = ART[name].map(function (d) { return new Path2D(d); }); return P2D[name]; }
@@ -1142,11 +1249,12 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
     var t = [], k;
     if (niche) { for (k = 0; k < 40; k++) t.push({ niche: niche, design: k % 7 }); }
     else {
-      for (k = 0; k < 40; k++) t.push({ niche: ORDER[k % 10], design: (Math.floor(k / 10) * 3 + k % 10) % 7 });
+      for (k = 0; k < 40; k++) t.push({ niche: ORDER[(k * 7) % ORDER.length], design: (Math.floor(k / 10) * 3 + k % 10) % 7 });
       t[0] = { niche: 'dental', design: 0 };
     }
     /* Mix in the light and colourful styles so the wall is not only dark. Slots 0-13 keep the seven neon designs. */
-    for (k = 14; k < 40; k++) if (k % 2 === 0) t[k] = { niche: t[k].niche, design: 7 + ((k * 37 + (niche ? niche.length * 11 : 0)) % 104) };
+    var pool = window.SP && SP.CATALOG ? SP.CATALOG.filter(function (d) { return d.id >= 7 && !d.dark; }) : null, off = niche ? niche.length * 11 : 0;
+    for (k = 14; k < 40; k++) if (k % 4 !== 3) t[k] = { niche: t[k].niche, design: pool && pool.length ? pool[(k * 37 + off) % pool.length].id : 7 + ((k * 37 + off) % 104) };
     return t;
   }
   function paintAtlas(canvas, tiles, cols, tw, th, over) {
@@ -1170,10 +1278,22 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
     tuition: ['tuition', 'coaching', 'classes', 'academy', 'tutor', 'school', 'iit', 'neet', 'jee', 'learning centre', 'learning center'],
     online: ['online', 'course', 'bootcamp', 'e-learning', 'webinar', 'coding', 'masterclass', 'digital skills'],
     restaurant: ['restaurant', 'kitchen', 'dhaba', 'biryani', 'thali', 'diner', 'bistro', 'grill', 'tandoor', 'food', 'eatery', 'pizza'],
-    cafe: ['cafe', 'café', 'coffee', 'brew', 'bakery', 'tea', 'chai', 'patisserie', 'roastery'],
-    salon: ['salon', 'spa', 'beauty', 'parlour', 'parlor', 'hair', 'nail', 'makeup', 'barber', 'grooming', 'bridal']
+    cafe: ['cafe', 'café', 'coffee', 'brew', 'tea', 'chai', 'roastery'],
+    salon: ['salon', 'spa', 'beauty', 'parlour', 'parlor', 'hair', 'nail', 'makeup', 'barber', 'bridal'],
+    gym: ['gym', 'fitness', 'crossfit', 'workout', 'muscle', ' iron ', 'strength', 'zumba'],
+    yoga: ['yoga', 'pilates', 'meditation', 'prana', 'wellness studio'],
+    jewellery: ['jewel', 'jewellers', 'jewelers', 'gold', 'diamond', 'swarn', 'ornament', 'silver'],
+    boutique: ['boutique', 'fashion', 'kurta', 'saree', 'sari', 'clothing', 'apparel', 'ethnic wear', 'tailor', 'designer wear', 'garments'],
+    mobile: ['mobile', 'mobiles', 'phone', 'electronics', 'laptop repair', 'gadget', 'telecom', 'computers'],
+    bakery: ['bakery', 'bakers', 'cake', 'cakes', 'sweets', 'mithai', 'patisserie', 'confection', 'dessert'],
+    autoservice: ['car care', 'car service', 'garage', 'motors', ' auto ', 'car wash', 'tyre', 'bike service'],
+    interior: ['interior', 'interiors', 'decor', 'furniture', 'modular kitchen', 'furnish', 'design studio'],
+    finance: ['tax', ' ca ', 'chartered', 'accountant', 'gst', 'itr', 'audit', 'finance', 'insurance', 'consultants'],
+    pets: [' pet ', ' pets', 'paws', ' dog', ' cat ', ' vet ', 'veterinary', 'kennel'],
+    travel: ['travel', 'holiday', 'tours ', ' trip', 'yatra', ' visa', 'tourism'],
+    wedding: ['wedding', ' event', 'utsav', 'decorators', 'caterers', 'photography', 'mehendi', 'banquet', 'shaadi']
   };
-  var STRONG = { online: ['online', 'course'], skin: ['skin'], cafe: ['cafe', 'café', 'coffee'], salon: ['salon'] };
+  var STRONG = { online: ['online', 'course'], skin: ['skin'], cafe: ['cafe', 'café', 'coffee'], salon: ['salon'], gym: ['gym', 'fitness'], yoga: ['yoga'], jewellery: ['jewel', 'jewellers'], boutique: ['boutique'], bakery: ['bakery', 'cake'], interior: ['interior', 'interiors'], pets: [' pet ', 'paws'], travel: ['travel', 'holidays'], wedding: ['wedding'], finance: ['tax', ' ca '], autoservice: ['car care', 'garage'], mobile: ['mobile', 'mobiles'] };
   function detectNiche(text) {
     var t = ' ' + String(text || '').toLowerCase().replace(/[^a-z0-9é ]+/g, ' ') + ' ', best = '', top = 0;
     Object.keys(KEYS).forEach(function (n) {
@@ -1190,7 +1310,7 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
 
 </script>
 <script>
-/* 104 themed ad designs: 8 style families x 13 layouts, painted in the business's own colours.
+/* 208 themed ad designs: 16 style families x 13 layouts, painted in the business's own colours.
    Families follow current design styles (editorial, Swiss grid, bento, neo-brutal, soft clay, grain gradient,
    luxury minimal, festive); layouts are original. Uses the helpers painter.js exposes as SP._h. */
 (function () {
@@ -1243,6 +1363,43 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
       var base = dk ? darken(mixc(P.A, [150, 20, 60], 0.45), 0.45) : [255, 241, 222];
       return { bg: base, ink: dk ? [255, 246, 228] : [70, 20, 30], acc: dk ? [255, 196, 70] : [214, 80, 30], acc2: dk ? lighten(P.A, 0.3) : P.A, hf: '"Bricolage Grotesque"', hw: 800, bf: F.b, r: 18,
         card: 'gold', pattern: true };
+    } },
+    /* Canva-style trends (from Canva's 2026 trend report: imperfect, lo-fi, texture, collage, cinematic). Original drawings. */
+    { id: 'scrapbook', src: 'canva', label: 'Scrapbook collage', dark: false, theme: function (P, dk) {
+      return { bg: dk ? [46, 39, 33] : [237, 225, 203], ink: dk ? [250, 242, 228] : [38, 30, 24], acc: dk ? lighten(P.A, 0.25) : deep(P.A, 0.2), hf: '"Caveat"', hw: 700, bf: F.b, r: 3,
+        card: 'paper', cardBg: dk ? [70, 60, 52] : [255, 253, 248], scrap: true, paper: true };
+    } },
+    { id: 'lofi', src: 'canva', label: 'Lo-fi film', dark: false, theme: function (P, dk) {
+      return { bg: dk ? [32, 29, 27] : [241, 236, 226], ink: dk ? [245, 238, 226] : [30, 26, 24], acc: dk ? lighten(P.A, 0.2) : deep(P.A, 0.25), hf: F.d, hw: 400, bf: F.h, r: 2,
+        card: 'polaroid', cardBg: dk ? [52, 48, 45] : [255, 255, 252], caps: true, lofi: true };
+    } },
+    { id: 'texture', src: 'canva', label: 'Soft texture', dark: false, theme: function (P, dk) {
+      return { bg: dk ? mixc(darken(P.A, 0.8), [40, 36, 32], 0.6) : mixc(lighten(P.A, 0.9), [236, 229, 218], 0.65), ink: dk ? [244, 240, 232] : [40, 36, 32], acc: dk ? lighten(P.A, 0.25) : deep(P.A, 0.3),
+        hf: F.s, hw: 500, bf: F.h, r: 22, card: 'soft', cardBg: dk ? [58, 54, 50] : [250, 247, 241], linen: true };
+    } },
+    { id: 'drama', src: 'canva', label: 'Drama club', dark: true, theme: function (P, dk) {
+      var deepc = darken(mixc(P.A, [130, 20, 45], 0.45), 0.55);
+      return { bg: dk ? deepc : [246, 236, 226], ink: dk ? [255, 244, 236] : [60, 16, 24], acc: dk ? [255, 190, 120] : darken(mixc(P.A, [180, 30, 50], 0.5), 0.15), hf: F.s, hw: 500, it: true, bf: F.h, r: 0,
+        card: 'outline', caps: false, drama: true, light: !dk };
+    } },
+    /* Pinterest-style trends (from Pinterest Predicts 2026: Neo Deco, circus FunHaus, holographic Extra Celestial, boho). Original drawings. */
+    { id: 'neodeco', src: 'pinterest', label: 'Neo Deco', dark: true, theme: function (P, dk) {
+      var gold = mixc(P.L, [222, 186, 110], 0.6);
+      return { bg: dk ? darken(mixc(P.A, [12, 70, 62], 0.55), 0.5) : [247, 241, 228], ink: dk ? [250, 244, 230] : [24, 38, 36], acc: dk ? gold : darken(gold, 0.45), hf: F.s, hw: 500, bf: F.h, r: 0,
+        card: 'gold', caps: true, wide: true, deco: true };
+    } },
+    { id: 'funhaus', src: 'pinterest', label: 'FunHaus circus', dark: false, theme: function (P, dk) {
+      return { bg: dk ? darken(P.A, 0.7) : [255, 243, 222], ink: dk ? [255, 246, 230] : darken(P.A, 0.7), acc: dk ? lighten(P.A, 0.2) : P.A, acc2: [255, 196, 60], hf: '"Shrikhand"', hw: 400, bf: F.b, r: 18,
+        card: 'brutal', cardBg: dk ? darken(P.A, 0.5) : [255, 255, 255], line: dk ? [255, 246, 230] : darken(P.A, 0.7), circus: true };
+    } },
+    { id: 'celestial', src: 'pinterest', label: 'Extra celestial', dark: false, theme: function (P, dk) {
+      return { bg: dk ? [26, 20, 52] : [238, 232, 252], ink: dk ? [255, 255, 255] : [34, 24, 70], acc: dk ? lighten(P.L, 0.25) : darken(mixc(P.A, [120, 70, 230], 0.45), 0.15), hf: F.h, hw: 800, bf: F.h, r: 24,
+        card: 'glass', holo: true, light: !dk };
+    } },
+    { id: 'boho', src: 'pinterest', label: 'Earthy boho', dark: false, theme: function (P, dk) {
+      var terra = mixc(P.A, [190, 92, 56], 0.6);
+      return { bg: dk ? [52, 38, 30] : [242, 229, 210], ink: dk ? [250, 238, 222] : [66, 40, 28], acc: dk ? lighten(terra, 0.25) : darken(terra, 0.1), acc2: [214, 160, 70], hf: F.s, hw: 500, bf: F.b, r: 0,
+        card: 'arch', cardBg: dk ? [72, 54, 42] : [251, 244, 233], boho: true };
     } }
   ];
   var LAYOUTS = ['Big offer', 'Split', 'Stamp', 'Stacked', 'Frame', 'Quote', 'Steps', 'Map pin', 'Tag', 'Ticket', 'Circle', 'Bottom bar', 'Grid'];
@@ -1268,12 +1425,102 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
       ctx.strokeStyle = css(T.ink, 0.08); ctx.lineWidth = 1 * s;
       for (var x = 1; x < 6; x++) { ctx.beginPath(); ctx.moveTo(w * x / 6, 0); ctx.lineTo(w * x / 6, h); ctx.stroke(); }
     }
+    if (T.scrap) scrapDeco(ctx, w, h, T, s);
+    if (T.lofi) lofiDeco(ctx, w, h, T, P, s);
+    if (T.linen) { ctx.save(); ctx.strokeStyle = css(T.ink, 0.035); ctx.lineWidth = 1 * s; for (var lx = 0; lx < w + h; lx += 5 * s) { ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx - h, h); ctx.stroke(); } ctx.restore(); grain(ctx, w, h, 0.1); }
+    if (T.drama) dramaDeco(ctx, w, h, T, s);
+    if (T.deco) decoDeco(ctx, w, h, T, s);
+    if (T.circus) circusDeco(ctx, w, h, T, s);
+    if (T.holo) holoDeco(ctx, w, h, T, P, s);
+    if (T.boho) bohoDeco(ctx, w, h, T, s);
     if (T.paper) grain(ctx, w, h, 0.12);
     if (T.pattern) festivePattern(ctx, w, h, T, s);
     if (T.card === 'outline') { ctx.strokeStyle = css(T.acc, 0.7); ctx.lineWidth = 1 * s; ctx.strokeRect(14 * s, 14 * s, w - 28 * s, h - 28 * s); }
   }
   function grain(ctx, w, h, a) {
     var pt = H.patterns(ctx); ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = a; ctx.fillStyle = pt.noise; ctx.fillRect(0, 0, w, h); ctx.restore();
+  }
+  function tape(ctx, x, y, len, ang, s, col) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = col || 'rgba(255,248,220,.72)';
+    ctx.fillRect(-len / 2, -9 * s, len, 18 * s); ctx.strokeStyle = 'rgba(0,0,0,.06)'; ctx.lineWidth = 1 * s; ctx.strokeRect(-len / 2, -9 * s, len, 18 * s); ctx.restore();
+  }
+  function scrapDeco(ctx, w, h, T, s) {
+    ctx.save();
+    // torn coloured paper behind the top right and bottom left
+    function torn(x, y, tw, th, ang, col) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, 0);
+      for (var i = 0; i <= 12; i++) ctx.lineTo(tw * i / 12, (i % 2 ? 4 : -3) * s);
+      for (var j = 0; j <= 10; j++) ctx.lineTo(tw + (j % 2 ? 4 : -3) * s, th * j / 10);
+      for (var k = 12; k >= 0; k--) ctx.lineTo(tw * k / 12, th + (k % 2 ? 4 : -3) * s);
+      ctx.closePath(); ctx.shadowColor = 'rgba(0,0,0,.12)'; ctx.shadowBlur = 8 * s; ctx.shadowOffsetY = 3 * s; ctx.fill(); ctx.restore();
+    }
+    torn(w * 0.58, -10 * s, w * 0.5, h * 0.16, 0.08, css(mixc(T.bg, T.acc, 0.35)));
+    torn(-20 * s, h * 0.86, w * 0.42, h * 0.2, -0.06, css(mixc(T.bg, [120, 160, 140], 0.35)));
+    tape(ctx, w * 0.78, h * 0.14, 70 * s, -0.5, s); tape(ctx, w * 0.14, h * 0.88, 62 * s, 0.4, s);
+    // doodle stars
+    ctx.strokeStyle = css(T.acc, 0.7); ctx.lineWidth = 2 * s; ctx.lineCap = 'round';
+    [[w * 0.9, h * 0.32, 9], [w * 0.08, h * 0.6, 7]].forEach(function (p) { for (var i = 0; i < 4; i++) { var a = i * 0.785; ctx.beginPath(); ctx.moveTo(p[0] - Math.cos(a) * p[2] * s, p[1] - Math.sin(a) * p[2] * s); ctx.lineTo(p[0] + Math.cos(a) * p[2] * s, p[1] + Math.sin(a) * p[2] * s); ctx.stroke(); } });
+    ctx.restore();
+  }
+  function lofiDeco(ctx, w, h, T, P, s) {
+    ctx.save();
+    var g = ctx.createRadialGradient(w, 0, 0, w, 0, w * 0.9); g.addColorStop(0, 'rgba(255,140,60,.38)'); g.addColorStop(0.5, 'rgba(255,90,120,.12)'); g.addColorStop(1, 'rgba(255,90,120,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = css(T.acc, 0.16); var step = 9 * s;
+    for (var y = h * 0.62; y < h; y += step) for (var x = (Math.round(y / step) % 2) * step / 2; x < w; x += step) { var r = (y - h * 0.62) / (h * 0.38) * 2.6 * s; if (r > 0.3) { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.3); ctx.fill(); } }
+    // film frame marks
+    ctx.fillStyle = css(T.ink, 0.5); ctx.font = font(500, 8 * s, F.m); ctx.textBaseline = 'top'; ctx.fillText('▸ FRAME 24', 12 * s, h - 14 * s);
+    ctx.restore(); grain(ctx, w, h, 0.28);
+  }
+  function dramaDeco(ctx, w, h, T, s) {
+    ctx.save();
+    var g = ctx.createRadialGradient(w * 0.5, -h * 0.1, 0, w * 0.5, -h * 0.1, h * 0.9);
+    g.addColorStop(0, T.light ? 'rgba(255,255,255,.9)' : 'rgba(255,220,180,.32)'); g.addColorStop(1, 'rgba(255,220,180,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(w * 0.38, 0); ctx.lineTo(w * 0.62, 0); ctx.lineTo(w * 1.05, h); ctx.lineTo(-w * 0.05, h); ctx.closePath(); ctx.fill();
+    // stage curtains
+    ctx.fillStyle = css(T.light ? darken(T.acc, 0.1) : darken(T.bg, 0.35), T.light ? 0.9 : 0.85);
+    [0, 1].forEach(function (side) { ctx.beginPath(); var x0 = side ? w : 0, d = side ? -1 : 1; ctx.moveTo(x0, 0); ctx.lineTo(x0 + d * w * 0.1, 0); ctx.quadraticCurveTo(x0 + d * w * 0.05, h * 0.5, x0 + d * w * 0.07, h); ctx.lineTo(x0, h); ctx.closePath(); ctx.fill(); });
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, w, 8 * s); ctx.fillRect(0, h - 8 * s, w, 8 * s);
+    ctx.restore(); grain(ctx, w, h, 0.14);
+  }
+  function decoDeco(ctx, w, h, T, s) {
+    ctx.save(); ctx.strokeStyle = css(T.acc, 0.55); ctx.lineWidth = 1.2 * s;
+    var cx = w / 2, cy = h + 10 * s;
+    for (var i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(cx, cy, w * (0.18 + i * 0.07), Math.PI, 0); ctx.stroke(); }
+    for (var k = 0; k <= 12; k++) { var a = Math.PI + k / 12 * Math.PI; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * w * 0.18, cy + Math.sin(a) * w * 0.18); ctx.lineTo(cx + Math.cos(a) * w * 0.46, cy + Math.sin(a) * w * 0.46); ctx.stroke(); }
+    // stepped corners
+    [[0, 0, 1, 1], [w, 0, -1, 1]].forEach(function (c) {
+      for (var j = 0; j < 3; j++) { var o = (10 + j * 7) * s; ctx.beginPath(); ctx.moveTo(c[0] + c[2] * o, c[1] + c[3] * (o + 40 * s)); ctx.lineTo(c[0] + c[2] * o, c[1] + c[3] * o); ctx.lineTo(c[0] + c[2] * (o + 40 * s), c[1] + c[3] * o); ctx.stroke(); }
+    });
+    ctx.restore();
+  }
+  function circusDeco(ctx, w, h, T, s) {
+    ctx.save();
+    var cx = w / 2, cy = -h * 0.15, n = 22, R = h * 1.4;
+    ctx.globalAlpha = 0.22; ctx.fillStyle = css(T.acc);
+    for (var i = 0; i < n; i += 2) { var a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a0, a1); ctx.closePath(); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    // bunting along the top
+    var cols = [T.acc, T.acc2, lighten(T.acc, 0.5)];
+    ctx.strokeStyle = css(T.line, 0.6); ctx.lineWidth = 1 * s; ctx.beginPath(); ctx.moveTo(0, 6 * s); ctx.quadraticCurveTo(w / 2, 22 * s, w, 6 * s); ctx.stroke();
+    for (var f = 0; f < 10; f++) { var x = (f + 0.5) / 10 * w, y = 6 * s + Math.sin((f + 0.5) / 10 * Math.PI) * 8 * s; ctx.fillStyle = css(cols[f % 3]); ctx.beginPath(); ctx.moveTo(x - 10 * s, y); ctx.lineTo(x + 10 * s, y); ctx.lineTo(x, y + 18 * s); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
+  }
+  function holoDeco(ctx, w, h, T, P, s) {
+    ctx.save(); var cols = T.light ? ['rgba(255,170,220,.75)', 'rgba(150,230,255,.75)', 'rgba(200,170,255,.7)', 'rgba(170,255,210,.6)'] : ['rgba(255,90,200,.45)', 'rgba(60,200,255,.45)', 'rgba(150,100,255,.5)', 'rgba(80,255,190,.35)'];
+    [[0.1, 0.1], [0.95, 0.3], [0.2, 0.85], [0.85, 0.95]].forEach(function (p, i) {
+      var g = ctx.createRadialGradient(w * p[0], h * p[1], 0, w * p[0], h * p[1], w * 0.7); g.addColorStop(0, cols[i]); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    });
+    ctx.fillStyle = T.light ? css(T.acc, 0.6) : 'rgba(255,255,255,.85)';
+    [[0.86, 0.12, 8], [0.1, 0.42, 5], [0.92, 0.66, 6], [0.5, 0.06, 4]].forEach(function (p) { var x = w * p[0], y = h * p[1], r = p[2] * s; ctx.beginPath(); ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r); ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.fill(); });
+    ctx.restore(); grain(ctx, w, h, 0.08);
+  }
+  function bohoDeco(ctx, w, h, T, s) {
+    ctx.save(); var cols = [T.acc, T.acc2, [150, 160, 120]], cx = w * 0.98, cy = h * 1.02;
+    cols.forEach(function (c, i) { ctx.strokeStyle = css(c, 0.55); ctx.lineWidth = 16 * s; ctx.beginPath(); ctx.arc(cx, cy, w * (0.42 - i * 0.075), Math.PI, Math.PI * 1.5); ctx.stroke(); });
+    ctx.fillStyle = css(T.acc2, 0.5); ctx.beginPath(); ctx.arc(w * 0.12, h * 0.1, 22 * s, 0, 6.3); ctx.fill();
+    ctx.fillStyle = css(T.acc, 0.35); for (var x = 8 * s; x < w; x += 14 * s) { ctx.beginPath(); ctx.moveTo(x, h - 4 * s); ctx.lineTo(x + 5 * s, h - 12 * s); ctx.lineTo(x + 10 * s, h - 4 * s); ctx.closePath(); ctx.fill(); }
+    ctx.restore(); grain(ctx, w, h, 0.12);
   }
   function festivePattern(ctx, w, h, T, s) {
     ctx.save(); ctx.strokeStyle = css(T.acc, 0.35); ctx.fillStyle = css(T.acc, 0.35); ctx.lineWidth = 1.2 * s;
@@ -1293,6 +1540,16 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
     else if (T.card === 'clay') { rr(ctx, x, y, w, h, r); ctx.shadowColor = css(darken(T.acc, 0.4), 0.25); ctx.shadowBlur = 30 * s; ctx.shadowOffsetY = 14 * s; ctx.fillStyle = css(bgc); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5 * s; ctx.stroke(); }
     else if (T.card === 'glass') { rr(ctx, x, y, w, h, r); ctx.fillStyle = T.light ? 'rgba(255,255,255,.45)' : 'rgba(255,255,255,.1)'; ctx.fill(); ctx.strokeStyle = T.light ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,.28)'; ctx.lineWidth = 1 * s; ctx.stroke(); }
     else if (T.card === 'gold') { rr(ctx, x, y, w, h, r); ctx.fillStyle = css(fill || mixc(T.bg, T.ink, 0.06)); ctx.fill(); ctx.strokeStyle = css(T.acc); ctx.lineWidth = 2 * s; ctx.stroke(); rr(ctx, x + 5 * s, y + 5 * s, w - 10 * s, h - 10 * s, Math.max(0, r - 5 * s)); ctx.lineWidth = 0.8 * s; ctx.stroke(); }
+    else if (T.card === 'paper' || T.card === 'polaroid') {
+      ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 14 * s; ctx.shadowOffsetY = 5 * s; ctx.fillStyle = css(bgc); ctx.fillRect(x, y, w, h); ctx.shadowColor = 'transparent';
+      if (T.card === 'polaroid') { ctx.strokeStyle = 'rgba(0,0,0,.08)'; ctx.lineWidth = 1 * s; ctx.strokeRect(x, y, w, h); }
+      else { tape(ctx, x + 18 * s, y + 2 * s, 46 * s, -0.6, s); tape(ctx, x + w - 18 * s, y + 2 * s, 46 * s, 0.6, s); }
+    }
+    else if (T.card === 'soft') { rr(ctx, x, y, w, h, r); ctx.fillStyle = css(bgc); ctx.fill(); ctx.strokeStyle = css(T.ink, 0.08); ctx.lineWidth = 1 * s; ctx.stroke(); }
+    else if (T.card === 'arch') {
+      var ar = Math.min(w, h) * 0.3; ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + ar); ctx.arcTo(x, y, x + ar, y, ar); ctx.lineTo(x + w - ar, y); ctx.arcTo(x + w, y, x + w, y + ar, ar); ctx.lineTo(x + w, y + h); ctx.closePath();
+      ctx.fillStyle = css(bgc); ctx.fill(); ctx.strokeStyle = css(T.acc, 0.5); ctx.lineWidth = 1.2 * s; ctx.stroke();
+    }
     else if (T.card === 'rule' || T.card === 'outline') { if (fill) { ctx.fillStyle = css(fill); ctx.fillRect(x, y, w, h); } ctx.strokeStyle = css(T.card === 'rule' ? T.ink : T.acc, T.card === 'rule' ? 0.85 : 0.8); ctx.lineWidth = 1 * s; ctx.strokeRect(x, y, w, h); }
     else { ctx.fillStyle = css(fill || T.acc); ctx.fillRect(x, y, w, h); }
     ctx.restore();
@@ -1511,13 +1768,27 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
   var CATALOG = [];
   SP.DESIGNS.forEach(function (d, i) { CATALOG.push({ id: i, family: 'neon', layout: i, name: 'Neon screen · ' + d.name, dark: true }); });
   FAM.forEach(function (f, fi) { LAYOUTS.forEach(function (l, li) { CATALOG.push({ id: 7 + fi * LAYOUTS.length + li, family: f.id, layout: li, name: f.label + ' · ' + l, dark: f.dark }); }); });
-  var FAMILIES = [{ id: 'neon', label: 'Neon screen', dark: true }].concat(FAM.map(function (f) { return { id: f.id, label: f.label, dark: f.dark }; }));
+  CATALOG.forEach(function (d) { var f = FAM.filter(function (x) { return x.id === d.family; })[0]; d.src = (f && f.src) || 'studio'; });
+  var FAMILIES = [{ id: 'neon', label: 'Neon screen', dark: true, src: 'studio' }].concat(FAM.map(function (f) { return { id: f.id, label: f.label, dark: f.dark, src: f.src || 'studio' }; }));
+
+  /* Contrast guard: text must stay readable on its background, even in small thumbnails (WCAG ratios). */
+  function rl(c) { return c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+  function ratio(a, b) { var x = rl(a), y = rl(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function guard(T) {
+    if (ratio(T.ink, T.bg) < 7) T.ink = lum(T.bg) > 0.5 ? [16, 14, 18] : [255, 255, 255];
+    var light = lum(T.bg) > 0.5, n = 0;
+    while (ratio(T.acc, T.bg) < 3.2 && n++ < 12) T.acc = light ? darken(T.acc, 0.12) : lighten(T.acc, 0.12);
+    if (T.cardBg && T.card !== 'glass') { var ci = on(T.cardBg); if (ratio(ci, T.cardBg) < 4.5) T.cardBg = light ? lighten(T.cardBg, 0.4) : darken(T.cardBg, 0.4); }
+    return T;
+  }
+  SP.contrast = ratio;
+  SP.themeFor = function (fid, P, dk) { var f = FAM.filter(function (x) { return x.id === fid; })[0]; return f && guard(f.theme(P, dk)); };
 
   function themed(ctx, w, h, P, b, c, n, R, tile, ed) {
     var k = tile.design - 7, f = FAM[Math.floor(k / LAYOUTS.length)], li = k % LAYOUTS.length;
     if (!f) return;
     var dk = ed && ed.mode ? ed.mode === 'dark' : f.dark;
-    var T = f.theme(P, dk), pair = PAIRS[(ed && ed.font) | 0];
+    var T = guard(f.theme(P, dk)), pair = PAIRS[(ed && ed.font) | 0];
     if (pair) { T.hf = pair.h; T.hw = pair.hw; T.it = !!pair.it; T.caps = !!pair.caps; T.bf = pair.b; }
     var s = Math.min(w / 400, h / 500);
     ctx.save(); ctx.textBaseline = 'top';
@@ -1640,7 +1911,19 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     online: ['Free live demo class', 'Free career counselling call', 'Free first module: try before you join', 'Weekend batch open: book a free demo'],
     restaurant: ['Weekend thali for two', 'Free dessert with every family meal this week', 'Table booking open for the festive season', 'Order on WhatsApp for home delivery'],
     cafe: ['Free cookie with every coffee this week', 'Work from our café: free Wi-Fi', 'Weekend brunch: book a table', 'Student combo all week'],
-    salon: ['Free hair spa with any haircut', 'Bridal makeup trial: book now', 'Free skin and hair consultation', 'Weekday grooming offer for men']
+    salon: ['Free hair spa with any haircut', 'Bridal makeup trial: book now', 'Free skin and hair consultation', 'Weekday grooming offer for men'],
+    gym: ['Free trial week', 'Free body composition check', 'Couple membership: ask us', 'Morning batch open: book a free session'],
+    yoga: ['First yoga class free', 'Free weekend beginner workshop', 'Morning and evening batches open', 'Prenatal yoga: book a free intro class'],
+    jewellery: ['New festive collection in store', 'Free jewellery cleaning this week', 'Wedding collection: book a private viewing', 'Old gold exchange: ask in store'],
+    boutique: ['New kurta collection just in', 'Festive collection: see it on WhatsApp', 'Free alterations on new arrivals', 'Bridal wear: book a styling visit'],
+    mobile: ['Exchange your old phone in store', 'Free phone health check', 'Easy EMI options: ask in store', 'Screen guard fitting free with any purchase'],
+    bakery: ['Custom birthday cakes, order on WhatsApp', 'Fresh bread every morning', 'Festive sweet boxes: pre-order now', 'Free tasting this weekend'],
+    autoservice: ['Free car check-up with every service', 'Free pick-up and drop for service', 'Monsoon check for your car', 'Car wash combo this weekend'],
+    interior: ['Free home design consultation', 'Free 3D view of your kitchen design', 'Modular kitchen ideas on WhatsApp', 'Free site visit for new flat owners'],
+    finance: ['Free first call for ITR filing help', 'GST registration help: ask us', 'Free document checklist on WhatsApp', 'Book a call before the filing deadline'],
+    pets: ['Free grooming check for first-time visitors', 'Puppy care plan: free first visit', 'Pet boarding for the holidays: book early', 'Free nail trim with any grooming'],
+    travel: ['Plan your summer trip, free itinerary call', 'Weekend getaway ideas on WhatsApp', 'Honeymoon plans: free consultation', 'Group trips for families: ask us'],
+    wedding: ['Free planning call for your wedding', 'Decor ideas for your function on WhatsApp', 'Book your date for the season', 'Free venue shortlist for your budget']
   };
   var AUD = {
     dental: ['families near {a}', 'parents of school kids in {a}', 'working professionals in {a}'],
@@ -1652,7 +1935,19 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     online: ['college students in {a}', 'working professionals in {a}', 'freshers looking for jobs in {a}'],
     restaurant: ['families and friends in {a}', 'office teams near {a}', 'food lovers in {a}'],
     cafe: ['students and remote workers in {a}', 'young couples in {a}', 'office crowd near {a}'],
-    salon: ['women aged 20 to 45 in {a}', 'brides-to-be in {a}', 'men who want a quick weekday trim in {a}']
+    salon: ['women aged 20 to 45 in {a}', 'brides-to-be in {a}', 'men who want a quick weekday trim in {a}'],
+    gym: ['people starting their fitness journey in {a}', 'college students in {a}', 'working adults near {a}'],
+    yoga: ['beginners in {a}', 'working adults with back pain in {a}', 'senior citizens in {a}'],
+    jewellery: ['families shopping for weddings in {a}', 'women buying festive jewellery in {a}', 'couples choosing rings in {a}'],
+    boutique: ['women who love ethnic wear in {a}', 'brides-to-be in {a}', 'college students in {a}'],
+    mobile: ['students in {a}', 'young professionals in {a}', 'families upgrading phones in {a}'],
+    bakery: ['parents planning birthdays in {a}', 'office teams near {a}', 'families in {a}'],
+    autoservice: ['car owners in {a}', 'office commuters near {a}', 'families with a car in {a}'],
+    interior: ['new flat owners in {a}', 'families renovating homes in {a}', 'shop owners in {a}'],
+    finance: ['salaried people in {a}', 'small shop owners in {a}', 'freelancers in {a}'],
+    pets: ['dog and cat parents in {a}', 'new puppy owners in {a}', 'families with pets in {a}'],
+    travel: ['families planning holidays from {a}', 'young couples in {a}', 'friends planning a trip from {a}'],
+    wedding: ['couples getting married in {a}', 'families planning functions in {a}', 'people planning birthdays and parties in {a}']
   };
   function offersFor(niche) { return (OFFERS[niche] || []).slice(); }
   function audiencesFor(niche, place) {
@@ -2124,12 +2419,13 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
   }
 
   /* ---------- Content built from data ---------- */
+  var aura = $('#aura');
   var chips = $('#chips');
   (function buildChips() {
     var all = document.createElement('div'); all.className = 'chip-group';
     var b0 = document.createElement('button'); b0.type = 'button'; b0.className = 'chip'; b0.dataset.niche = ''; b0.setAttribute('aria-pressed', 'true');
     b0.innerHTML = '<span class="dot" style="background:linear-gradient(120deg,#7C5CFF,#EC4B7E,#FF9F43)"></span>';
-    b0.appendChild(document.createTextNode('All ten')); all.appendChild(b0); chips.appendChild(all);
+    b0.appendChild(document.createTextNode('All ' + SP.ORDER.length)); all.appendChild(b0); chips.appendChild(all);
     SP.TYPES.forEach(function (t) {
       var g = document.createElement('div'); g.className = 'chip-group';
       var sm = document.createElement('small'); sm.textContent = t.label; g.appendChild(sm);
@@ -2185,7 +2481,18 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
 
   /* Colour field behind the cards follows the chosen business. */
   var BG0 = [0.008, 0.009, 0.018], TEAL = [0.05, 0.36, 0.4], VIO = [0.3, 0.12, 0.55];
-  var bg1 = TEAL.slice(), bg2 = VIO.slice(), tbg1 = TEAL.slice(), tbg2 = VIO.slice();
+  var bg1 = TEAL.slice(), bg2 = VIO.slice(), tbg1 = TEAL.slice(), tbg2 = VIO.slice(), bg0c = BG0.slice();
+  /* Each section has its own light, so scrolling moves through colour instead of black. [base, glow 1, glow 2], linear RGB. */
+  var SCENES = {
+    hero: [BG0, TEAL, VIO],
+    name: [[0.045, 0.03, 0.1], [0.62, 0.2, 0.28], [0.28, 0.16, 0.66]],
+    designs: [[0.055, 0.025, 0.08], [0.66, 0.14, 0.46], [0.6, 0.38, 0.08]],
+    strip: [[0.06, 0.04, 0.07], [0.7, 0.34, 0.1], [0.5, 0.12, 0.5]],
+    checks: [[0.02, 0.055, 0.065], [0.05, 0.5, 0.44], [0.32, 0.5, 0.1]],
+    packages: [[0.03, 0.035, 0.1], [0.16, 0.28, 0.72], [0.6, 0.14, 0.44]],
+    end: [[0.075, 0.035, 0.05], [0.76, 0.32, 0.16], [0.6, 0.16, 0.5]]
+  };
+  var actSec = 'hero';
   function scale(rgb, k) { return rgb.map(function (c) { return c * k; }); }
   function setBgFor(n) {
     if (!n) { tbg1 = TEAL.slice(); tbg2 = VIO.slice(); return; }
@@ -2217,7 +2524,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
 
   /* ---------- Fonts, then the first paint ---------- */
   var fontsReady = document.fonts ? Promise.race([
-    Promise.all(['800 40px Inter', '500 40px Fraunces', '800 40px "Bricolage Grotesque"', '400 40px Anton', '500 20px "JetBrains Mono"', '600 20px Inter', 'italic 500 40px Fraunces', '700 20px "Plus Jakarta Sans"', '500 20px "Plus Jakarta Sans"'].map(function (f) { return document.fonts.load(f); })),
+    Promise.all(['800 40px Inter', '500 40px Fraunces', '800 40px "Bricolage Grotesque"', '400 40px Anton', '500 20px "JetBrains Mono"', '600 20px Inter', 'italic 500 40px Fraunces', '700 20px "Plus Jakarta Sans"', '500 20px "Plus Jakarta Sans"', '700 40px Caveat', '400 40px Shrikhand'].map(function (f) { return document.fonts.load(f); })),
     new Promise(function (r) { setTimeout(r, 2500); })
   ]) : Promise.resolve();
   if (T) { repaint(); fontsReady.then(function () { repaint(); }); }
@@ -2286,7 +2593,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     if (e.isTrusted) S.nicheManual = true;
     S.niche = b.dataset.niche || '';
     $$('.chip', chips).forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
-    $('#worldHint').textContent = S.niche ? 'Showing seven designs for ' + SP.NICHES[S.niche].label.toLowerCase() + '.' : 'Showing all ten.';
+    $('#worldHint').textContent = S.niche ? 'Showing seven designs for ' + SP.NICHES[S.niche].label.toLowerCase() + '.' : 'Showing all ' + SP.ORDER.length + '.';
     setBgFor(S.niche);
     if (T) { repaintSoon(0); S.rip = 0; S.ripX = .5; S.ripY = .5; } else drawFallback();
     SFX.pop();
@@ -2405,7 +2712,12 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
   }
 
   /* ---------- Section progress (from scroll position, not observers) ---------- */
-  var secs = {}; ['hero', 'name', 'worlds', 'designs', 'checks', 'packages', 'end'].forEach(function (id) { secs[id] = $('#' + id); });
+  var secs = {}; ['hero', 'name', 'worlds', 'designs', 'strip', 'checks', 'packages', 'end'].forEach(function (id) { secs[id] = $('#' + id); });
+  function activeSection() {
+    var best = 'hero';
+    for (var id in secs) { if (!secs[id]) continue; var r = secs[id].getBoundingClientRect(); if (r.top < H * 0.5 && r.bottom > H * 0.5) best = id; }
+    return best;
+  }
   function prog(el) { var r = el.getBoundingClientRect(); return clamp((H - r.top) / (r.height + H), 0, 1); }
   var reveals = $$('[data-reveal], [data-split]');
   function reveal() {
@@ -2451,6 +2763,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     var dim = ss(0.2, 0.4, pPack) * (1 - ss(0.05, 0.25, pEnd));
     var wallT = clamp((pWorlds - 0.3) / 0.7 * 0.5 + pDesigns * 0.6, 0, 1);
 
+    if (fine && aura) { aura.style.setProperty('--ax', (cx || W / 2) + 'px'); aura.style.setProperty('--ay', (cy || H / 2) + 'px'); }
     S.mx = lerp(S.mx, S.mouseIn && fine ? S.tmx : 0, 1 - Math.pow(0.02, dt));
     S.my = lerp(S.my, S.mouseIn && fine ? S.tmy : 0, 1 - Math.pow(0.02, dt));
     if (fine) { rx = lerp(rx, cx, 1 - Math.pow(0.0001, dt)); ry = lerp(ry, cy, 1 - Math.pow(0.0001, dt)); $('.c-dot', cursor).style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; $('.c-ring', cursor).style.transform = 'translate(' + rx + 'px,' + ry + 'px)'; }
@@ -2500,7 +2813,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
         px = lerp(px, (h1 - 0.5) * 0.8, ci); py = lerp(py, (h2 - 0.5) * 0.5, ci); pz = lerp(pz, -4.6 - h3 * 2, ci); al *= 1 - ci * 0.94;
         tx = lerp(tx, (h2 - 0.5) * 0.4, ci); ty = lerp(ty, (h1 - 0.5) * 0.6, ci);
       }
-      if (i !== 0 || collapse < 0.5) al *= 1 - dim * 0.72;
+      if (i !== 0 || collapse < 0.5) al *= 1 - dim * 0.5;
 
       var hiT = S.design >= 0 && morph > 0.3 ? (tile.design === S.design ? 1 : 0.12) : 1;
       c.hi = lerp(c.hi, hiT, 1 - Math.pow(0.002, dt));
@@ -2531,8 +2844,13 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     var sorted = new Float32Array(N * TN.STRIDE);
     for (i = 0; i < N; i++) sorted.set(data.subarray(order[i] * TN.STRIDE, order[i] * TN.STRIDE + TN.STRIDE), i * TN.STRIDE);
 
-    bg1 = bg1.map(function (v, j) { return lerp(v, tbg1[j], 1 - Math.pow(0.05, dt)); });
-    bg2 = bg2.map(function (v, j) { return lerp(v, tbg2[j], 1 - Math.pow(0.05, dt)); });
+    var sec = activeSection();
+    if (sec !== actSec) { actSec = sec; document.body.dataset.sec = sec; }
+    var sc = (sec === 'worlds' || (sec === 'designs' && S.niche)) ? [SCENES.designs[0], tbg1, tbg2] : SCENES[sec] || SCENES.hero;
+    var kk = 1 - Math.pow(0.08, dt);
+    bg0c = bg0c.map(function (v, j) { return lerp(v, sc[0][j], kk); });
+    bg1 = bg1.map(function (v, j) { return lerp(v, sc[1][j], kk); });
+    bg2 = bg2.map(function (v, j) { return lerp(v, sc[2][j], kk); });
     if (S.rip >= 0) { S.rip += dt; if (S.rip > 2.4) S.rip = -1; }
     S.flash = Math.max(0, S.flash - dt * 1.4);
 
@@ -2543,8 +2861,8 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     T.render({
       proj: proj, view: view, time: S.time, vel: reduce ? 0 : S.vel, bend: 0.1 + (S.gate ? 0.1 : 0), postVel: reduce ? 0 : streak,
       mouse: hoverOk || (fine && S.mouseIn) ? [S.tmx, S.tmy] : [9, 9],
-      fog: BG0, fogRange: [lerp(lerp(3.5, 40, morph), 9, collapse), lerp(lerp(L * 0.62, 60, morph), 30, collapse)],
-      data: sorted, count: N, bg0: BG0, bg1: bg1, bg2: bg2,
+      fog: bg0c, fogRange: [lerp(lerp(3.5, 40, morph), 9, collapse), lerp(lerp(L * 0.62, 60, morph), 30, collapse)],
+      data: sorted, count: N, bg0: bg0c, bg1: bg1, bg2: bg2,
       rip: reduce ? [0, 0, -1] : [S.ripX, S.ripY, S.rip], hole: heroHole, blob: heroHole * (S.gate ? 1 : (phone ? 0.5 : 0.82)), cam: [S.mx, S.my], travel: travel, dpr: dpr, grain: reduce ? 0.03 : 0.055
     });
   }
@@ -2889,6 +3207,84 @@ const PLAYBOOKS = {
         text: 'Message {business} on WhatsApp. Pick your day and time. Come in to {city} and enjoy {offerLc}.',
         image: 'Three-step graphic: Message, Pick a time, Enjoy. Footer: "{business}, {city}".',
         video: '0-3s: "Booking takes a minute." 3-12s: three steps on screen over venue shots. 12-15s: CTA.',
+      },
+    ],
+  },
+
+  local: {
+    id: 'local',
+    label: 'Shops, services and studios',
+    goal: 'Enquiries and visits this week.',
+    ctas: ['Message us on WhatsApp', 'Book a free trial', 'Get a call back', 'Visit the store'],
+    needsRera: false,
+    banned: [
+      { re: /\b(lose \d+ ?kg|burn fat fast|cure|miracle)\b/i, level: 'fail', why: 'Body and health results cannot be promised in ads.' },
+      { re: /\b(lowest price|cheapest|pure gold guaranteed|tax[- ]free returns)\b/i, level: 'warn', why: 'Price and money claims need proof in the brief.' },
+    ],
+    disclaimers: ['Offer valid as stated in the ad. Terms apply.'],
+    rules: [
+      'Make the offer and who it is for very clear.',
+      'Name the area so people know you are close.',
+      'Keep language warm, plain and local.',
+    ],
+    leadFormQuestions: ['Name', 'Phone number (WhatsApp)', 'What do you need?', 'Preferred day and time'],
+    followUp: [
+      { when: 'Within 5 minutes of the enquiry', text: 'Hi {name}, thanks for messaging {business}. We will reply here shortly with the details.' },
+      { when: 'Next day', text: 'Hi {name}, did you get a chance to look at what we sent? Happy to answer any question.' },
+      { when: 'Before the visit', text: 'Hi {name}, see you at {business} soon. Reply here if your plans change.' },
+      { when: 'A week after', text: 'Hi {name}, thanks for choosing {business}. Tell us how it went.' },
+      { when: 'A month later', text: 'Hi {name}, we have something new at {business} this month. Want the details?' },
+    ],
+    calendarThemes: ['Offer of the week', 'Product or service spotlight', 'Behind the scenes', 'How it works', 'Festival or occasion', 'Meet the team', 'Question of the week', 'Weekend plan'],
+    angles: [
+      {
+        id: 'offer', name: 'Offer',
+        headline: '{offer}', short: '{business}, {city}',
+        text: '{business} in {city} has {offerLc} for {audience}. Message us on WhatsApp to know more.',
+        image: 'Clean shot of the product, space or service in good light. Overlay: "{offer}". Footer: "{business}, {city}".',
+        video: '0-3s: close-up of the product or service. 3-12s: the space and the team at work. 12-15s: offer text and "Message us".',
+      },
+      {
+        id: 'spotlight', name: 'Spotlight',
+        headline: 'Come and see it', short: 'See it this week',
+        text: 'Have you visited {business} yet? We welcome {audience} in {city}. {offer}. Send us a message to plan your visit.',
+        image: 'Hero shot of one product or service from the brief. Minimal text.',
+        video: '0-3s: macro shot. 3-12s: how it is made or done. 12-15s: "Message us on WhatsApp".',
+      },
+      {
+        id: 'local', name: 'Neighbourhood',
+        headline: 'Right here in {city}', short: 'Near you in {city}',
+        text: '{audienceCap}, {business} is right here in {city}. {offer}. Drop by or message us.',
+        image: 'Shopfront or studio entrance with a recognisable street detail. Caption: "{business}".',
+        video: '0-3s: walking up to the door. 3-12s: inside, people being helped. 12-15s: address and CTA.',
+      },
+      {
+        id: 'occasion', name: 'Occasion',
+        headline: 'Ready for the season?', short: 'Plan ahead',
+        text: 'Festivals, weddings or a fresh start. {business} in {city} can help you get ready. {offer}.',
+        image: 'Seasonal setup in the store or studio with soft festive light. Caption: "{business}".',
+        video: '0-3s: seasonal detail. 3-12s: products or service in use. 12-15s: CTA.',
+      },
+      {
+        id: 'team', name: 'Meet the team',
+        headline: 'Meet the people behind it', short: 'Meet the team',
+        text: 'Good service starts with good people. Meet the team at {business}, {city}. {offer}.',
+        image: 'Team photo at work, smiling. Caption: "{business}".',
+        video: '0-3s: team waves. 3-12s: each person says their name and role. 12-15s: CTA.',
+      },
+      {
+        id: 'ask', name: 'Ask us',
+        headline: 'Got a question?', short: 'Message us',
+        text: 'Not sure what you need? Message {business} in {city} on WhatsApp and we will help you pick. {offer}.',
+        image: 'Phone with a WhatsApp chat asking a question and a friendly reply. Warm colours.',
+        video: '0-3s: "Not sure where to start?" 3-12s: quick chat on screen. 12-15s: "Message us on WhatsApp".',
+      },
+      {
+        id: 'steps', name: 'How it works',
+        headline: 'Three easy steps', short: 'Easy to start',
+        text: 'Message {business} on WhatsApp. Tell us what you need. We fix a time in {city} that suits you. {offer}.',
+        image: 'Three-step graphic: Message, Tell us, Done. Footer: "{business}, {city}".',
+        video: '0-3s: "It takes a minute." 3-12s: three steps on screen. 12-15s: CTA.',
       },
     ],
   },
@@ -3275,6 +3671,7 @@ window.ADB = {
   function brief() {
     var b = {}; ['business', 'city', 'offer', 'audience', 'usp', 'reraId'].forEach(function (k) { b[k] = form[k].value.trim(); });
     b.language = form.language.value; b.tone = form.tone.value; b.tier = st.tier; b.type = SP.NICHES[st.niche].type;
+    if (['clinic', 'realestate', 'coaching', 'hospitality'].indexOf(b.type) < 0) b.type = 'local';
     if (b.type !== 'realestate') b.reraId = '';
     return b;
   }
@@ -3420,8 +3817,9 @@ window.ADB = {
     st.pack = null; root.classList.remove('has-pack');
     out.innerHTML = '<div class="st-empty"><div id="stPreview" class="st-prev" data-d="0"></div>' +
       '<div><p class="eyebrow">Preview</p><p class="st-big">Your ads appear here, painted like this.</p>' +
-      '<p class="st-small">Fill in the brief and press Make my ads. You get every ad as a finished design, the text checked for risky claims, WhatsApp replies and a post plan.</p></div></div>';
-    paintPreview();
+      '<p class="st-small">Fill in the brief and press Make my ads. You get every ad as a finished design, the text checked for risky claims, WhatsApp replies and a post plan.</p></div></div>' +
+      '<div class="st-browse"><p class="eyebrow">Or browse all ' + SP.CATALOG.length + ' designs now</p>' + galleryHtml() + '</div>';
+    paintPreview(); initGallery();
   }
 
   form.addEventListener('submit', function (e) {
@@ -3446,22 +3844,41 @@ window.ADB = {
 
   /* ---------- Gallery of all designs, editor, download, subscribe ---------- */
   var WA = '917016401347';
-  var FMT = { '4:5': [1080, 1350], '1:1': [1080, 1080], '9:16': [1080, 1920] };
-  st.fmt = '4:5'; st.fam = 'all'; st.edits = {};
+  var FMT = { '4:5': [1080, 1350], '1:1': [1080, 1080], '9:16': [1080, 1920], '2:3': [1000, 1500], '1.91:1': [1200, 628] };
+  var FMT_NAME = { '4:5': 'Post', '1:1': 'Square', '9:16': 'Story', '2:3': 'Pin', '1.91:1': 'Banner' };
+  /* Ad types: the same design, rewritten for a different moment. Nothing here invents facts; the owner's offer stays in. */
+  var AD_TYPES = [
+    ['offer', 'Offer'], ['open', 'Grand opening'], ['festive', 'Festival'], ['new', 'Something new'], ['book', 'Book now'], ['ask', 'Question'], ['steps', 'How it works'], ['hiring', 'Hiring']
+  ];
+  st.fmt = '4:5'; st.fam = 'all'; st.edits = {}; st.adType = 'offer';
+  function adTypeOver(o) {
+    var nb = SP.NICHES[st.niche].brief, c = SP.copyFor(st.niche), area = SP.area(o.city || nb.city), biz = o.business || nb.business, offer = o.offer || nb.offer;
+    var t = st.adType;
+    if (t === 'open') { o.headline = 'Now open in ' + area; o.cta = o.cta || 'Visit us'; }
+    else if (t === 'festive') { o.headline = 'Festive special: ' + offer; }
+    else if (t === 'new') { o.headline = 'Something new at ' + biz; }
+    else if (t === 'book') { o.headline = 'Book your slot this week'; o.cta = o.cta || c.cta; }
+    else if (t === 'ask') { o.headline = c.q; }
+    else if (t === 'steps') { o.headline = c.steps.join(' → '); }
+    else if (t === 'hiring') { o.headline = 'We are hiring in ' + area; o.cta = 'Apply on WhatsApp'; }
+    return o;
+  }
   var io = null;
   function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
   function galleryHtml() {
-    var chips = [['all', 'All'], ['light', 'Light'], ['dark', 'Dark']].concat(SP.FAMILIES.map(function (f) { return [f.id, f.label]; }));
+    var chips = [['all', 'All'], ['canva', 'Canva-style trends'], ['pinterest', 'Pinterest-style trends'], ['light', 'Light'], ['dark', 'Dark']].concat(SP.FAMILIES.map(function (f) { return [f.id, f.label]; }));
     return '<div class="st-gtools"><div class="st-fams" role="group" aria-label="Style">' + chips.map(function (c) {
         return '<button type="button" class="st-fam" data-fam="' + c[0] + '" aria-pressed="' + (c[0] === st.fam) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>' +
       '<div class="st-fmt" role="group" aria-label="Size">' + Object.keys(FMT).map(function (f) {
-        return '<button type="button" data-fmt="' + f + '" aria-pressed="' + (f === st.fmt) + '">' + (f === '4:5' ? 'Post' : f === '1:1' ? 'Square' : 'Story') + '</button>'; }).join('') + '</div></div>' +
-      '<p class="st-small st-gnote">Tap any design to change its colours, words and font, then download it. Your first download is free.</p>' +
+        return '<button type="button" data-fmt="' + f + '" aria-pressed="' + (f === st.fmt) + '">' + FMT_NAME[f] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="st-adt" role="group" aria-label="Kind of ad"><span class="st-adl">Kind of ad</span>' + AD_TYPES.map(function (a) {
+        return '<button type="button" class="st-fam" data-adt="' + a[0] + '" aria-pressed="' + (a[0] === st.adType) + '">' + a[1] + '</button>'; }).join('') + '</div>' +
+      '<p class="st-small st-gnote"><b id="stGCount"></b> · Original designs; trend chips follow 2026 trend reports and are not affiliated with Canva or Pinterest. Tap any design to change its colours, words and font, then download it. Your first download is free.</p>' +
       '<div class="st-gal" id="stGal"></div>';
   }
-  function famOk(d) { return st.fam === 'all' || (st.fam === 'dark' ? SP.isDark(d.id, st.edits[d.id]) : st.fam === 'light' ? !SP.isDark(d.id, st.edits[d.id]) : d.family === st.fam); }
-  function thumbSize() { var f = FMT[st.fmt]; return [240, Math.round(240 * f[1] / f[0])]; }
-  function galOver() { var b = brief(); return overFrom(b, null); }
+  function famOk(d) { return st.fam === 'all' || (st.fam === 'canva' || st.fam === 'pinterest' ? d.src === st.fam : st.fam === 'dark' ? SP.isDark(d.id, st.edits[d.id]) : st.fam === 'light' ? !SP.isDark(d.id, st.edits[d.id]) : d.family === st.fam); }
+  function thumbSize() { var f = FMT[st.fmt], w = f[0] > f[1] ? 320 : 260; return [w, Math.round(w * f[1] / f[0])]; }
+  function galOver() { var b = brief(); return adTypeOver(overFrom(b, null)); }
   function paintThumb(el) {
     var id = +el.dataset.id, sz = thumbSize(), c = el.querySelector('canvas');
     if (!c) { c = canvasFor(sz[0], sz[1]); el.insertBefore(c, el.firstChild); }
@@ -3471,8 +3888,9 @@ window.ADB = {
   function initGallery() {
     var gal = $('#stGal', out); if (!gal) return;
     if (io) io.disconnect();
-    gal.className = 'st-gal fmt-' + st.fmt.replace(':', '-');
-    gal.innerHTML = SP.CATALOG.filter(famOk).map(function (d) {
+    gal.className = 'st-gal fmt-' + st.fmt.replace(/[:.]/g, '-');
+    var cnt = $('#stGCount', out); if (cnt) cnt.textContent = SP.CATALOG.filter(famOk).length + ' designs';
+    gal.innerHTML = SP.CATALOG.filter(famOk).sort(function (a, b) { var r = function (d) { return d.family === 'neon' ? 2 : d.src === 'studio' ? 1 : 0; }; return r(a) - r(b) || a.id - b.id; }).map(function (d) {
       return '<button type="button" class="st-g" data-id="' + d.id + '" aria-label="' + esc(d.name) + ', edit and download"><span class="st-gn">' + esc(d.name) + '</span></button>';
     }).join('');
     var items = $$('.st-g', gal);
@@ -3482,7 +3900,8 @@ window.ADB = {
     } else items.forEach(paintThumb);
   }
   out.addEventListener('click', function (e) {
-    var fb = e.target.closest('.st-fam'); if (fb) { st.fam = fb.dataset.fam; $$('.st-fam', out).forEach(function (x) { x.setAttribute('aria-pressed', x === fb); }); initGallery(); SFX.tick(); return; }
+    var fb = e.target.closest('.st-fam[data-fam]'); if (fb) { st.fam = fb.dataset.fam; $$('.st-fam[data-fam]', out).forEach(function (x) { x.setAttribute('aria-pressed', x === fb); }); initGallery(); SFX.tick(); return; }
+    var at = e.target.closest('[data-adt]'); if (at) { st.adType = at.dataset.adt; $$('[data-adt]', out).forEach(function (x) { x.setAttribute('aria-pressed', x === at); }); initGallery(); SFX.tick(); return; }
     var fm = e.target.closest('[data-fmt]'); if (fm) { st.fmt = fm.dataset.fmt; $$('[data-fmt]', out).forEach(function (x) { x.setAttribute('aria-pressed', x === fm); }); initGallery(); SFX.tick(); return; }
     var g = e.target.closest('.st-g'); if (g) openEditor(+g.dataset.id);
   });
@@ -3639,7 +4058,70 @@ window.ADB = {
     else open(opts);
   });
   if (location.hash === '#studio') addEventListener('load', function () { setTimeout(function () { open(); }, 400); });
-  window.__studio = { open: open, close: close, st: st };
+  window.__studio = { open: open, close: close, st: st, openDesign: function (id, niche) { open({ niche: niche }); setTimeout(function () { openEditor(id); }, 120); } };
+})();
+
+</script>
+<script>
+/* Design strip: two rows of real studio designs drifting past, between the dark tunnel sections.
+   Light, colourful styles first, so scrolling the page is never only black. Tap a design to edit it. */
+(function () {
+  'use strict';
+  var SP = window.SP, A = document.getElementById('stripA'), B = document.getElementById('stripB');
+  if (!SP || !SP.CATALOG || !A || !B) return;
+  var tools = document.querySelector('.strip-tools'), src = '', DPR = Math.min(2, window.devicePixelRatio || 1);
+  var TW = 190, TH = Math.round(TW * 1.25), PER = 12;
+
+  function state() { var S = window.__adstudio && window.__adstudio.S; return S || {}; }
+  function pool() {
+    return SP.CATALOG.filter(function (d) { return d.id >= 7 && (src ? d.src === src : true); })
+      .sort(function (a, b) { return (a.dark - b.dark) || ((a.id * 7919) % 211) - ((b.id * 7919) % 211); });
+  }
+  function card(d, k) {
+    var S = state(), niche = S.niche || SP.ORDER[(k * 5 + d.id) % SP.ORDER.length];
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'strip-card';
+    b.dataset.id = d.id; b.dataset.niche = niche;
+    b.setAttribute('aria-label', d.name + ' for ' + SP.NICHES[niche].label + ', open in the studio');
+    var c = document.createElement('canvas'); c.width = TW * DPR; c.height = TH * DPR;
+    SP.paintDesign(c.getContext('2d'), c.width, c.height, { niche: niche, design: d.id }, { business: S.business, offer: S.offer }, {});
+    var cap = document.createElement('span'); cap.className = 'strip-cap'; cap.textContent = d.name.split(' · ')[0];
+    b.appendChild(c); b.appendChild(cap); return b;
+  }
+  function fill(track, list, start) {
+    track.innerHTML = '';
+    var items = [];
+    for (var i = 0; i < PER; i++) items.push(list[(start + i) % list.length]);
+    // Two copies so the CSS loop is seamless; the copy is hidden from screen readers and the keyboard.
+    items.forEach(function (d, i) { track.appendChild(card(d, i + start)); });
+    items.forEach(function (d, i) { var c = card(d, i + start); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; track.appendChild(c); });
+  }
+  function build() { var list = pool(); if (!list.length) return; fill(A, list, 0); fill(B, list, Math.floor(list.length / 2)); }
+
+  var t = 0;
+  function rebuildSoon() { clearTimeout(t); t = setTimeout(build, 400); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+  ['bizName', 'bizOffer'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('input', rebuildSoon); });
+  var chips = document.getElementById('chips'); if (chips) chips.addEventListener('click', rebuildSoon);
+
+  tools.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-src]'); if (!b) return;
+    src = b.dataset.src;
+    tools.querySelectorAll('[data-src]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    build();
+  });
+  document.querySelector('.strip-rows').addEventListener('click', function (e) {
+    var b = e.target.closest('.strip-card'); if (!b || !window.__studio) return;
+    window.__studio.openDesign(+b.dataset.id, b.dataset.niche);
+  });
+  // Gentle 3D tilt toward the pointer.
+  document.querySelector('.strip-rows').addEventListener('pointermove', function (e) {
+    var b = e.target.closest('.strip-card'); if (!b) return;
+    var r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    b.style.setProperty('--rx', (-y * 10).toFixed(1) + 'deg'); b.style.setProperty('--ry', (x * 12).toFixed(1) + 'deg');
+  });
+  document.querySelector('.strip-rows').addEventListener('pointerout', function (e) {
+    var b = e.target.closest('.strip-card'); if (b) { b.style.removeProperty('--rx'); b.style.removeProperty('--ry'); }
+  });
 })();
 
 </script>
