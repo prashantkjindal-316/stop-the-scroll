@@ -10,11 +10,15 @@
 <meta property="og:title" content="Ad Studio · Stop the scroll">
 <meta property="og:description" content="Ads your next customers stop for. Done-for-you ad packs for local businesses.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://prashantkjindal-316.github.io/stop-the-scroll/">
+<link rel="canonical" href="https://prashantkjindal-316.github.io/stop-the-scroll/">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='.55' stop-color='%23EC4B7E'/%3E%3Cstop offset='1' stop-color='%23FF9F43'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='20' y='14' width='24' height='30' rx='5' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M22 52h20' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Shrikhand&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@300;400;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@200;300;400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script>window.SITE_CONFIG={"whatsapp":"917016401347","leadEndpoint":"","payLinks":{"starter":"","growth":"","premium":""},"plausibleDomain":"","botWhatsapp":""};</script>
 <style>
 :root {
   --bg: #04050A; --ink: #EEEDF7; --ink-2: rgba(238,237,247,.72); --ink-3: rgba(238,237,247,.46); --line: rgba(255,255,255,.12);
@@ -597,6 +601,17 @@ body[data-sec="samples"] { --sec-c: #B36BFF; --sec-c2: #2FD0C0; }
 @media (max-width: 760px) { .mk-grid { grid-template-columns: 1fr; } .mk-row { grid-auto-columns: 78%; } .mk-out { padding: 18px; } }
 @media (prefers-reduced-motion: reduce) { .mk-h b { animation: none; } .mk-card { animation: none; } }
 
+/* ---------- Contact form and pay links ---------- */
+.lead { margin-top: 30px; padding: 22px; border-radius: 22px; background: rgba(9,10,18,.86); border: 1px solid var(--line); max-width: 640px; text-align: left; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.lead-t { font: 700 16px/1.3 'Figtree', var(--f-body); margin: 0 0 14px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--ink-2); margin: 4px 0 16px; cursor: pointer; }
+.consent input { margin-top: 3px; accent-color: #8FF5D2; width: 18px; height: 18px; flex: none; }
+.hint.bad { color: #FF9DA7; } .hint.ok { color: #8FF5D2; }
+.paylink { display: block; text-align: center; margin-top: 4px; font: 600 13px/1.4 'Figtree', var(--f-body); color: #8FF5D2; }
+@media (max-width: 640px) { .lead-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -790,12 +805,27 @@ body[data-sec="samples"] { --sec-c: #B36BFF; --sec-c2: #2FD0C0; }
         <a class="btn big" href="#studio" data-studio><span data-roll>Open the studio</span></a>
         <button class="btn ghost big" id="openHero" type="button"><span data-roll>Open this ad</span></button>
       </div>
+      <form class="lead" id="leadForm" novalidate>
+        <p class="lead-t">Prefer a call back? Leave your number.</p>
+        <div class="lead-grid">
+          <label class="field"><span>Your name</span><input name="lname" maxlength="60" autocomplete="name" required></label>
+          <label class="field"><span>Mobile number</span><input name="lphone" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel" placeholder="10-digit number" required></label>
+          <label class="field"><span>Business <em>optional</em></span><input name="lbiz" maxlength="60" autocomplete="organization"></label>
+          <label class="field"><span>Anything we should know <em>optional</em></span><input name="lmsg" maxlength="200"></label>
+        </div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" name="lconsent"> <span>You may contact me about this. I have read the <a href="privacy.html">privacy page</a>.</span></label>
+        <button class="btn" type="submit"><span data-roll>Call me back</span></button>
+        <p class="hint" id="leadNote" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
   <footer class="foot">
     <span>Ad Studio</span>
     <span>Sample businesses shown here are fictional and labelled as samples.</span>
+    <a href="how-it-works.html">How it works</a>
+    <a href="privacy.html">Privacy</a>
     <a href="#hero" data-roll>Back to the top</a>
   </footer>
 </main>
@@ -4349,6 +4379,46 @@ window.ADB = {
     soon();
   });
   [city, area, goal, budget, site].forEach(function (el) { el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', soon); });
+})();
+
+</script>
+<script>
+/* Contact form + payment links. Both are optional and driven by site.config.json:
+   with no form address the form opens WhatsApp with the details; with no payment link the "Pay" line stays hidden. */
+(function () {
+  var C = window.SITE_CONFIG || {}, $ = function (s, r) { return (r || document).querySelector(s); };
+  var form = $('#leadForm'), note = $('#leadNote');
+  if (form) {
+    var started = Date.now();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.website.value) return;                     /* honeypot: bots fill it */
+      var d = { name: form.lname.value.trim(), phone: form.lphone.value.replace(/[^\d+]/g, ''), business: form.lbiz.value.trim(), message: form.lmsg.value.trim(), page: location.pathname, at: new Date().toISOString() };
+      var digits = d.phone.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+      if (d.name.length < 2) return say('Please add your name.', true);
+      if (digits.length !== 10) return say('Please enter a 10-digit mobile number.', true);
+      if (!form.lconsent.checked) return say('Please tick the box so we may contact you.', true);
+      if (Date.now() - started < 1500) return;             /* too fast to be a person */
+      var btn = $('button[type=submit]', form); btn.disabled = true;
+      var fallback = function () {
+        var m = 'Hi, I am ' + d.name + (d.business ? ' from ' + d.business : '') + '. ' + (d.message ? d.message + ' ' : '') + 'My number is ' + digits + '. Please contact me about the ad plans.';
+        window.open('https://wa.me/' + (C.botWhatsapp || C.whatsapp) + '?text=' + encodeURIComponent(m), '_blank', 'noopener');
+        say('Thanks, ' + d.name + '. WhatsApp opened with your details. Press send there and we will reply.', false); btn.disabled = false;
+      };
+      if (!C.leadEndpoint) return fallback();
+      fetch(C.leadEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: d.name, phone: digits, business: d.business, message: d.message, page: d.page, at: d.at }) })
+        .then(function () { say('Thanks, ' + d.name + '. We have your details and will message you on WhatsApp soon.', false); form.reset(); btn.disabled = false; })
+        .catch(fallback);
+    });
+    function say(t, bad) { note.textContent = t; note.className = 'hint' + (bad ? ' bad' : ' ok'); }
+  }
+  /* "Pay now" lines under each plan, shown only when a payment link is set */
+  [['starter', 0], ['growth', 1], ['premium', 2]].forEach(function (p) {
+    var url = C.payLinks && C.payLinks[p[0]], plan = document.querySelectorAll('.plans .plan')[p[1]];
+    if (!url || !plan) return;
+    var a = document.createElement('a'); a.className = 'paylink'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Already agreed? Pay securely and start';
+    plan.appendChild(a);
+  });
 })();
 
 </script>

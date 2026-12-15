@@ -1,0 +1,16 @@
+{
+  "name": "Ad Studio · Stop the scroll",
+  "short_name": "Ad Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#04050A",
+  "theme_color": "#04050A",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

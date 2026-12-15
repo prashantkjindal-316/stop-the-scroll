@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach helper · Ad Studio</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06070D;color:#EEEDF7;font:400 15px/1.55 'Figtree',system-ui,sans-serif;padding:26px 5vw 80px}
+h1{font:300 clamp(24px,4vw,40px)/1.1 'Figtree';letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}h1 b{font-weight:800;color:#8FF5D2}
+p.sub{color:rgba(238,237,247,.65);max-width:70ch;margin:0 0 22px}label{display:block;font:700 11px/1 'Figtree';letter-spacing:.16em;text-transform:uppercase;color:#8FF5D2;margin:14px 0 7px}
+textarea,input,select{width:100%;font:600 15px 'Figtree';padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#EEEDF7;outline:none}
+textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-weight:500;font-size:14px}textarea:focus,input:focus,select:focus{border-color:#7EF0FF}
+select option{background:#10111C}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.btn{display:inline-block;border:0;border-radius:999px;padding:12px 18px;font:700 13.5px 'Figtree';cursor:pointer;background:#EEEDF7;color:#06070D;text-decoration:none}
+.btn.g{background:#25D366;color:#06230F}.btn.o{background:transparent;color:#EEEDF7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}.cnt{margin-left:auto;color:rgba(238,237,247,.7)}
+.card{border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:16px;margin:12px 0;background:rgba(255,255,255,.04)}.card.sent{opacity:.5}
+.card h3{margin:0 0 2px;font-size:18px}.card small{color:rgba(238,237,247,.6)}.card textarea{min-height:110px;font-family:'Figtree';font-weight:400;font-size:14.5px;margin:10px 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tools select{width:auto}.rules{border:1px solid rgba(143,245,210,.3);border-radius:16px;padding:14px 18px;background:rgba(143,245,210,.06);margin:0 0 22px}.rules li{margin:4px 0}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Outreach <b>helper</b></h1>
+<p class="sub">Paste one business per line as <code>Name, Area, WhatsApp number</code>. The number is optional. You get a personal website preview link and a message for each. This page sends nothing. You open WhatsApp and press send yourself.</p>
+<ul class="rules"><li>Message one person at a time, and only people who could reasonably want this.</li><li>Say who you are. Stop at once if someone says no.</li><li>Do not send the same text to dozens of numbers in a burst. WhatsApp can block numbers that do.</li><li>The preview uses stock photos and the owner's business name only. Do not add their real logo or photos without their yes.</li></ul>
+<label for="list">Businesses</label>
+<textarea id="list" spellcheck="false" placeholder="Smile Care Dental, Baner, 9876543210&#10;Sharma Coaching Classes, Kota&#10;Rose Beauty Salon, Bandra West, 9123456780"></textarea>
+<div class="row"><div><label for="me">Your name</label><input id="me" placeholder="e.g. Prashant" maxlength="40"></div><div><label for="city">City (added to the area)</label><input id="city" placeholder="e.g. Pune" maxlength="30"></div><div><label for="off">Offer to show on the preview <span style="text-transform:none;letter-spacing:0;color:rgba(238,237,247,.5)">(optional)</span></label><input id="off" placeholder="e.g. Free check-up this week" maxlength="60"></div></div>
+<div class="bar"><button class="btn" id="go" type="button">Make links and messages</button><button class="btn o" id="csv" type="button">Download list as CSV</button><span class="cnt" id="cnt"></span></div>
+<div id="out"></div>
+<script>/* Ad painter. Draws the seven Ad Studio designs for ten kinds of local business onto a 2D canvas,
+   so the WebGL tunnel can use them as textures. Sample businesses are fictional. */
+(function () {
+  'use strict';
+
+  var NICHES = {
+    dental:     { type: 'clinic', label: 'Dental', art: 'tooth', pal: ['#0EA5A4', '#8EE3D3', '#083B3A', '#EFFAF7'], brief: { business: 'Smile Dental', city: 'Baner, Pune', offer: 'Free dental check-up this month', audience: 'families near Baner' } },
+    skin:       { type: 'clinic', label: 'Skin clinics', art: 'sparkle', pal: ['#DB5C86', '#F8C9D6', '#4A1D2C', '#FFF3F6'], brief: { business: 'Glow Skin Clinic', city: 'Indiranagar, Bengaluru', offer: 'Free skin consultation this week', audience: 'working professionals' } },
+    physio:     { type: 'clinic', label: 'Physio', art: 'figure', pal: ['#2F6FED', '#A9C8FF', '#0F2557', '#F1F5FF'], brief: { business: 'MoveWell Physio', city: 'Andheri West, Mumbai', offer: 'First assessment free', audience: 'office workers with back pain' } },
+    builder:    { type: 'realestate', label: 'Builders', art: 'tower', pal: ['#0F766E', '#F2C85B', '#0B2E2B', '#F3F7F1'], brief: { business: 'Skyline Homes', city: 'Wakad, Pune', offer: 'Site visit this weekend', audience: 'young families', rera: 'Sample RERA number' } },
+    agent:      { type: 'realestate', label: 'Property agents', art: 'house', pal: ['#1F3A5F', '#D8B878', '#14243B', '#F8F4EA'], brief: { business: 'Keystone Realty', city: 'Sector 56, Gurugram', offer: 'Free home valuation this month', audience: 'families looking to buy or sell', rera: 'Sample RERA number' } },
+    tuition:    { type: 'coaching', label: 'Tuition', art: 'book', pal: ['#6D4AFF', '#FFCF5C', '#24145E', '#F5F2FF'], brief: { business: 'Bright Minds Tuition', city: 'Talwandi, Kota', offer: 'Free demo class this Saturday', audience: 'Class 11 and 12 students' } },
+    online:     { type: 'coaching', label: 'Online courses', art: 'laptop', pal: ['#0E7490', '#7EE7F5', '#0B1E2A', '#EEF9FC'], brief: { business: 'CodeSprint Academy', city: 'Hyderabad', offer: 'Free live demo class', audience: 'college students learning to code' } },
+    restaurant: { type: 'hospitality', label: 'Restaurants', art: 'bowl', pal: ['#D9480F', '#FFC14D', '#3B1404', '#FFF5EA'], brief: { business: 'Spice Route Kitchen', city: 'Koramangala, Bengaluru', offer: 'Weekend thali for two', audience: 'families and friends' } },
+    cafe:       { type: 'hospitality', label: 'Cafés', art: 'cup', pal: ['#7A4E2D', '#E9C46A', '#2E1B0E', '#FBF3E8'], brief: { business: 'Brew Lane Cafe', city: 'Bandra West, Mumbai', offer: 'Free cookie with every coffee this week', audience: 'students and remote workers' } },
+    salon:      { type: 'hospitality', label: 'Salons', art: 'scissors', pal: ['#B5179E', '#F5B4F0', '#3A0B33', '#FFF2FC'], brief: { business: 'Studio Luxe Salon', city: 'Salt Lake, Kolkata', offer: 'Free hair spa with any haircut', audience: 'people living in Salt Lake' } },
+    gym:        { type: 'fitness', label: 'Gyms', art: 'dumbbell', pal: ['#E11D48', '#FDA4AF', '#3F0716', '#FFF1F3'], brief: { business: 'Iron Core Fitness', city: 'Vijay Nagar, Indore', offer: 'Free trial week', audience: 'people starting their fitness journey' } },
+    yoga:       { type: 'fitness', label: 'Yoga studios', art: 'lotus', pal: ['#65A30D', '#D9F99D', '#1A2E05', '#F7FEE7'], brief: { business: 'Prana Yoga Studio', city: 'Rajpur Road, Dehradun', offer: 'First yoga class free', audience: 'beginners and working adults' } },
+    jewellery:  { type: 'retail', label: 'Jewellers', art: 'ring', pal: ['#B45309', '#FCD34D', '#3B1D02', '#FFFBEB'], brief: { business: 'Swarn Jewellers', city: 'Karol Bagh, New Delhi', offer: 'New festive collection in store', audience: 'families shopping for weddings' } },
+    boutique:   { type: 'retail', label: 'Fashion boutiques', art: 'dress', pal: ['#9333EA', '#E9D5FF', '#2E0A4D', '#FAF5FF'], brief: { business: 'Mira Boutique', city: 'C-Scheme, Jaipur', offer: 'New kurta collection just in', audience: 'women who love ethnic wear' } },
+    mobile:     { type: 'retail', label: 'Mobile & electronics', art: 'phone', pal: ['#2563EB', '#93C5FD', '#0B1B44', '#EFF6FF'], brief: { business: 'Tech Point Mobiles', city: 'Ameerpet, Hyderabad', offer: 'Exchange your old phone in store', audience: 'students and young professionals' } },
+    bakery:     { type: 'retail', label: 'Bakeries & sweets', art: 'cake', pal: ['#DB2777', '#FBCFE8', '#4A0B26', '#FFF1F7'], brief: { business: 'Sugar Bloom Bakery', city: 'Aundh, Pune', offer: 'Custom birthday cakes, order on WhatsApp', audience: 'parents planning birthdays' } },
+    autoservice:{ type: 'services', label: 'Car service', art: 'car', pal: ['#EA580C', '#FDBA74', '#3A1404', '#FFF7ED'], brief: { business: 'QuickFix Car Care', city: 'Whitefield, Bengaluru', offer: 'Free car check-up with every service', audience: 'car owners nearby' } },
+    interior:   { type: 'services', label: 'Interior designers', art: 'sofa', pal: ['#0D9488', '#99F6E4', '#042F2C', '#F0FDFA'], brief: { business: 'Nest Interiors', city: 'Gachibowli, Hyderabad', offer: 'Free home design consultation', audience: 'new flat owners' } },
+    finance:    { type: 'services', label: 'CA & tax', art: 'chart', pal: ['#1E40AF', '#BFDBFE', '#0A1640', '#EFF4FF'], brief: { business: 'Mehta & Co. Tax Desk', city: 'Navrangpura, Ahmedabad', offer: 'Free first call for ITR filing help', audience: 'salaried people and small shops' } },
+    pets:       { type: 'services', label: 'Pet care', art: 'paw', pal: ['#CA8A04', '#FDE68A', '#3A2802', '#FEFCE8'], brief: { business: 'Happy Paws Pet Care', city: 'Kalyani Nagar, Pune', offer: 'Free grooming check for first-time visitors', audience: 'dog and cat parents' } },
+    travel:     { type: 'events', label: 'Travel agents', art: 'plane', pal: ['#0284C7', '#7DD3FC', '#062A40', '#F0F9FF'], brief: { business: 'Wanderlust Holidays', city: 'Sector 17, Chandigarh', offer: 'Plan your summer trip, free itinerary call', audience: 'families planning holidays' } },
+    wedding:    { type: 'events', label: 'Wedding & events', art: 'heart', pal: ['#BE123C', '#FECDD3', '#3F0614', '#FFF1F2'], brief: { business: 'Shubh Utsav Events', city: 'Civil Lines, Lucknow', offer: 'Free planning call for your wedding', audience: 'couples getting married this season' } }
+  };
+  var ORDER = ['dental', 'skin', 'physio', 'builder', 'agent', 'tuition', 'online', 'restaurant', 'cafe', 'salon', 'gym', 'yoga', 'jewellery', 'boutique', 'mobile', 'bakery', 'autoservice', 'interior', 'finance', 'pets', 'travel', 'wedding'];
+  var TYPES = [
+    { id: 'clinic', label: 'Clinics', niches: ['dental', 'skin', 'physio'] },
+    { id: 'realestate', label: 'Real estate', niches: ['builder', 'agent'] },
+    { id: 'coaching', label: 'Coaching', niches: ['tuition', 'online'] },
+    { id: 'hospitality', label: 'Food & beauty', niches: ['restaurant', 'cafe', 'salon'] },
+    { id: 'fitness', label: 'Fitness', niches: ['gym', 'yoga'] },
+    { id: 'retail', label: 'Shops', niches: ['jewellery', 'boutique', 'mobile', 'bakery'] },
+    { id: 'services', label: 'Services', niches: ['autoservice', 'interior', 'finance', 'pets'] },
+    { id: 'events', label: 'Travel & events', niches: ['travel', 'wedding'] }
+  ];
+  var DESIGNS = [
+    { id: 'spotlight', name: 'Bold offer', note: 'The offer, big. Built to stop the thumb.' },
+    { id: 'editorial', name: 'Editorial', note: 'Calm serif type. Feels premium and trusted.' },
+    { id: 'expert', name: 'Meet the expert', note: 'Puts a face and a name to the business.' },
+    { id: 'question', name: 'Question card', note: 'Opens with the worry your customer already has.' },
+    { id: 'checklist', name: 'Checklist', note: 'What happens next, in three clear steps.' },
+    { id: 'local', name: 'Local map', note: 'Shows you are right around the corner.' },
+    { id: 'poster', name: 'Poster', note: 'Loud type and colour blocks for busy feeds.' }
+  ];
+
+  var COPY = {
+    clinic: { edit: 'Care that starts with listening.', q: 'Putting off that check-up?', a: 'Message us and we will find you a slot.', steps: ['Message us on WhatsApp', 'Pick a time that suits you', 'Walk in at your slot'], cta: 'Book on WhatsApp', meet: 'Meet the team' },
+    realestate: { edit: 'Homes, chosen with patience.', q: 'Want the floor plans first?', a: 'Ask us and we will send them on WhatsApp.', steps: ['Tell us your budget', 'Get matching homes on WhatsApp', 'Book a site visit'], cta: 'Book a site visit', meet: 'Meet your advisor' },
+    coaching: { edit: 'Learning that actually sticks.', q: 'Worried about the next exam?', a: 'Come and see how we teach first.', steps: ['Book a demo class', 'Meet the teachers', 'Pick the batch that fits'], cta: 'Book a demo', meet: 'Meet the teachers' },
+    hospitality: { edit: 'Made for long evenings.', q: 'Plans for this weekend?', a: 'Message us to book a table.', steps: ['Message us on WhatsApp', 'Pick your table and time', 'Come hungry'], cta: 'Reserve a table', meet: 'Meet the kitchen' },
+    fitness: { edit: 'Start small. Keep showing up.', q: 'Been meaning to start?', a: 'Come in for a trial and see how it feels.', steps: ['Message us on WhatsApp', 'Pick a trial slot', 'Train with a coach'], cta: 'Book a free trial', meet: 'Meet the coaches' },
+    retail: { edit: 'Picked by hand, made to last.', q: 'Looking for something special?', a: 'Message us and we will send photos on WhatsApp.', steps: ['See the collection on WhatsApp', 'Reserve what you like', 'Pick it up in store'], cta: 'See the collection', meet: 'Meet the owners' },
+    services: { edit: 'Done right, the first time.', q: 'Need it sorted this week?', a: 'Tell us what you need and get a call back.', steps: ['Message us on WhatsApp', 'Tell us what you need', 'We fix a time that suits you'], cta: 'Get a call back', meet: 'Meet the team' },
+    events: { edit: 'Every detail, taken care of.', q: 'Planning something big?', a: 'Tell us your dates and we will plan it with you.', steps: ['Share your dates', 'Get a free plan on WhatsApp', 'Relax, we handle the rest'], cta: 'Plan it with us', meet: 'Meet the planners' }
+  };
+  var OVER = {
+    cafe: { edit: 'Your new favourite corner.', q: 'Need a place to work today?', a: 'Come in and find your corner.', steps: ['Find us on Maps', 'Grab a seat by the window', 'Order at the counter'], cta: 'Find us on Maps', meet: 'Meet the baristas' },
+    yoga: { edit: 'Breathe in. Slow down.', q: 'Stiff back from long days?', a: 'Try a beginner class with us.', steps: ['Message us on WhatsApp', 'Pick a morning or evening batch', 'Bring a mat, we do the rest'], cta: 'Book a free class', meet: 'Meet the teachers' },
+    bakery: { edit: 'Baked fresh every morning.', q: 'Birthday coming up?', a: 'Tell us the theme and we will bake it.', steps: ['Send your idea on WhatsApp', 'Pick size and flavour', 'Collect or get it delivered'], cta: 'Order on WhatsApp', meet: 'Meet the bakers' },
+    travel: { edit: 'Trips planned around you.', q: 'Where to this holiday?', a: 'Tell us your dates for a free itinerary.', steps: ['Share your dates and budget', 'Get a free plan on WhatsApp', 'Pack your bags'], cta: 'Get a free itinerary', meet: 'Meet your trip planner' },
+    finance: { edit: 'Your paperwork, handled calmly.', q: 'Filing deadline close?', a: 'Message us for a free first call.', steps: ['Message us on WhatsApp', 'Share your documents safely', 'We file and confirm'], cta: 'Book a free call', meet: 'Meet the CA' },
+    salon: { edit: 'Look after yourself, properly.', q: 'Time for a fresh look?', a: 'Message us to book a chair.', steps: ['Message us on WhatsApp', 'Pick your stylist and time', 'Sit back and relax'], cta: 'Book a slot', meet: 'Meet the stylists' }
+  };
+  function copyFor(n) { var c = {}, t = COPY[NICHES[n].type], o = OVER[n] || {}, k; for (k in t) c[k] = t[k]; for (k in o) c[k] = o[k]; return c; }
+
+  /* Line drawings on a 64 unit grid, as SVG path data. */
+  var ART = {
+    tooth: ['M20 8c-7 0-12 6-12 14 0 9 4 13 6 22 1.6 7 3 12 6.5 12 4 0 3.5-14 11.5-14s7.5 14 11.5 14c3.5 0 4.9-5 6.5-12 2-9 6-13 6-22 0-8-5-14-12-14-5 0-8 3-12 3s-7-3-12-3Z'],
+    sparkle: ['M32 6c2 12 6 18 20 20-14 2-18 8-20 20-2-12-6-18-20-20 14-2 18-8 20-20Z', 'M50 40c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z'],
+    figure: ['M27 10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0', 'M32 16v20M20 24c4 3 8 4 12 4s8-1 12-4M32 36l-9 20M32 36l9 20'],
+    house: ['M6 30 32 8l26 22', 'M12 26v30h40V26', 'M26 56V40h12v16', 'M44 16V9h6v12'],
+    tower: ['M14 58V14l18-8v52M32 58V20l18 6v32', 'M20 20h6M20 28h6M20 36h6M20 44h6M38 32h6M38 40h6M38 48h6M8 58h48'],
+    book: ['M32 16c-8-6-18-6-26-2v38c8-4 18-4 26 2 8-6 18-6 26-2V14c-8-4-18-4-26 2Z', 'M32 16v38'],
+    laptop: ['M15 12h34a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z', 'M4 50h56l-6-10H10Z', 'm26 22-5 4 5 4M38 22l5 4-5 4'],
+    bowl: ['M6 32h52c0 13-11 22-26 22S6 45 6 32Z', 'M22 58h20', 'M22 24c-2-4 2-6 0-10M32 24c-2-4 2-6 0-10M42 24c-2-4 2-6 0-10'],
+    cup: ['M10 26h36v14a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14Z', 'M46 30h4a6 6 0 0 1 0 12h-5', 'M20 8c-3 5 3 7 0 12M30 8c-3 5 3 7 0 12'],
+    scissors: ['M8 46a8 8 0 1 0 16 0a8 8 0 1 0 -16 0', 'M8 18a8 8 0 1 0 16 0a8 8 0 1 0 -16 0', 'M22 42 56 10M22 22l34 32'],
+    pin: ['M32 58S12 38 12 24a20 20 0 0 1 40 0c0 14-20 34-20 34Z', 'M25 24a7 7 0 1 0 14 0a7 7 0 1 0 -14 0'],
+    person: ['M21 22a11 11 0 1 0 22 0a11 11 0 1 0 -22 0', 'M10 60c2-13 11-20 22-20s20 7 22 20'],
+    dumbbell: ['M6 26v12M12 20v24M52 20v24M58 26v12', 'M12 32h40'],
+    lotus: ['M32 50C22 42 22 26 32 14c10 12 10 28 0 36Z', 'M32 50C20 50 10 42 8 30c10 0 20 6 24 20Z', 'M32 50c12 0 22-8 24-20-10 0-20 6-24 20Z', 'M12 56h40'],
+    ring: ['M14 42a18 18 0 1 0 36 0a18 18 0 1 0 -36 0', 'M24 14h16l5 8-13 10-13-10Z'],
+    dress: ['M24 6h16l-2 12 12 40H14l12-40Z', 'M26 18h12'],
+    phone: ['M20 6h24a4 4 0 0 1 4 4v44a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z', 'M28 50h8'],
+    cake: ['M10 34h44v22H10Z', 'M10 44c6 4 10-4 16 0s10-4 16 0 8 0 12-2', 'M22 34v-8M32 34v-8M42 34v-8', 'M22 18c-2-3 2-5 0-8M32 18c-2-3 2-5 0-8M42 18c-2-3 2-5 0-8'],
+    car: ['M8 40l6-14c1-3 3-4 6-4h24c3 0 5 1 6 4l6 14v12H8Z', 'M8 40h48', 'M14 52v4M50 52v4', 'M16 46h6M42 46h6'],
+    sofa: ['M10 30V22a6 6 0 0 1 6-6h32a6 6 0 0 1 6 6v8', 'M6 32a5 5 0 0 1 10 0v6h32v-6a5 5 0 0 1 10 0v14H6Z', 'M12 46v6M52 46v6'],
+    chart: ['M10 54h46', 'M16 54V38M28 54V28M40 54V34M52 54V16', 'M14 30l12-10 12 6 14-14'],
+    paw: ['M20 40c0-6 6-10 12-10s12 4 12 10-4 14-12 14-12-8-12-14Z', 'M14 24a4.5 5.5 0 1 0 9 0a4.5 5.5 0 1 0 -9 0', 'M24 14a4.5 5.5 0 1 0 9 0a4.5 5.5 0 1 0 -9 0', 'M33 14a4.5 5.5 0 1 0 9 0a4.5 5.5 0 1 0 -9 0', 'M43 24a4.5 5.5 0 1 0 9 0a4.5 5.5 0 1 0 -9 0'],
+    plane: ['M32 6c3 0 4 4 4 8v12l20 12v6l-20-6v12l6 4v4l-10-2-10 2v-4l6-4V38l-20 6v-6l20-12V14c0-4 1-8 4-8Z'],
+    heart: ['M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30Z']
+  };
+  var P2D = {};
+  function paths(name) { if (!P2D[name]) P2D[name] = ART[name].map(function (d) { return new Path2D(d); }); return P2D[name]; }
+
+  var F = { h: 'Inter', b: '"Plus Jakarta Sans"', s: 'Fraunces', m: '"JetBrains Mono"', d: 'Anton' };
+  function font(w, size, fam, italic) { return (italic ? 'italic ' : '') + w + ' ' + Math.round(size * 10) / 10 + 'px ' + fam + ', system-ui, sans-serif'; }
+  function area(city) { return String(city || '').split(',')[0].trim(); }
+  function initial(s) { return (String(s || '?').trim()[0] || '?').toUpperCase(); }
+  function rgb(hex) { var n = parseInt(hex.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function css(c, a) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + (a == null ? 1 : a) + ')'; }
+  function mixc(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function lighten(c, t) { return mixc(c, [255, 255, 255], t); }
+  function darken(c, t) { return mixc(c, [0, 0, 0], t); }
+  var WHITE = [255, 255, 255], PINK = [255, 70, 150], CYAN = [60, 230, 255], VIOLET = [150, 110, 255];
+
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function spacing(ctx, px) { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; }
+  /* Fit text into at most maxLines lines of width maxW, shrinking from size down to min. */
+  function wrap(ctx, text, maxW, size, w, fam, maxLines, min, lh, italic) {
+    var words = String(text || '').split(/\s+/).filter(Boolean), s, lines = [];
+    for (s = size; s >= min; s -= Math.max(1, size * 0.06)) {
+      ctx.font = font(w, s, fam, italic); lines = [];
+      var cur = '';
+      for (var i = 0; i < words.length; i++) {
+        var t = cur ? cur + ' ' + words[i] : words[i];
+        if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = words[i]; } else cur = t;
+      }
+      if (cur) lines.push(cur);
+      var widest = 0; lines.forEach(function (l) { widest = Math.max(widest, ctx.measureText(l).width); });
+      if (lines.length <= maxLines && widest <= maxW) break;
+    }
+    s = Math.max(s, min); ctx.font = font(w, s, fam, italic);
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
+    return { lines: lines, size: s, lh: s * (lh || 1.1), h: lines.length * s * (lh || 1.1), font: ctx.font };
+  }
+  function fit(ctx, text, maxW, size, w, fam, maxLines, min, lh, maxH, italic) {
+    var t = wrap(ctx, text, maxW, size, w, fam, maxLines, min, lh, italic);
+    while (t.h > maxH && size > min) { size *= 0.92; t = wrap(ctx, text, maxW, size, w, fam, maxLines, min, lh, italic); }
+    return t;
+  }
+  function draw(ctx, t, x, y, align) {
+    ctx.font = t.font; ctx.textAlign = align || 'left';
+    t.lines.forEach(function (l, i) { ctx.fillText(l, x, y + i * t.lh); });
+    ctx.textAlign = 'left';
+    return t.h;
+  }
+  function glowText(ctx, t, x, y, align, color, glow, blur) {
+    ctx.save(); ctx.fillStyle = color; ctx.shadowColor = glow; ctx.shadowBlur = blur; draw(ctx, t, x, y, align);
+    ctx.shadowBlur = blur * 0.35; draw(ctx, t, x, y, align); ctx.restore();
+  }
+  function chroma(ctx, t, x, y, align, s, amt) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = amt || 0.55;
+    ctx.fillStyle = css(PINK); draw(ctx, t, x - 2.4 * s, y, align);
+    ctx.fillStyle = css(CYAN); draw(ctx, t, x + 2.4 * s, y + 0.6 * s, align); ctx.restore();
+  }
+  function art(ctx, name, cx, cy, size, color, lw, fill) {
+    ctx.save(); ctx.translate(cx - size / 2, cy - size / 2); ctx.scale(size / 64, size / 64);
+    ctx.lineWidth = lw * 64 / size; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = color;
+    paths(name).forEach(function (p) { if (fill) { ctx.fillStyle = fill; ctx.fill(p); } ctx.stroke(p); });
+    ctx.restore();
+  }
+  function neonArt(ctx, name, cx, cy, size, color, s) {
+    [[16, 0.12, 46], [6.5, 0.4, 24], [2.6, 1, 9]].forEach(function (p, i) {
+      ctx.save(); ctx.shadowColor = css(color); ctx.shadowBlur = p[2] * s;
+      art(ctx, name, cx, cy, size, i === 2 ? 'rgba(255,255,255,.96)' : css(color, p[1]), p[0] * s); ctx.restore();
+    });
+  }
+  function glowSpot(ctx, x, y, r, c, a) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, css(c, a)); g.addColorStop(0.45, css(c, a * 0.35)); g.addColorStop(1, css(c, 0));
+    ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore();
+  }
+  function beam(ctx, cx, bw, h, c, a) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(cx, h * 0.42); ctx.scale(1, h / bw * 0.75);
+    var g = ctx.createRadialGradient(0, 0, 0, 0, 0, bw); g.addColorStop(0, css(c, a)); g.addColorStop(1, css(c, 0));
+    ctx.fillStyle = g; ctx.fillRect(-bw, -bw, bw * 2, bw * 2); ctx.restore();
+  }
+  function dust(ctx, R, cx, cy, rx, ry, n, cols, s) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < n; i++) {
+      var a = R() * 6.2832, r = Math.pow(R(), 0.55), x = cx + Math.cos(a) * rx * r * (0.5 + R() * 0.7), y = cy + Math.sin(a) * ry * r * (0.5 + R() * 0.7);
+      ctx.fillStyle = css(cols[i % cols.length], 0.2 + R() * 0.7); var z = (0.6 + R() * 1.9) * s; ctx.fillRect(x, y, z, z);
+    }
+    ctx.restore();
+  }
+  function base(ctx, w, h, P, k) {
+    var g = ctx.createLinearGradient(0, 0, w * 0.3, h); g.addColorStop(0, css(darken(P.D, 0.35 + (k || 0)))); g.addColorStop(1, css(darken(P.D, 0.78 + (k || 0) * 0.2)));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  }
+  function mono(ctx, text, x, y, size, color, align, maxW) {
+    ctx.save(); spacing(ctx, size * 0.14); ctx.font = font(500, size, F.m); ctx.fillStyle = color; ctx.textAlign = align || 'left';
+    var t = String(text || '').toUpperCase();
+    if (maxW) while (t.length > 3 && ctx.measureText(t).width > maxW) t = t.slice(0, -2).replace(/\s+$/, '') + '…';
+    ctx.fillText(t, x, y); ctx.restore();
+  }
+  function ctaGlass(ctx, text, x, y, s, align, tint) {
+    ctx.save(); ctx.font = font(600, 13.5 * s, F.h);
+    var tw = ctx.measureText(text + '   →').width, pw = tw + 40 * s, ph = 38 * s, px = align === 'center' ? x - pw / 2 : x;
+    ctx.shadowColor = css(tint || WHITE, 0.5); ctx.shadowBlur = 18 * s;
+    rr(ctx, px, y, pw, ph, ph / 2); ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.fill();
+    ctx.shadowBlur = 0; ctx.lineWidth = 1.2 * s; ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(text + '   →', px + 20 * s, y + ph / 2 + 0.5 * s); ctx.restore();
+  }
+  function hud(ctx, w, h, s, P, tl, tr, bl, br) {
+    var m = 15 * s, col = 'rgba(255,255,255,.74)', sz = 9 * s;
+    ctx.save(); ctx.textBaseline = 'top';
+    ctx.fillStyle = css(lighten(P.L, 0.2)); ctx.shadowColor = css(P.L); ctx.shadowBlur = 8 * s;
+    ctx.beginPath(); ctx.arc(m + 3 * s, m + 4.5 * s, 3 * s, 0, 6.3); ctx.fill(); ctx.shadowBlur = 0;
+    mono(ctx, tl, m + 11 * s, m, sz, col, 'left', w * 0.52);
+    mono(ctx, tr, w - m, m, sz, 'rgba(255,255,255,.5)', 'right', w * 0.36);
+    if (bl) mono(ctx, bl, m, h - m - sz, sz, 'rgba(255,255,255,.5)', 'left', w * 0.55);
+    if (br) mono(ctx, br, w - m, h - m - sz, sz, 'rgba(255,255,255,.5)', 'right', w * 0.3);
+    ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1 * s; var k = 7 * s, e = 7 * s;
+    [[e, e, 1, 1], [w - e, e, -1, 1], [e, h - e, 1, -1], [w - e, h - e, -1, -1]].forEach(function (c) {
+      ctx.beginPath(); ctx.moveTo(c[0], c[1] + k * c[3]); ctx.lineTo(c[0], c[1]); ctx.lineTo(c[0] + k * c[2], c[1]); ctx.stroke();
+    });
+    ctx.restore();
+  }
+  var NOISE = null, SCAN = null;
+  function patterns(ctx) {
+    if (!NOISE) {
+      NOISE = document.createElement('canvas'); NOISE.width = NOISE.height = 160;
+      var nc = NOISE.getContext('2d'), id = nc.createImageData(160, 160);
+      for (var i = 0; i < id.data.length; i += 4) { var v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
+      nc.putImageData(id, 0, 0);
+      SCAN = document.createElement('canvas'); SCAN.width = 2; SCAN.height = 3;
+      var sc = SCAN.getContext('2d'); sc.fillStyle = 'rgba(0,0,0,.22)'; sc.fillRect(0, 0, 2, 1);
+    }
+    return { noise: ctx.createPattern(NOISE, 'repeat'), scan: ctx.createPattern(SCAN, 'repeat') };
+  }
+  function fx(ctx, w, h, s) {
+    var pt = patterns(ctx);
+    ctx.save();
+    var g = ctx.createRadialGradient(w / 2, h * 0.46, h * 0.22, w / 2, h / 2, h * 0.78);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = pt.scan; ctx.globalAlpha = 0.55; ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.16; ctx.fillStyle = pt.noise; ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  }
+  function frame(ctx, W, H, A) {
+    var bw = W * 0.05, g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, css(lighten(A, 0.3))); g.addColorStop(0.4, css(A)); g.addColorStop(1, css(darken(A, 0.6)));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var hl = ctx.createLinearGradient(0, 0, 0, H * 0.3); hl.addColorStop(0, 'rgba(255,255,255,.32)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hl; ctx.fillRect(0, 0, W, H * 0.3);
+    var lo = ctx.createLinearGradient(0, H * 0.75, 0, H); lo.addColorStop(0, 'rgba(0,0,0,0)'); lo.addColorStop(1, 'rgba(0,0,0,.35)');
+    ctx.fillStyle = lo; ctx.fillRect(0, H * 0.75, W, H * 0.25);
+    ctx.save(); rr(ctx, bw - 2.5, bw - 2.5, W - 2 * bw + 5, H - 2 * bw + 5, W * 0.03); ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fill(); ctx.restore();
+    return { x: bw, y: bw, w: W - 2 * bw, h: H - 2 * bw, r: W * 0.024 };
+  }
+  function glass(ctx, w, h, s) {
+    ctx.save();
+    var g = ctx.createLinearGradient(0, 0, w * 0.7, h * 0.55); g.addColorStop(0, 'rgba(255,255,255,.11)'); g.addColorStop(0.5, 'rgba(255,255,255,.03)'); g.addColorStop(0.5001, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 18 * s; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 8 * s; ctx.strokeRect(-4 * s, -4 * s, w + 8 * s, h + 8 * s);
+    ctx.restore();
+  }
+  function rand(seed) { seed = (seed % 2147483646) + 1; return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 22) || 'booking'; }
+  function audienceLine(b) { var a = String(b.audience || ''); if (a.toLowerCase().indexOf(area(b.city).toLowerCase()) < 0) a += ' in ' + area(b.city); return a; }
+  function big(b) { return b.headline || b.offer; }
+  function reraTag(ctx, b, w, h, s) { if (b.rera) mono(ctx, 'RERA ' + b.rera, w / 2, h - 44 * s, 8 * s, 'rgba(255,255,255,.6)', 'center', w * 0.7); }
+  function ord(t) { return '0' + (t.design + 1) + ' / 07'; }
+
+  var SC = {};
+  /* 01 Title card: neon object in a light beam, giant offer type with colour fringing. */
+  SC.spotlight = function (ctx, w, h, P, b, c, n, s, R, t) {
+    base(ctx, w, h, P);
+    glowSpot(ctx, w * 0.15, h * 0.1, w * 0.85, P.A, 0.55);
+    glowSpot(ctx, w * 0.95, h * 0.8, w * 0.7, VIOLET, 0.22);
+    beam(ctx, w * 0.5, w * 0.24, h, lighten(P.L, 0.2), 0.3);
+    dust(ctx, R, w * 0.5, h * 0.33, w * 0.55, h * 0.33, 260, [lighten(P.L, 0.3), P.A, WHITE, VIOLET, PINK], s);
+    neonArt(ctx, n.art, w * 0.5, h * 0.31, w * 0.44, lighten(P.L, 0.1), s);
+    var sub = wrap(ctx, ('For ' + audienceLine(b)).toUpperCase(), w - 70 * s, 10.5 * s, 500, F.m, 2, 8 * s, 1.5);
+    var ty = h * 0.52, room = h - 100 * s - ty - sub.h - 10 * s;
+    var tt = fit(ctx, big(b).toUpperCase(), w - 56 * s, 62 * s, 400, F.d, 3, 26 * s, 1.0, room);
+    ty += Math.max(0, (room - tt.h) * 0.35);
+    chroma(ctx, tt, w / 2, ty, 'center', s); glowText(ctx, tt, w / 2, ty, 'center', '#fff', css(P.A), 24 * s);
+    ctx.fillStyle = css(lighten(P.L, 0.35), 0.85); draw(ctx, sub, w / 2, ty + tt.h + 10 * s, 'center');
+    ctaGlass(ctx, b.cta || c.cta, w / 2, h - 88 * s, s, 'center', P.L);
+    hud(ctx, w, h, s, P, b.business, 'Sponsored', area(b.city), ord(t));
+    reraTag(ctx, b, w, h, s);
+  };
+  /* 02 Film still: sunset over hills, letterbox bars, subtitle line. */
+  SC.editorial = function (ctx, w, h, P, b, c, n, s, R, t) {
+    var hz = h * 0.6, g = ctx.createLinearGradient(0, 0, 0, hz);
+    g.addColorStop(0, css(darken(P.D, 0.6))); g.addColorStop(0.55, css(mixc(darken(P.A, 0.3), VIOLET, 0.25))); g.addColorStop(1, css(lighten(P.L, 0.1)));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, hz);
+    glowSpot(ctx, w * 0.5, hz, w * 0.75, lighten(P.L, 0.25), 0.85);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, hz); ctx.clip();
+    ctx.shadowColor = css(P.L); ctx.shadowBlur = 50 * s; ctx.fillStyle = css(lighten(P.L, 0.55));
+    ctx.beginPath(); ctx.arc(w * 0.5, hz + 4 * s, w * 0.12, 0, 6.3); ctx.fill(); ctx.restore();
+    dust(ctx, R, w * 0.5, hz * 0.6, w * 0.6, hz * 0.4, 90, [WHITE, lighten(P.L, 0.4)], s);
+    [[0.55, 0.06, darken(P.A, 0.55)], [0.75, 0.035, darken(P.D, 0.75)]].forEach(function (L) {
+      ctx.fillStyle = css(L[2]); ctx.beginPath(); ctx.moveTo(0, h);
+      for (var x = 0; x <= w + 10; x += w / 10) ctx.lineTo(x, hz - h * L[1] * (0.3 + R() * 1.1) * (1 - L[0] * 0.2));
+      ctx.lineTo(w, h); ctx.fill();
+    });
+    var gr = ctx.createLinearGradient(0, hz, 0, h); gr.addColorStop(0, css(darken(P.D, 0.6))); gr.addColorStop(1, '#000');
+    ctx.fillStyle = gr; ctx.fillRect(0, hz + h * 0.02, w, h - hz);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (var y = hz + h * 0.03; y < h * 0.86; y += 5 * s) { var k = 1 - (y - hz) / (h * 0.3); ctx.fillStyle = css(lighten(P.L, 0.3), Math.max(0, k) * 0.5); var ww = w * 0.16 * (0.5 + R() * 0.8); ctx.fillRect(w / 2 - ww / 2, y, ww, 2 * s); }
+    ctx.restore();
+    ctx.fillStyle = 'rgba(0,0,0,.94)'; ctx.fillRect(0, 0, w, h * 0.1); ctx.fillRect(0, h * 0.89, w, h * 0.11);
+    var tt = wrap(ctx, c.edit, w - 60 * s, 34 * s, 500, F.s, 3, 20 * s, 1.08, true);
+    glowText(ctx, tt, w / 2, h * 0.15, 'center', '#fff', css(lighten(P.L, 0.2), 0.8), 18 * s);
+    var sub = wrap(ctx, big(b) + '.', w - 70 * s, 14 * s, 600, F.h, 2, 10 * s, 1.35);
+    ctx.save(); ctx.shadowColor = '#000'; ctx.shadowBlur = 6 * s; ctx.fillStyle = '#F7E7A3'; draw(ctx, sub, w / 2, h * 0.86 - sub.h - 8 * s, 'center'); ctx.restore();
+    mono(ctx, 'Scene ' + ord(t).slice(0, 2) + '  ·  ' + area(b.city), 15 * s, h * 0.035, 9 * s, 'rgba(255,255,255,.6)', 'left', w * 0.6);
+    mono(ctx, 'Sponsored', w - 15 * s, h * 0.035, 9 * s, 'rgba(255,255,255,.45)', 'right');
+    mono(ctx, b.business, 15 * s, h * 0.935, 9 * s, 'rgba(255,255,255,.75)', 'left', w * 0.5);
+    mono(ctx, (b.cta || c.cta) + ' →', w - 15 * s, h * 0.935, 9 * s, css(lighten(P.L, 0.3)), 'right', w * 0.45);
+    if (b.rera) mono(ctx, 'RERA ' + b.rera, w / 2, h * 0.968, 7.5 * s, 'rgba(255,255,255,.5)', 'center', w * 0.7);
+  };
+  /* 03 Portrait: neon figure in a halo of rings and light rays. */
+  SC.expert = function (ctx, w, h, P, b, c, n, s, R, t) {
+    base(ctx, w, h, P);
+    var cx = w / 2, cy = h * 0.33;
+    glowSpot(ctx, cx, cy, w * 0.75, P.A, 0.6);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = css(lighten(P.L, 0.3), 0.06); ctx.lineWidth = 1.4 * s;
+    for (var i = 0; i < 36; i++) { var a = i / 36 * 6.2832; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * w * 0.2, cy + Math.sin(a) * w * 0.2); ctx.lineTo(cx + Math.cos(a) * h, cy + Math.sin(a) * h); ctx.stroke(); }
+    ctx.restore();
+    for (i = 0; i < 4; i++) {
+      ctx.save(); ctx.strokeStyle = css(lighten(P.L, 0.2), 0.7 - i * 0.16); ctx.lineWidth = (i ? 1 : 2.4) * s;
+      if (!i) { ctx.shadowColor = css(P.L); ctx.shadowBlur = 18 * s; }
+      if (i === 2) ctx.setLineDash([2 * s, 7 * s]);
+      ctx.beginPath(); ctx.arc(cx, cy, w * (0.19 + i * 0.06), 0, 6.3); ctx.stroke(); ctx.restore();
+    }
+    dust(ctx, R, cx, cy, w * 0.45, w * 0.45, 160, [WHITE, lighten(P.L, 0.3), VIOLET], s);
+    neonArt(ctx, 'person', cx, cy + 4 * s, w * 0.26, lighten(P.L, 0.25), s);
+    mono(ctx, c.meet + ' at', cx, h * 0.62, 10 * s, css(lighten(P.L, 0.3)), 'center', w * 0.8);
+    var nm = fit(ctx, b.business, w - 60 * s, 32 * s, 800, F.h, 2, 18 * s, 1.05, h * 0.38 - 140 * s);
+    glowText(ctx, nm, cx, h * 0.62 + 20 * s, 'center', '#fff', css(P.A), 18 * s);
+    var of = wrap(ctx, big(b).toUpperCase(), w - 70 * s, 10.5 * s, 500, F.m, 2, 8 * s, 1.5);
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; draw(ctx, of, cx, h * 0.62 + 30 * s + nm.h, 'center');
+    ctaGlass(ctx, b.cta || c.cta, cx, h - 88 * s, s, 'center', P.L);
+    hud(ctx, w, h, s, P, 'Profile · ' + b.business, 'Sponsored', area(b.city), ord(t));
+    reraTag(ctx, b, w, h, s);
+  };
+  /* 04 Chat: the customer's worry as a glowing WhatsApp thread over a neon question mark. */
+  SC.question = function (ctx, w, h, P, b, c, n, s, R, t) {
+    base(ctx, w, h, P, 0.15);
+    glowSpot(ctx, w * 0.9, h * 0.22, w * 0.8, P.A, 0.5); glowSpot(ctx, w * 0.05, h * 0.95, w * 0.7, VIOLET, 0.25);
+    ctx.save(); ctx.font = font(400, h * 0.98, F.d); ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+    var qg = ctx.createLinearGradient(0, h * 0.05, 0, h); qg.addColorStop(0, css(P.A, 0.4)); qg.addColorStop(1, css(P.A, 0));
+    ctx.fillStyle = qg; ctx.fillText('?', w + 14 * s, h * 0.96);
+    ctx.strokeStyle = css(lighten(P.L, 0.2), 0.55); ctx.lineWidth = 1.6 * s; ctx.shadowColor = css(P.L); ctx.shadowBlur = 20 * s; ctx.strokeText('?', w + 14 * s, h * 0.96);
+    ctx.restore();
+    dust(ctx, R, w * 0.7, h * 0.5, w * 0.5, h * 0.5, 120, [WHITE, lighten(P.L, 0.3)], s);
+    ctx.fillStyle = '#3BE27A'; ctx.beginPath(); ctx.arc(19 * s, 20 * s, 3.2 * s, 0, 6.3); ctx.fill();
+    mono(ctx, 'WhatsApp · online', 28 * s, 15 * s, 9 * s, 'rgba(255,255,255,.7)', 'left', w * 0.6);
+    mono(ctx, 'Sponsored', w - 15 * s, 15 * s, 9 * s, 'rgba(255,255,255,.45)', 'right');
+    var q = wrap(ctx, c.q, w * 0.62, 23 * s, 700, F.h, 3, 15 * s, 1.12);
+    var bw1 = 0; ctx.font = q.font; q.lines.forEach(function (l) { bw1 = Math.max(bw1, ctx.measureText(l).width); });
+    var b1w = bw1 + 32 * s, b1h = q.h + 28 * s, b1x = w - 20 * s - b1w, b1y = h * 0.17;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 20 * s; rr(ctx, b1x, b1y, b1w, b1h, 18 * s);
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fill(); ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,.32)'; ctx.lineWidth = 1 * s; ctx.stroke(); ctx.restore();
+    ctx.fillStyle = '#fff'; draw(ctx, q, b1x + 16 * s, b1y + 14 * s);
+    mono(ctx, 'Seen', w - 22 * s, b1y + b1h + 6 * s, 8 * s, 'rgba(255,255,255,.4)', 'right');
+    var an = wrap(ctx, c.a, w * 0.6, 15 * s, 600, F.h, 3, 11 * s, 1.3);
+    var bw2 = 0; ctx.font = an.font; an.lines.forEach(function (l) { bw2 = Math.max(bw2, ctx.measureText(l).width); });
+    var b2x = 52 * s, b2y = b1y + b1h + 30 * s, b2w = bw2 + 28 * s, b2h = an.h + 24 * s;
+    ctx.save(); ctx.shadowColor = css(P.L, 0.7); ctx.shadowBlur = 22 * s; rr(ctx, b2x, b2y, b2w, b2h, 16 * s); ctx.fillStyle = css(lighten(P.L, 0.3)); ctx.fill(); ctx.restore();
+    ctx.fillStyle = css(darken(P.D, 0.2)); draw(ctx, an, b2x + 14 * s, b2y + 12 * s);
+    ctx.save(); ctx.fillStyle = css(P.A); ctx.shadowColor = css(P.A); ctx.shadowBlur = 12 * s; ctx.beginPath(); ctx.arc(32 * s, b2y + 14 * s, 13 * s, 0, 6.3); ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#fff'; ctx.font = font(800, 12 * s, F.h); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(initial(b.business), 32 * s, b2y + 14.5 * s); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    var dy = b2y + b2h + 16 * s; rr(ctx, b2x, dy, 58 * s, 26 * s, 13 * s); ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.fill();
+    for (var i = 0; i < 3; i++) { ctx.fillStyle = 'rgba(255,255,255,' + (0.85 - i * 0.22) + ')'; ctx.beginPath(); ctx.arc(b2x + 17 * s + i * 12 * s, dy + 13 * s, 3 * s, 0, 6.3); ctx.fill(); }
+    ctaGlass(ctx, b.cta || c.cta, w / 2, h - 88 * s, s, 'center', P.L);
+    mono(ctx, b.business, 15 * s, h - 24 * s, 9 * s, 'rgba(255,255,255,.5)', 'left', w * 0.6); mono(ctx, ord(t), w - 15 * s, h - 24 * s, 9 * s, 'rgba(255,255,255,.5)', 'right');
+    reraTag(ctx, b, w, h, s);
+  };
+  /* 05 Terminal: a booking script running over a synthwave floor grid. */
+  SC.checklist = function (ctx, w, h, P, b, c, n, s, R, t) {
+    base(ctx, w, h, P, 0.1);
+    var y0 = h * 0.74;
+    glowSpot(ctx, w / 2, y0, w * 0.9, P.A, 0.6); glowSpot(ctx, w / 2, y0, w * 0.4, lighten(P.L, 0.2), 0.4);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = css(lighten(P.L, 0.15), 0.4); ctx.lineWidth = 1 * s; ctx.shadowColor = css(P.L); ctx.shadowBlur = 6 * s;
+    for (var i = 1; i <= 9; i++) { var y = y0 + (h - y0) * Math.pow(i / 9, 2); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    for (i = -8; i <= 8; i++) { ctx.beginPath(); ctx.moveTo(w / 2 + i * w * 0.02, y0); ctx.lineTo(w / 2 + i * w * 0.22, h); ctx.stroke(); }
+    ctx.restore();
+    ctx.fillStyle = css(lighten(P.L, 0.4)); ctx.fillRect(0, y0 - 0.5 * s, w, 1.5 * s);
+    var tt = wrap(ctx, 'How it works', w - 40 * s, 46 * s, 400, F.d, 1, 28 * s, 1);
+    chroma(ctx, tt, w / 2, h * 0.07, 'center', s, 0.45); glowText(ctx, tt, w / 2, h * 0.07, 'center', '#fff', css(P.A), 20 * s);
+    var wx = 20 * s, wy = h * 0.2, ww = w - 40 * s, wh = h * 0.42;
+    ctx.save(); ctx.shadowColor = css(P.L, 0.45); ctx.shadowBlur = 26 * s; rr(ctx, wx, wy, ww, wh, 12 * s); ctx.fillStyle = 'rgba(6,8,16,.82)'; ctx.fill(); ctx.restore();
+    rr(ctx, wx, wy, ww, wh, 12 * s); ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.lineWidth = 1 * s; ctx.stroke();
+    ['#FF5F57', '#FEBC2E', '#28C840'].forEach(function (col, k) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(wx + 16 * s + k * 13 * s, wy + 15 * s, 4 * s, 0, 6.3); ctx.fill(); });
+    mono(ctx, slug(b.business) + '.sh', wx + ww / 2, wy + 10 * s, 8.5 * s, 'rgba(255,255,255,.45)', 'center');
+    ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(wx, wy + 30 * s, ww, 1 * s);
+    var ly = wy + 44 * s; ctx.font = font(500, 11.5 * s, F.m); ctx.fillStyle = css(lighten(P.L, 0.3)); ctx.fillText('$ book --near ' + slug(area(b.city)), wx + 14 * s, ly); ly += 24 * s;
+    c.steps.forEach(function (st) {
+      ctx.fillStyle = css(lighten(P.L, 0.35)); ctx.font = font(700, 12 * s, F.m); ctx.fillText('[✓]', wx + 14 * s, ly);
+      var tl = wrap(ctx, st, ww - 64 * s, 12 * s, 500, F.m, 2, 9.5 * s, 1.35); ctx.fillStyle = 'rgba(255,255,255,.9)'; draw(ctx, tl, wx + 50 * s, ly); ly += tl.h + 12 * s;
+    });
+    ctx.fillStyle = css(lighten(P.L, 0.3)); ctx.font = font(500, 11.5 * s, F.m); ctx.fillText('> ' + big(b).toLowerCase(), wx + 14 * s, Math.min(ly, wy + wh - 24 * s));
+    ctx.fillRect(wx + 14 * s, wy + wh - 6 * s - 12 * s, 7 * s, 12 * s);
+    ctaGlass(ctx, b.cta || c.cta, w / 2, h - 88 * s, s, 'center', P.L);
+    mono(ctx, b.business, 15 * s, h - 24 * s, 9 * s, 'rgba(255,255,255,.55)', 'left', w * 0.6); mono(ctx, ord(t), w - 15 * s, h - 24 * s, 9 * s, 'rgba(255,255,255,.5)', 'right');
+    reraTag(ctx, b, w, h, s);
+  };
+  /* 06 Radar: glowing street map with a sweeping radar over the pin. */
+  SC.local = function (ctx, w, h, P, b, c, n, s, R, t) {
+    base(ctx, w, h, P, 0.2);
+    glowSpot(ctx, w / 2, h * 0.4, w * 0.8, P.A, 0.4);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < 60; i++) { ctx.fillStyle = 'rgba(255,255,255,.025)'; ctx.fillRect(R() * w, R() * h * 0.7, (10 + R() * 30) * s, (8 + R() * 24) * s); }
+    ctx.strokeStyle = css(darken(P.A, 0.1), 0.9); ctx.lineWidth = 16 * s; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-10, h * (0.12 + R() * 0.15)); ctx.bezierCurveTo(w * 0.3, h * 0.05, w * 0.6, h * 0.6, w + 10, h * (0.45 + R() * 0.15)); ctx.stroke();
+    ctx.strokeStyle = css(P.A, 0.35); ctx.lineWidth = 1 * s;
+    for (i = 0; i < 16; i++) { ctx.beginPath(); var x = R() * w; ctx.moveTo(x, -5); ctx.lineTo(x + (R() - 0.5) * w * 0.5, h); ctx.stroke(); var y = R() * h; ctx.beginPath(); ctx.moveTo(-5, y); ctx.lineTo(w + 5, y + (R() - 0.5) * h * 0.3); ctx.stroke(); }
+    ctx.strokeStyle = css(lighten(P.L, 0.2), 0.7); ctx.lineWidth = 2.2 * s; ctx.shadowColor = css(P.L); ctx.shadowBlur = 10 * s;
+    for (i = 0; i < 4; i++) { ctx.beginPath(); if (i % 2) { var x2 = w * (0.15 + R() * 0.7); ctx.moveTo(x2, -5); ctx.lineTo(x2 + (R() - 0.5) * w * 0.3, h); } else { var y2 = h * (0.1 + R() * 0.5); ctx.moveTo(-5, y2); ctx.lineTo(w + 5, y2 + (R() - 0.5) * h * 0.2); } ctx.stroke(); }
+    ctx.restore();
+    var cx = w / 2, cy = h * 0.38;
+    if (ctx.createConicGradient) {
+      var cg = ctx.createConicGradient(-1.2, cx, cy); cg.addColorStop(0, css(lighten(P.L, 0.2), 0.45)); cg.addColorStop(0.16, css(P.L, 0)); cg.addColorStop(1, css(P.L, 0));
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, w * 0.36, 0, 6.3); ctx.fill();
+    }
+    [0.12, 0.24, 0.36].forEach(function (r, k) { ctx.strokeStyle = css(lighten(P.L, 0.2), 0.5 - k * 0.13); ctx.lineWidth = 1 * s; ctx.beginPath(); ctx.arc(cx, cy, w * r, 0, 6.3); ctx.stroke(); });
+    ctx.save(); ctx.translate(cx - 26 * s, cy - 44 * s); ctx.scale(52 * s / 64, 52 * s / 64);
+    ctx.shadowColor = css(P.L); ctx.shadowBlur = 26; ctx.fillStyle = css(lighten(P.A, 0.15)); ctx.fill(paths('pin')[0]); ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.fill(paths('pin')[1]); ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1 * s; ctx.beginPath(); ctx.moveTo(cx + 18 * s, cy - 30 * s); ctx.lineTo(cx + 48 * s, cy - 52 * s); ctx.lineTo(cx + 92 * s, cy - 52 * s); ctx.stroke();
+    mono(ctx, 'You are here', cx + 50 * s, cy - 66 * s, 8.5 * s, 'rgba(255,255,255,.8)', 'left');
+    var g2 = ctx.createLinearGradient(0, h * 0.55, 0, h); g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(0.4, 'rgba(0,0,0,.75)'); g2.addColorStop(1, 'rgba(0,0,0,.9)');
+    ctx.fillStyle = g2; ctx.fillRect(0, h * 0.55, w, h * 0.45);
+    var at = wrap(ctx, area(b.city).toUpperCase(), w - 40 * s, 54 * s, 400, F.d, 1, 26 * s, 1);
+    chroma(ctx, at, cx, h * 0.62, 'center', s, 0.45); glowText(ctx, at, cx, h * 0.62, 'center', '#fff', css(P.A), 22 * s);
+    var of = wrap(ctx, (b.business + ' · ' + big(b)).toUpperCase(), w - 60 * s, 10.5 * s, 500, F.m, 2, 8 * s, 1.5);
+    ctx.fillStyle = css(lighten(P.L, 0.35), 0.9); draw(ctx, of, cx, h * 0.62 + at.h + 10 * s, 'center');
+    ctaGlass(ctx, b.cta || c.cta, cx, h - 88 * s, s, 'center', P.L);
+    hud(ctx, w, h, s, P, 'Near you', 'Sponsored', null, ord(t));
+    reraTag(ctx, b, w, h, s);
+  };
+  /* 07 Neon sign: the offer as glowing tubes on a dark wall. */
+  SC.poster = function (ctx, w, h, P, b, c, n, s, R, t) {
+    base(ctx, w, h, P, 0.25);
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.03)'; ctx.lineWidth = 1 * s;
+    for (var y = 0, row = 0; y < h; y += 20 * s, row++) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); for (var x = (row % 2) * 22 * s; x < w; x += 44 * s) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 20 * s); ctx.stroke(); } }
+    ctx.restore();
+    glowSpot(ctx, w / 2, h * 0.4, w * 0.9, P.A, 0.45); glowSpot(ctx, w * 0.2, h * 0.85, w * 0.5, VIOLET, 0.25);
+    var tt = fit(ctx, big(b).toUpperCase(), w - 50 * s, 66 * s, 400, F.d, 4, 26 * s, 1.02, h * 0.84 - 160 * s - h * 0.16);
+    var cols = [lighten(P.L, 0.25), [255, 110, 190], CYAN, lighten(P.A, 0.4)];
+    var ty = h * 0.16;
+    tt.lines.forEach(function (line, i) {
+      var col = cols[i % cols.length], yy = ty + i * tt.lh;
+      ctx.save(); ctx.font = tt.font; ctx.textAlign = 'center';
+      ctx.shadowColor = css(col); ctx.shadowBlur = 34 * s; ctx.fillStyle = css(col, 0.9); ctx.fillText(line, w / 2, yy);
+      ctx.shadowBlur = 10 * s; ctx.fillStyle = css(lighten(col, 0.7)); ctx.fillText(line, w / 2, yy);
+      ctx.restore();
+    });
+    var by = ty + tt.h + 10 * s;
+    ctx.save(); ctx.strokeStyle = css(lighten(P.L, 0.4)); ctx.lineWidth = 2.5 * s; ctx.shadowColor = css(P.L); ctx.shadowBlur = 16 * s; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(w * 0.3, by + 12 * s); ctx.lineTo(w * 0.7, by + 12 * s); ctx.lineTo(w * 0.7 - 10 * s, by + 4 * s); ctx.moveTo(w * 0.7, by + 12 * s); ctx.lineTo(w * 0.7 - 10 * s, by + 20 * s); ctx.stroke(); ctx.restore();
+    var bn = wrap(ctx, b.business, w - 60 * s, 22 * s, 500, F.s, 1, 14 * s, 1, true);
+    glowText(ctx, bn, w / 2, by + 34 * s, 'center', '#fff', css(P.L), 16 * s);
+    ctaGlass(ctx, b.cta || c.cta, w / 2, h - 88 * s, s, 'center', P.L);
+    hud(ctx, w, h, s, P, area(b.city), 'Sponsored', null, ord(t));
+    reraTag(ctx, b, w, h, s);
+  };
+
+  function briefFor(niche, over) {
+    var src = NICHES[niche].brief, b = {}, k; for (k in src) b[k] = src[k];
+    if (over) ['business', 'offer', 'city', 'audience', 'headline', 'cta', 'rera'].forEach(function (f) { if (over[f]) b[f] = over[f]; });
+    if (NICHES[niche].type !== 'realestate') delete b.rera;
+    return b;
+  }
+  /* Paints one ad. opts.frame (default true) wraps it in the glossy screen bezel used in the 3D scene. */
+  function paintTile(ctx, W, H, tile, over, opts) {
+    var n = NICHES[tile.niche], p = n.pal, b = briefFor(tile.niche, over), c = copyFor(tile.niche);
+    var P = { A: rgb(p[0]), L: rgb(p[1]), D: rgb(p[2]), W: rgb(p[3]) };
+    var ed = (opts && opts.edits) || {};
+    if (ed.accent && /^#[0-9a-f]{6}$/i.test(ed.accent)) { P.A = rgb(ed.accent); P.L = lighten(P.A, 0.5); P.D = darken(P.A, 0.72); P.W = lighten(P.A, 0.93); }
+    var framed = !opts || opts.frame !== false;
+    ctx.save(); ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+    var r = { x: 0, y: 0, w: W, h: H, r: 0 };
+    if (framed) r = frame(ctx, W, H, mixc(P.A, darken(P.D, 0.2), 0.15));
+    ctx.save();
+    if (framed) { rr(ctx, r.x, r.y, r.w, r.h, r.r); ctx.clip(); }
+    ctx.translate(r.x, r.y);
+    var s = r.w / 400, key = 0; for (var i = 0; i < tile.niche.length; i++) key = key * 31 + tile.niche.charCodeAt(i);
+    var R = rand(Math.abs(key) + tile.design * 977 + 7);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, r.w, r.h);
+    if (tile.design >= 7 && window.SP && SP.themed) SP.themed(ctx, r.w, r.h, P, b, c, n, R, tile, ed);
+    else { SC[DESIGNS[tile.design % 7].id](ctx, r.w, r.h, P, b, c, n, s, R, tile); fx(ctx, r.w, r.h, s); }
+    if (ed.mark) {
+      var ms = Math.min(r.w / 400, r.h / 500); ctx.font = font(600, 10 * ms, F.h); var mt = 'Made with Ad Studio', mw = ctx.measureText(mt).width + 18 * ms;
+      ctx.globalAlpha = 0.85; rr(ctx, r.w - mw - 10 * ms, 10 * ms, mw, 20 * ms, 10 * ms); ctx.fillStyle = 'rgba(10,10,16,.7)'; ctx.fill();
+      ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(mt, r.w - mw - 1 * ms, 20.5 * ms); ctx.textBaseline = 'top';
+    }
+    if (framed) glass(ctx, r.w, r.h, s);
+    ctx.restore(); ctx.restore();
+  }
+  /* 40 tiles. Slot 0 is always the hero: the Bold offer design for the chosen business. */
+  function makeTiles(niche) {
+    var t = [], k;
+    if (niche) { for (k = 0; k < 40; k++) t.push({ niche: niche, design: k % 7 }); }
+    else {
+      for (k = 0; k < 40; k++) t.push({ niche: ORDER[(k * 7) % ORDER.length], design: (Math.floor(k / 10) * 3 + k % 10) % 7 });
+      t[0] = { niche: 'dental', design: 0 };
+    }
+    /* Mix in the light and colourful styles so the wall is not only dark. Slots 0-13 keep the seven neon designs. */
+    var pool = window.SP && SP.CATALOG ? SP.CATALOG.filter(function (d) { return d.id >= 7 && !d.dark; }) : null, off = niche ? niche.length * 11 : 0;
+    for (k = 14; k < 40; k++) if (k % 4 !== 3) t[k] = { niche: t[k].niche, design: pool && pool.length ? pool[(k * 37 + off) % pool.length].id : 7 + ((k * 37 + off) % 104) };
+    return t;
+  }
+  function paintAtlas(canvas, tiles, cols, tw, th, over) {
+    var ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    tiles.forEach(function (tile, k) {
+      var x = (k % cols) * tw, y = Math.floor(k / cols) * th;
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y, tw, th); ctx.clip(); ctx.translate(x, y);
+      paintTile(ctx, tw, th, tile, over); ctx.restore();
+    });
+  }
+
+
+  /* Guess the kind of business from what the owner typed. Returns a niche id, or '' when unsure. */
+  var KEYS = {
+    dental: ['dental', 'dentist', 'tooth', 'teeth', 'smile', 'orthodont', 'implant', 'braces'],
+    skin: ['skin', 'derma', 'aesthetic', 'cosmetolog', 'laser', 'hair transplant', 'glow'],
+    physio: ['physio', 'rehab', 'chiropract', 'pain relief', 'sports injury', 'posture'],
+    builder: ['homes', 'builder', 'developer', 'construction', 'residency', 'heights', 'towers', 'apartment', 'villa', 'township', 'infra', 'bhk', 'flats'],
+    agent: ['realty', 'realtor', 'real estate', 'property', 'properties', 'estate agent', 'broker', 'rent', 'resale'],
+    tuition: ['tuition', 'coaching', 'classes', 'academy', 'tutor', 'school', 'iit', 'neet', 'jee', 'learning centre', 'learning center'],
+    online: ['online', 'course', 'bootcamp', 'e-learning', 'webinar', 'coding', 'masterclass', 'digital skills'],
+    restaurant: ['restaurant', 'kitchen', 'dhaba', 'biryani', 'thali', 'diner', 'bistro', 'grill', 'tandoor', 'food', 'eatery', 'pizza'],
+    cafe: ['cafe', 'café', 'coffee', 'brew', 'tea', 'chai', 'roastery'],
+    salon: ['salon', 'spa', 'beauty', 'parlour', 'parlor', 'hair', 'nail', 'makeup', 'barber', 'bridal'],
+    gym: ['gym', 'fitness', 'crossfit', 'workout', 'muscle', ' iron ', 'strength', 'zumba'],
+    yoga: ['yoga', 'pilates', 'meditation', 'prana', 'wellness studio'],
+    jewellery: ['jewel', 'jewellers', 'jewelers', 'gold', 'diamond', 'swarn', 'ornament', 'silver'],
+    boutique: ['boutique', 'fashion', 'kurta', 'saree', 'sari', 'clothing', 'apparel', 'ethnic wear', 'tailor', 'designer wear', 'garments'],
+    mobile: ['mobile', 'mobiles', 'phone', 'electronics', 'laptop repair', 'gadget', 'telecom', 'computers'],
+    bakery: ['bakery', 'bakers', 'cake', 'cakes', 'sweets', 'mithai', 'patisserie', 'confection', 'dessert'],
+    autoservice: ['car care', 'car service', 'garage', 'motors', ' auto ', 'car wash', 'tyre', 'bike service'],
+    interior: ['interior', 'interiors', 'decor', 'furniture', 'modular kitchen', 'furnish', 'design studio'],
+    finance: ['tax', ' ca ', 'chartered', 'accountant', 'gst', 'itr', 'audit', 'finance', 'insurance', 'consultants'],
+    pets: [' pet ', ' pets', 'paws', ' dog', ' cat ', ' vet ', 'veterinary', 'kennel'],
+    travel: ['travel', 'holiday', 'tours ', ' trip', 'yatra', ' visa', 'tourism'],
+    wedding: ['wedding', ' event', 'utsav', 'decorators', 'caterers', 'photography', 'mehendi', 'banquet', 'shaadi']
+  };
+  var STRONG = { online: ['online', 'course'], skin: ['skin'], cafe: ['cafe', 'café', 'coffee'], salon: ['salon'], gym: ['gym', 'fitness'], yoga: ['yoga'], jewellery: ['jewel', 'jewellers'], boutique: ['boutique'], bakery: ['bakery', 'cake'], interior: ['interior', 'interiors'], pets: [' pet ', 'paws'], travel: ['travel', 'holidays'], wedding: ['wedding'], finance: ['tax', ' ca '], autoservice: ['car care', 'garage'], mobile: ['mobile', 'mobiles'] };
+  function detectNiche(text) {
+    var t = ' ' + String(text || '').toLowerCase().replace(/[^a-z0-9é ]+/g, ' ') + ' ', best = '', top = 0;
+    Object.keys(KEYS).forEach(function (n) {
+      var sc = 0;
+      KEYS[n].forEach(function (k) { if (t.indexOf(k) >= 0) sc += 1 + (STRONG[n] && STRONG[n].indexOf(k) >= 0 ? 1 : 0) + (t.indexOf(' ' + k) >= 0 ? 0.5 : 0); });
+      if (sc > top) { top = sc; best = n; }
+    });
+    return best;
+  }
+
+  window.SP = { NICHES: NICHES, ORDER: ORDER, TYPES: TYPES, DESIGNS: DESIGNS, copyFor: copyFor, briefFor: briefFor, paintTile: paintTile, makeTiles: makeTiles, paintAtlas: paintAtlas, area: area, initial: initial, detectNiche: detectNiche,
+    _h: { font: font, F: F, rgb: rgb, css: css, mixc: mixc, lighten: lighten, darken: darken, rr: rr, wrap: wrap, fit: fit, draw: draw, art: art, paths: paths, spacing: spacing, area: area, initial: initial, audienceLine: audienceLine, big: big, slug: slug, glowSpot: glowSpot, patterns: patterns } };
+})();
+</script>
+<script>
+(function(){
+  var SITE="https://prashantkjindal-316.github.io/stop-the-scroll/", BRAND="Ad Studio", KEY='outreach-sent-v1';
+  /* closest sample website for each kind of business (same map as the main page) */
+  var MAP={dental:'dental',skin:'dental',physio:'dental',pets:'dental',builder:'realestate',agent:'realestate',interior:'realestate',tuition:'coaching',online:'coaching',finance:'coaching',restaurant:'restaurant',cafe:'restaurant',bakery:'restaurant',mobile:'restaurant',travel:'restaurant',salon:'salon',jewellery:'salon',boutique:'salon',wedding:'salon',gym:'gym',yoga:'gym',autoservice:'gym'};
+  var $=function(s){return document.querySelector(s)}, SP=window.SP, rows=[], sent={};
+  try{sent=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  function parse(){return $('#list').value.split(/\n/).map(function(l){var p=l.split(',').map(function(x){return x.trim()}).filter(Boolean);if(!p.length)return null;
+      var last=p[p.length-1],num=/^[+\d][\d\s-]{8,}$/.test(last)?last.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,''):'';if(num)p.pop();
+      return{name:p[0],area:p.slice(1).join(', '),num:num.length===10?num:''}}).filter(function(r){return r&&r.name}).slice(0,200)}
+  function link(r){var a=[r.area,$('#city').value.trim()].filter(Boolean).join(', ');var u=SITE+'sites/'+MAP[r.niche]+'.html?n='+encodeURIComponent(r.name)+(a?'&a='+encodeURIComponent(a):'')+($('#off').value.trim()?'&o='+encodeURIComponent($('#off').value.trim()):'');return u}
+  function msg(r){var me=$('#me').value.trim();var a=[r.area,$('#city').value.trim()].filter(Boolean).join(', ');
+    return 'Hi, '+(me?'I am '+me+' from '+BRAND:'I am from '+BRAND)+'. I made a quick website preview for '+r.name+(a?' ('+a+')':'')+': '+link(r)+'\n\nIt only uses sample photos, so it is just an idea of how it could look. If it is useful, I can show you how it would work for your business. If you would rather not hear from me, tell me and I will not message again.'}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(sent))}catch(e){}count()}
+  function count(){var n=rows.filter(function(r){return sent[r.name+'|'+r.area]}).length;$('#cnt').textContent=rows.length?n+' of '+rows.length+' marked as sent':''}
+  function draw(){ $('#out').innerHTML=rows.map(function(r,i){var k=r.name+'|'+r.area;
+    return '<div class="card'+(sent[k]?' sent':'')+'" data-i="'+i+'"><h3>'+esc(r.name)+'</h3><small>'+esc(r.area||'No area given')+(r.num?' · '+esc(r.num):' · no number, copy the message instead')+'</small>'+
+    '<div class="tools" style="margin-top:10px"><span>Closest sample:</span><select data-act="niche">'+SP.ORDER.map(function(n){return '<option value="'+n+'"'+(n===r.niche?' selected':'')+'>'+SP.NICHES[n].label+'</option>'}).join('')+'</select></div>'+
+    '<textarea data-t>'+esc(msg(r))+'</textarea><div class="tools"><a class="btn g" data-act="wa" target="_blank" rel="noopener" '+(r.num?'':'aria-disabled="true" ')+'href="#">Open in WhatsApp</a><button class="btn o" data-act="copy" type="button">Copy message</button><a class="btn o" target="_blank" rel="noopener" href="'+esc(link(r))+'">Preview the site</a><label style="margin:0 0 0 auto;display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;color:#EEEDF7"><input type="checkbox" data-act="sent" style="width:auto"'+(sent[k]?' checked':'')+'> Mark as sent</label></div></div>'}).join(''); count()}
+  $('#go').onclick=function(){rows=parse().map(function(r){r.niche=SP.detectNiche(r.name)||'dental';return r});if(!rows.length){$('#out').innerHTML='<p class="sub">Add at least one business first.</p>';return}draw()};
+  $('#out').addEventListener('input',function(e){var c=e.target.closest('.card');if(!c)return;var r=rows[+c.dataset.i];
+    if(e.target.dataset.act==='niche'){r.niche=e.target.value;c.querySelector('[data-t]').value=msg(r);c.querySelector('a[target][href^="http"]').href=link(r)}});
+  $('#out').addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var c=b.closest('.card'),r=rows[+c.dataset.i],t=c.querySelector('[data-t]').value;
+    if(b.dataset.act==='wa'&&r.num){b.href='https://wa.me/91'+r.num+'?text='+encodeURIComponent(t)}
+    if(b.dataset.act==='copy'){navigator.clipboard&&navigator.clipboard.writeText(t);b.textContent='Copied'}
+    if(b.dataset.act==='sent'){var k=r.name+'|'+r.area;if(b.checked)sent[k]=1;else delete sent[k];c.classList.toggle('sent',b.checked);save()}});
+  $('#csv').onclick=function(){if(!rows.length)return;var q=function(s){return '"'+String(s).replace(/"/g,'""')+'"'};
+    var t='Name,Area,Number,Type,Preview link,Sent\n'+rows.map(function(r){return [r.name,r.area,r.num,r.niche,link(r),sent[r.name+'|'+r.area]?'yes':'no'].map(q).join(',')}).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='outreach-list.csv';a.click()};
+})();
+</script></body></html>

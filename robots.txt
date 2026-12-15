@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /outreach.html
+Sitemap: https://prashantkjindal-316.github.io/stop-the-scroll/sitemap.xml
