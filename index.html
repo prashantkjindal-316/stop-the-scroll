@@ -271,7 +271,7 @@ main a, main button, main input, main label, main .panel, main .plan, main .dlis
 html.st-lock, html.st-lock body { overflow: hidden; }
 .st { position: fixed; inset: 0; z-index: 60; --st-a: #A58BFF; --st-l: #7EF0FF; }
 .st-bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 80% 0%, color-mix(in srgb, var(--st-a) 22%, transparent), transparent 60%), rgba(3,4,9,.72);
-  backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); opacity: 0; transition: opacity .6s var(--ease); }
+  opacity: 0; transition: opacity .6s var(--ease); }
 .st.open .st-bg { opacity: 1; }
 .st-wrap { position: absolute; inset: 14px; border-radius: 22px; background: rgba(7,8,15,.86); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 40px 120px rgba(0,0,0,.6);
   display: flex; flex-direction: column; overflow: hidden; }
@@ -377,7 +377,7 @@ html.st-lock, html.st-lock body { overflow: hidden; }
 
 @media (max-width: 960px) {
   .st-wrap { inset: 0; border-radius: 0; overflow-y: auto; display: block; }
-  .st-top { padding: 18px 18px 14px; position: sticky; top: 0; z-index: 3; background: rgba(7,8,15,.92); backdrop-filter: blur(12px); }
+  .st-top { padding: 18px 18px 14px; position: sticky; top: 0; z-index: 3; background: rgba(7,8,15,.96); }
   .st-grid { display: block; }
   .st-form { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px; overflow: visible; }
   .st-out { padding: 22px 18px 60px; overflow: visible; scroll-margin-top: 80px; }
@@ -417,7 +417,7 @@ html.st-lock, html.st-lock body { overflow: hidden; }
 #pan-designs { background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(165,139,255,.10), transparent 70%); }
 
 /* Editor, subscribe, save sheets */
-.st-ed, .st-sub, .st-save { position: fixed; inset: 0; z-index: 5; background: rgba(4,5,10,.82); backdrop-filter: blur(10px); display: grid; place-items: center; padding: 18px; }
+.st-ed, .st-sub, .st-save { position: fixed; inset: 0; z-index: 5; background: rgba(4,5,10,.9); display: grid; place-items: center; padding: 18px; }
 .st-ed[hidden], .st-sub[hidden], .st-save[hidden] { display: none; }
 .st-ed-in { width: min(1040px, 100%); max-height: 100%; overflow: auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: 28px; background: #0A0B14; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--line); padding: 24px; animation: stIn .5s var(--ease) both; }
 .st-ed-view canvas { width: 100%; height: auto; max-height: 70vh; object-fit: contain; display: block; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
@@ -481,10 +481,11 @@ html.locked .wa-fab { opacity: 0; pointer-events: none; }
 .st-lang:empty { display: none; }
 
 /* ---------- Colour while scrolling: cursor light, section tints, design strip ---------- */
-#aura { position: fixed; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; transition: background-color 1.2s;
-  background: radial-gradient(520px circle at var(--ax, 50%) var(--ay, 40%), color-mix(in srgb, var(--sec-c) 22%, transparent), transparent 62%),
-    radial-gradient(ellipse 60% 45% at 100% 100%, color-mix(in srgb, var(--sec-c2) 18%, transparent), transparent 70%),
+#aura { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+  background: radial-gradient(ellipse 60% 45% at 100% 100%, color-mix(in srgb, var(--sec-c2) 18%, transparent), transparent 70%),
     radial-gradient(ellipse 55% 40% at 0% 0%, color-mix(in srgb, var(--sec-c) 12%, transparent), transparent 70%); }
+.aura-glow { position: absolute; left: 0; top: 0; width: 1040px; height: 1040px; margin: -520px 0 0 -520px; border-radius: 50%; will-change: transform;
+  background: radial-gradient(circle, color-mix(in srgb, var(--sec-c) 22%, transparent), transparent 62%); }
 body { --sec-c: #8B6CFF; --sec-c2: #2EC5C9; }
 body[data-sec="name"] { --sec-c: #FF6F8E; --sec-c2: #7C5CFF; }
 body[data-sec="worlds"] { --sec-c: #36D1C4; --sec-c2: #FFB547; }
@@ -536,7 +537,7 @@ body[data-sec="website"] { --sec-c: #3FB6FF; --sec-c2: #FF9A3D; }
 .web-plans b { color: var(--ink); }
 .web .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 640px) { .web-list { grid-template-columns: 1fr; } }
-.panel, .plan { background: rgba(9,10,18,.86); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+.panel, .plan { background: rgba(9,10,18,.92); }
 .field[hidden] { display: none; }
 
 /* ---------- Sample websites ---------- */
@@ -582,7 +583,7 @@ body[data-sec="samples"] { --sec-c: #B36BFF; --sec-c2: #2FD0C0; }
 .field select:focus { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(126,240,255,.12); }
 .field select option { background: #10111C; color: #EEEDF7; }
 .mk-out { width: min(1180px, 100%); margin-top: 26px; padding: 26px; border-radius: 26px; background: rgba(9,10,18,.86); border: 1px solid rgba(143,245,210,.25);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font-family: 'Figtree', var(--f-body); box-shadow: 0 40px 100px -40px rgba(143,245,210,.35); }
+  font-family: 'Figtree', var(--f-body); box-shadow: 0 40px 100px -40px rgba(143,245,210,.35); }
 .mk-out-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .mk-out-head .mk-eye { width: 100%; margin: 0; }
 .btn.wa { background: #25D366; color: #06230F; }
@@ -602,7 +603,7 @@ body[data-sec="samples"] { --sec-c: #B36BFF; --sec-c2: #2FD0C0; }
 @media (prefers-reduced-motion: reduce) { .mk-h b { animation: none; } .mk-card { animation: none; } }
 
 /* ---------- Contact form and pay links ---------- */
-.lead { margin-top: 30px; padding: 22px; border-radius: 22px; background: rgba(9,10,18,.86); border: 1px solid var(--line); max-width: 640px; text-align: left; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.lead { margin-top: 30px; padding: 22px; border-radius: 22px; background: rgba(9,10,18,.86); border: 1px solid var(--line); max-width: 640px; text-align: left; }
 .lead-t { font: 700 16px/1.3 'Figtree', var(--f-body); margin: 0 0 14px; }
 .lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -611,6 +612,14 @@ body[data-sec="samples"] { --sec-c: #B36BFF; --sec-c2: #2FD0C0; }
 .hint.bad { color: #FF9DA7; } .hint.ok { color: #8FF5D2; }
 .paylink { display: block; text-align: center; margin-top: 4px; font: 600 13px/1.4 'Figtree', var(--f-body); color: #8FF5D2; }
 @media (max-width: 640px) { .lead-grid { grid-template-columns: 1fr; } }
+
+
+/* ---------- Smoothness ---------- */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, input, select, textarea, [role="button"] { touch-action: manipulation; }
+.strip-track { will-change: transform; }
+.btn:active, .chip:active, .strip-card:active { transform: scale(.97); transition-duration: .12s; }
+.btn:active { box-shadow: 0 0 24px rgba(165,139,255,.4); }
 
 </style>
 </head>
@@ -2574,7 +2583,9 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
   }
 
   /* ---------- Content built from data ---------- */
-  var aura = $('#aura');
+  var aura = $('#aura'), glow = null;
+  if (aura) { glow = document.createElement('div'); glow.className = 'aura-glow'; aura.appendChild(glow); }
+  var cDot = $('.c-dot', $('#cursor')), cRing = $('.c-ring', $('#cursor'));
   var chips = $('#chips');
   (function buildChips() {
     var all = document.createElement('div'); all.className = 'chip-group';
@@ -2622,7 +2633,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
   /* Per-instance live values (eased toward targets each frame). */
   var cur = [];
   for (var k = 0; k < N; k++) cur.push({ hi: 1, sc: 1, x: 0, y: 0, z: -20, a: 0 });
-  var data = new Float32Array(80 * TN.STRIDE), order = [], scr = [];
+  var data = new Float32Array(80 * TN.STRIDE), sorted = new Float32Array(80 * TN.STRIDE), order = [], scr = [];
   for (k = 0; k < N; k++) { order.push(k); scr.push({ x: 0, y: 0, hw: 0, hh: 0, z: 0, vis: false }); }
 
   function repaint() {
@@ -2716,6 +2727,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     SFX.chime(); syncSound();
     setTimeout(function () { gate.hidden = true; }, 950);
     $('#hero .h-xl').classList.add('in');
+    cacheLayout(); flushRev();
   }
   holdBtn.focus({ preventScroll: true });
 
@@ -2893,20 +2905,49 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
 
   /* ---------- Section progress (from scroll position, not observers) ---------- */
   var secs = {}; ['hero', 'name', 'worlds', 'designs', 'strip', 'checks', 'website', 'samples', 'packages', 'end'].forEach(function (id) { secs[id] = $('#' + id); });
+  /* Section positions are measured once (and again when the page changes size), so the frame loop
+     never asks the browser for layout. That was the main source of dropped frames while scrolling. */
+  function cacheLayout() {
+    var sy = scrollY;
+    for (var id in secs) { var s = secs[id]; if (!s) continue; var r = s.getBoundingClientRect(); s.__t = r.top + sy; s.__h = r.height; }
+  }
   function activeSection() {
-    var best = 'hero';
-    for (var id in secs) { if (!secs[id]) continue; var r = secs[id].getBoundingClientRect(); if (r.top < H * 0.5 && r.bottom > H * 0.5) best = id; }
+    var best = 'hero', mid = scrollY + H * 0.5;
+    for (var id in secs) { var s = secs[id]; if (s && s.__t < mid && s.__t + s.__h > mid) best = id; }
     return best;
   }
-  function prog(el) { var r = el.getBoundingClientRect(); return clamp((H - r.top) / (r.height + H), 0, 1); }
-  var reveals = $$('[data-reveal], [data-split]');
-  function reveal() {
+  function prog(el) { return clamp((H - (el.__t - scrollY)) / (el.__h + H), 0, 1); }
+  cacheLayout();
+  var layoutT = 0;
+  function layoutSoon() { clearTimeout(layoutT); layoutT = setTimeout(cacheLayout, 60); }
+  addEventListener('resize', layoutSoon); addEventListener('load', layoutSoon);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutSoon);
+  if ('ResizeObserver' in window && $('main')) new ResizeObserver(layoutSoon).observe($('main'));
+
+  /* Reveals use an observer instead of measuring every element on every frame. */
+  var reveals = $$('[data-reveal], [data-split]'), pendingRev = new Set(reveals), revIO = null;
+  function flushRev() {
     if (S.gate) return;
-    for (var i = reveals.length - 1; i >= 0; i--) {
-      var el = reveals[i];
-      if (el.getBoundingClientRect().top < H * 0.88) { el.classList.add('in'); reveals.splice(i, 1); }
-    }
+    pendingRev.forEach(function (el) { if (el.__vis) { el.classList.add('in'); pendingRev.delete(el); if (revIO) revIO.unobserve(el); } });
   }
+  if ('IntersectionObserver' in window) {
+    revIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.top < 0) e.target.__vis = true; });
+      flushRev();
+    }, { rootMargin: '0px 0px -12% 0px' });
+    reveals.forEach(function (el) { revIO.observe(el); });
+    /* A very fast jump (End key, a link far down) can skip past elements without the observer seeing them. */
+  var sweepT = 0;
+  function sweepRev() {
+    if (S.gate) return;
+    pendingRev.forEach(function (el) { if (el.getBoundingClientRect().top < H * 0.88) el.__vis = true; });
+    flushRev();
+  }
+  addEventListener('scroll', function () { clearTimeout(sweepT); sweepT = setTimeout(sweepRev, 120); }, { passive: true });
+  /* The shimmering headline words only animate while they are on screen. */
+    var hiIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'; }); });
+    $$('.hi').forEach(function (el) { el.style.animationPlayState = 'paused'; hiIO.observe(el); });
+  } else reveals.forEach(function (el) { el.__vis = true; });
 
   /* ---------- Frame ---------- */
   var last = performance.now(), slow = 0, frames = 0;
@@ -2917,7 +2958,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     S.time += dt;
     frames++;
     if (dt > 0.026) slow++; else slow = Math.max(0, slow - 1);
-    if (slow > 90 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); slow = 0; resize(); }
+    if (slow > 40 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); slow = 0; resize(); }
 
     /* Gate: hold to slow the feed down. */
     if (S.gate) {
@@ -2943,12 +2984,16 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     var dim = ss(0.2, 0.4, pPack) * (1 - ss(0.05, 0.25, pEnd));
     var wallT = clamp((pWorlds - 0.3) / 0.7 * 0.5 + pDesigns * 0.6, 0, 1);
 
-    if (fine && aura) { aura.style.setProperty('--ax', (cx || W / 2) + 'px'); aura.style.setProperty('--ay', (cy || H / 2) + 'px'); }
     S.mx = lerp(S.mx, S.mouseIn && fine ? S.tmx : 0, 1 - Math.pow(0.02, dt));
     S.my = lerp(S.my, S.mouseIn && fine ? S.tmy : 0, 1 - Math.pow(0.02, dt));
-    if (fine) { rx = lerp(rx, cx, 1 - Math.pow(0.0001, dt)); ry = lerp(ry, cy, 1 - Math.pow(0.0001, dt)); $('.c-dot', cursor).style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; $('.c-ring', cursor).style.transform = 'translate(' + rx + 'px,' + ry + 'px)'; }
+    if (fine) {
+      var kc = 1 - Math.pow(0.0001, dt);
+      rx = lerp(rx, cx, kc); ry = lerp(ry, cy, kc);
+      cDot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+      cRing.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+      if (glow) glow.style.transform = 'translate3d(' + (rx < 0 ? W / 2 : rx).toFixed(1) + 'px,' + (ry < 0 ? H / 2 : ry).toFixed(1) + 'px,0)';
+    }
 
-    reveal();
     if (!T) return;
 
     /* Camera */
@@ -3021,7 +3066,6 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
 
     /* Back to front order so soft edges blend correctly. */
     order.sort(function (a, b) { return data[a * TN.STRIDE + 2] - data[b * TN.STRIDE + 2]; });
-    var sorted = new Float32Array(N * TN.STRIDE);
     for (i = 0; i < N; i++) sorted.set(data.subarray(order[i] * TN.STRIDE, order[i] * TN.STRIDE + TN.STRIDE), i * TN.STRIDE);
 
     var sec = activeSection();
@@ -4419,6 +4463,85 @@ window.ADB = {
     var a = document.createElement('a'); a.className = 'paylink'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Already agreed? Pay securely and start';
     plan.appendChild(a);
   });
+})();
+
+</script>
+<script>
+/* Smooth scrolling: a soft glide for mouse-wheel steps and for in-page links.
+   Trackpads, touch and keyboard keep the browser's own scrolling. Off for reduced-motion. */
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var cur = scrollY, target = scrollY, raf = 0, last = 0, mode = '', glide = null;
+
+  function maxY() { return Math.max(0, html.scrollHeight - innerHeight); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function blocked() {
+    if (html.classList.contains('locked') || html.classList.contains('st-lock')) return true;
+    var ov = document.getElementById('overlay'); return !!(ov && !ov.hidden);
+  }
+  function scrollable(el, dy) {
+    for (; el && el !== document.body && el !== html; el = el.parentElement) {
+      var o = getComputedStyle(el).overflowY;
+      if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
+        if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+      }
+    }
+    return false;
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; mode = ''; glide = null; }
+  function step(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (mode === 'glide') {
+      var t = clamp((now - glide.t0) / glide.ms, 0, 1), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      cur = glide.from + (glide.to - glide.from) * e;
+      scrollTo(0, cur);
+      if (t >= 1) { target = cur; stop(); return; }
+    } else {
+      cur += (target - cur) * (1 - Math.exp(-dt * 11));
+      if (Math.abs(target - cur) < 0.4) { cur = target; scrollTo(0, cur); stop(); return; }
+      scrollTo(0, cur);
+    }
+    raf = requestAnimationFrame(step);
+  }
+  function start(m) { mode = m; last = performance.now(); if (!raf) raf = requestAnimationFrame(step); }
+
+  addEventListener('wheel', function (e) {
+    if (e.ctrlKey || e.defaultPrevented || blocked()) return;
+    var dy = e.deltaY;
+    var notch = e.deltaMode === 1 || (e.deltaMode === 0 && !e.deltaX && Math.abs(dy) >= 50 && dy % 1 === 0);
+    if (!notch || scrollable(e.target, dy)) { if (mode) stop(); return; }
+    e.preventDefault();
+    if (mode === 'glide') stop();
+    if (!raf) { cur = scrollY; target = scrollY; }
+    target = clamp(target + dy * (e.deltaMode === 1 ? 40 : 1), 0, maxY());
+    start('wheel');
+  }, { passive: false });
+  addEventListener('scroll', function () { if (!raf) { cur = target = scrollY; } }, { passive: true });
+  addEventListener('touchstart', stop, { passive: true });
+  addEventListener('keydown', function (e) { if (raf && /^(Arrow|Page|Home|End| )/.test(e.key)) stop(); });
+
+  function to(y, ms) {
+    y = clamp(y, 0, maxY());
+    var d = Math.abs(y - scrollY); if (d < 2) return;
+    cur = scrollY; target = y;
+    glide = { from: cur, to: y, t0: performance.now(), ms: ms || clamp(500 + d * 0.22, 600, 1500) };
+    start('glide');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.hasAttribute('data-studio') || blocked()) return;
+    var id = a.getAttribute('href').slice(1); if (!id) return;
+    var el = document.getElementById(id); if (!el) return;
+    e.preventDefault();
+    to(el.getBoundingClientRect().top + scrollY);
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  });
+  window.__smooth = { to: to };
 })();
 
 </script>
