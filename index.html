@@ -621,6 +621,67 @@ a, button, input, select, textarea, [role="button"] { touch-action: manipulation
 .btn:active, .chip:active, .strip-card:active { transform: scale(.97); transition-duration: .12s; }
 .btn:active { box-shadow: 0 0 24px rgba(165,139,255,.4); }
 
+
+/* ---------- Front screen: sticker labels, live count, readable lede ---------- */
+.hero::before { inset: 4% -6vw !important; background: radial-gradient(ellipse 44% 46% at 50% 52%, rgba(4,5,10,.72), rgba(4,5,10,.35) 55%, rgba(4,5,10,0) 78%) !important; }
+.hero .lede { text-shadow: 0 1px 2px rgba(4,5,10,.9), 0 0 28px rgba(4,5,10,.95); color: #E4E2EE; }
+.stk-wrap { pointer-events: none; }
+.stk-wrap.float { position: absolute; inset: 0; z-index: 3; }
+.stk { pointer-events: auto; border: 0; padding: 0; background: none; cursor: grab; font: inherit; color: inherit; touch-action: none; -webkit-user-select: none; user-select: none;
+  will-change: transform; opacity: 0; transition: opacity .8s var(--ease) calc(.6s + var(--i) * 90ms); }
+body.ready .stk { opacity: 1; }
+.stk.held { cursor: grabbing; z-index: 5; }
+.stk-in { display: block; transform: rotate(var(--r)); transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  box-shadow: 0 0 0 3px #fff, 0 14px 30px -8px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.35); white-space: nowrap; }
+.stk:hover .stk-in, .stk:focus-visible .stk-in { transform: rotate(calc(var(--r) * .4)) scale(1.08); box-shadow: 0 0 0 3px #fff, 0 22px 44px -10px rgba(0,0,0,.65), 0 0 40px color-mix(in srgb, var(--sec-c) 45%, transparent); }
+.stk.held .stk-in { transform: rotate(calc(var(--r) * .2)) scale(1.12); }
+.stk:focus-visible { outline: none; }
+.stk:focus-visible .stk-in { outline: 2px solid var(--cyan); outline-offset: 6px; }
+.stk.on .stk-in { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--cyan), 0 18px 40px -8px rgba(0,0,0,.6); }
+.stk.pop .stk-in { animation: stkPop .45s var(--ease); }
+@keyframes stkPop { 40% { transform: rotate(0deg) scale(1.22); } }
+.stk-wrap.float .stk { position: absolute; left: var(--x); top: var(--y); margin: -22px 0 0 -70px; }
+
+/* Six looks, each from a different design language */
+.s-dental .stk-in { background: #F2FBF9; color: #0B6F6E; font: 800 17px/1 'Bricolage Grotesque', var(--f-body); padding: 13px 18px 13px 40px; border-radius: 999px; position: relative; }
+.s-dental .stk-in::before { content: ''; position: absolute; left: 14px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8EE3D3, #0EA5A4); }
+.s-gym .stk-in { background: #111; color: #C8FF3D; font: 400 26px/1 Anton, var(--f-head); letter-spacing: .04em; text-transform: uppercase; padding: 10px 18px 8px; border-radius: 6px; }
+.s-cafe .stk-in { background: #F5E6CC; color: #6B3E1E; font: 400 24px/1 Shrikhand, serif; padding: 12px 22px 14px; border-radius: 22px 22px 22px 4px; }
+.s-estate .stk-in { background: #14243B; color: #E8CD8F; font: italic 500 22px/1 Fraunces, serif; padding: 13px 20px; border-radius: 4px; border-bottom: 3px solid #D8B878; }
+.s-salon .stk-in { background: #FFD3E2; color: #B0275C; font: 700 30px/1 Caveat, cursive; padding: 8px 20px 10px; border-radius: 50% 46% 52% 44% / 60% 55% 45% 40%; }
+.s-coach .stk-in { background: #FFE14D; color: #1B1A22; font: 700 15px/1 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .06em; padding: 14px 18px;
+  border-radius: 2px; background-image: repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 6px, transparent 6px 12px); }
+
+/* Handwritten hint next to the first sticker */
+.stk-hint { display: none; position: absolute; left: calc(11% - 34px); top: calc(27% + 30px); margin: 0; color: #F4F1FA; font: 700 21px/1.05 Caveat, cursive;
+  transform: rotate(-4deg); opacity: 0; transition: opacity .8s var(--ease) 1.6s; align-items: flex-start; gap: 6px; padding: 6px 12px 8px 6px; border-radius: 14px;
+  background: rgba(4,5,10,.62); }
+.stk-hint svg { width: 30px; height: 30px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; margin-top: -10px; }
+.stk-wrap.float .stk-hint { display: flex; }
+body.ready .stk-hint { opacity: .85; }
+.stk-wrap.touched .stk-hint { opacity: 0; transition-delay: 0s; }
+.stk-now { margin: 0; font: 500 12px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cyan); min-height: 1.3em; }
+.stk-wrap.float .stk-now { position: absolute; left: 0; right: 0; bottom: 92px; text-align: center; }
+
+/* Phone and small screens: a tappable row under the intro */
+.stk-wrap.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; margin: 6px auto 4px; max-width: 560px; }
+.stk-wrap.row .stk { position: static; cursor: pointer; touch-action: manipulation; }
+.stk-wrap.row .stk-in { font-size: 15px; padding: 10px 14px; }
+.stk-wrap.row .s-dental .stk-in { padding-left: 34px; } .stk-wrap.row .s-dental .stk-in::before { left: 11px; width: 14px; height: 14px; margin-top: -7px; }
+.stk-wrap.row .s-gym .stk-in { font-size: 20px; } .stk-wrap.row .s-cafe .stk-in { font-size: 18px; } .stk-wrap.row .s-estate .stk-in { font-size: 17px; }
+.stk-wrap.row .s-salon .stk-in { font-size: 23px; } .stk-wrap.row .s-coach .stk-in { font-size: 12px; }
+.stk-wrap.row .stk-now { width: 100%; text-align: center; }
+
+/* Live count, bottom left of the front screen */
+.feed-count { position: absolute; left: 6vw; bottom: 34px; margin: 0; text-align: left; font: 400 13px/1.45 var(--f-body); color: var(--ink-2); max-width: 30ch;
+  opacity: 0; transition: opacity .8s var(--ease) 1s; pointer-events: none; text-shadow: 0 0 18px rgba(4,5,10,.9); }
+.feed-count b { font: 700 28px/1 'Bricolage Grotesque', var(--f-head); color: #fff; font-variant-numeric: tabular-nums; display: inline-block; min-width: 2ch; margin-right: 4px; vertical-align: -3px;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.feed-count span { color: var(--ink-3); }
+body.ready .feed-count { opacity: 1; }
+@media (max-width: 1099px) { .feed-count { position: static; margin: 22px auto 0; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .stk, .stk-hint, .feed-count { transition: none; } }
+
 </style>
 </head>
 <body>
@@ -4463,6 +4524,148 @@ window.ADB = {
     var a = document.createElement('a'); a.className = 'paylink'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Already agreed? Pay securely and start';
     plan.appendChild(a);
   });
+})();
+
+</script>
+<script>
+/* Front screen: sticker labels around the headline.
+   Each sticker is a business type in its own Canva/Pinterest-style look. On a computer they float,
+   lean away from the cursor, can be dragged and thrown, and spring home. Tapping one switches the
+   flying ads to that business. On a phone they sit in a tappable row. Plus a live count of ads
+   that flew past, which is true: it counts the cards the tunnel has carried past the visitor. */
+(function () {
+  'use strict';
+  var hero = document.getElementById('hero'), chips = document.getElementById('chips');
+  var SP = window.SP;
+  if (!hero || !chips || !SP) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+
+  var LIST = [
+    { n: 'dental', t: 'Dental clinic', c: 's-dental', x: 11, y: 27, r: -9 },
+    { n: 'gym', t: 'Gym', c: 's-gym', x: 86, y: 25, r: 7 },
+    { n: 'cafe', t: 'Café', c: 's-cafe', x: 8, y: 57, r: 6 },
+    { n: 'builder', t: 'Real estate', c: 's-estate', x: 89, y: 55, r: -6 },
+    { n: 'salon', t: 'Salon', c: 's-salon', x: 15, y: 84, r: -4 },
+    { n: 'tuition', t: 'Coaching', c: 's-coach', x: 83, y: 83, r: 5 }
+  ].filter(function (d) { return SP.NICHES[d.n]; });
+
+  var wrap = document.createElement('div');
+  wrap.className = 'stk-wrap';
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', 'See ads for your kind of business');
+  wrap.innerHTML = '<p class="stk-hint" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M28 36 C 26 24, 22 14, 12 5"/><path d="M10 14 L 11 4 L 21 6"/></svg><span>drag me, or tap<br>to see your ads</span></p>' +
+    LIST.map(function (d, i) {
+      return '<button type="button" class="stk ' + d.c + '" data-n="' + d.n + '" style="--x:' + d.x + '%;--y:' + d.y + '%;--r:' + d.r + 'deg;--i:' + i + '">' +
+        '<span class="stk-in">' + d.t + '</span></button>';
+    }).join('');
+  var lede = hero.querySelector('.lede');
+  hero.insertBefore(wrap, lede.nextSibling);
+
+  var now = document.createElement('p');
+  now.className = 'stk-now'; now.setAttribute('aria-live', 'polite');
+  wrap.appendChild(now);
+
+  var count = document.createElement('p');
+  count.className = 'feed-count';
+  count.innerHTML = '<b>0</b> ads flew past you while you were here.<br><span>Your customers scroll like this all day.</span>';
+  hero.appendChild(count);
+  var countB = count.querySelector('b');
+
+  var stks = Array.prototype.slice.call(wrap.querySelectorAll('.stk'));
+  function choose(b) {
+    var n = b.dataset.n, ch = chips.querySelector('.chip[data-niche="' + n + '"]');
+    var on = b.classList.contains('on');
+    stks.forEach(function (s) { s.classList.remove('on'); s.setAttribute('aria-pressed', 'false'); });
+    if (on) {
+      var all = chips.querySelector('.chip[data-niche=""]') || chips.querySelector('.chip:not([data-niche])');
+      if (all) all.click();
+      now.textContent = 'Showing ads for every kind of business.';
+    } else {
+      if (ch) ch.click();
+      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+      now.textContent = 'Now flying past: ' + b.textContent.trim() + ' ads.';
+    }
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  }
+  stks.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+
+  var S = function () { return (window.__adstudio && window.__adstudio.S) || {}; };
+  var free = fine && !reduce;
+  var mode = '';
+  function layout() {
+    var m = innerWidth >= 1100 && fine ? 'float' : 'row';
+    if (m === mode) return;
+    mode = m; wrap.classList.toggle('float', m === 'float'); wrap.classList.toggle('row', m === 'row');
+    stks.forEach(function (b) { b.style.transform = ''; b.__p = null; b.__hx = null; });
+  }
+  layout(); addEventListener('resize', layout);
+
+  /* Physics for the floating mode: offset from home, velocity, a soft spring home. */
+  var mx = -1e4, my = -1e4, drag = null, fr = 0, t0 = performance.now(), last = t0, running = false, heroOn = true;
+  function st(b) { return b.__p || (b.__p = { x: 0, y: 0, vx: 0, vy: 0, a: 0 }); }
+  addEventListener('pointermove', function (e) {
+    mx = e.clientX; my = e.clientY;
+    if (drag) { var p = st(drag.b); var nx = e.clientX - drag.ox, ny = e.clientY - drag.oy; drag.vx = (nx - p.x) * 0.6 + drag.vx * 0.4; drag.vy = (ny - p.y) * 0.6 + drag.vy * 0.4; p.x = nx; p.y = ny; drag.moved = drag.moved || Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6; }
+  }, { passive: true });
+  wrap.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest('.stk'); if (!b || mode !== 'float' || !free) return;
+    var p = st(b);
+    drag = { b: b, ox: e.clientX - p.x, oy: e.clientY - p.y, sx: e.clientX, sy: e.clientY, vx: 0, vy: 0, moved: false };
+    b.classList.add('held'); wrap.classList.add('touched'); b.setPointerCapture && b.setPointerCapture(e.pointerId);
+    kick();
+  });
+  function release() {
+    if (!drag) return;
+    var b = drag.b, p = st(b);
+    b.classList.remove('held');
+    if (drag.moved) { p.vx = drag.vx * 60; p.vy = drag.vy * 60; b.__dragged = true; }
+    drag = null;
+  }
+  addEventListener('pointerup', release); addEventListener('pointercancel', release);
+  wrap.addEventListener('click', function (e) {
+    var b = e.target.closest('.stk'); if (!b) return;
+    if (b.__dragged) { b.__dragged = false; return; }
+    wrap.classList.add('touched'); choose(b); kick();
+  });
+
+  function step(nowT) {
+    var dt = Math.min(0.04, (nowT - last) / 1000); last = nowT;
+    var t = (nowT - t0) / 1000, moving = false;
+    if (mode === 'float' && free) {
+      for (var i = 0; i < stks.length; i++) {
+        var b = stks[i], p = st(b);
+        if (!drag || drag.b !== b) {
+          // lean away from the cursor when it comes close
+          if (b.__hx == null) home(b);
+          var cx = b.__hx - scrollX + p.x, cy = b.__hy - scrollY + p.y;
+          var dx = cx - mx, dy = cy - my, d = Math.hypot(dx, dy);
+          if (d < 170 && d > 0.1) { var f = (1 - d / 170) * 900; p.vx += dx / d * f * dt; p.vy += dy / d * f * dt; }
+          // spring home and lose speed
+          p.vx += -p.x * 14 * dt; p.vy += -p.y * 14 * dt;
+          var damp = Math.pow(0.04, dt); p.vx *= damp; p.vy *= damp;
+          p.x += p.vx * dt; p.y += p.vy * dt;
+        }
+        p.a += ((p.vx * 0.02) - p.a) * (1 - Math.pow(0.001, dt));
+        var bob = Math.sin(t * 1.1 + i * 1.7) * 6;
+        b.style.transform = 'translate3d(' + p.x.toFixed(1) + 'px,' + (p.y + bob).toFixed(1) + 'px,0) rotate(' + Math.max(-25, Math.min(25, p.a)).toFixed(2) + 'deg)';
+        if (Math.abs(p.vx) + Math.abs(p.vy) > 2) moving = true;
+      }
+    }
+    // the live count of cards the tunnel has carried past
+    var s = S(); if (s.travel != null && ++fr % 12 === 0) countB.textContent = Math.floor(s.travel / (Math.min(innerWidth, innerHeight) < 700 ? 0.85 : 0.56));
+    if (heroOn) requestAnimationFrame(step); else running = false;
+  }
+  function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
+  /* Home centre in page coordinates, measured once (minus the sticker's current offset), so the
+     loop never asks for layout while the page scrolls. */
+  function home(b) { var r = b.getBoundingClientRect(), p = st(b); b.__hx = r.left + r.width / 2 + scrollX - p.x; b.__hy = r.top + r.height / 2 + scrollY - p.y; }
+  function remeasure() { stks.forEach(function (b) { b.__hx = null; }); }
+  addEventListener('resize', remeasure); addEventListener('load', remeasure);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; if (heroOn) kick(); }).observe(hero);
+  }
+  kick();
 })();
 
 </script>
