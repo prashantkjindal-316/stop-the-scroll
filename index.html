@@ -21,7 +21,7 @@
 <script>window.SITE_CONFIG={"whatsapp":"917016401347","leadEndpoint":"","payLinks":{"starter":"","growth":"","premium":""},"plausibleDomain":"","botWhatsapp":""};</script>
 <style>
 :root {
-  --bg: #04050A; --ink: #EEEDF7; --ink-2: rgba(238,237,247,.72); --ink-3: rgba(238,237,247,.46); --line: rgba(255,255,255,.12);
+  --bg: #04050A; --ink: #EEEDF7; --ink-2: rgba(238,237,247,.72); --ink-3: rgba(238,237,247,.58); --line: rgba(255,255,255,.12);
   --pink: #FF6FB1; --violet: #A58BFF; --amber: #FFC37A; --cyan: #7EF0FF; --lav: #B9A8FF;
   --grad: linear-gradient(100deg, #7EF0FF, #A58BFF 38%, #FF6FB1 70%, #FFC37A);
   --f-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -260,7 +260,7 @@ main a, main button, main input, main label, main .panel, main .plan, main .dlis
 .post .btn.ghost { background: #fff; color: #17122B; box-shadow: inset 0 0 0 1px rgba(23,18,43,.15); }
 .post .btn:hover { color: #fff; }
 .hero::before { background: radial-gradient(ellipse 46% 40% at 50% 50%, rgba(4,5,10,.45), rgba(4,5,10,0)) !important; }
-.h-xl, .h-l, .g-title { text-shadow: 0 0 40px rgba(4,5,10,.6); }
+.g-title { text-shadow: 0 0 40px rgba(4,5,10,.6); }
 .price span, .plan p { color: var(--ink-2); }
 .hi { text-shadow: none; }
 .lede, .body { text-shadow: 0 0 24px rgba(4,5,10,.9); }
@@ -494,7 +494,7 @@ body[data-sec="strip"] { --sec-c: #FFA04D; --sec-c2: #E04FD0; }
 body[data-sec="checks"] { --sec-c: #2FE0B0; --sec-c2: #B6F04A; }
 body[data-sec="packages"] { --sec-c: #5C8DFF; --sec-c2: #FF5FA2; }
 body[data-sec="end"] { --sec-c: #FF8A4C; --sec-c2: #FF4F9A; }
-.panel, .plan { border-color: color-mix(in srgb, var(--sec-c) 38%, rgba(255,255,255,.1)); box-shadow: 0 30px 80px rgba(0,0,0,.4), 0 0 60px color-mix(in srgb, var(--sec-c) 14%, transparent); transition: border-color 1s, box-shadow 1s; }
+.panel, .plan { border-color: color-mix(in srgb, var(--sec-c) 38%, rgba(255,255,255,.1)); box-shadow: 0 30px 80px rgba(0,0,0,.4), 0 0 60px color-mix(in srgb, var(--sec-c) 14%, transparent); transition: border-color 1s; }
 .panel .eyebrow, .sec > .eyebrow { color: color-mix(in srgb, var(--sec-c) 70%, #fff); transition: color 1s; }
 
 .strip { min-height: auto; padding-top: 140px; padding-bottom: 140px; gap: 6px; }
@@ -561,7 +561,6 @@ body[data-sec="samples"] { --sec-c: #B36BFF; --sec-c2: #2FD0C0; }
 @media (prefers-reduced-motion: reduce) { .samp-art i { animation: none; } }
 .samp-art { background: linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--sb) 92%, transparent)), var(--img) center / cover no-repeat; place-items: end start; padding: 14px; }
 .samp-art svg { width: 44px; height: 44px; padding: 8px; border-radius: 12px; background: var(--sb); stroke-dasharray: none; stroke-width: 3; }
-.samp:hover .samp-art { background-size: auto, 108%; }
 .samp-art i { display: none; }
 
 /* ---------- Personal match (portfolio-style type: Figtree, wide caps, a moving sheen) ---------- */
@@ -682,6 +681,47 @@ body.ready .feed-count { opacity: 1; }
 @media (max-width: 1099px) { .feed-count { position: static; margin: 22px auto 0; text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .stk, .stk-hint, .feed-count { transition: none; } }
 
+
+/* ---------- Design audit fixes ---------- */
+/* The design-strip intro scrolled under the moving cards because every panel is sticky. */
+.strip-head { position: relative; top: auto; }
+
+/* Headings that sit straight on the moving 3D scene get a soft dark pool behind them. */
+/* A static dark pool drawn once behind headings on the moving scene (a big text-shadow repainted on every letter as it animated in). */
+#packages > .h-l, #samples .h-l, .end-top { position: relative; isolation: isolate; }
+#packages > .h-l::before, #samples .h-l::before, .end-top::before { content: ''; position: absolute; inset: -30% -12%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(4,5,10,.78), rgba(4,5,10,.45) 60%, rgba(4,5,10,0)); }
+.end-bot > .body { background: rgba(4,5,10,.55); padding: 10px 16px; border-radius: 16px; color: #E4E2EE; }
+
+/* The last section: keep the final card visible between the heading and the buttons. */
+.end { justify-content: flex-start; }
+.end-bot { margin-top: 44vh; margin-top: 44svh; }
+@media (max-width: 680px) { .end-bot { margin-top: 50vh; margin-top: 50svh; } }
+
+/* Phone menu */
+.menu-btn { display: none; align-items: center; gap: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--ink); border-radius: 999px;
+  padding: 10px 14px; font: 500 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; min-height: 40px; }
+.menu-i { display: grid; gap: 4px; width: 14px; } .menu-i i { display: block; height: 1.5px; background: currentColor; border-radius: 1px; transition: transform .3s var(--ease); }
+.nav.open .menu-i i:first-child { transform: translateY(2.75px) rotate(45deg); } .nav.open .menu-i i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+@media (max-width: 960px) {
+  .menu-btn { display: inline-flex; }
+  .nav .links { display: grid; position: absolute; left: 0; right: 0; top: calc(100% + 8px); gap: 2px; padding: 8px; border-radius: 20px;
+    background: rgba(9,10,18,.97); border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0,0,0,.5);
+    opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s var(--ease), transform .3s var(--ease); visibility: hidden; }
+  .nav.open .links { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+  .nav .links a { padding: 15px 14px; border-radius: 12px; font-size: 14px; color: var(--ink); }
+  .nav .links a:active { background: rgba(255,255,255,.06); }
+}
+@media (max-width: 420px) { .menu-t { display: none; } .menu-btn { padding: 10px 12px; } .nav-r { gap: 6px; } }
+.feed-count .fc-w { font-style: normal; }
+
+/* Sample photos are real images decoded off the main thread (a CSS background froze scrolling for ~200 ms when it first appeared). */
+.samp-art { position: relative; overflow: hidden; background: var(--sb); }
+.samp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.samp-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--sb) 92%, transparent)); pointer-events: none; }
+.samp-art svg { position: relative; z-index: 1; }
+.samp:hover .samp-img { transform: scale(1.06); }
+
 </style>
 </head>
 <body>
@@ -706,7 +746,7 @@ body.ready .feed-count { opacity: 1; }
 
 <header class="nav" id="nav">
   <a class="logo" href="#hero" aria-label="Ad Studio, back to top"><span class="logo-mark" aria-hidden="true"></span><span data-roll>Ad Studio</span></a>
-  <nav class="links" aria-label="Sections">
+  <nav class="links" id="navLinks" aria-label="Sections">
     <a href="#name" data-roll>Try it</a>
     <a href="#worlds" data-roll>Businesses</a>
     <a href="#designs" data-roll>Designs</a>
@@ -715,6 +755,7 @@ body.ready .feed-count { opacity: 1; }
     <a href="#packages" data-roll>Packages</a>
   </nav>
   <div class="nav-r">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span class="menu-i" aria-hidden="true"><i></i><i></i></span><span class="menu-t">Menu</span></button>
     <button id="soundBtn" class="sound" type="button" aria-pressed="false" aria-label="Sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-t">Sound off</span></button>
     <a class="btn small" href="#studio" data-studio><span data-roll>Make my ads</span></a>
   </div>
@@ -837,7 +878,7 @@ body.ready .feed-count { opacity: 1; }
       <h2 class="h-l" data-split>Open one. <b class="hi">Scroll it. Picture yours.</b></h2>
       <p class="body">Six sample sites for a dentist, a restaurant, a coaching institute, a real estate project, a salon and a gym. Each has a live 3D scene that changes as you scroll. They draw on what the best sites in the US, Europe and China do well: booking first, calm editorial type, and quick-action tiles. The businesses are made up; yours would carry your name, photos and offers.</p>
     </div>
-    <div class="samps" data-reveal><a class="samp" href="sites/dental.html" target="_blank" rel="noopener" style="--sb:#F3FAF8;--si:#0B2B2A;--sa:#0E9C9A;--sa2:#6A8DFF"><span class="samp-art" aria-hidden="true" style="--img:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=72')"><svg viewBox="0 0 64 64"><path d="M20 8c-7 0-12 6-12 14 0 9 4 13 6 22 1.6 7 3 12 6.5 12 4 0 3.5-14 11.5-14s7.5 14 11.5 14c3.5 0 4.9-5 6.5-12 2-9 6-13 6-22 0-8-5-14-12-14-5 0-8 3-12 3s-7-3-12-3Z"/></svg><i></i><i></i><i></i></span><span class="samp-t"><small>dental clinic</small><b>Pearl Dental Studio</b><em>Kalyani Nagar, Pune · open sample →</em></span></a><a class="samp" href="sites/restaurant.html" target="_blank" rel="noopener" style="--sb:#130A06;--si:#FBEFE3;--sa:#FF7A2F;--sa2:#FFC65C"><span class="samp-art" aria-hidden="true" style="--img:url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=72')"><svg viewBox="0 0 64 64"><path d="M6 32h52c0 13-11 22-26 22S6 45 6 32ZM22 58h20M22 24c-2-4 2-6 0-10M32 24c-2-4 2-6 0-10M42 24c-2-4 2-6 0-10"/></svg><i></i><i></i><i></i></span><span class="samp-t"><small>restaurant</small><b>Tandoor House</b><em>Koramangala, Bengaluru · open sample →</em></span></a><a class="samp" href="sites/coaching.html" target="_blank" rel="noopener" style="--sb:#F5F3FF;--si:#1B1250;--sa:#6D4AFF;--sa2:#FF9F1C"><span class="samp-art" aria-hidden="true" style="--img:url('https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=700&q=72')"><svg viewBox="0 0 64 64"><path d="M32 16c-8-6-18-6-26-2v38c8-4 18-4 26 2 8-6 18-6 26-2V14c-8-4-18-4-26 2ZM32 16v38"/></svg><i></i><i></i><i></i></span><span class="samp-t"><small>coaching institute</small><b>Apex Academy</b><em>Talwandi, Kota · open sample →</em></span></a><a class="samp" href="sites/realestate.html" target="_blank" rel="noopener" style="--sb:#0A0F14;--si:#EEF2F0;--sa:#D8B878;--sa2:#7FC8B5"><span class="samp-art" aria-hidden="true" style="--img:url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=72')"><svg viewBox="0 0 64 64"><path d="M14 58V14l18-8v52M32 58V20l18 6v32M20 20h6M20 28h6M20 36h6M38 32h6M38 40h6M8 58h48"/></svg><i></i><i></i><i></i></span><span class="samp-t"><small>real estate project</small><b>Skyline Residences</b><em>Wakad, Pune · open sample →</em></span></a><a class="samp" href="sites/salon.html" target="_blank" rel="noopener" style="--sb:#FFF4F6;--si:#3A0B2A;--sa:#C2185B;--sa2:#E58DB3"><span class="samp-art" aria-hidden="true" style="--img:url('https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=700&q=72')"><svg viewBox="0 0 64 64"><path d="M8 46a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M8 18a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M22 42 56 10M22 22l34 32"/></svg><i></i><i></i><i></i></span><span class="samp-t"><small>salon</small><b>Maison Rose Salon</b><em>Bandra West, Mumbai · open sample →</em></span></a><a class="samp" href="sites/gym.html" target="_blank" rel="noopener" style="--sb:#0B0B0D;--si:#F5F5F5;--sa:#FF3B30;--sa2:#FFB020"><span class="samp-art" aria-hidden="true" style="--img:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=72')"><svg viewBox="0 0 64 64"><path d="M6 26v12M12 20v24M52 20v24M58 26v12M12 32h40"/></svg><i></i><i></i><i></i></span><span class="samp-t"><small>gym</small><b>Iron Core Fitness</b><em>Vijay Nagar, Indore · open sample →</em></span></a></div>
+    <div class="samps" data-reveal><a class="samp" href="sites/dental.html" target="_blank" rel="noopener" style="--sb:#F3FAF8;--si:#0B2B2A;--sa:#0E9C9A;--sa2:#6A8DFF"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M20 8c-7 0-12 6-12 14 0 9 4 13 6 22 1.6 7 3 12 6.5 12 4 0 3.5-14 11.5-14s7.5 14 11.5 14c3.5 0 4.9-5 6.5-12 2-9 6-13 6-22 0-8-5-14-12-14-5 0-8 3-12 3s-7-3-12-3Z"/></svg></span><span class="samp-t"><small>dental clinic</small><b>Pearl Dental Studio</b><em>Kalyani Nagar, Pune · open sample →</em></span></a><a class="samp" href="sites/restaurant.html" target="_blank" rel="noopener" style="--sb:#130A06;--si:#FBEFE3;--sa:#FF7A2F;--sa2:#FFC65C"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M6 32h52c0 13-11 22-26 22S6 45 6 32ZM22 58h20M22 24c-2-4 2-6 0-10M32 24c-2-4 2-6 0-10M42 24c-2-4 2-6 0-10"/></svg></span><span class="samp-t"><small>restaurant</small><b>Tandoor House</b><em>Koramangala, Bengaluru · open sample →</em></span></a><a class="samp" href="sites/coaching.html" target="_blank" rel="noopener" style="--sb:#F5F3FF;--si:#1B1250;--sa:#6D4AFF;--sa2:#FF9F1C"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M32 16c-8-6-18-6-26-2v38c8-4 18-4 26 2 8-6 18-6 26-2V14c-8-4-18-4-26 2ZM32 16v38"/></svg></span><span class="samp-t"><small>coaching institute</small><b>Apex Academy</b><em>Talwandi, Kota · open sample →</em></span></a><a class="samp" href="sites/realestate.html" target="_blank" rel="noopener" style="--sb:#0A0F14;--si:#EEF2F0;--sa:#D8B878;--sa2:#7FC8B5"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M14 58V14l18-8v52M32 58V20l18 6v32M20 20h6M20 28h6M20 36h6M38 32h6M38 40h6M8 58h48"/></svg></span><span class="samp-t"><small>real estate project</small><b>Skyline Residences</b><em>Wakad, Pune · open sample →</em></span></a><a class="samp" href="sites/salon.html" target="_blank" rel="noopener" style="--sb:#FFF4F6;--si:#3A0B2A;--sa:#C2185B;--sa2:#E58DB3"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M8 46a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M8 18a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M22 42 56 10M22 22l34 32"/></svg></span><span class="samp-t"><small>salon</small><b>Maison Rose Salon</b><em>Bandra West, Mumbai · open sample →</em></span></a><a class="samp" href="sites/gym.html" target="_blank" rel="noopener" style="--sb:#0B0B0D;--si:#F5F5F5;--sa:#FF3B30;--sa2:#FFB020"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M6 26v12M12 20v24M52 20v24M58 26v12M12 32h40"/></svg></span><span class="samp-t"><small>gym</small><b>Iron Core Fitness</b><em>Vijay Nagar, Indore · open sample →</em></span></a></div>
   </section>
 
   <section id="packages" class="sec center">
@@ -2744,7 +2785,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
   }
 
   /* ---------- Sizing ---------- */
-  var dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 1.75), W = 1, H = 1;
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5), W = 1, H = 1;
   function resize() {
     W = innerWidth; H = innerHeight;
     if (T) T.resize(Math.round(W * dpr), Math.round(H * dpr));
@@ -3019,7 +3060,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     S.time += dt;
     frames++;
     if (dt > 0.026) slow++; else slow = Math.max(0, slow - 1);
-    if (slow > 40 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); slow = 0; resize(); }
+    if (slow > 24 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); slow = 0; resize(); }
 
     /* Gate: hold to slow the feed down. */
     if (S.gate) {
@@ -4535,6 +4576,15 @@ window.ADB = {
    that flew past, which is true: it counts the cards the tunnel has carried past the visitor. */
 (function () {
   'use strict';
+  /* Phone menu: the section links open as a panel under the top bar. */
+  var nav = document.getElementById('nav'), mb = document.getElementById('menuBtn');
+  if (nav && mb) {
+    var setMenu = function (open) { nav.classList.toggle('open', open); mb.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    mb.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('.links a')) setMenu(false); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); mb.focus(); } });
+    document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false); });
+  }
   var hero = document.getElementById('hero'), chips = document.getElementById('chips');
   var SP = window.SP;
   if (!hero || !chips || !SP) return;
@@ -4568,9 +4618,9 @@ window.ADB = {
 
   var count = document.createElement('p');
   count.className = 'feed-count';
-  count.innerHTML = '<b>0</b> ads flew past you while you were here.<br><span>Your customers scroll like this all day.</span>';
+  count.innerHTML = '<b>0</b><i class="fc-w"> ads flew</i> past you while you were here.<br><span>Your customers scroll like this all day.</span>';
   hero.appendChild(count);
-  var countB = count.querySelector('b');
+  var countB = count.querySelector('b'), countW = count.querySelector('.fc-w');
 
   var stks = Array.prototype.slice.call(wrap.querySelectorAll('.stk'));
   function choose(b) {
@@ -4653,7 +4703,7 @@ window.ADB = {
       }
     }
     // the live count of cards the tunnel has carried past
-    var s = S(); if (s.travel != null && ++fr % 12 === 0) countB.textContent = Math.floor(s.travel / (Math.min(innerWidth, innerHeight) < 700 ? 0.85 : 0.56));
+    var s = S(); if (s.travel != null && ++fr % 12 === 0) { var nAds = Math.floor(s.travel / (Math.min(innerWidth, innerHeight) < 700 ? 0.85 : 0.56)); countB.textContent = nAds; countW.textContent = nAds === 1 ? ' ad flew' : ' ads flew'; }
     if (heroOn) requestAnimationFrame(step); else running = false;
   }
   function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
@@ -4666,12 +4716,20 @@ window.ADB = {
     new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; if (heroOn) kick(); }).observe(hero);
   }
   kick();
+  /* Decode the sample-site photos well before they scroll into view, so they never stall a frame. */
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.samp-img'));
+  if (imgs.length && 'IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; var im = e.target; io2.unobserve(im); im.loading = 'eager'; if (im.decode) im.decode().catch(function () {}); });
+    }, { rootMargin: '1600px 0px' });
+    imgs.forEach(function (im) { io2.observe(im); });
+  }
 })();
 
 </script>
 <script>
-/* Smooth scrolling: a soft glide for mouse-wheel steps and for in-page links.
-   Trackpads, touch and keyboard keep the browser's own scrolling. Off for reduced-motion. */
+/* Smooth scrolling: a soft glide for in-page links. Wheel, trackpad, touch and keyboard keep the
+   browser's own scrolling, which runs off the main thread. Off for reduced-motion. */
 (function () {
   'use strict';
   var html = document.documentElement;
@@ -4711,19 +4769,11 @@ window.ADB = {
   }
   function start(m) { mode = m; last = performance.now(); if (!raf) raf = requestAnimationFrame(step); }
 
-  addEventListener('wheel', function (e) {
-    if (e.ctrlKey || e.defaultPrevented || blocked()) return;
-    var dy = e.deltaY;
-    var notch = e.deltaMode === 1 || (e.deltaMode === 0 && !e.deltaX && Math.abs(dy) >= 50 && dy % 1 === 0);
-    if (!notch || scrollable(e.target, dy)) { if (mode) stop(); return; }
-    e.preventDefault();
-    if (mode === 'glide') stop();
-    if (!raf) { cur = scrollY; target = scrollY; }
-    target = clamp(target + dy * (e.deltaMode === 1 ? 40 : 1), 0, maxY());
-    start('wheel');
-  }, { passive: false });
+  /* No wheel handler on purpose: a blocking wheel listener makes the browser wait for this page's
+     code before every scroll, which stutters while the 3D scene renders. Native scrolling stays. */
   addEventListener('scroll', function () { if (!raf) { cur = target = scrollY; } }, { passive: true });
   addEventListener('touchstart', stop, { passive: true });
+  addEventListener('wheel', function () { if (raf) stop(); }, { passive: true });
   addEventListener('keydown', function (e) { if (raf && /^(Arrow|Page|Home|End| )/.test(e.key)) stop(); });
 
   function to(y, ms) {
