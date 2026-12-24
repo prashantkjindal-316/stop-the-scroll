@@ -3,21 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ad Studio · Stop the scroll</title>
-<meta name="claude:search" content="An immersive dark website for a done-for-you ad service for local businesses. You hold a button to stop a rushing feed, fly through a 3D tunnel of Instagram ad designs, type a business name to rewrite every ad, and pick from ten kinds of business and seven designs. It looks like an award-style WebGL studio site with iridescent chrome, glowing cards and drifting dust.">
-<meta name="description" content="Done-for-you Instagram and WhatsApp ad packs for clinics, real estate, coaching, food, fitness, shops and local services. Fly through the feed and put your own name in it.">
+<title>Ad Studio: Instagram and WhatsApp ads for local businesses in India</title>
+<meta name="claude:search" content="An immersive dark website for a done-for-you ad service for local businesses. You hold a button to stop a rushing feed, fly through a 3D tunnel of Instagram ad designs, type a business name to rewrite every ad, and pick from 26 kinds of business and seven designs. It looks like an award-style WebGL studio site with iridescent chrome, glowing cards and drifting dust.">
+<meta name="description" content="Done-for-you Instagram and WhatsApp ads for restaurants, shops, salons, gyms, coaching, property and local services in India. Plans from ₹4,999 a month. Type your name and see your own ads free.">
 <meta name="theme-color" content="#04050A">
 <meta property="og:title" content="Ad Studio · Stop the scroll">
 <meta property="og:description" content="Ads your next customers stop for. Done-for-you ad packs for local businesses.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prashantkjindal-316.github.io/stop-the-scroll/">
+<meta property="og:image" content="https://prashantkjindal-316.github.io/stop-the-scroll/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ad Studio: ads your next customers stop for">
+<meta name="twitter:image" content="https://prashantkjindal-316.github.io/stop-the-scroll/share.jpg">
 <link rel="canonical" href="https://prashantkjindal-316.github.io/stop-the-scroll/">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='.55' stop-color='%23EC4B7E'/%3E%3Cstop offset='1' stop-color='%23FF9F43'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='20' y='14' width='24' height='30' rx='5' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M22 52h20' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Shrikhand&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@300;400;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@200;300;400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Shrikhand&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@300..800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@200..800&family=JetBrains+Mono:wght@400..700&family=Plus+Jakarta+Sans:wght@400..800&display=swap">
 <script>window.SITE_CONFIG={"whatsapp":"917016401347","leadEndpoint":"","payLinks":{"starter":"","growth":"","premium":""},"plausibleDomain":"","botWhatsapp":""};</script>
 <style>
 :root {
@@ -722,6 +727,51 @@ body.ready .feed-count { opacity: 1; }
 .samp-art svg { position: relative; z-index: 1; }
 .samp:hover .samp-img { transform: scale(1.06); }
 
+/* ---------- Fixes, Dec 2026 ---------- */
+/* Phones widened the page to 398 px and cut off the top button. */
+main { overflow-x: clip; }
+.g-what { color: var(--ink-2); font-size: 14px; margin: -22px 0 26px; max-width: 34ch; text-align: center; }
+.hero-cta { margin: 20px 0 6px; position: relative; z-index: 2; }
+.st-lang { margin: 0; font-size: 13px; color: var(--ink-3); }
+.st-edc { margin: 14px 0; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.5; background: rgba(143,245,210,.07); box-shadow: inset 0 0 0 1px rgba(143,245,210,.25); }
+.st-edc.review { background: rgba(255,195,122,.08); box-shadow: inset 0 0 0 1px rgba(255,195,122,.3); }
+.st-edc.block { background: rgba(255,90,120,.1); box-shadow: inset 0 0 0 1px rgba(255,90,120,.4); }
+.st-edc .st-flags { margin: 8px 0 4px; }
+#stDlBtn:disabled { opacity: .45; cursor: not-allowed; }
+.faq { width: min(720px, 100%); margin: 26px auto 0; padding: 20px 24px; border-radius: 20px; background: rgba(9,10,18,.92); border: 1px solid var(--line); text-align: left; pointer-events: auto; }
+.faq h3 { margin: 0 0 8px; font: 700 20px/1.2 var(--f-body); }
+.faq summary { padding: 12px 0; min-height: 44px; font-weight: 600; cursor: pointer; }
+.faq details + details { border-top: 1px solid var(--line); }
+.faq p { margin: 0 0 14px; color: var(--ink-2); } .faq a { color: #8FF5D2; }
+[aria-invalid="true"] { border-color: #FF9DA7 !important; outline-color: #FF9DA7; }
+.hint a { color: #8FF5D2; }
+html.st-lock .wa-fab { display: none; }
+@media (max-width: 960px) { .nav .btn.small, .menu-btn, .sound, .chip, .strip-card { min-height: 44px; } }
+@media (max-width: 420px) { .nav { left: 8px; right: 8px; padding: 8px 8px 8px 12px; } }
+
+/* Story, carousel and seven designs */
+.st-look { max-width: 320px; } .st-sch { font: 700 18px/1.2 var(--f-head); margin: 26px 0 4px; }
+.st-car { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 23%); gap: 12px; overflow-x: auto; padding: 14px 2px; scroll-snap-type: x proximity; }
+.st-car figure { margin: 0; scroll-snap-align: start; } .st-car canvas { width: 100%; height: auto; display: block; border-radius: 10px; } .st-car figcaption { margin: 8px 0; font-size: 13px; color: var(--ink-2); }
+.st-story { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; margin-top: 14px; } .st-story canvas { width: 230px; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
+.st-seven { margin-top: 10px; } .st-7 { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 10px; } .st-7[hidden] { display: none; }
+.st-7 button { padding: 0; border: 0; background: none; border-radius: 8px; cursor: pointer; } .st-7 canvas { width: 100%; height: auto; display: block; border-radius: 8px; }
+.st-copy, .st-fam, .st-idea { min-height: 40px; } .st-copy:disabled, .btn:disabled { opacity: .45; cursor: not-allowed; }
+.st-qr { display: block; margin-top: 12px; } #stQr { padding: 10px; font-size: 13px; width: 100%; }
+@media (max-width: 760px) {
+  .st-ed { padding: 0; place-items: stretch; } .st-ed-in { border-radius: 0; padding: 16px; align-content: start; }
+  .st-ed-side { display: contents; } .st-ed-top { order: -1; position: sticky; top: -16px; z-index: 2; background: #0A0B14; margin: 0; padding: 8px 0; } .st-ed-view canvas { max-height: 46vh; }
+  .st-ed-g, .st-edc { margin: 0; }
+}
+@media (max-width: 680px) {
+  .sec { padding: 78px 18px 54px; } .sec:not(.hero):not(.end), .sec.tall { min-height: 0; }
+  #chips { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; gap: 8px; margin: 8px -18px 0; padding: 4px 18px 12px; } #chips .chip-group { display: contents; } #chips .chip-group > small { display: none; } #chips .chip { justify-self: start; }
+  .samps { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; } .samp { scroll-snap-align: start; }
+  .web-list { grid-template-columns: 1fr 1fr; gap: 12px; } .web-list small { display: none; }
+  .end-bot { margin-top: 26vh; margin-top: 26svh; } .plan { padding: 22px; }
+}
+.st-wrap { background: #070810 !important; backdrop-filter: none !important; }
+
 </style>
 </head>
 <body>
@@ -731,14 +781,15 @@ body.ready .feed-count { opacity: 1; }
 <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="gate-in">
     <p class="g-eyebrow"><span class="logo-mark" aria-hidden="true"></span>Ad Studio</p>
-    <h1 id="gateTitle" class="g-title">Everyone is scrolling.</h1>
+    <p id="gateTitle" class="g-title">Everyone is scrolling.</p>
     <p class="g-sub">Your customers too. <b>Hold the button to stop the feed.</b></p>
+    <p class="g-what">Instagram and WhatsApp ads for local businesses in India, from ₹4,999 a month.</p>
     <button id="hold" class="hold" type="button" aria-describedby="holdHelp">
       <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="54"/><circle class="bar" cx="60" cy="60" r="54"/></svg>
       <span class="hold-in"><span class="hold-word">Hold</span><span class="hold-sub">with sound</span></span>
     </button>
     <p id="holdHelp" class="g-help">Press and hold, or hold the Space key.</p>
-    <button id="enterQuiet" class="link-btn" type="button">Enter without sound</button>
+    <button id="enterQuiet" class="link-btn" type="button">Skip to the site</button>
   </div>
 </div>
 
@@ -765,7 +816,8 @@ body.ready .feed-count { opacity: 1; }
   <section id="hero" class="sec hero">
     <p class="eyebrow" data-reveal>Done-for-you ads for local businesses</p>
     <h1 class="h-xl" data-split>Ads your next customers <b class="hi">stop</b> for.</h1>
-    <p class="lede" data-reveal>Instagram and WhatsApp ad packs for clinics, real estate, coaching, food, fitness, shops and local services. Every card flying past you is a real design from the studio. <span class="only-fine">Click one to open it.</span><span class="only-touch">Tap one to open it.</span></p>
+    <p class="lede" data-reveal>Instagram and WhatsApp ad packs for restaurants, shops, salons, gyms, coaching, property and local services. See your own ads before you pay. <span class="only-fine">Click one to open it.</span><span class="only-touch">Tap one to open it.</span></p>
+    <div class="ctas hero-cta" data-reveal><a class="btn" href="#name"><span data-roll>See my ads free</span></a><a class="btn ghost" href="#packages"><span data-roll>Plans from ₹4,999</span></a></div>
     <div class="cue" data-reveal><span class="cue-line" aria-hidden="true"></span>Scroll to fly through the feed</div>
     <div id="fallback" class="fallback" hidden></div>
   </section>
@@ -775,8 +827,8 @@ body.ready .feed-count { opacity: 1; }
       <p class="mk-eye"><i></i>Made for you in 30 seconds</p>
       <h2 class="mk-h">Tell us your business.<br><b>We'll show you yours.</b></h2>
       <p class="body">Type your business name. The ads, the website and the plan below rebuild themselves around it.</p>
-      <label class="field"><span>Business name</span><input id="bizName" maxlength="32" placeholder="e.g. Sunrise Dental Clinic" autocomplete="organization" spellcheck="false"></label>
-      <label class="field"><span>This month's offer <em>optional</em></span><input id="bizOffer" maxlength="60" placeholder="e.g. Free check-up till Sunday" spellcheck="false"></label>
+      <label class="field"><span>Business name</span><input id="bizName" maxlength="32" placeholder="e.g. Verma Kitchen" autocomplete="organization" spellcheck="false"></label>
+      <label class="field"><span>This month's offer <em>optional</em></span><input id="bizOffer" maxlength="60" placeholder="e.g. Weekend thali for two" spellcheck="false"></label>
       <div class="mk-more" id="mkMore" hidden>
         <div class="mk-grid">
           <label class="field sel"><span>Type of business</span><select id="mkType"></select></label>
@@ -794,11 +846,11 @@ body.ready .feed-count { opacity: 1; }
 
   <section id="worlds" class="sec right tall">
     <div class="panel wide" data-reveal>
-      <p class="eyebrow">22 kinds of business</p>
+      <p class="eyebrow">25 kinds of business, or yours</p>
       <h2 class="h-l" data-split>Every business gets <b class="hi">its own look.</b></h2>
       <p class="body">Pick yours. The whole wall repaints in that brand's colours, drawings and words.</p>
       <div id="chips" class="chips" role="group" aria-label="Choose a kind of business"></div>
-      <p class="hint" id="worldHint" aria-live="polite">Showing all ten.</p>
+      <p class="hint" id="worldHint" aria-live="polite">Showing all 26.</p>
     </div>
   </section>
 
@@ -833,14 +885,14 @@ body.ready .feed-count { opacity: 1; }
   <section id="checks" class="sec right">
     <div class="panel" data-reveal>
       <p class="eyebrow">Before anything goes live</p>
-      <h2 class="h-l" data-split>Every line is <b class="hi">checked.</b></h2>
+      <h2 class="h-l" data-split>Risky words <b class="hi">get stopped.</b></h2>
       <ul class="checks">
-        <li><span class="ck" aria-hidden="true"></span><div><b>No risky claims</b><small>Words like "guaranteed" or "best in town" are caught before you see them.</small></div></li>
-        <li><span class="ck" aria-hidden="true"></span><div><b>No invented numbers</b><small>No made-up reviews, ratings or percentages.</small></div></li>
-        <li><span class="ck" aria-hidden="true"></span><div><b>Fits Instagram</b><small>Headlines and captions stay inside the length limits.</small></div></li>
+        <li><span class="ck" aria-hidden="true"></span><div><b>No risky claims</b><small>Common risky words are flagged in English, Hindi and Hinglish. The worst ones block the download.</small></div></li>
+        <li><span class="ck" aria-hidden="true"></span><div><b>No invented numbers</b><small>We never add reviews, ratings, prices or offers you did not give us.</small></div></li>
+        <li><span class="ck" aria-hidden="true"></span><div><b>You approve first</b><small>Nothing goes live until you say yes to it.</small></div></li>
         <li><span class="ck" aria-hidden="true"></span><div><b>Sounds local</b><small>Your area is named, so people know you are close.</small></div></li>
-        <li><span class="ck" aria-hidden="true"></span><div><b>Offer in every ad</b><small>The reason to message you is never missing.</small></div></li>
-        <li><span class="ck" aria-hidden="true"></span><div><b>RERA shown</b><small>Every property ad carries its RERA number.</small></div></li>
+        <li><span class="ck" aria-hidden="true"></span><div><b>Clinics: facts only</b><small>Council rules limit clinic advertising, so free check-ups and discounts are blocked.</small></div></li>
+        <li><span class="ck" aria-hidden="true"></span><div><b>RERA shown</b><small>The number, website and QR code sit at the top right, as MahaRERA asks.</small></div></li>
       </ul>
     </div>
   </section>
@@ -856,7 +908,7 @@ body.ready .feed-count { opacity: 1; }
       </div>
       <label class="field" id="webUrlField" hidden><span>Your current website</span><input id="webUrl" type="url" inputmode="url" maxlength="120" placeholder="e.g. www.yourbusiness.in" autocomplete="url" spellcheck="false"></label>
       <ul class="web-list">
-        <li><b>Built for phones first</b><small>Loads fast on mobile data, looks right on every screen.</small></li>
+        <li><b>Built for phones first</b><small>Built to load quickly on mobile data.</small></li>
         <li><b>WhatsApp and call buttons</b><small>One tap from the page to a chat with you.</small></li>
         <li><b>Map, hours and area</b><small>People see where you are and when you are open.</small></li>
         <li><b>Enquiry form</b><small>Leads from your ads land straight in your inbox or WhatsApp.</small></li>
@@ -887,22 +939,30 @@ body.ready .feed-count { opacity: 1; }
     <div class="plans">
       <article class="plan" data-reveal>
         <h3>Starter</h3><div class="price"><b>₹4,999</b><span>per month</span></div><p>Try it with one offer.</p>
-        <ul><li>4 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>2 WhatsApp follow-ups</li><li>Free website check</li><li>12-day post calendar</li><li>Every line checked</li></ul>
+        <ul><li>4 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>2 WhatsApp follow-ups</li><li>Free website check</li><li>12-day post calendar</li><li>Checked for risky claims</li></ul>
         <a class="btn ghost" href="#studio" data-studio data-tier="starter"><span data-roll>Start with Starter</span></a>
       </article>
       <article class="plan pop" data-reveal>
         <span class="tag">Recommended</span>
-        <h3>Growth</h3><div class="price"><b>₹9,999</b><span>per month</span></div><p>Ads plus a lead form, for a steady flow of enquiries.</p>
-        <ul><li>6 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>3 WhatsApp follow-ups</li><li>Instant lead form</li><li>One-page website, new or upgraded</li><li>20-day post calendar</li><li>Every line checked</li></ul>
+        <h3>Growth</h3><div class="price"><b>₹9,999</b><span>per month</span></div><p>Ads, a lead form and a one-page website.</p>
+        <ul><li>6 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>3 WhatsApp follow-ups</li><li>Instant lead form</li><li>One-page website, new or upgraded</li><li>20-day post calendar</li><li>Checked for risky claims</li></ul>
         <a class="btn" href="#studio" data-studio data-tier="growth"><span data-roll>Start with Growth</span></a>
       </article>
       <article class="plan" data-reveal>
         <h3>Premium</h3><div class="price"><b>₹17,999</b><span>per month</span></div><p>The whole month handled, website included.</p>
-        <ul><li>8 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>5 WhatsApp follow-ups</li><li>Instant lead form</li><li>Full website up to 5 pages, with monthly updates</li><li>30-day post calendar</li><li>Every line checked</li></ul>
+        <ul><li>8 feed ads, each in 7 designs</li><li>A story and a carousel</li><li>5 WhatsApp follow-ups</li><li>Instant lead form</li><li>Full website up to 5 pages, with monthly updates</li><li>30-day post calendar</li><li>Checked for risky claims</li></ul>
         <a class="btn ghost" href="#studio" data-studio data-tier="premium"><span data-roll>Start with Premium</span></a>
       </article>
     </div>
     <p class="fine" data-reveal>Prices in Indian rupees. Your Meta ad budget is separate and paid to Meta directly.</p>
+    <div class="faq" data-reveal>
+      <h3>Before you choose</h3>
+      <details><summary>Will the ads run in my account?</summary><p>Yes. They run in your own Meta ad account, in your name, with the access you choose to give. We never ask for a password.</p></details>
+      <details><summary>Do I see everything first?</summary><p>Yes. Nothing goes live until you approve it.</p></details>
+      <details><summary>Can you promise enquiries or sales?</summary><p>No. Results depend on your offer, your area and your budget. Anyone who promises a number is guessing.</p></details>
+      <details><summary>Are reels included?</summary><p>No. The plans cover pictures, a story, a carousel, WhatsApp messages and a post plan. Each ad also comes with a short video idea you can film yourself.</p></details>
+      <details><summary>What about changes, cancelling and refunds?</summary><p>They are written in the service agreement, which you read before you pay. <a href="how-it-works.html">See how it works</a>.</p></details>
+    </div>
   </section>
 
   <section id="end" class="sec end">
@@ -911,13 +971,13 @@ body.ready .feed-count { opacity: 1; }
       <h2 class="h-l" id="endTitle" data-split>This one is <b class="hi">yours.</b></h2>
     </div>
     <div class="end-bot" data-reveal>
-      <p class="body" id="endBody">Fill in your details in the studio and get the whole pack: feed ads, story, carousel, WhatsApp replies and a month of posts.</p>
+      <p class="body" id="endBody">Fill in your details in the studio and get your ads, a story, a carousel, WhatsApp replies and a post plan.</p>
       <div class="ctas">
         <a class="btn big" href="#studio" data-studio><span data-roll>Open the studio</span></a>
         <button class="btn ghost big" id="openHero" type="button"><span data-roll>Open this ad</span></button>
       </div>
       <form class="lead" id="leadForm" novalidate>
-        <p class="lead-t">Prefer a call back? Leave your number.</p>
+        <p class="lead-t">Prefer a call back? Tell us where to reach you.</p>
         <div class="lead-grid">
           <label class="field"><span>Your name</span><input name="lname" maxlength="60" autocomplete="name" required></label>
           <label class="field"><span>Mobile number</span><input name="lphone" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel" placeholder="10-digit number" required></label>
@@ -962,7 +1022,7 @@ body.ready .feed-count { opacity: 1; }
     </header>
     <div class="st-grid">
       <form class="st-form" id="stForm" novalidate>
-        <fieldset class="st-fs"><legend><i>01</i> What kind of business</legend><p class="st-detect" id="stDetect" aria-live="polite">Type your business name below and we will pick this for you.</p><div id="stNiches" class="chips"></div></fieldset>
+        <fieldset class="st-fs"><legend><i>01</i> What kind of business</legend><p class="st-detect" id="stDetect" aria-live="polite">Type your business name below and we will pick this for you.</p><div id="stNiches" class="chips"></div><p class="st-flag" id="stMed" role="note" hidden></p></fieldset>
         <fieldset class="st-fs"><legend><i>02</i> The brief</legend>
           <label class="st-f"><span>Business name</span><input name="business" maxlength="80" autocomplete="organization" required></label>
           <div class="st-f st-ac"><label for="stCity"><span>Area and city</span></label><input id="stCity" name="city" maxlength="60" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="stCityList" placeholder="Start typing: Baner, Indore, Koramangala…"><ul class="st-acl" id="stCityList" role="listbox" hidden></ul><div class="st-ideas" id="stAreas"></div></div>
@@ -970,7 +1030,8 @@ body.ready .feed-count { opacity: 1; }
           <div class="st-f"><label for="stAud"><span>Who it is for <small>optional</small></span></label><input id="stAud" name="audience" maxlength="120"><div class="st-ideas" id="stAudIdeas"></div></div>
           <label class="st-f"><span>What makes you different <small>optional, only true facts</small></span><input name="usp" maxlength="200"></label>
           <label class="st-f" id="stRera" hidden><span>RERA number <small>required on property ads</small></span><input name="reraId" maxlength="40"></label>
-          <div class="st-two"><label class="st-f"><span>Language</span><select name="language"></select><small class="st-lang" id="stLangHint"></small></label><label class="st-f"><span>Tone</span><select name="tone"></select></label></div>
+          <div class="st-f" id="stReraX" hidden><label for="stSite"><span>State RERA website <small>required on property ads</small></span></label><input id="stSite" name="reraSite" maxlength="60" inputmode="url" spellcheck="false" placeholder="e.g. maharera.maharashtra.gov.in"><label for="stQr" class="st-qr"><span>RERA QR code picture</span></label><input id="stQr" name="reraQr" type="file" accept="image/*" aria-describedby="stQrHint"><p class="st-lang" id="stQrHint" role="status"></p></div>
+          <label class="st-f"><span>Language</span><select name="language"></select></label><select name="tone" hidden aria-hidden="true" tabindex="-1"></select><p class="st-lang" id="stLangHint"></p>
         </fieldset>
         <fieldset class="st-fs"><legend><i>03</i> Package</legend><div id="stTiers" class="st-tiers"></div></fieldset>
         <p class="st-err" id="stErr" role="alert"></p>
@@ -989,6 +1050,7 @@ body.ready .feed-count { opacity: 1; }
           <label class="st-f st-ed-g" id="stFontRow"><span>Font style</span><select id="stFont"></select></label>
           <label class="st-f"><span>Headline <small>empty = your offer</small></span><input id="stTHead" maxlength="80"></label>
           <label class="st-f"><span>Button text</span><input id="stTCta" maxlength="30"></label>
+          <div class="st-edc" id="stEdCheck" role="status"></div>
           <div class="st-ed-act"><button type="button" class="btn" id="stDlBtn"><span>Download</span></button><button type="button" class="btn ghost" id="stReset"><span>Reset</span></button></div>
           <p class="st-small" id="stDlNote"></p>
         </div>
@@ -999,7 +1061,7 @@ body.ready .feed-count { opacity: 1; }
         <button type="button" class="st-ed-x" data-sub-close aria-label="Close">×</button>
         <p class="eyebrow">Subscribe</p>
         <h3 class="st-h3" id="stSubH">Your free sample is used. <span class="hi">Get them all.</span></h3>
-        <p class="st-small">Pick a plan and message us on WhatsApp. We make and run your ads every month, and send you a code that unlocks every download here.</p>
+        <p class="st-small">Pick a plan and message us on WhatsApp. We make your ads every month, and send you a code that unlocks every download here.</p>
         <div class="st-subts" id="stSubTiers"></div>
         <form class="st-code" id="stCodeForm"><label class="st-f"><span>Already paid? Enter your unlock code</span><input id="stCode" autocomplete="off" autocapitalize="characters" placeholder="ADS-XXXX-XXXX"></label><button class="btn" type="submit"><span>Unlock</span></button></form>
         <p id="stCodeMsg" role="status"></p>
@@ -1017,15 +1079,85 @@ body.ready .feed-count { opacity: 1; }
   <span>Chat on WhatsApp</span>
 </a>
 <script>
+/* AD-GUARD-START
+   Plain rules that decide whether an ad may leave the studio. No AI, no guessing.
+   level 'block' = cannot be downloaded or copied. level 'review' = allowed, but the owner must confirm it is true.
+   The same check runs on typed words, chosen offers and generated text. It catches common risky wording,
+   not every possible one, so a person still approves each ad. */
+(function () {
+  'use strict';
+  /* Medical and dental councils restrict promotion. NMC public notice R-13014/01/2024-Ethics, 6 Oct 2026; NDC advisory M-2672, 14 Oct 2026. */
+  var MEDICAL = ['dental', 'skin', 'clinic'], HEALTH = ['dental', 'skin', 'physio', 'clinic'], PROPERTY = ['builder', 'agent'], BODY = ['gym', 'yoga', 'salon'], STUDY = ['tuition', 'online'];
+  var L = '(^|[^\\p{L}\\p{M}\\p{N}])', R = '(?![\\p{L}\\p{M}\\p{N}])';
+  function w(src) { return new RegExp(L + '(' + src + ')' + R, 'iu'); }
+  var CARE = BODY.concat(HEALTH, STUDY, PROPERTY, ['finance']);
+  var GUAR = 'guarante+d?|guarantees?|guaranty|assured results?|sure ?shot|results? for sure|pakka (result|ilaj|selection|fayda)|garanti|गारंटी|गारन्टी|पक्का (इलाज|रिज़ल्ट|रिजल्ट)';
+  var HUND = /(100|१००|hundred|सौ)\s*(%|percent|per cent|pratishat|प्रतिशत|फीसदी|taka)/iu;
+  var RULES = [
+    { id: 'guarantee', level: 'block', on: CARE, re: w(GUAR), msg: 'Take out the guarantee. This kind of business cannot promise a result.' },
+    { id: 'guarantee', level: 'review', not: CARE, re: w(GUAR), msg: 'Only say "guarantee" if you give it in writing.' },
+    { id: 'hundred', level: 'block', on: CARE, re: HUND, msg: 'Remove "100%". It reads as a promise nobody can prove.' },
+    { id: 'hundred', level: 'review', not: CARE, re: HUND, msg: 'Only say "100%" if you can prove it.' },
+    { id: 'best', level: 'review', re: w('best|no\\.? ?1|number ?(one|1)|top|leading|most trusted|unmatched|world[- ]class|sabse (accha|achha|badhiya|sasta)|सबसे (अच्छा|अच्छी|अच्छे|बढ़िया|सस्ता)|नंबर ?(1|वन|१)'), msg: 'Words like "best" or "No. 1" need proof. Use a real fact instead.' },
+    { id: 'urgent', level: 'review', re: w('hurry|act now|last chance|only \\d+ (seats|slots|units|flats) left|jaldi kar(o|en|ein)|आखिरी मौका|जल्दी करें'), msg: 'Only use urgency if the deadline is real.' },
+    { id: 'cure', level: 'block', on: HEALTH.concat(BODY), re: w('cures?|cured|miracle|side[- ]?effects?|risk[- ]?free|chhutkara|chutkara|ilaj pakka|jad se khatam|इलाज पक्का|छुटकारा|जड़ से खत्म|चमत्कार'), msg: 'Health ads cannot promise a cure, a permanent result or zero risk.' },
+    { id: 'permanent', level: 'block', on: HEALTH, re: w('permanent(ly)?|स्थायी|hamesha ke liye|हमेशा के लिए'), msg: 'Clinic ads cannot promise a permanent result.' },
+    { id: 'pain', level: 'block', on: HEALTH, re: w('painless|pain[- ]?free|no pain|without pain|bina dard|dard ?rahit|बिना दर्द|दर्द ?रहित'), msg: 'The medical council names "painless treatment" as a claim doctors may not make.' },
+    { id: 'proof', level: 'block', on: HEALTH, re: w('before\\s*(and|&|/|-)\\s*after|testimonials?|patient (stories|reviews?)|success rate'), msg: 'No before-and-after pictures, patient reviews or success rates in clinic ads.' },
+    { id: 'medbest', level: 'block', on: MEDICAL, re: w('best|no\\.? ?1|number ?(one|1)|top|leading|most trusted|sabse (accha|achha)|सबसे (अच्छा|अच्छी|अच्छे)'), msg: 'Doctors and dentists may not call themselves "best", "top" or "No. 1".' },
+    { id: 'medoffer', level: 'block', on: MEDICAL, re: w('(?<!feel )(?<!sugar[- ])free|discounts?|(special|festive|limited|festival) offers?|cash ?back|coupons?|gifts?|vouchers?|\\d+ ?% ?off|flat \\d+ ?%|limited (time|period)|muft|chhoot|मुफ्त|मुफ़्त|फ्री|छूट|डिस्काउंट|ऑफर'), msg: 'Free check-ups, discounts and limited offers can count as soliciting patients. Say what you do, where, when and the fee.' },
+    { id: 'body', level: 'block', on: BODY.concat(HEALTH), re: /(lose|reduce|burn|drop|kam kare\S*|ghataye?n?|घटाएं|कम करें)\s*(\S+\s+){0,2}?(\d+\s*(kg|kilos?|inch(es)?|किलो)|weight|fat|vajan|wajan|वजन|वज़न)|\d+\s*(kg|kilos?|किलो)\s*(\S+\s+){0,3}?(\d+)\s*(days?|weeks?|months?|din|दिन)/iu, msg: 'Ads cannot promise weight loss or a body result.' },
+    { id: 'money', level: 'block', on: PROPERTY.concat(['finance']), re: w('assured returns?|double your money|risk[- ]?free|safe investment|sure (profit|gain|returns?)|paisa double|पैसा डबल|tax[- ]?free returns?'), msg: 'Never promise returns or profit.' },
+    { id: 'price', level: 'review', on: PROPERTY, re: w('prices? (will|to|are) (go|rise|going|rising)( up)?|rera approved'), msg: 'Price predictions cannot be proved. Say "RERA registered", not "approved".' },
+    { id: 'rank', level: 'review', on: STUDY, re: w('rank ?\\d+|air ?\\d+|\\d+\\+? (selections?|toppers?|students? selected)|topper factory'), msg: 'Ranks and selections need documents to back them.' }
+  ];
+  function clean(s) { return String(s == null ? '' : s).normalize('NFKC').replace(/[\u200B-\u200D\uFEFF\u00AD]/g, '').replace(/\s+/g, ' ').trim(); }
+  function reraOk(s) { var t = clean(s).replace(/[^A-Za-z0-9]/g, ''); return t.length >= 6 && /\d{3}/.test(t) && !/sample|test|xxxx|^0+$|^1234/i.test(t); }
+  function textIssues(niche, texts) {
+    var all = texts.map(clean).filter(Boolean).join('\n'), seen = {}, out = [];
+    RULES.forEach(function (r) {
+      if (r.on && r.on.indexOf(niche) < 0) return;
+      if (r.not && r.not.indexOf(niche) >= 0) return;
+      if (r.id === 'best' && MEDICAL.indexOf(niche) >= 0) return;
+      if (!r.re.test(all) || seen[r.id]) return;
+      seen[r.id] = 1; out.push({ id: r.id, level: r.level, msg: r.msg });
+    });
+    return out;
+  }
+  /* f: { niche, business, city, offer, audience, usp, headline, cta, rera } */
+  function check(f) {
+    f = f || {};
+    var out = [];
+    if (!clean(f.business)) out.push({ id: 'business', level: 'block', field: 'business', msg: 'Add your business name.' });
+    if (!clean(f.city)) out.push({ id: 'city', level: 'block', field: 'city', msg: 'Add your area and city.' });
+    if (!clean(f.offer)) out.push({ id: 'offer', level: 'block', field: 'offer', msg: MEDICAL.indexOf(f.niche) >= 0 ? 'Add what the ad should say, for example your services or timings.' : 'Add your real offer.' });
+    if (PROPERTY.indexOf(f.niche) >= 0 && !reraOk(f.rera)) out.push({ id: 'rera', level: 'block', field: 'reraId', msg: 'Add the real RERA registration number. Property ads must show it.' });
+    if (PROPERTY.indexOf(f.niche) >= 0) {
+      if (!/^[\w-]+(\.[\w-]+)+/.test(clean(f.reraSite).replace(/^https?:\/\//i, ''))) out.push({ id: 'site', level: 'block', field: 'reraSite', msg: 'Add the website address of your state RERA authority. It must be on the ad.' });
+      if (f.state === 'Maharashtra' && !f.qr) out.push({ id: 'qr', level: 'block', field: 'reraQr', msg: 'Add your MahaRERA QR code picture. Ads in Maharashtra must show it at the top right.' });
+      else if (!f.state && !f.qr) out.push({ id: 'qr', level: 'review', field: 'reraQr', msg: 'If the project is in Maharashtra, the ad also needs the MahaRERA QR code.' });
+    }
+    if (w('advocates?|lawyers?|law ?(firm|office|chambers?)|vakil').test(clean(f.business))) out.push({ id: 'law', level: 'block', msg: 'Bar Council of India rules do not let advocates advertise for work, so the studio does not make these ads.' });
+    out = out.concat(textIssues(f.niche, [f.offer, f.headline, f.cta, f.audience, f.usp]));
+    var block = out.some(function (i) { return i.level === 'block'; });
+    return { level: block ? 'block' : out.length ? 'review' : 'ok', issues: out };
+  }
+  window.ADGuard = { check: check, textIssues: textIssues, reraOk: reraOk, MEDICAL: MEDICAL,
+    medicalNote: 'Doctors and dentists: council rules from October 2026 limit advertising. Keep to facts such as services, timings, address and fees, and ask your council or a lawyer before you pay to promote this.' };
+})();
+/* AD-GUARD-END */
+
+</script>
+<script>
 /* Ad painter. Draws the seven Ad Studio designs for ten kinds of local business onto a 2D canvas,
    so the WebGL tunnel can use them as textures. Sample businesses are fictional. */
 (function () {
   'use strict';
 
   var NICHES = {
-    dental:     { type: 'clinic', label: 'Dental', art: 'tooth', pal: ['#0EA5A4', '#8EE3D3', '#083B3A', '#EFFAF7'], brief: { business: 'Smile Dental', city: 'Baner, Pune', offer: 'Free dental check-up this month', audience: 'families near Baner' } },
-    skin:       { type: 'clinic', label: 'Skin clinics', art: 'sparkle', pal: ['#DB5C86', '#F8C9D6', '#4A1D2C', '#FFF3F6'], brief: { business: 'Glow Skin Clinic', city: 'Indiranagar, Bengaluru', offer: 'Free skin consultation this week', audience: 'working professionals' } },
-    physio:     { type: 'clinic', label: 'Physio', art: 'figure', pal: ['#2F6FED', '#A9C8FF', '#0F2557', '#F1F5FF'], brief: { business: 'MoveWell Physio', city: 'Andheri West, Mumbai', offer: 'First assessment free', audience: 'office workers with back pain' } },
+    dental:     { type: 'clinic', label: 'Dental', art: 'tooth', pal: ['#0EA5A4', '#8EE3D3', '#083B3A', '#EFFAF7'], brief: { business: 'Smile Dental', city: 'Baner, Pune', offer: 'Check-ups and cleaning by appointment', audience: 'families near Baner' } },
+    skin:       { type: 'clinic', label: 'Skin clinics', art: 'sparkle', pal: ['#DB5C86', '#F8C9D6', '#4A1D2C', '#FFF3F6'], brief: { business: 'Glow Skin Clinic', city: 'Indiranagar, Bengaluru', offer: 'Skin consultations by appointment', audience: 'working professionals' } },
+    physio:     { type: 'clinic', label: 'Physio', art: 'figure', pal: ['#2F6FED', '#A9C8FF', '#0F2557', '#F1F5FF'], brief: { business: 'MoveWell Physio', city: 'Andheri West, Mumbai', offer: 'Physiotherapy by appointment', audience: 'office workers in Andheri' } },
     builder:    { type: 'realestate', label: 'Builders', art: 'tower', pal: ['#0F766E', '#F2C85B', '#0B2E2B', '#F3F7F1'], brief: { business: 'Skyline Homes', city: 'Wakad, Pune', offer: 'Site visit this weekend', audience: 'young families', rera: 'Sample RERA number' } },
     agent:      { type: 'realestate', label: 'Property agents', art: 'house', pal: ['#1F3A5F', '#D8B878', '#14243B', '#F8F4EA'], brief: { business: 'Keystone Realty', city: 'Sector 56, Gurugram', offer: 'Free home valuation this month', audience: 'families looking to buy or sell', rera: 'Sample RERA number' } },
     tuition:    { type: 'coaching', label: 'Tuition', art: 'book', pal: ['#6D4AFF', '#FFCF5C', '#24145E', '#F5F2FF'], brief: { business: 'Bright Minds Tuition', city: 'Talwandi, Kota', offer: 'Free demo class this Saturday', audience: 'Class 11 and 12 students' } },
@@ -1044,17 +1176,21 @@ body.ready .feed-count { opacity: 1; }
     finance:    { type: 'services', label: 'CA & tax', art: 'chart', pal: ['#1E40AF', '#BFDBFE', '#0A1640', '#EFF4FF'], brief: { business: 'Mehta & Co. Tax Desk', city: 'Navrangpura, Ahmedabad', offer: 'Free first call for ITR filing help', audience: 'salaried people and small shops' } },
     pets:       { type: 'services', label: 'Pet care', art: 'paw', pal: ['#CA8A04', '#FDE68A', '#3A2802', '#FEFCE8'], brief: { business: 'Happy Paws Pet Care', city: 'Kalyani Nagar, Pune', offer: 'Free grooming check for first-time visitors', audience: 'dog and cat parents' } },
     travel:     { type: 'events', label: 'Travel agents', art: 'plane', pal: ['#0284C7', '#7DD3FC', '#062A40', '#F0F9FF'], brief: { business: 'Wanderlust Holidays', city: 'Sector 17, Chandigarh', offer: 'Plan your summer trip, free itinerary call', audience: 'families planning holidays' } },
-    wedding:    { type: 'events', label: 'Wedding & events', art: 'heart', pal: ['#BE123C', '#FECDD3', '#3F0614', '#FFF1F2'], brief: { business: 'Shubh Utsav Events', city: 'Civil Lines, Lucknow', offer: 'Free planning call for your wedding', audience: 'couples getting married this season' } }
+    wedding:    { type: 'events', label: 'Wedding & events', art: 'heart', pal: ['#BE123C', '#FECDD3', '#3F0614', '#FFF1F2'], brief: { business: 'Shubh Utsav Events', city: 'Civil Lines, Lucknow', offer: 'Free planning call for your wedding', audience: 'couples getting married this season' } },
+    clinic:     { type: 'clinic', label: 'Doctors & hospitals', art: 'heart', pal: ['#0369A1', '#A5D8F3', '#082F49', '#F0F9FF'], brief: { business: 'CarePoint Clinic', city: 'Kothrud, Pune', offer: 'General physician, by appointment', audience: 'families in Kothrud' } },
+    homeservice:{ type: 'services', label: 'Home repairs', art: 'house', pal: ['#0F766E', '#A7F3D0', '#06302C', '#F0FDF9'], brief: { business: 'FixRight Home Services', city: 'Vaishali Nagar, Jaipur', offer: 'Plumbing and electrical repairs', audience: 'families in flats nearby' } },
+    grocery:    { type: 'retail', label: 'Grocery & daily needs', art: 'bag', pal: ['#15803D', '#BBF7D0', '#052E16', '#F0FDF4'], brief: { business: 'Daily Basket Store', city: 'Alambagh, Lucknow', offer: 'Send your list on WhatsApp', audience: 'families nearby' } },
+    other:      { type: 'services', label: 'Any other business', art: 'sparkle', pal: ['#5B21B6', '#DDD6FE', '#1E0A45', '#F5F3FF'], brief: { business: 'Corner Works', city: 'Adajan, Surat', offer: 'Message us for timings', audience: 'people in Adajan' } }
   };
-  var ORDER = ['dental', 'skin', 'physio', 'builder', 'agent', 'tuition', 'online', 'restaurant', 'cafe', 'salon', 'gym', 'yoga', 'jewellery', 'boutique', 'mobile', 'bakery', 'autoservice', 'interior', 'finance', 'pets', 'travel', 'wedding'];
+  var ORDER = ['dental', 'skin', 'physio', 'builder', 'agent', 'tuition', 'online', 'restaurant', 'cafe', 'salon', 'gym', 'yoga', 'jewellery', 'boutique', 'mobile', 'bakery', 'autoservice', 'interior', 'finance', 'pets', 'travel', 'wedding', 'clinic', 'homeservice', 'grocery', 'other'];
   var TYPES = [
-    { id: 'clinic', label: 'Clinics', niches: ['dental', 'skin', 'physio'] },
+    { id: 'clinic', label: 'Clinics', niches: ['dental', 'skin', 'physio', 'clinic'] },
     { id: 'realestate', label: 'Real estate', niches: ['builder', 'agent'] },
     { id: 'coaching', label: 'Coaching', niches: ['tuition', 'online'] },
     { id: 'hospitality', label: 'Food & beauty', niches: ['restaurant', 'cafe', 'salon'] },
     { id: 'fitness', label: 'Fitness', niches: ['gym', 'yoga'] },
-    { id: 'retail', label: 'Shops', niches: ['jewellery', 'boutique', 'mobile', 'bakery'] },
-    { id: 'services', label: 'Services', niches: ['autoservice', 'interior', 'finance', 'pets'] },
+    { id: 'retail', label: 'Shops', niches: ['jewellery', 'boutique', 'mobile', 'bakery', 'grocery'] },
+    { id: 'services', label: 'Services', niches: ['autoservice', 'interior', 'finance', 'pets', 'homeservice', 'other'] },
     { id: 'events', label: 'Travel & events', niches: ['travel', 'wedding'] }
   ];
   var DESIGNS = [
@@ -1068,7 +1204,7 @@ body.ready .feed-count { opacity: 1; }
   ];
 
   var COPY = {
-    clinic: { edit: 'Care that starts with listening.', q: 'Putting off that check-up?', a: 'Message us and we will find you a slot.', steps: ['Message us on WhatsApp', 'Pick a time that suits you', 'Walk in at your slot'], cta: 'Book on WhatsApp', meet: 'Meet the team' },
+    clinic: { edit: 'Care that starts with listening.', q: 'What happens at a first visit?', a: 'Message us and we will explain each step.', steps: ['Message us on WhatsApp', 'Pick a time that suits you', 'Walk in at your slot'], cta: 'Book on WhatsApp', meet: 'Meet the team' },
     realestate: { edit: 'Homes, chosen with patience.', q: 'Want the floor plans first?', a: 'Ask us and we will send them on WhatsApp.', steps: ['Tell us your budget', 'Get matching homes on WhatsApp', 'Book a site visit'], cta: 'Book a site visit', meet: 'Meet your advisor' },
     coaching: { edit: 'Learning that actually sticks.', q: 'Worried about the next exam?', a: 'Come and see how we teach first.', steps: ['Book a demo class', 'Meet the teachers', 'Pick the batch that fits'], cta: 'Book a demo', meet: 'Meet the teachers' },
     hospitality: { edit: 'Made for long evenings.', q: 'Plans for this weekend?', a: 'Message us to book a table.', steps: ['Message us on WhatsApp', 'Pick your table and time', 'Come hungry'], cta: 'Reserve a table', meet: 'Meet the kitchen' },
@@ -1083,12 +1219,16 @@ body.ready .feed-count { opacity: 1; }
     bakery: { edit: 'Baked fresh every morning.', q: 'Birthday coming up?', a: 'Tell us the theme and we will bake it.', steps: ['Send your idea on WhatsApp', 'Pick size and flavour', 'Collect or get it delivered'], cta: 'Order on WhatsApp', meet: 'Meet the bakers' },
     travel: { edit: 'Trips planned around you.', q: 'Where to this holiday?', a: 'Tell us your dates for a free itinerary.', steps: ['Share your dates and budget', 'Get a free plan on WhatsApp', 'Pack your bags'], cta: 'Get a free itinerary', meet: 'Meet your trip planner' },
     finance: { edit: 'Your paperwork, handled calmly.', q: 'Filing deadline close?', a: 'Message us for a free first call.', steps: ['Message us on WhatsApp', 'Share your documents safely', 'We file and confirm'], cta: 'Book a free call', meet: 'Meet the CA' },
+    homeservice: { edit: 'One message, and it is on our list.', q: 'Something at home not working?', a: 'Send us a photo and tell us what is wrong.', steps: ['Send a photo on WhatsApp', 'We tell you the visit time', 'We come and look at it'], cta: 'Send a photo', meet: 'Meet the team' },
+    grocery: { edit: 'Daily needs, close to home.', q: 'Run out of something?', a: 'Send your list and we will keep it ready.', steps: ['Send your list on WhatsApp', 'We pack it for you', 'Pick it up from the store'], cta: 'Send your list', meet: 'Meet the owners' },
+    other: { edit: 'Good work, close to home.', q: 'Have a question for us?', a: 'Message us and we will answer.', steps: ['Message us on WhatsApp', 'Tell us what you need', 'We reply with the details'], cta: 'Message us', meet: 'Meet the team' },
     salon: { edit: 'Look after yourself, properly.', q: 'Time for a fresh look?', a: 'Message us to book a chair.', steps: ['Message us on WhatsApp', 'Pick your stylist and time', 'Sit back and relax'], cta: 'Book a slot', meet: 'Meet the stylists' }
   };
   function copyFor(n) { var c = {}, t = COPY[NICHES[n].type], o = OVER[n] || {}, k; for (k in t) c[k] = t[k]; for (k in o) c[k] = o[k]; return c; }
 
   /* Line drawings on a 64 unit grid, as SVG path data. */
   var ART = {
+    bag: ['M14 22h36l-4 34H18Z', 'M24 28V18a8 8 0 0 1 16 0v10'],
     tooth: ['M20 8c-7 0-12 6-12 14 0 9 4 13 6 22 1.6 7 3 12 6.5 12 4 0 3.5-14 11.5-14s7.5 14 11.5 14c3.5 0 4.9-5 6.5-12 2-9 6-13 6-22 0-8-5-14-12-14-5 0-8 3-12 3s-7-3-12-3Z'],
     sparkle: ['M32 6c2 12 6 18 20 20-14 2-18 8-20 20-2-12-6-18-20-20 14-2 18-8 20-20Z', 'M50 40c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z'],
     figure: ['M27 10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0', 'M32 16v20M20 24c4 3 8 4 12 4s8-1 12-4M32 36l-9 20M32 36l9 20'],
@@ -1276,6 +1416,8 @@ body.ready .feed-count { opacity: 1; }
   }
   function rand(seed) { seed = (seed % 2147483646) + 1; return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
   function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 22) || 'booking'; }
+  function say(en, hi) { return window.SP && SP.lang === 'Hinglish' ? hi : en; }
+  function forLine(b) { return say('For ', '') === '' ? b.audience + ', ' + area(b.city) : 'For ' + audienceLine(b); }
   function audienceLine(b) { var a = String(b.audience || ''); if (a.toLowerCase().indexOf(area(b.city).toLowerCase()) < 0) a += ' in ' + area(b.city); return a; }
   function big(b) { return b.headline || b.offer; }
   function reraTag(ctx, b, w, h, s) { if (b.rera) mono(ctx, 'RERA ' + b.rera, w / 2, h - 44 * s, 8 * s, 'rgba(255,255,255,.6)', 'center', w * 0.7); }
@@ -1290,7 +1432,7 @@ body.ready .feed-count { opacity: 1; }
     beam(ctx, w * 0.5, w * 0.24, h, lighten(P.L, 0.2), 0.3);
     dust(ctx, R, w * 0.5, h * 0.33, w * 0.55, h * 0.33, 260, [lighten(P.L, 0.3), P.A, WHITE, VIOLET, PINK], s);
     neonArt(ctx, n.art, w * 0.5, h * 0.31, w * 0.44, lighten(P.L, 0.1), s);
-    var sub = wrap(ctx, ('For ' + audienceLine(b)).toUpperCase(), w - 70 * s, 10.5 * s, 500, F.m, 2, 8 * s, 1.5);
+    var sub = wrap(ctx, (forLine(b)).toUpperCase(), w - 70 * s, 10.5 * s, 500, F.m, 2, 8 * s, 1.5);
     var ty = h * 0.52, room = h - 100 * s - ty - sub.h - 10 * s;
     var tt = fit(ctx, big(b).toUpperCase(), w - 56 * s, 62 * s, 400, F.d, 3, 26 * s, 1.0, room);
     ty += Math.max(0, (room - tt.h) * 0.35);
@@ -1347,7 +1489,7 @@ body.ready .feed-count { opacity: 1; }
     }
     dust(ctx, R, cx, cy, w * 0.45, w * 0.45, 160, [WHITE, lighten(P.L, 0.3), VIOLET], s);
     neonArt(ctx, 'person', cx, cy + 4 * s, w * 0.26, lighten(P.L, 0.25), s);
-    mono(ctx, c.meet + ' at', cx, h * 0.62, 10 * s, css(lighten(P.L, 0.3)), 'center', w * 0.8);
+    mono(ctx, c.meet, cx, h * 0.62, 10 * s, css(lighten(P.L, 0.3)), 'center', w * 0.8);
     var nm = fit(ctx, b.business, w - 60 * s, 32 * s, 800, F.h, 2, 18 * s, 1.05, h * 0.38 - 140 * s);
     glowText(ctx, nm, cx, h * 0.62 + 20 * s, 'center', '#fff', css(P.A), 18 * s);
     var of = wrap(ctx, big(b).toUpperCase(), w - 70 * s, 10.5 * s, 500, F.m, 2, 8 * s, 1.5);
@@ -1399,7 +1541,7 @@ body.ready .feed-count { opacity: 1; }
     for (i = -8; i <= 8; i++) { ctx.beginPath(); ctx.moveTo(w / 2 + i * w * 0.02, y0); ctx.lineTo(w / 2 + i * w * 0.22, h); ctx.stroke(); }
     ctx.restore();
     ctx.fillStyle = css(lighten(P.L, 0.4)); ctx.fillRect(0, y0 - 0.5 * s, w, 1.5 * s);
-    var tt = wrap(ctx, 'How it works', w - 40 * s, 46 * s, 400, F.d, 1, 28 * s, 1);
+    var tt = wrap(ctx, say('How it works', 'Kaise hota hai'), w - 40 * s, 46 * s, 400, F.d, 1, 28 * s, 1);
     chroma(ctx, tt, w / 2, h * 0.07, 'center', s, 0.45); glowText(ctx, tt, w / 2, h * 0.07, 'center', '#fff', css(P.A), 20 * s);
     var wx = 20 * s, wy = h * 0.2, ww = w - 40 * s, wh = h * 0.42;
     ctx.save(); ctx.shadowColor = css(P.L, 0.45); ctx.shadowBlur = 26 * s; rr(ctx, wx, wy, ww, wh, 12 * s); ctx.fillStyle = 'rgba(6,8,16,.82)'; ctx.fill(); ctx.restore();
@@ -1440,7 +1582,7 @@ body.ready .feed-count { opacity: 1; }
     ctx.save(); ctx.translate(cx - 26 * s, cy - 44 * s); ctx.scale(52 * s / 64, 52 * s / 64);
     ctx.shadowColor = css(P.L); ctx.shadowBlur = 26; ctx.fillStyle = css(lighten(P.A, 0.15)); ctx.fill(paths('pin')[0]); ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.fill(paths('pin')[1]); ctx.restore();
     ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1 * s; ctx.beginPath(); ctx.moveTo(cx + 18 * s, cy - 30 * s); ctx.lineTo(cx + 48 * s, cy - 52 * s); ctx.lineTo(cx + 92 * s, cy - 52 * s); ctx.stroke();
-    mono(ctx, 'You are here', cx + 50 * s, cy - 66 * s, 8.5 * s, 'rgba(255,255,255,.8)', 'left');
+    mono(ctx, say('You are here', 'Aap yahan hain'), cx + 50 * s, cy - 66 * s, 8.5 * s, 'rgba(255,255,255,.8)', 'left');
     var g2 = ctx.createLinearGradient(0, h * 0.55, 0, h); g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(0.4, 'rgba(0,0,0,.75)'); g2.addColorStop(1, 'rgba(0,0,0,.9)');
     ctx.fillStyle = g2; ctx.fillRect(0, h * 0.55, w, h * 0.45);
     var at = wrap(ctx, area(b.city).toUpperCase(), w - 40 * s, 54 * s, 400, F.d, 1, 26 * s, 1);
@@ -1448,7 +1590,7 @@ body.ready .feed-count { opacity: 1; }
     var of = wrap(ctx, (b.business + ' · ' + big(b)).toUpperCase(), w - 60 * s, 10.5 * s, 500, F.m, 2, 8 * s, 1.5);
     ctx.fillStyle = css(lighten(P.L, 0.35), 0.9); draw(ctx, of, cx, h * 0.62 + at.h + 10 * s, 'center');
     ctaGlass(ctx, b.cta || c.cta, cx, h - 88 * s, s, 'center', P.L);
-    hud(ctx, w, h, s, P, 'Near you', 'Sponsored', null, ord(t));
+    hud(ctx, w, h, s, P, say('Near you', 'Aapke paas'), 'Sponsored', null, ord(t));
     reraTag(ctx, b, w, h, s);
   };
   /* 07 Neon sign: the offer as glowing tubes on a dark wall. */
@@ -1480,13 +1622,20 @@ body.ready .feed-count { opacity: 1; }
 
   function briefFor(niche, over) {
     var src = NICHES[niche].brief, b = {}, k; for (k in src) b[k] = src[k];
-    if (over) ['business', 'offer', 'city', 'audience', 'headline', 'cta', 'rera'].forEach(function (f) { if (over[f]) b[f] = over[f]; });
-    if (NICHES[niche].type !== 'realestate') delete b.rera;
+    if (over) ['business', 'offer', 'city', 'audience', 'headline', 'cta', 'rera', 'usp'].forEach(function (f) { if (over[f]) b[f] = over[f]; });
+    /* A real business never borrows the sample's area, offer, audience or RERA number. Missing facts show as blanks to fill. */
+    if (over && over.business) {
+      if (!over.city) b.city = 'Your area';
+      if (!over.offer) b.offer = 'Your offer here';
+      if (!over.audience) b.audience = say('people nearby', 'Aas-paas ke sabhi log');
+      if (!over.rera) b.rera = 'number needed';
+    }
+    if (NICHES[niche].type !== 'realestate' || (over && over.noRera)) delete b.rera;
     return b;
   }
   /* Paints one ad. opts.frame (default true) wraps it in the glossy screen bezel used in the 3D scene. */
   function paintTile(ctx, W, H, tile, over, opts) {
-    var n = NICHES[tile.niche], p = n.pal, b = briefFor(tile.niche, over), c = copyFor(tile.niche);
+    var n = NICHES[tile.niche], p = n.pal, b = briefFor(tile.niche, over), c = SP.copyFor(tile.niche);
     var P = { A: rgb(p[0]), L: rgb(p[1]), D: rgb(p[2]), W: rgb(p[3]) };
     var ed = (opts && opts.edits) || {};
     if (ed.accent && /^#[0-9a-f]{6}$/i.test(ed.accent)) { P.A = rgb(ed.accent); P.L = lighten(P.A, 0.5); P.D = darken(P.A, 0.72); P.W = lighten(P.A, 0.93); }
@@ -1516,7 +1665,7 @@ body.ready .feed-count { opacity: 1; }
     if (niche) { for (k = 0; k < 40; k++) t.push({ niche: niche, design: k % 7 }); }
     else {
       for (k = 0; k < 40; k++) t.push({ niche: ORDER[(k * 7) % ORDER.length], design: (Math.floor(k / 10) * 3 + k % 10) % 7 });
-      t[0] = { niche: 'dental', design: 0 };
+      t[0] = { niche: 'restaurant', design: 0 };
     }
     /* Mix in the light and colourful styles so the wall is not only dark. Slots 0-13 keep the seven neon designs. */
     var pool = window.SP && SP.CATALOG ? SP.CATALOG.filter(function (d) { return d.id >= 7 && !d.dark; }) : null, off = niche ? niche.length * 11 : 0;
@@ -1543,7 +1692,7 @@ body.ready .feed-count { opacity: 1; }
     agent: ['realty', 'realtor', 'real estate', 'property', 'properties', 'estate agent', 'broker', 'rent', 'resale'],
     tuition: ['tuition', 'coaching', 'classes', 'academy', 'tutor', 'school', 'iit', 'neet', 'jee', 'learning centre', 'learning center'],
     online: ['online', 'course', 'bootcamp', 'e-learning', 'webinar', 'coding', 'masterclass', 'digital skills'],
-    restaurant: ['restaurant', 'kitchen', 'dhaba', 'biryani', 'thali', 'diner', 'bistro', 'grill', 'tandoor', 'food', 'eatery', 'pizza'],
+    restaurant: ['restaurant', 'kitchen', 'dhaba', 'biryani', 'thali', 'diner', 'bistro', 'grill', 'tandoor', 'food', 'eatery', 'pizza', 'tiffin', 'mess ', 'dabba', 'canteen'],
     cafe: ['cafe', 'café', 'coffee', 'brew', 'tea', 'chai', 'roastery'],
     salon: ['salon', 'spa', 'beauty', 'parlour', 'parlor', 'hair', 'nail', 'makeup', 'barber', 'bridal'],
     gym: ['gym', 'fitness', 'crossfit', 'workout', 'muscle', ' iron ', 'strength', 'zumba'],
@@ -1557,7 +1706,10 @@ body.ready .feed-count { opacity: 1; }
     finance: ['tax', ' ca ', 'chartered', 'accountant', 'gst', 'itr', 'audit', 'finance', 'insurance', 'consultants'],
     pets: [' pet ', ' pets', 'paws', ' dog', ' cat ', ' vet ', 'veterinary', 'kennel'],
     travel: ['travel', 'holiday', 'tours ', ' trip', 'yatra', ' visa', 'tourism'],
-    wedding: ['wedding', ' event', 'utsav', 'decorators', 'caterers', 'photography', 'mehendi', 'banquet', 'shaadi']
+    wedding: ['wedding', ' event', 'utsav', 'decorators', 'caterers', 'photography', 'mehendi', 'banquet', 'shaadi'],
+    clinic: ['hospital', ' clinic', 'doctor', 'nursing home', 'multispecial', 'ayurved', 'homeopath', 'polyclinic', 'diagnostic', 'pathology'],
+    homeservice: ['plumb', 'electrician', 'electrical', 'pest control', 'carpenter', 'painter', 'ac repair', 'appliance', 'home service', 'cleaning service', 'waterproof', 'packers', 'laundry', 'dry clean'],
+    grocery: ['kirana', 'grocery', 'general store', 'supermarket', 'provision', 'mini mart', 'dairy', 'fruits', 'vegetable']
   };
   var STRONG = { online: ['online', 'course'], skin: ['skin'], cafe: ['cafe', 'café', 'coffee'], salon: ['salon'], gym: ['gym', 'fitness'], yoga: ['yoga'], jewellery: ['jewel', 'jewellers'], boutique: ['boutique'], bakery: ['bakery', 'cake'], interior: ['interior', 'interiors'], pets: [' pet ', 'paws'], travel: ['travel', 'holidays'], wedding: ['wedding'], finance: ['tax', ' ca '], autoservice: ['car care', 'garage'], mobile: ['mobile', 'mobiles'] };
   function detectNiche(text) {
@@ -1571,7 +1723,7 @@ body.ready .feed-count { opacity: 1; }
   }
 
   window.SP = { NICHES: NICHES, ORDER: ORDER, TYPES: TYPES, DESIGNS: DESIGNS, copyFor: copyFor, briefFor: briefFor, paintTile: paintTile, makeTiles: makeTiles, paintAtlas: paintAtlas, area: area, initial: initial, detectNiche: detectNiche,
-    _h: { font: font, F: F, rgb: rgb, css: css, mixc: mixc, lighten: lighten, darken: darken, rr: rr, wrap: wrap, fit: fit, draw: draw, art: art, paths: paths, spacing: spacing, area: area, initial: initial, audienceLine: audienceLine, big: big, slug: slug, glowSpot: glowSpot, patterns: patterns } };
+    _h: { font: font, F: F, rgb: rgb, css: css, mixc: mixc, lighten: lighten, darken: darken, rr: rr, wrap: wrap, fit: fit, draw: draw, art: art, paths: paths, spacing: spacing, area: area, initial: initial, audienceLine: audienceLine, forLine: forLine, say: say, big: big, slug: slug, glowSpot: glowSpot, patterns: patterns } };
 })();
 
 </script>
@@ -1864,7 +2016,7 @@ body.ready .feed-count { opacity: 1; }
   L[0] = function (ctx, w, h, T, P, b, c, n, s) { // Big offer
     var m = 26 * s; brandRow(ctx, T, b, P, m, m, s); label(ctx, T, 'Sponsored', w - m, m + 6 * s, s, 'right');
     icon(ctx, n, w - m - 40 * s, h * 0.2, 70 * s, T.acc, s);
-    var sub = H.wrap(ctx, 'For ' + H.audienceLine(b), w - 2 * m, 13 * s, 500, T.bf, 2, 10 * s, 1.4);
+    var sub = H.wrap(ctx, H.forLine(b), w - 2 * m, 13 * s, 500, T.bf, 2, 10 * s, 1.4);
     var btnY = h - m - 40 * s - (b.rera ? 14 * s : 0), t = head(ctx, T, H.big(b), m, h * 0.3, w - 2 * m, 62 * s, 4, btnY - 30 * s - h * 0.3 - sub.h, 'left');
     body(ctx, T, sub.lines.join(' '), m, h * 0.3 + t.h + 14 * s, w - 2 * m, 13 * s, 2, 'left');
     button(ctx, T, b.cta || c.cta, m, btnY, s, 'left');
@@ -1893,7 +2045,7 @@ body.ready .feed-count { opacity: 1; }
     label(ctx, T, b.business, m, m + 4 * s, s, 'left', null, w * 0.45);
     var t = head(ctx, T, H.big(b), m, h * 0.42, w - 2 * m, 54 * s, 4, h * 0.82 - 70 * s - h * 0.42, 'left');
     ctx.fillStyle = css(T.acc); ctx.fillRect(m, h * 0.42 + t.h + 12 * s, 54 * s, 4 * s);
-    body(ctx, T, 'For ' + H.audienceLine(b) + '.', m, h * 0.42 + t.h + 26 * s, w - 2 * m, 13 * s, 2, 'left');
+    body(ctx, T, H.forLine(b) + '.', m, h * 0.42 + t.h + 26 * s, w - 2 * m, 13 * s, 2, 'left');
     rera(ctx, T, b, w, h - 20 * s, s);
   };
   L[3] = function (ctx, w, h, T, P, b, c, n, s) { // Stacked
@@ -1936,7 +2088,7 @@ body.ready .feed-count { opacity: 1; }
   L[6] = function (ctx, w, h, T, P, b, c, n, s) { // Steps
     var m = 22 * s;
     label(ctx, T, b.business, m, m + 2 * s, s, 'left', null, w * 0.6);
-    var t = head(ctx, T, 'How it works', m, h * 0.1, w - 2 * m, 46 * s, 2, h * 0.16, 'left');
+    var t = head(ctx, T, H.say('How it works', 'Kaise hota hai'), m, h * 0.1, w - 2 * m, 46 * s, 2, h * 0.16, 'left');
     var y = h * 0.1 + t.h + 18 * s, ch = (h * 0.8 - 66 * s - y) / 3 - 10 * s;
     c.steps.forEach(function (stp, i) {
       var fill = i === 1 ? T.acc : null; card(ctx, m, y, w - 2 * m, ch, T, s, fill);
@@ -1960,7 +2112,7 @@ body.ready .feed-count { opacity: 1; }
     ctx.fillStyle = css(T.acc, 0.18); ctx.beginPath(); ctx.arc(cx, cy + 20 * s, 40 * s, 0, 6.3); ctx.fill();
     ctx.save(); ctx.translate(cx - 26 * s, cy - 30 * s); ctx.scale(52 * s / 64, 52 * s / 64); ctx.fillStyle = css(T.acc); ctx.fill(H.paths('pin')[0]); ctx.fillStyle = '#fff'; ctx.fill(H.paths('pin')[1]); ctx.restore();
     if (T.card === 'brutal') { ctx.fillStyle = css(T.line); ctx.fillRect(0, mh - 1.5 * s, w, 3 * s); }
-    var m = 24 * s; label(ctx, T, 'Near you', m, mh + 20 * s, s, 'left', T.acc);
+    var m = 24 * s; label(ctx, T, H.say('Near you', 'Aapke paas'), m, mh + 20 * s, s, 'left', T.acc);
     var t = head(ctx, T, H.area(b.city), m, mh + 38 * s, w - 2 * m, 50 * s, 2, h * 0.17, 'left', null, { caps: true });
     body(ctx, T, b.business + ' · ' + H.big(b), m, mh + 46 * s + t.h, w - 2 * m, 13 * s, 2, 'left');
     button(ctx, T, b.cta || c.cta, m, h - 58 * s, s, 'left'); rera(ctx, T, b, w, h - 12 * s, s);
@@ -1975,7 +2127,7 @@ body.ready .feed-count { opacity: 1; }
     var ink = on(T.acc), t = H.fit(ctx, (T.caps ? H.big(b).toUpperCase() : H.big(b)), tw - 90 * s, 44 * s, T.hw, T.hf, 4, 18 * s, 1.04, th - 40 * s, T.it);
     ctx.fillStyle = css(ink); H.draw(ctx, t, tx + 64 * s, ty + th / 2 - t.h / 2); ctx.restore();
     brandRow(ctx, T, b, P, m, m, s);
-    body(ctx, T, 'For ' + H.audienceLine(b) + '.', m, h * 0.72, w - 2 * m, 13 * s, 2, 'left');
+    body(ctx, T, H.forLine(b) + '.', m, h * 0.72, w - 2 * m, 13 * s, 2, 'left');
     button(ctx, T, b.cta || c.cta, m, h - 62 * s, s, 'left'); rera(ctx, T, b, w, h - 14 * s, s);
   };
   L[9] = function (ctx, w, h, T, P, b, c, n, s) { // Ticket
@@ -1985,7 +2137,7 @@ body.ready .feed-count { opacity: 1; }
     ctx.save(); ctx.fillStyle = css(T.bg); [x, x + tw].forEach(function (cx) { ctx.beginPath(); ctx.arc(cx, y + cut, 12 * s, 0, 6.3); ctx.fill(); });
     ctx.setLineDash([5 * s, 6 * s]); ctx.strokeStyle = css(tf ? on(tf) : T.ink, 0.35); ctx.lineWidth = 1.2 * s; ctx.beginPath(); ctx.moveTo(x + 18 * s, y + cut); ctx.lineTo(x + tw - 18 * s, y + cut); ctx.stroke(); ctx.restore();
     var ink = tf ? (T.card === 'gold' ? cardInk(T, tf) : on(tf)) : T.ink;
-    label(ctx, T, 'Your pass · ' + b.business, x + 20 * s, y + 20 * s, s, 'left', ink, tw - 40 * s);
+    label(ctx, T, H.say('Your pass', 'Aapka pass') + ' · ' + b.business, x + 20 * s, y + 20 * s, s, 'left', ink, tw - 40 * s);
     head(ctx, T, H.big(b), x + 20 * s, y + 42 * s, tw - 40 * s, 40 * s, 4, cut - 64 * s, 'left', ink);
     label(ctx, T, H.area(b.city), x + 20 * s, y + cut + 22 * s, s, 'left', ink);
     ctx.fillStyle = css(ink, 0.8); for (var i = 0; i < 26; i++) ctx.fillRect(x + tw - 20 * s - i * 4.2 * s, y + cut + 18 * s, (i % 3 ? 1.6 : 2.8) * s, th - cut - 36 * s);
@@ -2023,7 +2175,7 @@ body.ready .feed-count { opacity: 1; }
     var ink1 = cardInk(T, fills[1]);
     head(ctx, T, H.big(b), boxes[1][0] + 14 * s, boxes[1][1] + 14 * s, cw - 28 * s, 26 * s, 5, ch - 28 * s, 'left', ink1);
     var ink2 = cardInk(T, fills[2]);
-    label(ctx, T, 'Ask us', boxes[2][0] + 14 * s, boxes[2][1] + 14 * s, s, 'left', T.acc);
+    label(ctx, T, H.say('Ask us', 'Poochhiye'), boxes[2][0] + 14 * s, boxes[2][1] + 14 * s, s, 'left', T.acc);
     var q = H.wrap(ctx, c.q, cw - 28 * s, 16 * s, 700, T.bf, 4, 11 * s, 1.25); ctx.fillStyle = css(ink2); H.draw(ctx, q, boxes[2][0] + 14 * s, boxes[2][1] + 34 * s);
     var ink3 = cardInk(T, fills[3]), ct = H.wrap(ctx, (b.cta || c.cta) + ' →', cw - 28 * s, 17 * s, 800, T.bf, 3, 11 * s, 1.2);
     ctx.fillStyle = css(ink3); H.draw(ctx, ct, boxes[3][0] + 14 * s, boxes[3][1] + ch - 14 * s - ct.h);
@@ -2060,6 +2212,8 @@ body.ready .feed-count { opacity: 1; }
     ctx.save(); ctx.textBaseline = 'top';
     bgPaint(ctx, w, h, T, P, R, s);
     var ox = (w - 400 * s) / 2; ctx.translate(Math.max(0, ox), 0);
+    /* Stories: the background fills the screen, the words stay clear of Instagram's top and bottom bars. */
+    if (h / w > 1.6) { ctx.translate(0, h * 0.13); h = h * 0.69; }
     L[li](ctx, Math.min(w, 400 * s), h, T, P, b, c, n, s, R);
     ctx.restore();
   }
@@ -2069,6 +2223,164 @@ body.ready .feed-count { opacity: 1; }
     var o = {}, k; edits = edits || {}; for (k in over || {}) o[k] = over[k];
     if (edits.headline) o.headline = edits.headline; if (edits.cta) o.cta = edits.cta;
     SP.paintTile(ctx, W, H2, tile, o, { frame: false, edits: edits });
+  };
+})();
+
+</script>
+<script>
+/* Hinglish (Hindi in English letters) for the studio. Fixed templates, so nothing is invented.
+   The owner's offer is printed exactly as typed. SP.lang = 'Hinglish' switches the painted copy. */
+(function () {
+  'use strict';
+  var SP = window.SP; if (!SP) return;
+  var T = {
+    clinic: { edit: 'Pehle aapki baat, phir ilaj.', q: 'Pehli visit mein kya hota hai?', a: 'Message kijiye, hum har step samjhayenge.', steps: ['WhatsApp par message kijiye', 'Apna time chuniye', 'Apne slot par aaiye'], cta: 'WhatsApp par baat karein', meet: 'Hamari team se miliye' },
+    realestate: { edit: 'Ghar, aaram se chuniye.', q: 'Pehle floor plan dekhna hai?', a: 'Message kijiye, hum WhatsApp par bhej denge.', steps: ['Apna budget bataiye', 'WhatsApp par options dekhiye', 'Site visit book kijiye'], cta: 'Site visit book karein', meet: 'Apne advisor se miliye' },
+    coaching: { edit: 'Padhai jo samajh mein aaye.', q: 'Agle exam ki tension hai?', a: 'Pehle aakar dekhiye, hum kaise padhate hain.', steps: ['Demo class book kijiye', 'Teachers se miliye', 'Apna batch chuniye'], cta: 'Demo class book karein', meet: 'Teachers se miliye' },
+    hospitality: { edit: 'Aaram se baithiye, dil se khaiye.', q: 'Is weekend ka plan bana?', a: 'Message kijiye, table book ho jayegi.', steps: ['WhatsApp par message kijiye', 'Table aur time chuniye', 'Bas bhookh lekar aaiye'], cta: 'Table book karein', meet: 'Hamare kitchen se miliye' },
+    fitness: { edit: 'Chhota shuru, roz karo.', q: 'Kab se shuru karna tha?', a: 'Ek baar aakar dekhiye, kaisa lagta hai.', steps: ['WhatsApp par message kijiye', 'Trial ka time chuniye', 'Coach ke saath shuru kijiye'], cta: 'Trial book karein', meet: 'Coaches se miliye' },
+    retail: { edit: 'Dhyan se chuna hua.', q: 'Kuch khaas dhoondh rahe hain?', a: 'Message kijiye, hum photos bhej denge.', steps: ['WhatsApp par collection dekhiye', 'Jo pasand aaye, rakhwa lijiye', 'Store se le jaiye'], cta: 'Collection dekhein', meet: 'Hamse miliye' },
+    services: { edit: 'Kaam, dhang se.', q: 'Is hafte kaam karwana hai?', a: 'Bataiye kya chahiye, hum call karenge.', steps: ['WhatsApp par message kijiye', 'Apna kaam bataiye', 'Time tay kar lete hain'], cta: 'Call back paayein', meet: 'Hamari team se miliye' },
+    events: { edit: 'Aap enjoy kijiye, kaam hum sambhalenge.', q: 'Kuch bada plan kar rahe hain?', a: 'Dates bataiye, saath mein plan karte hain.', steps: ['Apni dates bataiye', 'WhatsApp par plan dekhiye', 'Baaki hum sambhalenge'], cta: 'Plan shuru karein', meet: 'Planners se miliye' }
+  };
+  var O = {
+    cafe: { edit: 'Aapka apna kona.', q: 'Aaj kahan baithkar kaam karein?', a: 'Aaiye, apna kona dhoondh lijiye.', steps: ['Maps par dhoondhiye', 'Window seat lijiye', 'Counter par order kijiye'], cta: 'Maps par dekhein', meet: 'Hamare baristas se miliye' },
+    salon: { edit: 'Thoda time, apne liye.', q: 'Naya look chahiye?', a: 'Message kijiye, slot book kar denge.', steps: ['WhatsApp par message kijiye', 'Stylist aur time chuniye', 'Aaram se baithiye'], cta: 'Slot book karein', meet: 'Stylists se miliye' },
+    yoga: { edit: 'Saans lijiye. Dheere chaliye.', q: 'Din bhar baithkar kamar jakad gayi?', a: 'Beginners class mein aaiye.', steps: ['WhatsApp par message kijiye', 'Subah ya shaam ka batch chuniye', 'Bas mat le aaiye'], cta: 'Class book karein', meet: 'Teachers se miliye' },
+    bakery: { edit: 'Roz subah, taaza.', q: 'Birthday aa raha hai?', a: 'Theme bataiye, cake hum banayenge.', steps: ['WhatsApp par idea bhejiye', 'Size aur flavour chuniye', 'Le jaiye ya mangwa lijiye'], cta: 'WhatsApp par order karein', meet: 'Bakers se miliye' },
+    grocery: { edit: 'Ghar ka saamaan, paas mein.', q: 'Kuch khatam ho gaya?', a: 'List bhejiye, hum nikaal kar rakhenge.', steps: ['WhatsApp par list bhejiye', 'Hum saamaan nikaalenge', 'Store se le jaiye'], cta: 'List bhejein', meet: 'Hamse miliye' },
+    travel: { edit: 'Trip, aapke hisaab se.', q: 'Is chhutti kahan chalein?', a: 'Dates bataiye, itinerary banate hain.', steps: ['Dates aur budget bataiye', 'WhatsApp par plan dekhiye', 'Bag pack kijiye'], cta: 'Itinerary maangein', meet: 'Trip planner se miliye' },
+    finance: { edit: 'Aapka paperwork, aaram se.', q: 'Filing ki deadline paas hai?', a: 'Message kijiye, pehle baat karte hain.', steps: ['WhatsApp par message kijiye', 'Documents share kijiye', 'Hum file karke batayenge'], cta: 'Call book karein', meet: 'CA se miliye' }
+  };
+  SP.lang = 'English';
+  var base = SP.copyFor;
+  SP.copyFor = function (n) {
+    if (SP.lang !== 'Hinglish') return base(n);
+    var c = {}, a = T[SP.NICHES[n].type] || T.services, b = O[n] || {}, k; for (k in a) c[k] = a[k]; for (k in b) c[k] = b[k]; return c;
+  };
+  var FU = [
+    ['Turant', 'Namaste {name}, {biz} ko message karne ke liye shukriya. Aapko kis cheez ki jaankari chahiye?'],
+    ['1 din baad', 'Namaste {name}, kya aap abhi bhi soch rahe hain? Koi sawaal ho to yahin poochh lijiye.'],
+    ['3 din baad', 'Namaste {name}, {biz} {area} mein hai. Aane ka time batayein to hum slot rakh denge.'],
+    ['Visit ke baad', 'Namaste {name}, aane ke liye shukriya. Koi dikkat ho to humein seedha bataiye.'],
+    ['7 din baad', 'Namaste {name}, yeh hamara aakhri message hai. Jab zaroorat ho, yahin message kar dijiye.']
+  ];
+  /* Rewrites a finished English pack. Keeps the plan's own counts. */
+  SP.toHinglish = function (pack, niche) {
+    var b = pack.brief, area = SP.area(b.city), c = SP.copyFor(niche);
+    var fill = function (s) { return s.replace(/\{biz\}/g, b.business).replace(/\{area\}/g, area); };
+    var A = [
+      ['Offer', b.offer.length <= 40 ? b.offer : b.business + ', ' + area, '{biz}, {area}: ' + b.offer + '. Jaankari ke liye WhatsApp par message kijiye.'],
+      ['Local', '{area} mein, aapke paas', '{biz} {area} mein hai. Timing aur jagah ke liye message kijiye.'],
+      ['Question', c.q, c.a + ' {biz}, {area}.'],
+      ['How it works', 'Kaise hota hai? 3 steps', c.steps.map(function (s, i) { return (i + 1) + '. ' + s; }).join('. ') + '. {biz}, {area}.'],
+      ['Ask first', 'Pehle poochhiye, phir tay kijiye', 'Koi bhi sawaal ho, {biz} ko WhatsApp par poochhiye. Hum {area} mein hain.'],
+      ['Story', c.edit, '{biz}, {area}. ' + b.offer + '.'],
+      ['Meet the team', c.meet, 'Kaun aapki madad karega, pehle jaan lijiye. {biz}, {area}.'],
+      ['Location', '{biz}, {area}', 'Timing aur jagah jaanne ke liye WhatsApp par message kijiye.']
+    ];
+    pack.variants.forEach(function (v, i) {
+      var a = A[i % A.length]; v.angle = a[0]; v.headline = fill(a[1]); v.primaryText = fill(a[2]) + (b.usp ? ' ' + b.usp.replace(/\.$/, '') + '.' : '') + (b.reraId ? ' RERA: ' + b.reraId + '.' : '');
+      v.cta = c.cta; v.flags = [];
+    });
+    pack.followUp = pack.followUp.map(function (f, i) { var m = FU[i % FU.length]; return { when: m[0], message: fill(m[1]) }; });
+    if (pack.leadForm.length) pack.leadForm = ['Aapka naam', 'Mobile number', 'Aap kis area mein rehte hain?', 'Aapko kya chahiye?', 'Kis time call karein?'];
+    pack.notes = ['Hinglish comes from fixed templates. Read it aloud once before you post. The post plan and picture briefs stay in English because they are for you.'];
+    return pack;
+  };
+})();
+
+</script>
+<script>
+/* Real story and carousel pictures, plus the RERA strip for property ads.
+   MahaRERA Order 46C/2025: registration number, website address and a scannable QR code in the top-right quarter. */
+(function () {
+  'use strict';
+  var SP = window.SP; if (!SP || !SP._h || !SP.themeFor) return;
+  var H = SP._h, F = H.F, css = H.css;
+  function theme(niche, fam) {
+    var p = SP.NICHES[niche].pal.map(H.rgb), f = SP.FAMILIES.filter(function (x) { return x.id === fam; })[0];
+    return SP.themeFor(fam, { A: p[0], L: p[1], D: p[2], W: p[3] }, !!(f && f.dark));
+  }
+  function on(c) { return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 > 0.58 ? [17, 17, 22] : [255, 255, 255]; }
+  /* Height of the strip, and drawing it. Everything sits in the right half. White, dark text, at a size that is easy to read. */
+  SP.stripH = function (W, H2) { return Math.round(Math.min(W * 0.2, H2 * 0.3)); };
+  SP.reraStrip = function (ctx, W, y, h, o) {
+    var pad = h * 0.09, qs = h - 2 * pad, right = W - pad, x0 = W / 2 + pad, hasQ = !!o.qr;
+    ctx.save(); ctx.fillStyle = '#fff'; ctx.fillRect(0, y, W, h); ctx.textBaseline = 'top';
+    if (hasQ) { /* keep the picture's own shape */
+      var iw = o.qr.width, ih = o.qr.height, k = qs / Math.max(iw, ih), dw = iw * k, dh = ih * k;
+      ctx.imageSmoothingEnabled = k < 1; ctx.drawImage(o.qr, right - dw, y + pad + (qs - dh) / 2, dw, dh); right -= dw + pad * 1.4;
+    }
+    var mw = right - x0, fit = function (t, size, w) { var s = size; do { ctx.font = H.font(w, s, F.h); s -= 0.5; } while (ctx.measureText(t).width > mw && s > 6); return s; };
+    var num = o.rera || 'number needed', site = o.reraSite || 'website needed';
+    ctx.textAlign = 'right'; ctx.fillStyle = '#111116';
+    var s1 = fit(num, h * 0.2, 800); ctx.fillText(num, right, y + h * 0.36);
+    fit('RERA registration', h * 0.13, 600); ctx.fillText('RERA registration', right, y + h * 0.17);
+    fit(site, Math.max(s1 * 0.95, h * 0.12), 700); ctx.fillText(site, right, y + h * 0.63);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#111116'; ctx.font = H.font(700, h * 0.15, F.h);
+    var nm = o.business || '', lw = W / 2 - pad * 3; while (nm.length > 3 && ctx.measureText(nm).width > lw) nm = nm.slice(0, -2) + '…';
+    ctx.fillText(nm, pad * 1.6, y + h * 0.42); ctx.restore();
+  };
+  /* Any painter, with the strip above it when the ad is for property. Stories keep clear of Instagram's own bars. */
+  SP.withRera = function (ctx, W, H2, niche, o, paint) {
+    var re = SP.NICHES[niche].type === 'realestate' && o && o.business, story = H2 / W > 1.6;
+    if (!re) { paint(ctx, W, H2, o); return; }
+    var top = story ? Math.round(H2 * 0.14) : 0, sh = SP.stripH(W, H2), off = top + sh, bot = story ? Math.round(H2 * 0.12) : 0, k, p = {};
+    for (k in o) p[k] = o[k]; p.noRera = true;
+    if (story) { ctx.fillStyle = SP.NICHES[niche].pal[2]; ctx.fillRect(0, 0, W, H2); }
+    ctx.save(); ctx.beginPath(); ctx.rect(0, off, W, H2 - off - bot); ctx.clip(); ctx.translate(0, off); paint(ctx, W, H2 - off - bot, p); ctx.restore();
+    SP.reraStrip(ctx, W, top, sh, o);
+  };
+  var raw = SP.paintDesign;
+  SP.paintDesign = function (ctx, W, H2, tile, over, edits) {
+    if (SP.NICHES[tile.niche].type !== 'realestate' || !over || !over.business) return raw(ctx, W, H2, tile, over, edits);
+    SP.withRera(ctx, W, H2, tile.niche, over, function (c, w, h, o) { raw(c, w, h, tile, o, edits); });
+  };
+
+  SP.SLIDES = ['Cover', 'Question', 'Steps', 'About you', 'Contact'];
+  /* The words on the five slides. Only the owner's own facts and neutral lines. */
+  SP.slideText = function (niche, over) {
+    var hi = SP.lang === 'Hinglish', b = SP.briefFor(niche, over), c = SP.copyFor(niche), area = SP.area(b.city);
+    return [
+      { k: b.business, h: b.offer, b: hi ? 'Swipe kijiye' : 'Swipe to see how it works', arrow: true },
+      { k: hi ? 'Aksar poochha jaata hai' : 'You may be asking', h: c.q, b: c.a, arrow: true },
+      { k: hi ? 'Kaise hota hai' : 'How it works', steps: c.steps, arrow: true },
+      over && over.usp ? { k: hi ? 'Hum alag kaise hain' : 'What makes us different', h: over.usp, b: b.business + ', ' + area, arrow: true }
+        : { k: hi ? 'Hum yahan hain' : 'Where to find us', h: area, b: hi ? 'Raasta aur timing ke liye message kijiye.' : 'Message us for directions and timings.', arrow: true },
+      { k: b.business + ' · ' + area, h: hi ? 'Baat karein?' : 'Shall we talk?', b: b.offer, cta: c.cta }
+    ];
+  };
+  SP.paintSlide = function (ctx, W, H2, niche, fam, i, over, mark) {
+    SP.withRera(ctx, W, H2, niche, over || {}, function (g, w, h, o) {
+      var T = theme(niche, fam), t = SP.slideText(niche, o)[i], n = SP.NICHES[niche], s = Math.min(w / 400, h / 500), m = 30 * s;
+      var bg = i === 4 ? T.acc : T.bg, ink = i === 4 ? on(T.acc) : T.ink, acc = i === 4 ? on(T.acc) : T.acc;
+      g.save(); g.textAlign = 'left'; g.textBaseline = 'top'; g.fillStyle = css(bg); g.fillRect(0, 0, w, h);
+      g.fillStyle = css(acc, 0.1); g.beginPath(); g.arc(w * 0.94, h * 0.08, 120 * s, 0, 6.3); g.fill();
+      g.strokeStyle = css(acc); H.art(g, n.art, w - m - 26 * s, m + 26 * s, 48 * s, css(acc), 2.4 * s, null);
+      var k = H.wrap(g, t.k, w - 2 * m - 70 * s, 16 * s, 700, T.bf, 2, 12 * s, 1.25); g.fillStyle = css(ink); H.draw(g, k, m, m + 6 * s);
+      if (t.steps) {
+        var top = h * 0.24, row = h * 0.2;
+        t.steps.forEach(function (st, j) {
+          var y = top + j * row; g.fillStyle = css(acc); g.beginPath(); g.arc(m + 20 * s, y + 22 * s, 20 * s, 0, 6.3); g.fill();
+          g.fillStyle = css(on(acc)); g.font = H.font(800, 18 * s, F.h); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(j + 1, m + 20 * s, y + 23 * s); g.textAlign = 'left'; g.textBaseline = 'top';
+          var l = H.wrap(g, st, w - 2 * m - 58 * s, 27 * s, 700, T.bf, 3, 17 * s, 1.18); g.fillStyle = css(ink); H.draw(g, l, m + 56 * s, y + 22 * s - l.h / 2);
+        });
+      } else {
+        var hd = H.fit(g, T.caps ? t.h.toUpperCase() : t.h, w - 2 * m, 58 * s, T.hw, T.hf, 5, 22 * s, 1.06, h * 0.44, T.it), y0 = h * 0.25;
+        g.fillStyle = css(ink); H.draw(g, hd, m, y0);
+        var bd = H.wrap(g, t.b, w - 2 * m, 22 * s, 500, T.bf, 4, 15 * s, 1.35); g.fillStyle = css(ink, 0.86); H.draw(g, bd, m, y0 + hd.h + 18 * s);
+      }
+      if (t.cta) {
+        g.font = H.font(800, 17 * s, F.h); var tw = g.measureText(t.cta).width, bw = Math.min(w - 2 * m, tw + 44 * s);
+        H.rr(g, m, h - m - 62 * s, bw, 48 * s, 24 * s); g.fillStyle = css(ink); g.fill(); g.fillStyle = css(on(ink)); g.textBaseline = 'middle'; g.fillText(t.cta, m + 22 * s, h - m - 37 * s); g.textBaseline = 'top';
+      } else if (t.arrow) {
+        g.strokeStyle = css(acc); g.lineWidth = 3 * s; g.lineCap = 'round'; g.beginPath(); g.moveTo(w - m - 42 * s, h - m - 12 * s); g.lineTo(w - m, h - m - 12 * s); g.moveTo(w - m - 12 * s, h - m - 24 * s); g.lineTo(w - m, h - m - 12 * s); g.lineTo(w - m - 12 * s, h - m); g.stroke();
+      }
+      for (var d = 0; d < 5; d++) { g.fillStyle = css(ink, d === i ? 1 : 0.3); g.beginPath(); g.arc(m + d * 13 * s + 4 * s, h - (t.cta ? 14 : 40) * s + (t.cta ? 0 : 0), 3.5 * s, 0, 6.3); g.fill(); }
+      if (mark) { g.font = H.font(600, 10 * s, F.h); g.textAlign = 'right'; g.fillStyle = css(ink, 0.7); g.fillText('Made with Ad Studio', w - m, h - 22 * s + (t.cta ? 0 : 0)); }
+      g.restore();
+    });
   };
 })();
 
@@ -2168,9 +2480,9 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
 
   /* Offer and audience ideas that work for local Indian businesses. No prices or numbers: those must come from the owner. */
   var OFFERS = {
-    dental: ['Free dental check-up this month', 'Free consultation for braces and aligners', 'Free check-up for kids this weekend', 'Teeth cleaning appointments open this week'],
-    skin: ['Free skin consultation this week', 'Free hair and scalp consultation', 'Pre-wedding skin plans: book a free consult', 'Free skin check before the festive season'],
-    physio: ['First assessment free', 'Free posture check for desk workers', 'Free back and neck pain assessment', 'Home visit physio: book a free call'],
+    dental: ['Check-ups and cleaning by appointment', 'Braces and aligner consultations', 'Children seen by appointment', 'Evening appointments available'],
+    skin: ['Skin consultations by appointment', 'Hair and scalp consultations', 'Evening appointments available', 'Consultation timings and fees on WhatsApp'],
+    physio: ['Physiotherapy by appointment', 'Posture assessment for desk workers', 'Back and neck assessment by appointment', 'Home visits: ask for timings'],
     builder: ['Site visit this weekend', 'Sample flat open for visits this Sunday', 'Free cab for site visits this weekend', 'Floor plans and price list on WhatsApp'],
     agent: ['Free home valuation', 'Verified rental homes near you on WhatsApp', 'Free help with resale paperwork', 'Shortlist of homes in your budget, free'],
     tuition: ['Free demo class this Saturday', 'Free doubt-solving session this week', 'New batch starting: book a demo class', 'Free mock test this Sunday'],
@@ -2189,6 +2501,10 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     finance: ['Free first call for ITR filing help', 'GST registration help: ask us', 'Free document checklist on WhatsApp', 'Book a call before the filing deadline'],
     pets: ['Free grooming check for first-time visitors', 'Puppy care plan: free first visit', 'Pet boarding for the holidays: book early', 'Free nail trim with any grooming'],
     travel: ['Plan your summer trip, free itinerary call', 'Weekend getaway ideas on WhatsApp', 'Honeymoon plans: free consultation', 'Group trips for families: ask us'],
+    clinic: ['General physician, by appointment', 'Evening appointments available', 'Consultation timings and fees on WhatsApp', 'Open on Sundays: ask for timings'],
+    homeservice: ['Plumbing and electrical repairs', 'AC service before summer', 'Send a photo for a price idea', 'Same-week visits: ask for a slot'],
+    grocery: ['Send your list on WhatsApp', 'Fresh vegetables every morning', 'Monthly grocery list, packed for you', 'Festive dry fruit boxes: order early'],
+    other: ['Message us for timings', 'Now taking orders on WhatsApp', 'Visit us this week', 'Ask us for the price list'],
     wedding: ['Free planning call for your wedding', 'Decor ideas for your function on WhatsApp', 'Book your date for the season', 'Free venue shortlist for your budget']
   };
   var AUD = {
@@ -2213,6 +2529,10 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     finance: ['salaried people in {a}', 'small shop owners in {a}', 'freelancers in {a}'],
     pets: ['dog and cat parents in {a}', 'new puppy owners in {a}', 'families with pets in {a}'],
     travel: ['families planning holidays from {a}', 'young couples in {a}', 'friends planning a trip from {a}'],
+    clinic: ['families in {a}', 'senior citizens in {a}', 'working adults near {a}'],
+    homeservice: ['families in flats in {a}', 'shop owners in {a}', 'tenants in {a}'],
+    grocery: ['families in {a}', 'working couples in {a}', 'students living in {a}'],
+    other: ['people living in {a}', 'families in {a}', 'shops and offices near {a}'],
     wedding: ['couples getting married in {a}', 'families planning functions in {a}', 'people planning birthdays and parties in {a}']
   };
   function offersFor(niche) { return (OFFERS[niche] || []).slice(); }
@@ -2220,7 +2540,7 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     var a = String(place || '').split(',')[0].trim() || 'your area';
     return (AUD[niche] || []).map(function (t) { return t.replace('{a}', a); });
   }
-  window.IN = { searchPlaces: searchPlaces, areasOf: areasOf, cityOf: cityOf, languageFor: languageFor, offersFor: offersFor, audiencesFor: audiencesFor, count: PLACES.length };
+  window.IN = { searchPlaces: searchPlaces, areasOf: areasOf, cityOf: cityOf, languageFor: languageFor, offersFor: offersFor, audiencesFor: audiencesFor, stateOf: function (t) { var c = cityOf(t); return c ? STATE_OF[c] || '' : ''; }, count: PLACES.length };
 })();
 
 </script>
@@ -2829,9 +3149,14 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
     SFX.chime(); syncSound();
     setTimeout(function () { gate.hidden = true; }, 950);
     $('#hero .h-xl').classList.add('in');
+    var mainEl = $('#main'), navEl = $('#nav'); if (mainEl) mainEl.inert = false; if (navEl) navEl.inert = false;
+    try { localStorage.setItem('adstudio.entered', '1'); } catch (e) {}
     cacheLayout(); flushRev();
+    /* A link such as /#packages goes to that section instead of the top. */
+    var id = location.hash.slice(1), target = id && id !== 'studio' && /^[a-z]+$/i.test(id) && document.getElementById(id);
+    if (target) requestAnimationFrame(function () { target.scrollIntoView({ block: 'start' }); });
   }
-  holdBtn.focus({ preventScroll: true });
+
 
   /* ---------- Sound toggle ---------- */
   var soundBtn = $('#soundBtn');
@@ -2844,11 +3169,11 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
   function onInput() {
     S.business = nameIn.value.replace(/\s+/g, ' ').trim().slice(0, 32);
     S.offer = offerIn.value.replace(/\s+/g, ' ').trim().slice(0, 60);
-    if (S.business) { nameHint.innerHTML = ''; var b = document.createElement('b'); b.textContent = S.business; nameHint.append('Every ad in the feed now says ', b, '.'); }
+    if (S.business) { nameHint.innerHTML = ''; var b = document.createElement('b'); b.textContent = S.business; nameHint.append('Every ad in the feed now says ', b, S.offer ? '.' : '. Add your offer to replace the blank.'); }
     else nameHint.textContent = 'Showing sample businesses for now.';
     $('#endBody').textContent = S.business
-      ? 'That is ' + S.business + ' in a real ad layout. Fill in the rest in the studio and get the whole pack: feed ads, story, carousel, WhatsApp replies and a month of posts.'
-      : 'Fill in your details in the studio and get the whole pack: feed ads, story, carousel, WhatsApp replies and a month of posts.';
+      ? 'That is ' + S.business + ' in a real ad layout. Fill in the rest in the studio to get your ads, WhatsApp replies and a post plan.'
+      : 'Fill in your details in the studio to get your ads, WhatsApp replies and a post plan.';
     if (!S.nicheManual) {
       var guess = SP.detectNiche(S.business + ' ' + S.offer);
       if (guess && guess !== S.niche) { var ch = $('.chip[data-niche="' + guess + '"]', chips); if (ch) ch.click(); }
@@ -3056,7 +3381,8 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
   function frame(now) {
     requestAnimationFrame(frame);
     var dt = Math.min(0.05, (now - last) / 1000); S.lastNow = last; last = now;
-    if (document.hidden) return;
+    /* Nothing behind the studio is visible, so do not draw it. Saves battery on phones. */
+    if (document.hidden || html.classList.contains('st-lock')) return;
     S.time += dt;
     frames++;
     if (dt > 0.026) slow++; else slow = Math.max(0, slow - 1);
@@ -3192,6 +3518,10 @@ window.ADS_CODE_HASHES = ["06160c3de42ff88c81e758a4dce1d532d46e699b62e6fa6de2f3d
       rip: reduce ? [0, 0, -1] : [S.ripX, S.ripY, S.rip], hole: heroHole, blob: heroHole * (S.gate ? 1 : (phone ? 0.5 : 0.82)), cam: [S.mx, S.my], travel: travel, dpr: dpr, grain: reduce ? 0.03 : 0.055
     });
   }
+  /* The opening screen is for a first visit to the home page only. */
+  var seen = false; try { seen = localStorage.getItem('adstudio.entered') === '1'; } catch (e) {}
+  if (seen || location.hash.length > 1) { SFX.set(false); gate.style.transition = 'none'; finishGate(); gate.hidden = true; }
+  else { if ($('#main')) $('#main').inert = true; if ($('#nav')) $('#nav').inert = true; holdBtn.focus({ preventScroll: true }); }
   requestAnimationFrame(frame);
 
   /* Expose a little for debugging in the console. */
@@ -3881,7 +4211,8 @@ window.ADB = {
   var STATUS = ADB.status();
   var PRICE = { starter: '₹4,999', growth: '₹9,999', premium: '₹17,999' };
   var KEY = 'adstudio.brief.v2';
-  var st = { niche: 'dental', tier: 'growth', pack: null, lastFocus: null };
+  var GUARD = window.ADGuard;
+  var st = { niche: 'restaurant', tier: 'growth', pack: null, lastFocus: null };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function save(b) { try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) {} }
@@ -3893,7 +4224,7 @@ window.ADB = {
       return '<button type="button" class="chip" data-n="' + n + '" aria-pressed="false"><span class="dot" style="background:' + SP.NICHES[n].pal[0] + '"></span>' + esc(SP.NICHES[n].label) + '</button>';
     }).join('') + '</div>';
   }).join('');
-  form.language.innerHTML = STATUS.languages.map(function (l) { return '<option>' + esc(l) + '</option>'; }).join('');
+  form.language.innerHTML = '<option value="English">English</option><option value="Hinglish">Hinglish (Hindi in English letters)</option>';
   form.tone.innerHTML = STATUS.tones.map(function (l) { return '<option>' + esc(l) + '</option>'; }).join('');
   $('#stTiers', root).innerHTML = STATUS.tiers.map(function (t) {
     return '<label class="st-tier"><input type="radio" name="tier" value="' + t.id + '"><span class="st-tier-in">' +
@@ -3902,11 +4233,12 @@ window.ADB = {
   }).join('');
 
   function setNiche(n, fill) {
-    if (!SP.NICHES[n]) n = 'dental';
+    if (!SP.NICHES[n]) n = 'restaurant';
     st.niche = n;
     $$('.chip', nicheBox).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.n === n ? 'true' : 'false'); });
     var isRE = SP.NICHES[n].type === 'realestate';
-    $('#stRera', root).hidden = !isRE;
+    $('#stRera', root).hidden = $('#stReraX', root).hidden = !isRE; reraHint();
+    var med = $('#stMed', root); med.hidden = GUARD.MEDICAL.indexOf(n) < 0; med.textContent = med.hidden ? '' : GUARD.medicalNote;
     var ex = SP.NICHES[n].brief;
     ['business', 'city', 'offer', 'audience'].forEach(function (k) {
       form[k].placeholder = ex[k] || '';
@@ -3917,6 +4249,33 @@ window.ADB = {
     if (!st.pack) paintPreview();
     refreshIdeas();
   }
+  /* Property ads: the state RERA website and, in Maharashtra, the QR code. The picture stays in this tab and is never saved. */
+  function reraHint() {
+    if (!window.IN || $('#stReraX', root).hidden) return;
+    var s = window.IN.stateOf(form.city.value), site = form.reraSite;
+    if (s === 'Maharashtra' && !site.value) { site.value = 'maharera.maharashtra.gov.in'; site.dataset.auto = '1'; }
+    else if (s && s !== 'Maharashtra' && site.dataset.auto) { site.value = ''; delete site.dataset.auto; }
+    $('#stQrHint', root).textContent = st.qrNote || (s === 'Maharashtra' ? 'Required in Maharashtra. Download it from your project page on the MahaRERA website.' : 'Required for projects in Maharashtra.');
+  }
+  form.reraSite.addEventListener('input', function () { delete form.reraSite.dataset.auto; });
+  form.reraQr.addEventListener('change', function () {
+    var f = form.reraQr.files[0]; st.qr = null; st.qrNote = ''; if (!f) { reraHint(); return; }
+    var url = URL.createObjectURL(f), im = new Image();
+    var bad = function (t) { st.qr = null; st.qrNote = t; form.reraQr.value = ''; URL.revokeObjectURL(url); reraHint(); };
+    im.onerror = function () { bad('That file is not a picture. Use a PNG or JPG of the QR code.'); };
+    im.onload = function () {
+      var r = im.naturalWidth / im.naturalHeight;
+      if (r < 0.8 || r > 1.25 || im.naturalWidth < 100) { bad('Crop the picture to just the QR code, at least 100 pixels wide.'); return; }
+      var c = document.createElement('canvas'), k = Math.min(1, 800 / im.naturalWidth); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      var ok = function (t) { st.qr = c; st.qrNote = t; reraHint(); if (!st.pack) paintPreviewSoon(); };
+      if (!window.BarcodeDetector) { ok('Added. Scan the finished ad with your phone to be sure it opens your project page.'); return; }
+      new window.BarcodeDetector({ formats: ['qr_code'] }).detect(c).then(function (x) {
+        if (x.length) ok('Added. This QR code can be read.'); else bad('No QR code could be read in that picture. Try a sharper one.');
+      }, function () { ok('Added. Scan the finished ad with your phone to be sure it opens your project page.'); });
+    };
+    im.src = url;
+  });
   function setTier(t) {
     st.tier = t;
     $$('input[name="tier"]', root).forEach(function (r) { r.checked = r.value === t; });
@@ -3927,6 +4286,7 @@ window.ADB = {
     if (st.manual) return;
     var n = SP.detectNiche(form.business.value + ' ' + form.offer.value);
     var hint = $('#stDetect', root);
+    if (/\b(advocates?|lawyers?|law ?(firm|office|chambers?)|vakil)\b/i.test(form.business.value)) { hint.textContent = 'Bar Council rules do not let advocates advertise for work, so we cannot make these ads.'; return; }
     if (n && n !== st.niche) { setNiche(n); if (hint) hint.textContent = 'Looks like ' + SP.NICHES[n].label.toLowerCase() + '. Tap another if not.'; }
   }
   form.business.addEventListener('input', autoDetect); form.offer.addEventListener('input', autoDetect);
@@ -3976,8 +4336,8 @@ window.ADB = {
     $('#stOfferIdeas', root).innerHTML = '<small>Ideas:</small>' + IN.offersFor(st.niche).map(function (o) { return chip(o, 'offer'); }).join('');
     $('#stAudIdeas', root).innerHTML = place ? '<small>Ideas:</small>' + IN.audiencesFor(st.niche, place).map(function (o) { return chip(o, 'aud'); }).join('') : '';
     var lang = IN.languageFor(place), hint = $('#stLangHint', root);
-    if (city && lang === 'Hinglish' && form.language.value === 'English') hint.innerHTML = 'Ads in ' + esc(city) + ' often do well in Hinglish. <button type="button" class="st-idea" data-lang="Hinglish">Use Hinglish</button>';
-    else hint.textContent = '';
+    reraHint(); SP.lang = form.language.value === 'Hinglish' ? 'Hinglish' : 'English';
+    hint.textContent = SP.lang === 'Hinglish' ? 'Your offer is printed exactly as you type it, so write it in Hinglish too.' : city && lang === 'Hinglish' ? 'Many businesses in ' + city + ' use Hinglish. You can switch above.' : 'For ads in Hindi script, ask us on WhatsApp.';
   }
   form.addEventListener('click', function (e) {
     var b = e.target.closest('.st-idea'); if (!b) return;
@@ -3987,7 +4347,7 @@ window.ADB = {
     else if (b.dataset.lang) { form.language.value = b.dataset.lang; }
     SFX.tick(); refreshIdeas(); if (!st.pack) paintPreviewSoon();
   });
-  form.language.addEventListener('change', refreshIdeas);
+  form.language.addEventListener('change', function () { refreshIdeas(); if (st.pack) initGallery(); else { paintPreview(); initGallery(); } });
   $('#stTiers', root).addEventListener('change', function (e) { if (e.target.name === 'tier') { st.tier = e.target.value; SFX.tick(); } });
   form.addEventListener('input', function () { if (!st.pack) paintPreviewSoon(); });
 
@@ -3995,14 +4355,39 @@ window.ADB = {
   var DPR = Math.min(2, window.devicePixelRatio || 1);
   function canvasFor(w, h) { var c = document.createElement('canvas'); c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); return c; }
   function brief() {
-    var b = {}; ['business', 'city', 'offer', 'audience', 'usp', 'reraId'].forEach(function (k) { b[k] = form[k].value.trim(); });
+    var b = {}; ['business', 'city', 'offer', 'audience', 'usp', 'reraId', 'reraSite'].forEach(function (k) { b[k] = form[k].value.trim(); });
     b.language = form.language.value; b.tone = form.tone.value; b.tier = st.tier; b.type = SP.NICHES[st.niche].type;
     if (['clinic', 'realestate', 'coaching', 'hospitality'].indexOf(b.type) < 0) b.type = 'local';
     if (b.type !== 'realestate') b.reraId = '';
     return b;
   }
   function overFrom(b, v) {
-    return { business: b.business, city: b.city, offer: b.offer, audience: b.audience, rera: b.reraId, headline: v && v.headline, cta: v && v.cta };
+    return { business: b.business, city: b.city, offer: b.offer, audience: b.audience, usp: b.usp, rera: b.reraId, reraSite: b.reraSite, qr: st.qr, headline: v && v.headline, cta: v && v.cta };
+  }
+  function facts(extra) {
+    var b = brief(), f = { niche: st.niche, business: b.business, city: b.city, offer: b.offer, audience: b.audience, usp: b.usp, rera: b.reraId, reraSite: b.reraSite, qr: !!st.qr, state: window.IN ? window.IN.stateOf(b.city) : '' }, k;
+    for (k in extra || {}) f[k] = extra[k];
+    return f;
+  }
+  function issuesHtml(r) { return r.issues.map(function (i) { return '<li class="' + (i.level === 'block' ? 'fail' : 'warn') + '">' + esc(i.msg) + '</li>'; }).join(''); }
+  /* The engine writes the text; the guard has the last word on every ad, and clinic posts lose the offer theme. */
+  function guardPack(pack) {
+    if (SP.lang === 'Hinglish') SP.toHinglish(pack, st.niche);
+    pack.packFlags = pack.packFlags.filter(function (f) { return !/RERA/.test(f.msg); });
+    var used = {};
+    pack.variants.forEach(function (v) {
+      var again = used[v.headline]; used[v.headline] = 1;
+      if (again) { var alt = pack.brief.business + ', ' + SP.area(pack.brief.city); v.headline = alt.length <= 40 && !used[alt] ? alt : 'Message us on WhatsApp'; used[v.headline] = 1; }
+      var r = GUARD.check(facts({ headline: v.headline + '\n' + v.primaryText, cta: v.cta }));
+      v.flags = r.issues.map(function (i) { return { level: i.level === 'block' ? 'fail' : 'warn', msg: i.msg }; }).concat(v.flags.filter(function (f) { return /^(Headline should|First sentence|Number not in)/.test(f.msg); }));
+      v.status = r.level === 'block' ? 'BLOCK' : v.flags.length ? 'REVIEW' : 'OK';
+    });
+    if (GUARD.MEDICAL.indexOf(st.niche) >= 0) {
+      pack.packFlags.unshift({ level: 'warn', msg: GUARD.medicalNote });
+      pack.calendar.forEach(function (c) { if (/offer/i.test(c.theme)) { c.idea = c.idea.replace(c.theme, 'Services, timings and fees'); c.theme = 'Services, timings and fees'; } });
+    }
+    pack.notes = pack.notes.filter(function (n) { return !/^Demo mode/.test(n); });
+    return pack;
   }
   var pt = 0;
   function paintPreviewSoon() { clearTimeout(pt); pt = setTimeout(paintPreview, 140); }
@@ -4031,9 +4416,9 @@ window.ADB = {
   }
 
   /* ---------- Results ---------- */
-  var TABS = [['designs', 'Designs (' + SP.CATALOG.length + ')'], ['ads', 'Your ads'], ['wa', 'WhatsApp'], ['cal', 'Post plan'], ['lead', 'Lead form'], ['notes', 'Checks']];
+  var TABS = [['designs', 'Designs (' + SP.CATALOG.length + ')'], ['ads', 'Your ads'], ['sc', 'Story and carousel'], ['wa', 'WhatsApp'], ['cal', 'Post plan'], ['lead', 'Lead form'], ['notes', 'Checks']];
   function render(pack) {
-    st.pack = pack;
+    st.pack = guardPack(pack);
     var b = pack.brief, counts = { OK: 0, REVIEW: 0, BLOCK: 0 };
     pack.variants.forEach(function (v) { counts[v.status] = (counts[v.status] || 0) + 1; });
     var tabs = TABS.filter(function (t) { return t[0] !== 'lead' || pack.leadForm.length; });
@@ -4050,6 +4435,7 @@ window.ADB = {
       }).join('') + '</div>' +
       '<div class="st-pan" role="tabpanel" id="pan-designs" aria-labelledby="tab-designs">' + galleryHtml() + '</div>' +
       '<div class="st-pan" role="tabpanel" id="pan-ads" aria-labelledby="tab-ads" hidden><div class="st-ads"></div></div>' +
+      '<div class="st-pan" role="tabpanel" id="pan-sc" aria-labelledby="tab-sc" hidden>' + scHtml() + '</div>' +
       '<div class="st-pan" role="tabpanel" id="pan-wa" aria-labelledby="tab-wa" hidden>' + waHtml(pack) + '</div>' +
       '<div class="st-pan" role="tabpanel" id="pan-cal" aria-labelledby="tab-cal" hidden>' + calHtml(pack) + '</div>' +
       (pack.leadForm.length ? '<div class="st-pan" role="tabpanel" id="pan-lead" aria-labelledby="tab-lead" hidden>' + leadHtml(pack) + '</div>' : '') +
@@ -4064,19 +4450,87 @@ window.ADB = {
       card.appendChild(c);
       var cls = v.status === 'OK' ? 'ok' : v.status === 'BLOCK' ? 'bk' : 'rv';
       card.insertAdjacentHTML('beforeend',
-        '<div class="st-ad-b"><div class="st-ad-top"><span class="mono">' + String(i + 1).padStart(2, '0') + ' · ' + esc(v.angle) + '</span><span class="pill ' + cls + '">' + esc(v.status) + ' ' + v.score + '</span></div>' +
+        '<div class="st-ad-b"><div class="st-ad-top"><span class="mono">' + String(i + 1).padStart(2, '0') + ' · ' + esc(v.angle) + '</span><span class="pill ' + cls + '">' + (v.status === 'OK' ? 'Ready' : v.status === 'BLOCK' ? 'Fix first' : 'Check') + '</span></div>' +
         '<h4>' + esc(v.headline) + '</h4><p>' + esc(v.primaryText) + '</p><p class="st-cta">' + esc(v.cta) + ' →</p>' +
         (v.flags.length ? '<ul class="st-flags">' + v.flags.map(function (f) { return '<li class="' + f.level + '">' + esc(f.msg) + '</li>'; }).join('') + '</ul>' : '') +
         '<details><summary>Image and video brief</summary><p><b>Image:</b> ' + esc(v.imageBrief) + '</p><p><b>Video:</b> ' + esc(v.videoScript) + '</p></details>' +
-        '<button type="button" class="st-copy" data-copy="' + i + '">Copy this ad</button></div>');
+        (v.status === 'BLOCK' ? '<p class="st-small">Fix the points above, then make the ads again.</p>' : '<button type="button" class="st-copy" data-copy="' + i + '">Copy this ad</button>') + '</div>');
       grid.appendChild(card);
-      SP.paintTile(c.getContext('2d'), c.width, c.height, { niche: st.niche, design: designFor(v.angle, i) }, overFrom(b, v));
+      SP.paintDesign(c.getContext('2d'), c.width, c.height, { niche: st.niche, design: designFor(v.angle, i) }, overFrom(b, v));
+      var see = document.createElement('div'); see.className = 'st-seven';
+      see.innerHTML = '<button type="button" class="st-copy" data-seven="' + i + '" aria-expanded="false">See it in 7 designs</button><div class="st-7" hidden></div>';
+      card.querySelector('.st-ad-b').appendChild(see);
     });
+    paintSc();
     root.classList.add('has-pack');
     initGallery();
     out.scrollTop = 0;
     if (matchMedia('(max-width: 960px)').matches) out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
+  /* Seven different designs for one ad: one neon screen and six other styles, different for every ad. */
+  function sevenFor(i, angle) {
+    var ids = [designFor(angle, i)], nF = SP.FAMILIES.length - 1, nL = SP.LAYOUTS.length;
+    for (var k = 0; ids.length < 7; k++) { var id = 7 + ((i * 5 + k * 3) % nF) * nL + (i * 2 + k * 3) % nL; if (ids.indexOf(id) < 0) ids.push(id); }
+    return ids;
+  }
+  function openSeven(btn) {
+    var i = +btn.dataset.seven, box = btn.nextElementSibling, v = st.pack.variants[i], show = box.hidden;
+    box.hidden = !show; btn.setAttribute('aria-expanded', show); btn.textContent = show ? 'Hide the 7 designs' : 'See it in 7 designs';
+    if (!show || box.firstChild) return;
+    sevenFor(i, v.angle).forEach(function (id) {
+      var b = document.createElement('button'), c = canvasFor(150, 188); b.type = 'button'; b.dataset.ad = i; b.dataset.id = id; b.setAttribute('aria-label', SP.CATALOG[id].name + ': edit and download');
+      SP.paintDesign(c.getContext('2d'), c.width, c.height, { niche: st.niche, design: id }, overFrom(st.pack.brief, v)); b.appendChild(c); box.appendChild(b);
+    });
+  }
+  /* Story and carousel */
+  st.look = 'editorial';
+  function looks() { return SP.FAMILIES.filter(function (f) { return f.id !== 'neon'; }); }
+  function storyId() { var i = SP.FAMILIES.map(function (f) { return f.id; }).indexOf(st.look); return 7 + (i - 1) * SP.LAYOUTS.length; }
+  function scHtml() {
+    return '<label class="st-f st-look"><span>Style for both</span><select id="stLook">' + looks().map(function (f) { return '<option value="' + f.id + '"' + (f.id === st.look ? ' selected' : '') + '>' + esc(f.label) + '</option>'; }).join('') + '</select></label>' +
+      '<div class="st-edc" id="stScCheck" role="status"></div>' +
+      '<h4 class="st-sch">Carousel, 5 slides</h4><p class="st-small">Post them together, in this order.</p><div class="st-car">' + SP.SLIDES.map(function (n, i) {
+        return '<figure><canvas width="540" height="675" data-slide="' + i + '" role="img"></canvas><figcaption>' + (i + 1) + '. ' + n + '</figcaption><button type="button" class="st-copy" data-dls="' + i + '">Download</button></figure>'; }).join('') + '</div>' +
+      '<button type="button" class="btn" id="stDlAll"><span>Download all 5 slides</span></button>' +
+      '<h4 class="st-sch">Story</h4><p class="st-small">The words stay clear of the bars Instagram puts at the top and bottom.</p><div class="st-story"><canvas width="540" height="960" id="stStory" role="img" aria-label="Story picture"></canvas><div><button type="button" class="btn ghost" id="stStoryEd"><span>Edit and download</span></button></div></div>';
+  }
+  function scOver() { return overFrom(st.pack.brief, null); }
+  function scCheck() {
+    var t = SP.slideText(st.niche, scOver());
+    return GUARD.check(facts({ headline: t.map(function (x) { return [x.h, x.b, x.cta].concat(x.steps || []).filter(Boolean).join('\n'); }).join('\n') }));
+  }
+  function paintSc() {
+    var p = $('#pan-sc', out); if (!p) return; var o = scOver(), r = scCheck(), t = SP.slideText(st.niche, o), box = $('#stScCheck', p);
+    box.className = 'st-edc ' + r.level; box.innerHTML = r.level === 'ok' ? '<b>Ready.</b> No common risky wording found.' : '<b>' + (r.level === 'block' ? 'Fix this before you download' : 'Check this is true') + '</b><ul class="st-flags">' + issuesHtml(r) + '</ul>';
+    $$('[data-slide]', p).forEach(function (c) { var i = +c.dataset.slide; SP.paintSlide(c.getContext('2d'), c.width, c.height, st.niche, st.look, i, o); c.setAttribute('aria-label', 'Slide ' + (i + 1) + ': ' + (t[i].h || t[i].steps.join(', '))); });
+    var s = $('#stStory', p); SP.paintDesign(s.getContext('2d'), s.width, s.height, { niche: st.niche, design: storyId() }, o);
+    $$('[data-dls], #stDlAll', p).forEach(function (b) { b.disabled = r.level === 'block'; });
+  }
+  function slideName(i) { return 'carousel-' + fileBase() + '-' + (i + 1) + '.png'; }
+  function dlSlide(i, done) {
+    var U = window.Unlock; if (scCheck().level === 'block') { SFX.thud(); return; }
+    if (!U.isUnlocked() && !U.canDownloadFree()) { openSub(); return; }
+    var c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    SP.paintSlide(c.getContext('2d'), 1080, 1350, st.niche, st.look, i, scOver(), !U.isUnlocked());
+    if (!U.isUnlocked()) U.useFree();
+    saveCanvas(c, slideName(i), done);
+  }
+  function dlAll() {
+    var i = 0; if (scCheck().level === 'block') { SFX.thud(); return; }
+    if (!window.Unlock.isUnlocked()) { openSub(); return; }
+    var b = $('#stDlAll', out), lab = b && b.firstChild; if (b) b.disabled = true;
+    /* Each slide starts only when the one before it has been saved. */
+    (function next() { if (i > 4) { if (b) { b.disabled = false; lab.textContent = 'Download all 5 slides'; } return; } if (lab) lab.textContent = 'Saving ' + (i + 1) + ' of 5'; dlSlide(i++, next); })();
+  }
+  out.addEventListener('change', function (e) { if (e.target.id === 'stLook') { st.look = e.target.value; paintSc(); SFX.tick(); } });
+  out.addEventListener('click', function (e) {
+    if (!st.pack) return; var b;
+    if ((b = e.target.closest('[data-seven]'))) { openSeven(b); SFX.tick(); }
+    else if ((b = e.target.closest('.st-7 button'))) { var v = st.pack.variants[+b.dataset.ad], id = +b.dataset.id; st.fmt = '4:5'; st.edits[id] = st.edits[id] || {}; st.edits[id].headline = v.headline.slice(0, 80); st.edits[id].cta = v.cta.slice(0, 30); openEditor(id); }
+    else if ((b = e.target.closest('[data-dls]'))) dlSlide(+b.dataset.dls);
+    else if (e.target.closest('#stDlAll')) dlAll();
+    else if (e.target.closest('#stStoryEd')) { st.fmt = '9:16'; openEditor(storyId()); }
+  });
   function waHtml(p) {
     return '<div class="st-wa"><p class="mono st-wa-h"><i></i>WhatsApp · ' + esc(p.brief.business) + '</p>' + p.followUp.map(function (f) {
       return '<div class="st-msg"><small>' + esc(f.when) + '</small><p>' + esc(f.message) + '</p><button type="button" class="st-copy" data-txt="' + esc(f.message) + '">Copy</button></div>';
@@ -4095,8 +4549,9 @@ window.ADB = {
   function notesHtml(p) {
     var all = p.variants.reduce(function (n, v) { return n + v.flags.length; }, 0);
     return '<div class="st-notes">' +
-      '<p class="st-big">' + (all ? all + ' things to look at before posting.' : 'Every ad passed the checks.') + '</p>' +
-      '<p class="st-small">Each ad is checked for banned health and property claims, guarantees, made-up numbers, missing RERA numbers, headline length and whether it names your business, area and offer.</p>' +
+      '<p class="st-big">' + (p.variants.some(function (v) { return v.status === 'BLOCK'; }) ? 'Some ads are blocked. Fix the brief first.' : all ? all + ' things to look at before posting.' : 'No common risky wording found. Read each ad yourself before posting.') + '</p>' +
+      (all ? '<ul class="st-flags">' + p.variants.reduce(function (a, v) { v.flags.forEach(function (f) { if (a.indexOf(f.msg) < 0) a.push(f.msg); }); return a; }, []).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '') +
+      '<p class="st-small">Each ad is checked for common risky health, property and exam claims, guarantees, missing RERA numbers and missing details. The check knows common English, Hindi and Hinglish wording. It cannot know whether a claim is true, and it is not legal advice.</p>' +
       (p.disclaimers.length ? '<h5>Add this line to the ads</h5><ul>' + p.disclaimers.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') +
       (p.notes.length ? '<h5>Notes</h5><ul>' + p.notes.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') +
       '</div>';
@@ -4115,12 +4570,12 @@ window.ADB = {
   out.addEventListener('click', function (e) {
     var tab = e.target.closest('[role="tab"]'); if (tab) { showTab(tab.id.slice(4)); return; }
     var cp = e.target.closest('.st-copy');
-    if (cp && st.pack) {
+    if (cp && st.pack && (cp.dataset.copy != null || cp.dataset.txt != null)) {
       if (cp.dataset.copy != null) { var v = st.pack.variants[+cp.dataset.copy]; copy(v.headline + '\n\n' + v.primaryText + '\n\n' + v.cta, cp); }
       else copy(cp.dataset.txt, cp);
       return;
     }
-    if (e.target.closest('#stCopyAll')) { copy(ADB.packToMarkdown(st.pack), e.target.closest('button').firstChild); return; }
+    if (e.target.closest('#stCopyAll')) { if (st.pack.variants.some(function (v) { return v.status === 'BLOCK'; })) { showTab('notes'); return; } copy(ADB.packToMarkdown(st.pack), e.target.closest('button').firstChild); return; }
     if (e.target.closest('#stDl')) {
       var blob = new Blob([ADB.packToMarkdown(st.pack)], { type: 'text/markdown' }), a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'ad-pack-' + (st.pack.brief.business || 'business').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.md';
@@ -4143,7 +4598,7 @@ window.ADB = {
     st.pack = null; root.classList.remove('has-pack');
     out.innerHTML = '<div class="st-empty"><div id="stPreview" class="st-prev" data-d="0"></div>' +
       '<div><p class="eyebrow">Preview</p><p class="st-big">Your ads appear here, painted like this.</p>' +
-      '<p class="st-small">Fill in the brief and press Make my ads. You get every ad as a finished design, the text checked for risky claims, WhatsApp replies and a post plan.</p></div></div>' +
+      '<p class="st-small">Fill in the brief and press Make my ads. You get your ads in 7 designs each, a carousel, a story, WhatsApp replies and a post plan.</p></div></div>' +
       '<div class="st-browse"><p class="eyebrow">Or browse all ' + SP.CATALOG.length + ' designs now</p>' + galleryHtml() + '</div>';
     paintPreview(); initGallery();
   }
@@ -4160,8 +4615,11 @@ window.ADB = {
     }
     err.textContent = ''; btn.disabled = true; btn.classList.add('busy');
     save({ niche: st.niche, b: b });
-    Promise.resolve(ADB.generate(b)).then(function (r) {
+    var eb = {}, bk; for (bk in b) eb[bk] = b[bk]; eb.language = 'English';
+    Promise.resolve(ADB.generate(eb)).then(function (r) {
       btn.disabled = false; btn.classList.remove('busy');
+      /* The engine tidies the brief and drops fields it does not know: put the owner's own back so pictures and checks agree. */
+      if (r.ok) { r.pack.brief.reraSite = b.reraSite; r.pack.brief.usp = b.usp; r.pack.brief.language = b.language; }
       if (!r.ok) { err.textContent = r.errors.join(' '); SFX.thud(); return; }
       SFX.pop(); render(r.pack);
     }, function (x) { btn.disabled = false; btn.classList.remove('busy'); err.textContent = String(x && x.message || x); });
@@ -4178,8 +4636,12 @@ window.ADB = {
   ];
   st.fmt = '4:5'; st.fam = 'all'; st.edits = {}; st.adType = 'offer';
   function adTypeOver(o) {
-    var nb = SP.NICHES[st.niche].brief, c = SP.copyFor(st.niche), area = SP.area(o.city || nb.city), biz = o.business || nb.business, offer = o.offer || nb.offer;
+    var nb = SP.briefFor(st.niche, o), c = SP.copyFor(st.niche), area = SP.area(nb.city), biz = nb.business, offer = nb.offer;
     var t = st.adType;
+    if (SP.lang === 'Hinglish') {
+      o.headline = { open: 'Ab ' + area + ' mein khul gaya', festive: 'Festive special: ' + offer, new: biz + ' mein kuch naya', book: 'Is hafte ka slot book kijiye', ask: c.q, steps: c.steps.join(' → '), hiring: area + ' mein hiring chal rahi hai' }[t] || o.headline;
+      if (t === 'hiring') o.cta = 'WhatsApp par apply karein'; return o;
+    }
     if (t === 'open') { o.headline = 'Now open in ' + area; o.cta = o.cta || 'Visit us'; }
     else if (t === 'festive') { o.headline = 'Festive special: ' + offer; }
     else if (t === 'new') { o.headline = 'Something new at ' + biz; }
@@ -4255,6 +4717,19 @@ window.ADB = {
     $('#stTCta', ed).placeholder = SP.copyFor(st.niche).cta; $('#stTCta', ed).value = e.cta || '';
     updateDl();
   }
+  /* What the picture really says, so the check sees the same words as the customer. */
+  function curCheck() {
+    var o = galOver(), e = curEdits(), c = SP.copyFor(st.niche);
+    return GUARD.check(facts({ headline: e.headline || o.headline || '', cta: e.cta || o.cta || c.cta }));
+  }
+  function paintCheck() {
+    var r = curCheck(), box = $('#stEdCheck', ed);
+    box.className = 'st-edc ' + r.level;
+    box.innerHTML = r.level === 'ok' ? '<b>Ready.</b> No common risky wording found. You are still responsible for what it says.' : '<b>' + (r.level === 'block' ? 'Fix this before you download' : 'Check this is true') + '</b><ul class="st-flags">' + issuesHtml(r) + '</ul>' +
+      (r.issues.some(function (i) { return i.field; }) ? '<button type="button" class="st-idea" data-fix="' + r.issues.filter(function (i) { return i.field; })[0].field + '">Add the missing details</button>' : '');
+    $('#stDlBtn', ed).disabled = r.level === 'block';
+    return r;
+  }
   var edLast = null;
   function openEditor(id) {
     cur.id = id; edLast = document.activeElement; ed.hidden = false; paintEditor(); SFX.pop();
@@ -4272,6 +4747,7 @@ window.ADB = {
       paintEditor(); SFX.tick(); return;
     }
     if (e.target.closest('#stReset')) { st.edits[cur.id] = {}; paintEditor(); return; }
+    var fx = e.target.closest('[data-fix]'); if (fx) { var name = fx.dataset.fix; closeEditor(); form[name].scrollIntoView({ block: 'center' }); form[name].focus({ preventScroll: true }); return; }
     if (e.target.closest('#stDlBtn')) download();
   });
   $('#stPick', ed).addEventListener('input', function (e) { curEdits().accent = e.target.value; paintEditor(); });
@@ -4280,26 +4756,31 @@ window.ADB = {
   $('#stTCta', ed).addEventListener('input', function (e) { curEdits().cta = e.target.value.slice(0, 30) || undefined; paintEditor(); });
   function updateDl() {
     var U = window.Unlock, note = $('#stDlNote', ed);
+    if (paintCheck().level === 'block') { note.textContent = 'Your free download is not used up.'; return; }
     if (U.isUnlocked()) note.textContent = 'Unlocked: download as many as you like.';
     else if (U.canDownloadFree()) note.textContent = 'Your first download is free (with a small Ad Studio mark).';
     else note.textContent = 'Free sample used. Subscribe to download the rest.';
   }
 
+  function fileBase() { return (brief().business || SP.NICHES[st.niche].brief.business).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'business'; }
+  function saveCanvas(c, name, done) {
+    var framed = false; try { framed = window.self !== window.top; } catch (x) { framed = true; }
+    if (framed) { showSave(c.toDataURL('image/png'), name); return; }
+    c.toBlob(function (blob) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800); if (done) setTimeout(done, 350);
+    }, 'image/png');
+  }
   /* Download: full size, mark on the free sample, subscribe sheet after that */
   function download() {
     var U = window.Unlock;
+    if (paintCheck().level === 'block') { SFX.thud(); return; }
     if (!U.isUnlocked() && !U.canDownloadFree()) { openSub(); return; }
     var f = FMT[st.fmt], c = document.createElement('canvas'); c.width = f[0]; c.height = f[1];
     var e = {}, k, src = curEdits(); for (k in src) e[k] = src[k]; e.mark = !U.isUnlocked();
     SP.paintDesign(c.getContext('2d'), c.width, c.height, { niche: st.niche, design: cur.id }, galOver(), e);
-    var name = 'ad-' + (brief().business || SP.NICHES[st.niche].brief.business).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + (cur.id + 1) + '.png';
-    var framed = false; try { framed = window.self !== window.top; } catch (x) { framed = true; }
     if (!U.isUnlocked()) U.useFree();
-    if (framed) { showSave(c.toDataURL('image/png'), name); }
-    else c.toBlob(function (blob) {
-      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
-    }, 'image/png');
+    saveCanvas(c, 'ad-' + fileBase() + '-' + (cur.id + 1) + '.png');
     SFX.chime && SFX.chime(); updateDl();
   }
   function showSave(url, name) {
@@ -4313,6 +4794,7 @@ window.ADB = {
   var WEBLINE = { starter: 'free website check', growth: 'one-page website, new or upgraded', premium: 'full website up to 5 pages' };
   function openSub() {
     var b = brief(), name = b.business || 'my business';
+    $('#stSubH', sub).innerHTML = (window.Unlock.canDownloadFree() ? 'All 5 slides come with a plan. ' : 'Your free sample is used. ') + '<span class="hi">Get them all.</span>';
     $('#stSubTiers', sub).innerHTML = STATUS.tiers.map(function (t) {
       var web = window.__web && window.__web.mode === 'upgrade' ? ' Please include upgrading my website' + (window.__web.url ? ' (' + window.__web.url + ')' : '') + '.' : '';
       var msg = 'Hi, I tried Ad Studio for ' + name + (b.city ? ' (' + b.city + ')' : '') + ' and want the ' + t.label + ' plan (' + (PRICE[t.id] || '') + ' a month).' + web + ' Please send me the payment details and my unlock code.';
@@ -4336,8 +4818,8 @@ window.ADB = {
     opts = opts || {};
     var A = window.__adstudio && window.__adstudio.S, saved = load();
     if (saved && saved.b && !form.business.value) {
-      ['business', 'city', 'offer', 'audience', 'usp', 'reraId'].forEach(function (k) { if (saved.b[k]) form[k].value = saved.b[k]; });
-      if (saved.b.language) form.language.value = saved.b.language; if (saved.b.tone) form.tone.value = saved.b.tone;
+      ['business', 'city', 'offer', 'audience', 'usp', 'reraId', 'reraSite'].forEach(function (k) { if (saved.b[k]) form[k].value = saved.b[k]; });
+      form.language.value = saved.b.language === 'Hinglish' ? 'Hinglish' : 'English'; if (saved.b.tone) form.tone.value = saved.b.tone;
     }
     if (A) { if (A.business) form.business.value = A.business; if (A.offer) form.offer.value = A.offer; if (A.city) form.city.value = A.city; }
     setNiche(opts.niche || (A && A.niche) || (saved && saved.niche) || st.niche);
@@ -4370,7 +4852,7 @@ window.ADB = {
       close(); return;
     }
     if (e.key === 'Tab') {
-      var f = $$('button:not([disabled]), a[href], input, select, summary, [tabindex="0"]', wrap).filter(function (x) { return x.offsetParent !== null; });
+      var f = $$('button:not([disabled]), a[href], input, select, summary, [tabindex="0"]', !$('#stSave', root).hidden ? $('#stSave', root) : !sub.hidden ? sub : !ed.hidden ? ed : wrap).filter(function (x) { return x.offsetParent !== null; });
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
@@ -4472,7 +4954,7 @@ window.ADB = {
   var PHOTO = { dental: 'photo-1629909613654-28e377c37b09', restaurant: 'photo-1585937421612-70a008356fbe', coaching: 'photo-1571260899304-425eee4c7efc', realestate: 'photo-1545324418-cc1a3fa10c00', salon: 'photo-1634449571010-02389ed0f9b0', gym: 'photo-1517836357463-d25dfeac3438' };
   var PLAN = { starter: ['Starter', '₹4,999'], growth: ['Growth', '₹9,999'], premium: ['Premium', '₹17,999'] };
   var WANT = { walkin: 'more people walking in', calls: 'more calls and WhatsApp chats', book: 'more online bookings', launch: 'to launch something new' };
-  var GOAL = { walkin: 'ads with your offer and a map pin, so people nearby walk in', calls: 'click-to-WhatsApp ads and follow-ups that answer every lead', book: 'a website with booking, and ads that send people to it', launch: 'launch ads, a countdown story and a burst of posts' };
+  var GOAL = { walkin: 'ads with your offer and your area on them', calls: 'click-to-WhatsApp ads and ready follow-up messages', book: 'a website with booking, and ads that send people to it', launch: 'launch ads, a countdown story and a burst of posts' };
 
   type.innerHTML = '<option value="">Pick one</option>' + SP.ORDER.map(function (n) { return '<option value="' + n + '">' + SP.NICHES[n].label + '</option>'; }).join('');
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -4492,21 +4974,21 @@ window.ADB = {
     if (more.hidden) { out.hidden = true; out.innerHTML = ''; return; }
     if (!more.dataset.shown) { more.dataset.shown = '1'; more.animate && more.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
     S.city = where();
-    var sk = SITE[n] || 'dental', p = plan(), P = PLAN[p], loc = S.city;
+    var sk = SITE[n] || '', p = plan(), P = PLAN[p], loc = S.city;
     var q = '?n=' + encodeURIComponent(name) + (loc ? '&a=' + encodeURIComponent(loc) : '') + (S.offer ? '&o=' + encodeURIComponent(S.offer) : '');
-    var siteUrl = 'sites/' + sk + '.html' + q;
+    var siteUrl = sk ? 'sites/' + sk + '.html' + q : '#samples';
     var siteLine = site.value === 'ok' ? 'Keep yours, or see what a fresh one could look like.' : site.value === 'old' ? 'Here is what an upgrade could look like.' : 'Here is what yours could look like.';
     var siteIn = p === 'starter' ? 'Starter includes a free check of your site. A one-page site comes with Growth.' : p === 'growth' ? 'A one-page site is included in Growth.' : 'Up to 5 pages, updated monthly, in Premium.';
     var wa = 'Hi, I am ' + name + (n ? ' (' + label(n) + ')' : '') + (loc ? ' in ' + loc : '') + '. I want ' + WANT[goal.value] + '. ' + (S.offer ? 'My offer: ' + S.offer + '. ' : '') + 'The ' + P[0] + ' plan looks right. Can we talk?';
     var cards = [
-      ['site', 'Your website', esc(name) + (loc ? ', ' + esc(loc.split(',')[0]) : ''), siteLine + ' ' + siteIn, '<a class="btn" href="' + esc(siteUrl) + '" target="_blank" rel="noopener"><span data-roll>Open my website</span></a>', PHOTO[sk]],
-      ['ads', 'Your ads', '7 designs, your name on each', 'Already on the wall behind this card. Open the studio to get feed ads, a story and a carousel.', '<a class="btn ghost" href="#studio" data-studio><span data-roll>Make my ads</span></a>'],
-      ['posts', 'Your posts', 'A month of posts', 'A calendar of ready posts in your colours, so your page never goes quiet.', '<a class="btn ghost" href="#studio" data-studio><span data-roll>See the calendar</span></a>'],
-      ['wa', 'WhatsApp replies', 'Follow-ups that close', 'Ready replies for every lead, so no enquiry goes cold.', '<a class="btn ghost" href="#studio" data-studio><span data-roll>See the replies</span></a>'],
+      ['site', 'Your website', esc(name) + (loc ? ', ' + esc(loc.split(',')[0]) : ''), (sk ? siteLine : 'Pick your type of business above and we will open the closest sample.') + ' ' + siteIn, sk ? '<a class="btn" href="' + esc(siteUrl) + '" target="_blank" rel="noopener"><span data-roll>Open my preview</span></a>' : '<a class="btn ghost" href="#samples"><span data-roll>See all samples</span></a>', PHOTO[sk]],
+      ['ads', 'Your ads', '7 designs, your name on each', 'Already on the wall behind this card. Open the studio to edit them.', '<a class="btn ghost" href="#studio" data-studio><span data-roll>Make my ads</span></a>'],
+      ['posts', 'Your posts', 'A post plan', 'A day-by-day plan of what to post.', '<a class="btn ghost" href="#studio" data-studio><span data-roll>See the calendar</span></a>'],
+      ['wa', 'WhatsApp replies', 'Follow-ups, ready to send', 'Short messages for a new enquiry, a reminder and a thank you.', '<a class="btn ghost" href="#studio" data-studio><span data-roll>See the replies</span></a>'],
       ['plan', 'Your plan', P[0] + ' · ' + P[1] + ' a month', 'For ' + GOAL[goal.value] + '.', '<a class="btn ghost" href="#packages" data-plan="' + p + '"><span data-roll>Compare plans</span></a>']
     ];
     out.hidden = false;
-    out.innerHTML = '<div class="mk-out-head"><p class="mk-eye"><i></i>For ' + esc(name) + '</p><h3 class="mk-h sm">Everything we would do <b>for ' + esc(name) + '.</b></h3>' +
+    out.innerHTML = '<div class="mk-out-head"><p class="mk-eye"><i></i>For ' + esc(name) + '</p><h3 class="mk-h sm">What you would get, <b> ' + esc(name) + '.</b></h3>' +
       '<a class="btn wa" href="https://wa.me/917016401347?text=' + encodeURIComponent(wa) + '" target="_blank" rel="noopener"><span data-roll>Send me this plan on WhatsApp</span></a></div>' +
       '<div class="mk-row">' + cards.map(function (c, i) {
         return '<article class="mk-card mk-' + c[0] + '" style="--i:' + i + '">' + (c[5] ? '<div class="mk-ph" style="background-image:url(https://images.unsplash.com/' + c[5] + '?auto=format&fit=crop&w=600&q=70)"><span>' + esc(SITENAME[sk]) + ' sample</span></div>' : '') +
@@ -4541,22 +5023,25 @@ window.ADB = {
       if (form.website.value) return;                     /* honeypot: bots fill it */
       var d = { name: form.lname.value.trim(), phone: form.lphone.value.replace(/[^\d+]/g, ''), business: form.lbiz.value.trim(), message: form.lmsg.value.trim(), page: location.pathname, at: new Date().toISOString() };
       var digits = d.phone.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
-      if (d.name.length < 2) return say('Please add your name.', true);
-      if (digits.length !== 10) return say('Please enter a 10-digit mobile number.', true);
-      if (!form.lconsent.checked) return say('Please tick the box so we may contact you.', true);
+      if (d.name.length < 2) return say('Please add your name.', true, form.lname);
+      if (!/^[6-9]\d{9}$/.test(digits)) return say('Please enter a 10-digit Indian mobile number.', true, form.lphone);
+      if (!form.lconsent.checked) return say('Please tick the box so we may contact you.', true, form.lconsent);
       if (Date.now() - started < 1500) return;             /* too fast to be a person */
       var btn = $('button[type=submit]', form); btn.disabled = true;
       var fallback = function () {
         var m = 'Hi, I am ' + d.name + (d.business ? ' from ' + d.business : '') + '. ' + (d.message ? d.message + ' ' : '') + 'My number is ' + digits + '. Please contact me about the ad plans.';
-        window.open('https://wa.me/' + (C.botWhatsapp || C.whatsapp) + '?text=' + encodeURIComponent(m), '_blank', 'noopener');
-        say('Thanks, ' + d.name + '. WhatsApp opened with your details. Press send there and we will reply.', false); btn.disabled = false;
+        var url = 'https://wa.me/' + (C.botWhatsapp || C.whatsapp) + '?text=' + encodeURIComponent(m);
+        window.open(url, '_blank', 'noopener');
+        say('Not sent yet. Press send in WhatsApp and we will reply. ', false); btn.disabled = false;
+        var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'WhatsApp did not open? Tap here.'; note.appendChild(a);
       };
       if (!C.leadEndpoint) return fallback();
       fetch(C.leadEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: d.name, phone: digits, business: d.business, message: d.message, page: d.page, at: d.at }) })
         .then(function () { say('Thanks, ' + d.name + '. We have your details and will message you on WhatsApp soon.', false); form.reset(); btn.disabled = false; })
         .catch(fallback);
     });
-    function say(t, bad) { note.textContent = t; note.className = 'hint' + (bad ? ' bad' : ' ok'); }
+    if (!C.leadEndpoint) { var bt = $('button[type=submit] [data-roll], button[type=submit] span', form); bt.textContent = 'Send on WhatsApp'; bt.setAttribute('aria-label', 'Send on WhatsApp'); }
+    function say(t, bad, field) { ['lname', 'lphone', 'lconsent'].forEach(function (n) { form[n].removeAttribute('aria-invalid'); }); if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); } note.textContent = t; note.className = 'hint' + (bad ? ' bad' : ' ok'); }
   }
   /* "Pay now" lines under each plan, shown only when a payment link is set */
   [['starter', 0], ['growth', 1], ['premium', 2]].forEach(function (p) {
@@ -4592,7 +5077,7 @@ window.ADB = {
   var fine = matchMedia('(pointer: fine)').matches;
 
   var LIST = [
-    { n: 'dental', t: 'Dental clinic', c: 's-dental', x: 11, y: 27, r: -9 },
+    { n: 'restaurant', t: 'Restaurant', c: 's-dental', x: 11, y: 27, r: -9 },
     { n: 'gym', t: 'Gym', c: 's-gym', x: 86, y: 25, r: 7 },
     { n: 'cafe', t: 'Café', c: 's-cafe', x: 8, y: 57, r: 6 },
     { n: 'builder', t: 'Real estate', c: 's-estate', x: 89, y: 55, r: -6 },
