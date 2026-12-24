@@ -569,7 +569,8 @@ body[data-sec="samples"] { --sec-c: #B36BFF; --sec-c2: #2FD0C0; }
 .samp-art i { display: none; }
 
 /* ---------- Personal match (portfolio-style type: Figtree, wide caps, a moving sheen) ---------- */
-.mk { width: min(680px, 100%); font-family: 'Figtree', var(--f-body); }
+/* Not sticky: the results panel sits right below it and would slide up over the form. */
+.mk { width: min(680px, 100%); font-family: 'Figtree', var(--f-body); position: relative; top: auto; }
 .mk-eye { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 'Figtree', sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #8FF5D2; margin: 0 0 20px; }
 .mk-eye i { width: 26px; height: 1.5px; background: currentColor; box-shadow: 0 0 10px #8FF5D2; }
 .mk-h { font: 300 clamp(26px, 3.4vw, 46px)/1.14 'Figtree', sans-serif; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 18px; color: #E9F2FF; }
