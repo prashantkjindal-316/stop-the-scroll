@@ -3250,7 +3250,6 @@ SFX.chime(); syncSound();
 setTimeout(function () { gate.hidden = true; }, 950);
 $('#hero .h-xl').classList.add('in');
 var mainEl = $('#main'), navEl = $('#nav'); if (mainEl) mainEl.inert = false; if (navEl) navEl.inert = false;
-try { localStorage.setItem('adstudio.entered', '1'); } catch (e) {}
 cacheLayout(); flushRev();
 var id = location.hash.slice(1), target = id && id !== 'studio' && /^[a-z]+$/i.test(id) && document.getElementById(id);
 if (target) requestAnimationFrame(function () { target.scrollIntoView({ block: 'start' }); });
@@ -3598,11 +3597,8 @@ data: sorted, count: N, bg0: bg0c, bg1: bg1, bg2: bg2,
 rip: reduce ? [0, 0, -1] : [S.ripX, S.ripY, S.rip], hole: heroHole, blob: heroHole * (S.gate ? 1 : (phone ? 0.5 : 0.82)), cam: [S.mx, S.my], travel: travel, dpr: dpr, grain: reduce ? 0.03 : 0.055
 });
 }
-var seen = false; try { seen = localStorage.getItem('adstudio.entered') === '1'; } catch (e) {}
-if (seen || location.hash.length > 1) { SFX.set(false); gate.style.transition = 'none'; finishGate(); gate.hidden = true; }
-else {
-setTimeout(function auto() { if (S.gate && S.holding) setTimeout(auto, 600); else if (S.gate) { SFX.set(false); finishGate(); } }, 1900);
-if ($('#main')) $('#main').inert = true; if ($('#nav')) $('#nav').inert = true; holdBtn.focus({ preventScroll: true }); }
+if (location.hash.length > 1) { SFX.set(false); gate.style.transition = 'none'; finishGate(); gate.hidden = true; }
+else { if ($('#main')) $('#main').inert = true; if ($('#nav')) $('#nav').inert = true; holdBtn.focus({ preventScroll: true }); }
 requestAnimationFrame(frame);
 
 window.__adstudio = { split: split, roll: roll, S: S, scr: scr, pick: pick, ovTile: function () { return ovTile; } };
