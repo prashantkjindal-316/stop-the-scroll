@@ -94,7 +94,7 @@ box-shadow: 0 0 60px rgba(165,139,255,.35), inset 0 0 30px rgba(126,240,255,.12)
 .logo-mark::after { content: ''; position: absolute; inset: 6px 8px 8px; border: 2.5px solid #fff; border-radius: 3px; }
 
 #cursor { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; display: none; }
-.fine-pointer #cursor { display: block; }
+.fine-pointer:not(.st-lock) #cursor { display: block; }
 .c-dot { position: absolute; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px var(--cyan); }
 .c-ring { position: absolute; width: 40px; height: 40px; margin: -20px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35);
 display: grid; place-items: center; transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .35s, border-color .35s; }
@@ -102,7 +102,7 @@ display: grid; place-items: center; transition: width .35s var(--ease), height .
 #cursor.open .c-ring { width: 84px; height: 84px; margin: -42px; background: #fff; border-color: #fff; box-shadow: 0 0 40px rgba(126,240,255,.5); }
 #cursor.open .c-label { opacity: 1; }
 #cursor.link .c-ring { width: 58px; height: 58px; margin: -29px; border-color: var(--cyan); box-shadow: 0 0 20px rgba(126,240,255,.35); }
-.fine-pointer, .fine-pointer a, .fine-pointer button { cursor: none; }
+.fine-pointer:not(.st-lock), .fine-pointer:not(.st-lock) a, .fine-pointer:not(.st-lock) button { cursor: none; }
 .fine-pointer input { cursor: text; }
 
 .nav { position: fixed; top: 14px; left: 14px; right: 14px; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -781,6 +781,21 @@ html.st-lock .wa-fab { display: none; }
 #main .btn.ghost:hover, #main .btn.ghost:focus-visible { background: #EEEDF7; }
 .hero .eyebrow, .sec > .eyebrow { padding: 8px 12px; border-radius: 999px; background: rgba(9,10,18,.78); }
 .plan ul { align-content: start; }
+body[data-sec="enquiries"] { --sec-c: #2FE0B0; --sec-c2: #A58BFF; }
+.enqs { width: 100%; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 460px); gap: 5vw; align-items: center; }
+.enqs .panel { position: relative; top: 0; }
+.enq-card { pointer-events: auto; display: grid; gap: 16px; padding: 24px; border-radius: 26px; text-decoration: none; color: var(--ink); background: rgba(9,10,18,.94); border: 1px solid color-mix(in srgb, var(--sec-c) 45%, rgba(255,255,255,.1)); box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 70px color-mix(in srgb, var(--sec-c) 20%, transparent); }
+.enq-top small, .enq-msg small { display: block; font: 500 12px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--lav); margin-bottom: 8px; }
+.enq-top strong { display: block; font: 200 34px/1.05 var(--f-head); letter-spacing: -.04em; }
+.enq-card ul { list-style: none; margin: 0; padding: 0; }
+.enq-card li { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.enq-card i { display: grid; place-items: center; text-align: center; min-height: 46px; padding: 4px; border-radius: 13px; font: 700 13px/1.15 var(--f-body); color: #04050A; background: linear-gradient(120deg, #7EF0FF, #B9A8FF); }
+.enq-card .late i { background: linear-gradient(120deg, #FF6FB1, #FFC37A); }
+.enq-card li b { display: block; font-size: 17px; } .enq-card li small { color: var(--ink-2); font-size: 14px; }
+.enq-msg { padding: 14px 16px; border-radius: 16px 16px 4px 16px; background: #0B5D4A; color: #F0FFF8; font-size: 15px; line-height: 1.5; } .enq-msg small { color: #A9F2D5; }
+.enq-card em { font: 400 12px/1 var(--f-mono); color: var(--ink-3); }
+@media (max-width: 960px) { .enqs { grid-template-columns: minmax(0, 1fr); gap: 18px; } .enq-card { padding: 18px; } .enq-top strong { font-size: 30px; } }
+@media (min-width: 961px) and (max-width: 1240px) { .links { gap: 14px; } .links a { font-size: 12px; letter-spacing: 0; } .sound { white-space: nowrap; padding: 10px 12px; } .nav { gap: 10px; } }
 .plan .enq { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-bottom: -10px; color: #8FF5D2; font-weight: 700; text-underline-offset: 4px; }
 @media (max-width: 680px) {
 .hero .eyebrow { margin-bottom: 12px; padding: 7px 10px; letter-spacing: .02em; }
@@ -838,6 +853,7 @@ html.st-lock .wa-fab { display: none; }
     <a href="#designs" data-roll>Designs</a>
     <a href="#website" data-roll>Websites</a>
     <a href="#samples" data-roll>Sample sites</a>
+    <a href="#enquiries" data-roll>Enquiry list</a>
     <a href="#packages" data-roll>Packages</a>
   </nav>
   <div class="nav-r">
@@ -968,6 +984,27 @@ html.st-lock .wa-fab { display: none; }
       <p class="body">Six sample sites, each with a live 3D scene that changes as you scroll. The businesses are made up; yours would carry your name, photos and offers.</p>
     </div>
     <div class="samps" data-reveal><a class="samp" href="sites/dental.html" target="_blank" rel="noopener" style="--sb:#F3FAF8;--si:#0B2B2A;--sa:#0E9C9A;--sa2:#6A8DFF"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M20 8c-7 0-12 6-12 14 0 9 4 13 6 22 1.6 7 3 12 6.5 12 4 0 3.5-14 11.5-14s7.5 14 11.5 14c3.5 0 4.9-5 6.5-12 2-9 6-13 6-22 0-8-5-14-12-14-5 0-8 3-12 3s-7-3-12-3Z"/></svg></span><span class="samp-t"><small>dental clinic</small><b>Pearl Dental Studio</b><em>Kalyani Nagar, Pune · open sample →</em></span></a><a class="samp" href="sites/restaurant.html" target="_blank" rel="noopener" style="--sb:#130A06;--si:#FBEFE3;--sa:#FF7A2F;--sa2:#FFC65C"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M6 32h52c0 13-11 22-26 22S6 45 6 32ZM22 58h20M22 24c-2-4 2-6 0-10M32 24c-2-4 2-6 0-10M42 24c-2-4 2-6 0-10"/></svg></span><span class="samp-t"><small>restaurant</small><b>Tandoor House</b><em>Koramangala, Bengaluru · open sample →</em></span></a><a class="samp" href="sites/coaching.html" target="_blank" rel="noopener" style="--sb:#F5F3FF;--si:#1B1250;--sa:#6D4AFF;--sa2:#FF9F1C"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M32 16c-8-6-18-6-26-2v38c8-4 18-4 26 2 8-6 18-6 26-2V14c-8-4-18-4-26 2ZM32 16v38"/></svg></span><span class="samp-t"><small>coaching institute</small><b>Apex Academy</b><em>Talwandi, Kota · open sample →</em></span></a><a class="samp" href="sites/realestate.html" target="_blank" rel="noopener" style="--sb:#0A0F14;--si:#EEF2F0;--sa:#D8B878;--sa2:#7FC8B5"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M14 58V14l18-8v52M32 58V20l18 6v32M20 20h6M20 28h6M20 36h6M38 32h6M38 40h6M8 58h48"/></svg></span><span class="samp-t"><small>real estate project</small><b>Skyline Residences</b><em>Wakad, Pune · open sample →</em></span></a><a class="samp" href="sites/salon.html" target="_blank" rel="noopener" style="--sb:#FFF4F6;--si:#3A0B2A;--sa:#C2185B;--sa2:#E58DB3"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M8 46a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M8 18a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M22 42 56 10M22 22l34 32"/></svg></span><span class="samp-t"><small>salon</small><b>Maison Rose Salon</b><em>Bandra West, Mumbai · open sample →</em></span></a><a class="samp" href="sites/gym.html" target="_blank" rel="noopener" style="--sb:#0B0B0D;--si:#F5F5F5;--sa:#FF3B30;--sa2:#FFB020"><span class="samp-art" aria-hidden="true"><img class="samp-img" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=72" alt="" width="700" height="440" loading="lazy" decoding="async"><svg viewBox="0 0 64 64"><path d="M6 26v12M12 20v24M52 20v24M58 26v12M12 32h40"/></svg></span><span class="samp-t"><small>gym</small><b>Iron Core Fitness</b><em>Vijay Nagar, Indore · open sample →</em></span></a></div>
+  </section>
+
+  <section id="enquiries" class="sec left">
+    <div class="enqs">
+      <div class="panel wide" data-reveal>
+        <p class="eyebrow">Enquiry list</p>
+        <h2 class="h-l" data-split>Every enquiry gets <b class="hi">a reply.</b></h2>
+        <p class="body">Your ads bring messages. This list on your phone shows who needs a reply today, writes the WhatsApp message and sets the next follow-up date. You press send.</p>
+        <p class="web-plans"><b>In your plan:</b> included with Growth and Premium.</p>
+        <div class="ctas">
+          <a class="btn" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener"><span data-roll>Open the enquiry list</span></a>
+          <a class="btn ghost" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20to%20know%20more%20about%20the%20enquiry%20list." target="_blank" rel="noopener"><span data-roll>Ask about it</span></a>
+        </div>
+      </div>
+      <a class="enq-card" data-reveal href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener" aria-label="Open the enquiry list">
+        <span class="enq-top"><small>Star Fitness</small><strong><b class="hi">3 people</b> need a reply today</strong></span>
+        <ul><li class="now"><i>New</i><span><b>Neha Sharma</b><small>Membership. Wants evening hours</small></span></li><li class="late"><i>2 days late</i><span><b>Amit Verma</b><small>Personal training</small></span></li><li class="now"><i>Today</i><span><b>Pooja Rathore</b><small>Visit tomorrow, 6:30 pm</small></span></li></ul>
+        <span class="enq-msg"><small>WhatsApp message, ready to send</small>Hello Neha, you asked us about Membership. Which day can you come to see the gym, morning or evening?</span>
+        <em>Sample names</em>
+      </a>
+    </div>
   </section>
 
   <section id="packages" class="sec center">
@@ -3182,6 +3219,7 @@ strip: [[0.06, 0.04, 0.07], [0.7, 0.34, 0.1], [0.5, 0.12, 0.5]],
 checks: [[0.02, 0.055, 0.065], [0.05, 0.5, 0.44], [0.32, 0.5, 0.1]],
 website: [[0.03, 0.04, 0.09], [0.1, 0.42, 0.62], [0.62, 0.3, 0.12]],
 samples: [[0.05, 0.035, 0.08], [0.55, 0.22, 0.6], [0.1, 0.5, 0.5]],
+enquiries: [[0.02, 0.055, 0.065], [0.05, 0.5, 0.44], [0.3, 0.16, 0.6]],
 packages: [[0.03, 0.035, 0.1], [0.16, 0.28, 0.72], [0.6, 0.14, 0.44]],
 end: [[0.075, 0.035, 0.05], [0.76, 0.32, 0.16], [0.6, 0.16, 0.5]]
 };
@@ -3402,6 +3440,7 @@ addEventListener('pointermove', function (e) {
 S.px = e.clientX; S.py = e.clientY; S.mouseIn = true;
 S.tmx = e.clientX / W * 2 - 1; S.tmy = -(e.clientY / H * 2 - 1);
 cx = e.clientX; cy = e.clientY;
+cDot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
 S.overCanvas = e.target === canvas;
 var link = e.target.closest && e.target.closest('a, button, input, .chip');
 cursor.classList.toggle('link', !!link && !S.overCanvas);
@@ -3427,7 +3466,7 @@ if (Math.abs(x - s.x) < s.hw && Math.abs(y - s.y) < s.hh && (best < 0 || s.z > s
 return best;
 }
 
-var secs = {}; ['hero', 'name', 'worlds', 'designs', 'strip', 'checks', 'website', 'samples', 'packages', 'end'].forEach(function (id) { secs[id] = $('#' + id); });
+var secs = {}; ['hero', 'name', 'worlds', 'designs', 'strip', 'checks', 'website', 'samples', 'enquiries', 'packages', 'end'].forEach(function (id) { secs[id] = $('#' + id); });
 function cacheLayout() {
 var sy = scrollY;
 for (var id in secs) { var s = secs[id]; if (!s) continue; var r = s.getBoundingClientRect(); s.__t = r.top + sy; s.__h = r.height; }
@@ -3504,7 +3543,6 @@ S.my = lerp(S.my, S.mouseIn && fine ? S.tmy : 0, 1 - Math.pow(0.02, dt));
 if (fine) {
 var kc = 1 - Math.pow(0.0001, dt);
 rx = lerp(rx, cx, kc); ry = lerp(ry, cy, kc);
-cDot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
 cRing.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
 if (glow) glow.style.transform = 'translate3d(' + (rx < 0 ? W / 2 : rx).toFixed(1) + 'px,' + (ry < 0 ? H / 2 : ry).toFixed(1) + 'px,0)';
 }
@@ -5138,6 +5176,14 @@ var HI = {
 '#samples .eyebrow': 'Sample websites',
 '#samples h2': 'Ek kholiye. <b class="hi">Apni wali sochiye.</b>',
 '#samples .body': 'Chhe sample sites, har ek mein live 3D scene. Ye business asli nahi hain; aapki site par aapka naam, photos aur offers honge.',
+'#enquiries .eyebrow': 'Enquiry list',
+'#enquiries h2': 'Har enquiry ko <b class="hi">milega jawab.</b>',
+'#enquiries .body': 'Aapke ads se message aate hain. Phone par yeh list dikhati hai ki aaj kisko jawab dena hai, WhatsApp message likh deti hai aur agli date yaad rakhti hai. Send aap dabate hain.',
+'#enquiries .web-plans': '<b>Aapke plan mein:</b> Growth aur Premium ke saath shaamil.',
+'#enquiries .ctas .btn:nth-child(1) [data-roll]': 'Enquiry list kholiye',
+'#enquiries .ctas .btn:nth-child(2) [data-roll]': 'Iske baare mein poochiye',
+'.enq-top strong': '<b class="hi">3 logon</b> ko aaj jawab dena hai',
+'.enq-msg': '<small>WhatsApp message, bhejne ke liye taiyaar</small>Namaste Neha, aapne Membership ke baare mein poocha tha. Aap gym dekhne kis din aa sakti hain, subah ya shaam?',
 '#packages > .eyebrow': 'Packages',
 '#packages > h2': 'Kitna kaam <b class="hi">hum karein?</b>',
 '#packages .fine': 'Meta ka ad budget alag hai, jo aap seedha Meta ko dete hain.',
