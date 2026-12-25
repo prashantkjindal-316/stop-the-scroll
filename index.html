@@ -803,6 +803,8 @@ html.st-lock .wa-fab { display: none; }
 .wa-fab { transition: opacity .25s, visibility .25s; } .wa-fab.away { opacity: 0; visibility: hidden; }
 @media (max-width: 960px) { .st-safe .st-fb p { display: block; } }
 
+.plan { min-width: 0; } .plan .btn { white-space: normal; text-align: center; max-width: 100%; } .consent { padding: 6px 0; } .consent a { display: inline-block; padding: 10px 0; }
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ad Studio","serviceType":"Instagram and WhatsApp ads for local businesses","areaServed":{"@type":"Country","name":"India"},"url":"https://prashantkjindal-316.github.io/stop-the-scroll/","provider":{"@type":"Organization","name":"Ad Studio","telephone":"+91 70164 01347"},"offers":[{"@type":"Offer","name":"Starter, per month","price":"4999","priceCurrency":"INR"},{"@type":"Offer","name":"Growth, per month","price":"9999","priceCurrency":"INR"},{"@type":"Offer","name":"Premium, per month","price":"17999","priceCurrency":"INR"}]}</script>
 </head>
@@ -1775,6 +1777,18 @@ if (n === 'cafe') { v.primaryText = v.primaryText.replace('A table for a group, 
 if (n === 'cafe' || n === 'restaurant') v.videoScript = v.videoScript.replace(/ or "Book a slot"/, '');
 });
 if (local) pack.followUp.forEach(function (f) { if (f.when === 'Before the visit') { f.when = 'Before you meet'; f.message = f.message.replace(/see you at (.+) soon\./, 'your time with $1 is coming up.'); } });
+return pack;
+};
+SP.NO_OFFER = { English: 'Message us to know more', Hinglish: 'Jaankari ke liye message kijiye' };
+SP.isNoOffer = function (o) { return o === SP.NO_OFFER.English || o === SP.NO_OFFER.Hinglish; };
+SP.dropOffer = function (pack) {
+var b = pack.brief; if (!SP.isNoOffer(b.offer)) return pack;
+var o = b.offer, any = '(?:' + o + '|' + o.charAt(0).toLowerCase() + o.slice(1) + ')', re = function (s) { return new RegExp(s.replace('@', any), 'g'); };
+var fix = function (s) {
+return s.replace(re('([.?]) @ (?:for|in) [^.]*\\.'), '$1').replace(re(' has @ for '), ' welcomes ').replace(re(' is offering @ for '), ' welcomes ').replace(re('and enjoy @'), 'and enjoy your visit').replace(re(' for @'), '').replace(re(': @\\.'), '.').replace(re(' @\\.'), '').replace(re('^@\\. '), '').replace(re('@'), b.business);
+};
+pack.variants.forEach(function (v) { v.headline = v.headline === o ? b.business : fix(v.headline); v.primaryText = fix(v.primaryText); v.imageBrief = fix(v.imageBrief); v.videoScript = fix(v.videoScript); });
+pack.followUp.forEach(function (f) { f.message = fix(f.message); });
 return pack;
 };
 var HI = { salon: 'सैलून|सलून|ब्यूटी|पार्लर|नाई', gym: 'जिम|फिटनेस|अखाड़ा', restaurant: 'ढाबा|रेस्टोरेंट|रेस्टोरेन्ट|रेस्तरां|भोजनालय|रसोई|बिरयानी', cafe: 'कैफे|कैफ़े|चाय|कॉफी', dental: 'डेंटल|दंत|दांत|दाँत', clinic: 'क्लिनिक|क्लीनिक|अस्पताल|हॉस्पिटल|डॉक्टर',
@@ -4367,6 +4381,7 @@ function issuesHtml(r) { return r.issues.map(function (i) { return '<li class="'
 function guardPack(pack) {
 SP.fitWords(pack, st.niche);
 if (SP.lang === 'Hinglish') SP.toHinglish(pack, st.niche);
+SP.dropOffer(pack);
 pack.packFlags = pack.packFlags.filter(function (f) { return !/RERA/.test(f.msg); });
 var used = {};
 pack.variants.forEach(function (v) {
@@ -4465,7 +4480,7 @@ document.addEventListener('photochange', function () { if (root.hidden) return; 
 function LL(en, hi) { return window.L ? L(en, hi) : en; }
 function firstHtml(b) {
 var plan = (STATUS.tiers.filter(function (t) { return t.id === st.tier; })[0] || {}).label || '';
-var msg = 'Hi, I made an ad on Ad Studio for ' + b.business + ' (' + b.city + '). My offer: ' + b.offer + '. I am looking at the ' + plan + ' plan. Can we talk?';
+var msg = 'Hi, I made an ad on Ad Studio for ' + b.business + ' (' + b.city + ').' + (SP.isNoOffer(b.offer) ? '' : ' My offer: ' + b.offer + '.') + ' I am looking at the ' + plan + ' plan. Can we talk?';
 return '<div class="st-first"><button type="button" class="st-fc" data-first aria-label="Your ad: change or download it"></button><div class="st-fb"><h4>' + LL('Here is your ad, ', 'Ye raha aapka ad, ') + esc(b.business) + '.</h4><p>We can make a month of these, and nothing goes live until you say yes.</p>' +
 '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(waLink(msg)) + '"><span>' + LL('Get these made on WhatsApp', 'WhatsApp par banwaiye') + '</span></a><button type="button" class="btn ghost" data-first><span>' + LL('Change it or download free', 'Badaliye ya free download') + '</span></button></div></div>';
 }
@@ -4479,7 +4494,7 @@ out.addEventListener('click', function (e) { var s = e.target.closest('[data-saf
 function paintFirst() {
 var h = $('.st-fc', out); if (!h) return;
 var c = canvasFor(320, 400), id = firstId(); h.textContent = ''; h.appendChild(c);
-SP.paintDesign(c.getContext('2d'), c.width, c.height, { niche: st.niche, design: id }, overFrom(brief(), /^(Message us to know more|Jaankari ke liye message kijiye)$/.test(form.offer.value) ? { headline: form.business.value.trim() } : null), st.edits[id]);
+SP.paintDesign(c.getContext('2d'), c.width, c.height, { niche: st.niche, design: id }, overFrom(brief(), SP.isNoOffer(form.offer.value) ? { headline: form.business.value.trim() } : null), st.edits[id]);
 }
 function sevenFor(i, angle) {
 var ids = [designFor(angle, i)], nF = SP.FAMILIES.length - 1, nL = SP.LAYOUTS.length;
@@ -4618,12 +4633,13 @@ form.addEventListener('submit', function (e) {
 e.preventDefault();
 var b = brief(), err = $('#stErr', root), btn = $('button[type="submit"]', form);
 $$('.st-fe', form).forEach(function (x) { x.remove(); });
-if (!b.offer) { form.offer.value = b.offer = b.language === 'Hinglish' ? 'Jaankari ke liye message kijiye' : 'Message us to know more'; }
+if (!b.offer) { form.offer.value = b.offer = SP.NO_OFFER[b.language] || SP.NO_OFFER.English; }
 var missing = ['business', 'city', 'offer'].filter(function (k) { return !b[k]; });
 $$('input', form).forEach(function (i) { i.removeAttribute('aria-invalid'); });
 if (missing.length) {
 missing.forEach(function (k) { form[k].setAttribute('aria-invalid', 'true'); var fe = document.createElement('p'); fe.className = 'st-fe'; fe.textContent = k === 'city' ? 'Add your area and city, for example Baner, Pune.' : 'Add your business name.'; form[k].after(fe); });
 err.textContent = 'Add your ' + missing.map(function (k) { return k === 'city' ? 'area and city' : k === 'business' ? 'business name' : 'offer'; }).join(', ') + '.';
+if (st.pack) emptyState();
 form[missing[0]].focus(); SFX.thud(); return;
 }
 err.textContent = ''; btn.disabled = true; btn.classList.add('busy');
@@ -4998,6 +5014,7 @@ if (window.__fonts) window.__fonts.then(function () { paintAds(type.value || S.n
 document.addEventListener('langchange', function () { render(); });
 document.addEventListener('photochange', function () { paintAds(type.value || S.niche); });
 
+planLinks();
 var timer;
 function render() {
 var name = S.business, n = type.value || S.niche;
@@ -5024,7 +5041,13 @@ out.innerHTML = '<div class="mk-out-head"><p class="mk-eye"><i></i>For ' + esc(n
 '<div class="mk-row">' + cards.map(function (c, i) {
 return '<article class="mk-card mk-' + c[0] + '" style="--i:' + i + '">' + (c[5] ? '<div class="mk-ph" style="background-image:url(https://images.unsplash.com/' + c[5] + '?auto=format&fit=crop&w=600&q=70)"><span>' + esc(SITENAME[sk]) + ' sample</span></div>' : '') +
 '<small>' + c[1] + '</small><b>' + c[2] + '</b><p>' + c[3] + '</p>' + c[4] + '</article>'; }).join('') + '</div>';
-$$plans(p);
+$$plans(p); planLinks();
+}
+function planLinks() {
+document.querySelectorAll('.btn[data-ask]').forEach(function (a) {
+var P = PLAN[a.dataset.ask], n = type.value || S.niche;
+a.href = 'https://wa.me/917016401347?text=' + encodeURIComponent('Hi, I want to start the ' + P[0] + ' plan (' + P[1] + ' a month)' + (S.business.length > 1 ? ' for ' + S.business + (n ? ', ' + label(n) : '') + (S.city ? ', ' + S.city : '') + '.' + (S.offer && !bad ? ' My offer: ' + S.offer + '.' : '') : '.') + ' What are the next steps?');
+});
 }
 function $$plans(p) { document.querySelectorAll('.plans .plan').forEach(function (el, i) { el.classList.toggle('fit', ['starter', 'growth', 'premium'][i] === p); }); }
 function soon() { clearTimeout(timer); timer = setTimeout(render, 160); }
