@@ -781,6 +781,7 @@ html.st-lock .wa-fab { display: none; }
 #main .btn.ghost:hover, #main .btn.ghost:focus-visible { background: #EEEDF7; }
 .hero .eyebrow, .sec > .eyebrow { padding: 8px 12px; border-radius: 999px; background: rgba(9,10,18,.78); }
 .plan ul { align-content: start; }
+.plan .enq { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-bottom: -10px; color: #8FF5D2; font-weight: 700; text-underline-offset: 4px; }
 @media (max-width: 680px) {
 .hero .eyebrow { margin-bottom: 12px; padding: 7px 10px; letter-spacing: .02em; }
 .dlist { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; } .dlist button { grid-template-columns: 26px 1fr; min-height: 48px; padding: 10px 0; } .dlist .o { display: none; } .dlist li:nth-last-child(2) { border-bottom: 1px solid var(--line); }
@@ -983,7 +984,7 @@ html.st-lock .wa-fab { display: none; }
       <article class="plan pop" data-reveal>
         <span class="tag">Recommended</span>
         <h3>Growth</h3><div class="price"><b>₹9,999</b><span>per month</span></div><p>Ads, a lead form and a one-page website.</p>
-        <ul><li>6 feed ads, each in 7 designs</li><li>3 WhatsApp follow-ups</li><li>Instant lead form</li><li>One-page website, new or upgraded</li><li>20-day post calendar</li></ul>
+        <ul><li>6 feed ads, each in 7 designs</li><li>3 WhatsApp follow-ups</li><li>Instant lead form</li><li>One-page website, new or upgraded</li><li>20-day post calendar</li><li>Enquiry follow-up list for your phone <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">See the enquiry list</a></li></ul>
         <a class="btn" data-ask="growth" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20to%20know%20more%20about%20the%20Growth%20plan." target="_blank" rel="noopener"><span data-roll>Start Growth on WhatsApp</span></a>
         <a class="ask" href="#studio" data-studio data-tier="growth">See my Growth ads first</a>
       </article>
@@ -5163,6 +5164,7 @@ var HI = {
 '#checks li:nth-child(4) div': '<b>Local lagta hai</b><small>Ad mein aapka area hota hai, taaki log jaanein aap paas mein hain.</small>',
 '.plan:nth-child(1) > p': 'Ek offer ke saath shuru kijiye.',
 '.plan:nth-child(2) > p': 'Ads, lead form aur ek page ki website.',
+'.plan .enq': 'Enquiry list dekhiye',
 '.plan:nth-child(3) > p': 'Poora mahina hum sambhalenge, website ke saath.',
 '#end .ctas .btn:nth-child(1) [data-roll]': 'Studio kholiye',
 '.nav .btn.small [data-roll]': 'Mere ads',
