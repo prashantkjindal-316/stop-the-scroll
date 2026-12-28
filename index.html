@@ -879,26 +879,42 @@ html.pv-open { overflow: hidden; }
 #pd h3 { font: 700 17px/1.3 var(--f-body); margin: 28px 0 12px; } #pd h3 small { font-weight: 400; color: var(--ink-2); font-size: 13.5px; }
 .pd-for { color: var(--ink-2); font-size: 15px; margin: 14px 0 0; } .pd-for a { color: #8FF5D2; }
 .pd-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.pd-items li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.pd-items b { font: 700 15px/1.35 var(--f-body); } .pd-items p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
-.pd-pic { display: flex; gap: 6px; align-items: center; justify-content: center; height: 92px; border-radius: 14px; background: #15162A; overflow: hidden; padding: 6px; }
-.pd-pic i { font-style: normal; display: grid; place-items: center; flex: none; font: 700 10px var(--f-body); }
-.pd-pic span { display: grid; gap: 6px; } .pd-pic em { font-size: 20px; font-style: normal; }
-.m-post { width: 36px; height: 46px; border-radius: 6px; background: #E8FF3A; color: #141509; } .m-story { width: 42px; height: 76px; border-radius: 10px; background: linear-gradient(160deg,#7C5CFF,#FF4D9D); } .m-slide { width: 34px; height: 46px; border-radius: 5px; background: #2B3FD6; }
-.m-post.b, .m-slide.b { background: #B3245F; color: #fff; } .m-post.c, .m-slide.c { background: #0B6B63; color: #fff; } .m-story.b { background: linear-gradient(160deg,#FF9A3D,#B3245F); }
-.pd-pic:has(.m-bub) { flex-direction: column; align-items: stretch; } .m-bub { padding: 5px 8px; border-radius: 9px; background: #2A2C45; justify-self: start; } .m-bub.me { background: #0B6B63; }
-.m-ava { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(160deg,#FF9A3D,#7C5CFF); } .m-line { width: 70px; height: 7px; border-radius: 4px; background: #EEEDF7; } .m-line.s { width: 48px; opacity: .5; }
-.m-day { padding: 8px 6px; border-radius: 8px; border: 1px solid #ffffff33; } .m-row { padding: 6px 10px; border-radius: 8px; background: #2A2C45; }
-.m-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #FF4D9D; }
-.m-phone { width: 46px; height: 78px; border: 2px solid #EEEDF7; border-radius: 10px; padding: 5px; gap: 4px; align-content: start; } .m-phone b { display: block; width: 30px; height: 14px; border-radius: 3px; background: #7C5CFF; }
-.m-btn { padding: 7px 8px; border-radius: 999px; background: #25D366; color: #06210F; }
+.pd-items li { display: grid; gap: 10px; padding-bottom: 22px; border-bottom: 1px solid var(--line); min-width: 0; }
+.pd-items b { font: 700 17px/1.35 var(--f-body); } .pd-items p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.pd-items { margin-top: 14px; grid-template-columns: minmax(0, 1fr); }
+.pd-pic { display: grid; align-items: center; justify-items: center; min-height: 250px; border-radius: 18px; overflow: hidden; padding: 18px; min-width: 0; background: radial-gradient(60% 80% at 20% 20%, #7C5CFF55, transparent), radial-gradient(60% 80% at 85% 90%, #FF4D9D44, transparent), #15162A; }
+.pd-pic img { display: block; max-width: none; }
+.v-fan { display: flex; justify-content: center; } .v-fan img { width: 128px; aspect-ratio: 4/5; object-fit: cover; border-radius: 10px; margin: 0 -24px; box-shadow: 0 12px 30px #000a; transition: transform .3s; animation: fan .7s cubic-bezier(.2,1.4,.4,1) both; }
+.v-fan img:nth-child(1) { --r: -12deg; --y: 22px; } .v-fan img:nth-child(2) { --r: -6deg; --y: 6px; animation-delay: .08s; } .v-fan img:nth-child(3) { --r: 0deg; --y: -6px; z-index: 2; animation-delay: .16s; } .v-fan img:nth-child(4) { --r: 6deg; --y: 6px; animation-delay: .24s; } .v-fan img:nth-child(5) { --r: 12deg; --y: 22px; animation-delay: .32s; }
+.v-fan img { transform: translateY(var(--y)) rotate(var(--r)); } .v-fan img:hover { transform: translateY(-14px) scale(1.12); z-index: 3; }
+@keyframes fan { from { opacity: 0; transform: translateY(70px) rotate(0); } }
+.v-stories { display: flex; gap: 10px; } .v-stories span { position: relative; border-radius: 14px; overflow: hidden; border: 2px solid #ffffff33; } .v-stories img { width: 118px; aspect-ratio: 9/16; object-fit: cover; }
+.v-stories b { position: absolute; top: 6px; left: 8px; right: 8px; height: 3px; border-radius: 2px; background: #fff5; z-index: 1; } .v-stories b:after { content: ""; display: block; height: 100%; width: 0; background: #fff; animation: fill 6s linear var(--d) infinite; }
+@keyframes fill { 25%, 100% { width: 100%; } }
+.v-car { width: 190px; position: relative; } .v-strip { display: flex; width: 100%; animation: slide 10s cubic-bezier(.7,0,.2,1) infinite; } .v-strip img { width: 190px; flex: none; aspect-ratio: 4/5; object-fit: cover; }
+.v-car { overflow: hidden; border-radius: 12px; box-shadow: 0 12px 30px #000a; } .v-car em { position: absolute; right: 8px; bottom: 8px; font: 700 12px var(--f-body); background: #000c; color: #fff; border-radius: 99px; padding: 4px 10px; }
+@keyframes slide { 0%, 14% { transform: none; } 20%, 34% { transform: translateX(-100%); } 40%, 54% { transform: translateX(-200%); } 60%, 74% { transform: translateX(-300%); } 80%, 94% { transform: translateX(-400%); } }
+.v-wa { width: min(340px, 100%); display: flex; flex-direction: column; gap: 7px; background: #0b141a; border-radius: 16px; padding: 0 12px 14px; overflow: hidden; } .v-wa u { text-decoration: none; margin: 0 -12px 4px; padding: 10px 14px; background: #1f2c34; font: 700 13.5px var(--f-body); color: #fff; }
+.w-b { font: 400 13px/1.4 var(--f-body); font-style: normal; background: #1f2c34; color: #e9edef; border-radius: 4px 12px 12px 12px; padding: 7px 10px; max-width: 86%; align-self: flex-start; animation: bub .45s ease var(--d) both; } .w-b.me { align-self: flex-end; background: #005c4b; border-radius: 12px 4px 12px 12px; }
+@keyframes bub { from { opacity: 0; transform: translateY(10px) scale(.9); } }
+.v-bio { display: flex; gap: 14px; align-items: center; background: #fff; color: #14141a; border-radius: 18px; padding: 18px; max-width: 100%; box-shadow: 0 14px 34px #0008; font: 400 13.5px/1.55 var(--f-body); } .v-bio b { display: block; font-size: 14.5px; } .v-bio .av { width: 76px; height: 76px; border-radius: 50%; padding: 3px; background: conic-gradient(#feda75,#d62976,#4f5bd5,#feda75); flex: none; }
+.v-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; width: min(440px, 100%); } .v-cal > b { font: 700 11px var(--f-body); text-align: center; color: var(--ink-2); } .v-cal span { position: relative; aspect-ratio: 4/5; border-radius: 8px; background: #ffffff0f; overflow: hidden; } .v-cal img { width: 100%; height: 100%; object-fit: cover; } .v-cal i { position: absolute; left: 3px; top: 2px; font: 700 10px var(--f-body); font-style: normal; background: #000a; color: #fff; border-radius: 4px; padding: 0 3px; }
+.v-list { width: min(360px, 100%); display: grid; gap: 8px; } .pd-items .v-list p { display: flex; align-items: center; gap: 10px; margin: 0; background: #0B0C18; border: 1px solid #ffffff1f; border-radius: 14px; padding: 10px 12px; color: var(--ink-2); font-size: 12.5px; } .v-list i { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; background: linear-gradient(135deg,#7df0ff,#b794ff); color: #04050A; } .v-list span { flex: 1; min-width: 0; } .v-list b { display: block; font-size: 14px; color: #fff; } .v-list em { font-style: normal; font-weight: 800; font-size: 11px; background: #25D366; color: #06210F; border-radius: 99px; padding: 4px 8px; white-space: nowrap; }
+.v-high { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; } .v-high span { padding: 3px; border-radius: 50%; background: conic-gradient(#feda75,#d62976,#4f5bd5,#feda75); animation: fan2 .6s cubic-bezier(.2,1.5,.4,1) both; } .v-high img { width: 72px; height: 72px; border-radius: 50%; border: 3px solid #15162A; } .v-high span:nth-child(2) { animation-delay: .1s; } .v-high span:nth-child(3) { animation-delay: .2s; } .v-high span:nth-child(4) { animation-delay: .3s; } .v-high span:nth-child(5) { animation-delay: .4s; }
+@keyframes fan2 { from { opacity: 0; transform: scale(.3); } }
+.v-pin { display: flex; gap: 6px; } .v-pin span { position: relative; } .v-pin img { width: 130px; aspect-ratio: 4/5; object-fit: cover; border-radius: 8px; } .v-pin span:after { content: "📌"; position: absolute; right: 4px; top: 2px; }
+.v-phones { display: flex; gap: 18px; align-items: center; } .v-ph { display: block; width: 150px; height: 270px; border: 7px solid #05060c; border-radius: 24px; overflow: hidden; box-shadow: 0 14px 34px #000a; flex: none; background: #fff; } .v-ph img { width: 100%; } .v-ph.scroll img { animation: peek 7s ease-in-out infinite alternate; } @keyframes peek { 30% { transform: none; } 100% { transform: translateY(calc(-100% + 256px)); } }
+.v-taps { display: grid; gap: 10px; } .v-taps i { font: 800 14px var(--f-body); font-style: normal; background: #25D366; color: #06210F; border-radius: 99px; padding: 11px 18px; animation: pulse 2.4s ease-in-out infinite; } .v-taps i:nth-child(2) { background: #EEEDF7; animation-delay: .4s; } .v-taps i:nth-child(3) { background: #7df0ff; animation-delay: .8s; } @keyframes pulse { 50% { transform: scale(1.07); } }
+.v-web { width: min(360px, 100%); height: 214px; overflow: hidden; border-radius: 12px; background: #fff; } .v-web u, .v-dom u { display: flex; justify-content: space-between; gap: 8px; text-decoration: none; background: #e9e9ef; color: #14141a; font: 600 12.5px var(--f-body); padding: 9px 14px; overflow-wrap: anywhere; } .v-web i { font-style: normal; color: #0a8f3c; white-space: nowrap; } .v-web img { width: 100%; }
+.v-dom { display: grid; gap: 14px; justify-items: center; } .v-dom u { border-radius: 99px; font-size: 18px; padding: 14px 26px; } .v-dom span { font: 700 14px var(--f-body); color: #8FF5D2; }
+@media (prefers-reduced-motion: reduce) { .pd-pic * { animation: none !important; } }
+@media (max-width: 560px) { .pd-pic { padding: 14px 8px; } .v-fan img { width: 92px; margin: 0 -20px; } .v-stories { gap: 5px; } .v-stories img { width: 66px; } .v-pin img { width: 92px; } .v-phones { gap: 10px; } }
 .pd-designs, #pd .pv-plans button { min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink); padding: 0 14px; font: 600 13.5px var(--f-body); cursor: pointer; }
 #pd .pv-plans button[aria-pressed=true] { background: #EEEDF7; color: #04050A; } .pd-designs { margin-top: 16px; }
 .pd-add { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 14px; color: var(--ink-2); min-height: 44px; } .pd-add input { width: 22px; height: 22px; flex: none; }
 .pd-steps { padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; color: var(--ink-2); }
 .pd-scroll { overflow-x: auto; } .pd-scroll table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 13.5px; }
 .pd-scroll th, .pd-scroll td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: center; } .pd-scroll th:first-child { text-align: left; font-weight: 600; } .pd-scroll thead span { display: block; color: var(--ink-2); font-weight: 400; } .pd-scroll .on { background: rgba(143,245,210,.12); }
-@media (max-width: 560px) { .pd-items li { grid-template-columns: 1fr; gap: 8px; } }
 .profs { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; width: min(1080px, 100%); margin: 24px auto 0; text-align: left; }
 .prof { display: grid; gap: 12px; padding: 14px; border-radius: 24px; background: #fff; color: #14141a; text-decoration: none; box-shadow: 0 24px 60px #0008; transition: transform .35s cubic-bezier(.2,1.4,.4,1); }
 .prof:hover, .prof:focus-visible { transform: translateY(-10px) rotate(-1deg); }
@@ -4393,18 +4409,33 @@ tap: 'One tap takes a visitor to a chat, a call or your map pin.',
 host: 'Keeping the site online. Small text changes are included in the yearly fee.',
 domain: 'Your own address such as yourshop.in, bought from a registrar.'
 };
-var PIC = {
-post: '<i class="m-post"></i><i class="m-post b"></i><i class="m-post c"></i>', story: '<i class="m-story"></i><i class="m-story b"></i>',
-carousel: '<i class="m-slide"></i><i class="m-slide b"></i><i class="m-slide c"></i><em>›</em>', chat: '<i class="m-bub">Hello! Thank you for asking.</i><i class="m-bub me">Can I visit today?</i>',
-bio: '<i class="m-ava"></i><span><i class="m-line"></i><i class="m-line s"></i></span>', dates: '<i class="m-day">Mon 4</i><i class="m-day">Wed 6</i><i class="m-day">Fri 8</i>',
-list: '<span><i class="m-row">Neha · today</i><i class="m-row">Amit · tomorrow</i></span>', high: '<i class="m-dot">%</i><i class="m-dot">⌚</i><i class="m-dot">⌖</i><i class="m-dot">★</i><i class="m-dot">?</i>',
-pin: '<i class="m-post">📌</i><i class="m-post b">📌</i><i class="m-post c">📌</i>', site: '<i class="m-phone"><b></b><b></b><b></b></i>', tap: '<i class="m-btn">WhatsApp</i><i class="m-btn">Call</i><i class="m-btn">Map</i>',
-host: '<i class="m-day">1 year</i>', domain: '<i class="m-btn">yourshop.in</i>'
-};
+var EX = { salon: ['Salon', 'Sample Beauty Lounge', 'Weekday slots open', 'Indira Nagar'], gym: ['Gym', 'Sample Fitness Point', '3-day trial for ₹199', 'Aliganj'], dental: ['Dental', 'Sample Dental Care', 'Check-up by appointment', 'Gomti Nagar'], restaurant: ['Restaurant', 'Sample Awadhi Rasoi', 'Lunch thali, 12 to 3', 'Hazratganj'], coaching: ['Coaching', 'Sample Study Circle', 'Demo class on Saturday', 'Kapoorthala'] };
+function PIC(k) {
+var x = EX[st.ex], at = function (n) { return 'pages/img/' + st.ex + '/' + n + '.webp'; };
+var im = function (n, c) { return '<img' + (c ? ' class="' + c + '"' : '') + ' src="' + at(n) + '" alt="" loading="lazy">'; };
+var shot = '<img src="pages/img/site-' + st.ex + '.webp" alt="" loading="lazy">';
+var say = function (t, me, n) { return '<i class="w-b' + (me ? ' me' : '') + '" style="--d:' + n + 's">' + t + '</i>'; };
+switch (k) {
+case 'post': return '<div class="v-fan">' + ['p1', 'p2', 'x1', 'p3', 'p4'].map(function (n) { return im(n); }).join('') + '</div>';
+case 'story': return '<div class="v-stories">' + [1, 2, 3, 4].map(function (n) { return '<span style="--d:' + (n - 1) * 1.5 + 's"><b></b>' + im('s' + n) + '</span>'; }).join('') + '</div>';
+case 'carousel': return '<div class="v-car"><div class="v-strip">' + [1, 2, 3, 4, 5].map(function (n) { return im('c' + n); }).join('') + '</div><em>swipe ›</em></div>';
+case 'chat': return '<div class="v-wa"><u>' + x[1] + '</u>' + say('Hi, what are your timings?', false, 0) + say('Hello! Welcome to ' + x[1] + ', ' + x[3] + '. ' + x[2] + '. Which day works for you?', true, .5) + say('Saturday 👍', false, 1.1) + say('See you then. Shall we keep the same time?', true, 1.6) + '</div>';
+case 'bio': return '<div class="v-bio">' + im('me', 'av') + '<span><b>' + x[1] + '</b>' + x[2] + '<br>' + x[3] + ', Lucknow<br>WhatsApp 98XXXXXX10</span></div>';
+case 'dates': return '<div class="v-cal">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (d) { return '<b>' + d + '</b>'; }).join('') + Array.apply(null, Array(14)).map(function (_, n) { var at2 = [0, 2, 4, 7, 9, 11].indexOf(n); return '<span>' + (at2 > -1 ? im('p' + (at2 + 1)) : '') + '<i>' + (n + 4) + '</i></span>'; }).join('') + '</div>';
+case 'list': return '<div class="v-list">' + [['N', 'Neha', 'Asked about price', 'New'], ['A', 'Amit', 'Wants to visit', '2 days late'], ['P', 'Pooja', 'Coming tomorrow, 6:30', 'Today']].map(function (r) { return '<p><i>' + r[0] + '</i><span><b>' + r[1] + '</b>' + r[2] + '</span><em>' + r[3] + '</em></p>'; }).join('') + '</div>';
+case 'high': return '<div class="v-high">' + [1, 2, 3, 4, 5].map(function (n) { return '<span>' + im('h' + n) + '</span>'; }).join('') + '</div>';
+case 'pin': return '<div class="v-pin">' + [1, 2, 3].map(function (n) { return '<span>' + im('x' + n) + '</span>'; }).join('') + '</div>';
+case 'site': return '<div class="v-phones"><span class="v-ph scroll">' + shot + '</span></div>';
+case 'tap': return '<div class="v-phones"><span class="v-ph">' + shot + '</span><span class="v-taps"><i>💬 WhatsApp</i><i>📞 Call</i><i>📍 Map</i></span></div>';
+case 'host': return '<div class="v-web"><u>🔒 ' + x[1].toLowerCase().replace(/ /g, '') + '.in <i>● live</i></u>' + shot + '</div>';
+case 'domain': return '<div class="v-dom"><u>🔍 <b>yourshop.in</b></u><span>✓ Registered in your name</span></div>';
+}
+return '';
+}
 var STORY = ['This month’s offer', 'Meet the owner or team', 'Opening hours', 'Festival greeting', 'A common question, answered', 'What is new this week', 'Behind the scenes', 'How to reach us'];
 var SLIDE = ['5 reasons to visit', 'Our services', 'Price or menu list', 'What to know before you come', 'Questions people ask'];
 var TABLE = [['Posts with captions', '4', '12', '12', '·'], ['Stories', '1', '4', '4', '·'], ['Carousel', '·', '1', '1', '·'], ['WhatsApp messages', '2', '3', '3', '·'], ['Instagram bio', '✓', '✓', '✓', '·'], ['Posting dates', '·', '✓', '✓', '·'], ['Enquiry list', '·', '✓', '✓', '·'], ['Page setup, highlights, pinned posts', '·', '·', '✓', '·'], ['Website', '·', '·', '·', '✓']];
-var st = { plan: 'growth', three: false, post: false, stories: [], slide: SLIDE[0], lang: 'English' }, dlg;
+var st = { plan: 'growth', three: false, post: false, stories: [], slide: SLIDE[0], lang: 'English', ex: 'salon' }, dlg;
 var rs = function (n) { return '₹' + n.toLocaleString('en-IN'); };
 var chips = function (list, on, attr) { return list.map(function (t, i) { return '<button type="button" ' + attr + '="' + i + '" aria-pressed="' + (on.indexOf(t) > -1) + '">' + t + '</button>'; }).join(''); };
 
@@ -4417,6 +4448,7 @@ dlg.addEventListener('click', function (e) {
 var t = e.target.closest('button'); if (!t) return;
 if (t.classList.contains('pv-x')) return dlg.close();
 if (t.dataset.plan) { st.plan = t.dataset.plan; st.stories = st.stories.slice(0, P[st.plan].stories); return draw(true); }
+if (t.dataset.ex) st.ex = t.dataset.ex;
 if (t.dataset.pay) st.three = t.dataset.pay === '3';
 if (t.dataset.lang) st.lang = t.dataset.lang;
 if (t.dataset.slide) st.slide = SLIDE[+t.dataset.slide];
@@ -4433,7 +4465,7 @@ var price = monthly && st.three ? p.three : p.price, per = monthly && st.three ?
 $('#pdTitle', dlg).textContent = p.name + ', ' + rs(price) + ' ' + per;
 var pill = function (on, attr, text) { return '<button type="button" ' + attr + ' aria-pressed="' + on + '">' + text + '</button>'; };
 body.innerHTML = '<div class="pv-plans" role="group" aria-label="Plan">' + ORDER.map(function (k) { return pill(k === st.plan, 'data-plan="' + k + '"', P[k].name + ' ' + rs(P[k].price)); }).join('') + '</div>' +
-'<p class="pd-for">' + p.for + '</p><h3>What you get, and what each thing is</h3><ul class="pd-items">' + p.items.map(function (it) { var k = it.split(':')[0]; return '<li><div class="pd-pic" aria-hidden="true">' + PIC[k] + '</div><div><b>' + it.slice(k.length + 1) + '</b><p>' + WHAT[k] + '</p></div></li>'; }).join('') + '</ul>' +
+'<p class="pd-for">' + p.for + '</p><h3>What you get, and what each thing is</h3><div class="pv-plans" role="group" aria-label="Show examples for">' + Object.keys(EX).map(function (k) { return pill(k === st.ex, 'data-ex="' + k + '"', EX[k][0]); }).join('') + '</div><ul class="pd-items">' + p.items.map(function (it) { var k = it.split(':')[0]; return '<li><div class="pd-pic" aria-hidden="true">' + PIC(k) + '</div><div><b>' + it.slice(k.length + 1) + '</b><p>' + WHAT[k] + '</p></div></li>'; }).join('') + '</ul>' +
 (p.stories ? '<button type="button" class="pd-designs" data-designs>See every design in this plan</button>' : '<p class="pd-for"><a href="#samples" class="pd-samples">Open the sample websites</a></p>') +
 (p.stories ? '<h3>Choose your ' + (p.stories > 1 ? p.stories + ' stories' : 'story') + ' <small>(' + st.stories.length + ' of ' + p.stories + ' picked, or leave it to us)</small></h3><div class="pv-plans">' + chips(STORY, st.stories, 'data-story') + '</div>' : '') +
 (monthly ? '<h3>Choose your carousel topic</h3><div class="pv-plans">' + chips(SLIDE, [st.slide], 'data-slide') + '</div>' : '') +
