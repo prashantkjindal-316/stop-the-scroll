@@ -39,6 +39,7 @@
 * { box-sizing: border-box; }
 html { background: var(--bg); overflow-x: clip; scroll-behavior: auto; }
 html.locked, html.locked body { overflow: hidden; height: 100%; }
+html.locked #hero > * { visibility: hidden; } /* the gate is see-through: keep the page text from showing behind it */
 body { margin: 0; font-family: var(--f-body); color: var(--ink); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--violet); color: #04050A; }
 a { color: inherit; }
