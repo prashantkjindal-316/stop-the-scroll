@@ -921,6 +921,18 @@ html.pv-open { overflow: hidden; }
 .prof-top { display: flex; gap: 10px; align-items: center; font: 700 14px/1.25 var(--f-body); } .prof-top img { border-radius: 50%; padding: 2px; background: conic-gradient(#feda75,#d62976,#4f5bd5,#feda75); } .prof-top small { display: block; font-weight: 400; color: #666; }
 .prof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border-radius: 10px; overflow: hidden; } .prof-grid img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
 .prof-go { font: 700 14px var(--f-body); text-align: center; background: #14141a; color: #fff; border-radius: 999px; min-height: 44px; display: grid; place-items: center; }
+#pl { padding: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 22px; background: #0B0C18; color: var(--ink); width: min(1180px, calc(100vw - 20px)); height: min(920px, calc(100dvh - 20px)); max-width: none; max-height: none; overflow: hidden; text-align: left; }
+#pl[open] { display: flex; flex-direction: column; } #pl::backdrop { background: rgba(3,4,9,.85); }
+#pl .pv-plans button { min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink); padding: 0 14px; font: 600 13.5px var(--f-body); cursor: pointer; }
+#pl .pv-plans button[aria-pressed=true] { background: #EEEDF7; color: #04050A; }
+.pl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 44vw), 1fr)); gap: 12px; margin-top: 16px; }
+.pl-card { position: relative; padding: 0; border: 3px solid transparent; border-radius: 14px; background: #15162A; overflow: hidden; cursor: pointer; }
+.pl-card canvas { display: block; width: 100%; height: auto; aspect-ratio: 4/5; }
+.pl-card:after { content: "SAMPLE"; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 4/5; display: grid; place-items: center; font: 800 18px/1 var(--f-body); letter-spacing: .3em; color: #fff; opacity: .3; transform: rotate(-24deg); text-shadow: 0 0 6px #000; pointer-events: none; }
+.pl-card span { display: block; padding: 7px 4px; font: 700 12.5px var(--f-body); color: var(--ink-2); }
+.pl-card em { position: absolute; right: 6px; top: 6px; width: 30px; height: 30px; border-radius: 50%; display: none; place-items: center; font: 800 14px var(--f-body); font-style: normal; background: #25D366; color: #06210F; z-index: 1; }
+.pl-card[aria-pressed=true] { border-color: #25D366; } .pl-card[aria-pressed=true] em { display: grid; }
+.pl-more { display: block; margin: 18px auto 0; } .plan .see + .see { margin-top: -2px; }
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ad Studio","serviceType":"Instagram and WhatsApp ads for local businesses","areaServed":{"@type":"Country","name":"India"},"url":"https://prashantkjindal-316.github.io/stop-the-scroll/","provider":{"@type":"Organization","name":"Ad Studio","telephone":"+91 70164 01347"},"offers":[{"@type":"Offer","name":"First pack, 4 posts, once","price":"499","priceCurrency":"INR"},{"@type":"Offer","name":"Monthly, 12 posts, per month","price":"1499","priceCurrency":"INR"},{"@type":"Offer","name":"Monthly + Page, 12 posts and Instagram page setup, per month","price":"1999","priceCurrency":"INR"},{"@type":"Offer","name":"One-page website, once","price":"3999","priceCurrency":"INR"}]}</script>
@@ -1136,7 +1148,8 @@ html.pv-open { overflow: hidden; }
       <article class="plan" data-reveal>
         <h3>First pack</h3><div class="price"><b>₹499</b><span>once</span></div><p>See your own posts before you commit.</p>
         <ul><li>4 posts, each a picture with its caption</li><li>1 story: a full-screen picture that shows for 24 hours</li><li>2 ready WhatsApp messages</li><li>Your Instagram bio, written for you</li><li>₹499 comes off your first month if you continue within 30 days</li></ul>
-        <button type="button" class="see" data-see="starter">See every design in this plan</button>
+        <button type="button" class="see" data-see="starter">See this month’s sample pack</button>
+        <button type="button" class="see" data-library="starter">Choose from all <i data-count>200+</i> designs</button>
         <a class="btn ghost" data-ask="starter" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20First%20pack%20for%20%E2%82%B9499." target="_blank" rel="noopener"><span data-roll>See details and start at ₹499</span></a>
         <a class="ask" href="#studio" data-studio data-tier="starter">See my ads first, free</a>
       </article>
@@ -1144,14 +1157,16 @@ html.pv-open { overflow: hidden; }
         <span class="tag">Recommended</span>
         <h3>Monthly</h3><div class="price"><b>₹1,499</b><span>per month</span></div><p>A full month of posts, ready to put up.</p>
         <ul><li>12 posts with captions, about 3 a week</li><li>4 stories and 1 carousel: one post with 5 pictures to swipe</li><li>3 ready WhatsApp messages: welcome, follow-up and visit reminder</li><li>A posting date on every post</li><li>Your Instagram bio, written for you</li><li>Enquiry follow-up list for your phone <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">See the enquiry list</a></li><li>Pay for 3 months together: ₹3,999</li></ul>
-        <button type="button" class="see" data-see="growth">See every design in this plan</button>
+        <button type="button" class="see" data-see="growth">See this month’s sample pack</button>
+        <button type="button" class="see" data-library="growth">Choose from all <i data-count>200+</i> designs</button>
         <a class="btn" data-ask="growth" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20Monthly%20plan%20for%20%E2%82%B91%2C499." target="_blank" rel="noopener"><span data-roll>See details and start Monthly</span></a>
         <a class="ask" href="#studio" data-studio data-tier="growth">See my ads first, free</a>
       </article>
       <article class="plan" data-reveal>
         <h3>Monthly + Page</h3><div class="price"><b>₹1,999</b><span>per month</span></div><p>Your posts, and the Instagram page they sit on.</p>
         <ul><li>Everything in Monthly</li><li>Page setup in month one: name line, bio, profile picture and WhatsApp button steps</li><li>5 highlight covers, the round buttons under your bio</li><li>3 pinned posts: your offer, how it works, how to reach you</li><li>Each month your bio and offer cover change with your new offer</li><li>3 months: ₹5,499. With a website too: ₹8,499</li></ul>
-        <button type="button" class="see" data-see="page">See every design in this plan</button>
+        <button type="button" class="see" data-see="page">See this month’s sample pack</button>
+        <button type="button" class="see" data-library="page">Choose from all <i data-count>200+</i> designs</button>
         <a class="btn ghost" data-ask="page" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20Monthly%20%2B%20Page%20plan%20for%20%E2%82%B91%2C999." target="_blank" rel="noopener"><span data-roll>See details: posts + page</span></a>
         <a class="ask" href="#studio" data-studio data-tier="page">See my ads first, free</a>
       </article>
@@ -2585,6 +2600,111 @@ SP.paintTile(ctx, W, H2, tile, o, { frame: false, edits: edits });
 };
 })();
 
+</script>
+<script>
+(function () {
+'use strict';
+var SP = window.SP; if (!SP || !SP.CATALOG || !SP.themed) return;
+var BASE = SP.CATALOG.length, list = [], old = SP.themed;
+var css = SP._h.css;
+
+function lines(ctx, text, w) {
+var out = [], cur = '';
+String(text).split(/\s+/).forEach(function (word) {
+var t = cur ? cur + ' ' + word : word;
+if (cur && ctx.measureText(t).width > w) { out.push(cur); cur = word; } else cur = t;
+});
+if (cur) out.push(cur); return out;
+}
+function kit(ctx, W, H, look, data, over) {
+var u = Math.min(W, H / 1.25) / 100;
+var k = {
+W: W, H: H, u: u, c: look, d: data, ctx: ctx,
+fill: function (col, x, y, w, h, r) { ctx.fillStyle = col; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r || 0); else ctx.rect(x, y, w, h); ctx.fill(); },
+shade: function (y0, y1, a) { var g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,' + a + ')'); ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0); },
+photo: function (x, y, w, h, clip) {
+var im = data.photo; ctx.save(); ctx.beginPath(); if (clip) clip(ctx); else ctx.rect(x, y, w, h); ctx.clip();
+if (!im) { ctx.fillStyle = look.acc; ctx.fillRect(x, y, w, h); ctx.restore(); return; }
+var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, s = Math.max(w / iw, h / ih), dw = iw * s, dh = ih * s, fy = im.faceY == null ? 0.35 : im.faceY;
+ctx.drawImage(im, x + (w - dw) / 2, y + Math.min(0, Math.max(h - dh, h * 0.4 - dh * fy)), dw, dh); ctx.restore();
+},
+text: function (t, x, y, w, h, o) {
+o = o || {}; var size = o.size || 11 * u, L, lh = o.lh || 1.08, str = o.upper ? String(t).toUpperCase() : String(t);
+for (;;) {
+ctx.font = (o.italic ? 'italic ' : '') + (o.weight || 800) + ' ' + size + 'px ' + (o.font || look.head);
+L = lines(ctx, str, w);
+if ((L.length * size * lh <= h && L.every(function (l) { return ctx.measureText(l).width <= w; })) || size < 2.6 * u) break;
+size *= 0.94;
+}
+if (size < 3 * u && over) over.small = true;
+var total = L.length * size * lh, ty = o.valign === 'bottom' ? y + h - total : o.valign === 'middle' ? y + (h - total) / 2 : y, ax = o.align === 'center' ? x + w / 2 : x;
+ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'top';
+L.forEach(function (l, i) {
+if (o.band) { var lw = ctx.measureText(l).width, bx = o.align === 'center' ? ax - lw / 2 : ax; k.fill(o.band, bx - size * 0.18, ty + i * size * lh - size * 0.04, lw + size * 0.36, size * lh, size * 0.08); }
+ctx.fillStyle = o.color || look.ink; ctx.fillText(l, ax, ty + i * size * lh + (lh - 1) * size * 0.4);
+});
+ctx.textAlign = 'left'; return total;
+},
+pill: function (t, x, y, o) {
+o = o || {}; var size = o.size || 3.6 * u, max = o.max || W - 12 * u; ctx.font = '800 ' + size + 'px ' + look.body;
+while (ctx.measureText(t).width > max - size * 1.8 && size > 2 * u) { size *= 0.94; ctx.font = '800 ' + size + 'px ' + look.body; }
+var w = ctx.measureText(t).width + size * 1.8, h = size * 2.2, px = o.align === 'right' ? x - w : o.align === 'center' ? x - w / 2 : x;
+k.fill(o.bg || look.acc, px, y, w, h, h / 2); ctx.fillStyle = o.color || look.on; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(t, px + size * 0.9, y + h / 2 + size * 0.05); ctx.textBaseline = 'top'; return w;
+}
+};
+return k;
+}
+
+SP.themed = function (ctx, w, h, P, b, c, n, R, tile, ed) {
+var d = list[tile.design - BASE]; if (!d) return old.apply(this, arguments);
+var look = d.look(P, css), over = { small: false };
+var photo = b.photo || (SP.stock && SP.stock(tile.niche, ed && ed.model != null && ed.model >= 0 ? ed.model : d.n, w * (ctx.getTransform ? ctx.getTransform().a : 1)));
+var data = { business: b.business, offer: b.offer, area: SP.area(b.city), headline: b.headline || b.offer, cta: b.cta || c.cta || 'Message us', photo: photo };
+ctx.save(); d.paint(kit(ctx, w, h, look, data, over)); ctx.restore(); SP.lastSmall = over.small;
+};
+SP.addDrop = function (date, looks, layouts) {
+looks.forEach(function (lk) {
+layouts.forEach(function (ly) {
+var id = BASE + list.length;
+list.push({ n: list.length, paint: ly[1], look: lk[1] });
+SP.CATALOG.push({ id: id, family: 'drop-' + date, layout: ly[0], name: lk[0] + ' · ' + ly[0], dark: !!lk[2], src: 'new', added: date });
+});
+});
+if (!SP.FAMILIES.some(function (f) { return f.id === 'drop-' + date; })) SP.FAMILIES.push({ id: 'drop-' + date, label: 'New ' + date, dark: false, src: 'new' });
+};
+})();
+
+</script>
+<script>/* Drop 1: thirteen photo-led layouts in four looks. */
+(function () {
+  if (!window.SP || !SP.addDrop) return;
+  var B = 'Figtree, sans-serif';
+  var looks = [
+    ['Poster', function (P, css) { return { bg: css(P.D), ink: '#ffffff', acc: css(P.L), on: '#111114', card: '#ffffff', cardInk: '#141418', head: 'Anton, Impact, sans-serif', body: B, upper: true }; }, true],
+    ['Magazine', function (P, css) { return { bg: '#f6efe3', ink: '#231712', acc: css(P.A), on: '#ffffff', card: '#fffdf8', cardInk: '#231712', head: 'Fraunces, Georgia, serif', body: B, upper: false }; }, false],
+    ['Pop', function (P, css) { return { bg: css(P.A), ink: '#ffffff', acc: '#fff04a', on: '#141400', card: '#ffffff', cardInk: '#141418', head: '"Bricolage Grotesque", sans-serif', body: B, upper: false }; }, false],
+    ['Night', function (P, css) { return { bg: '#0b0b10', ink: '#f7f4ff', acc: css(P.L), on: '#0b0b10', card: '#17171f', cardInk: '#f7f4ff', head: '"Plus Jakarta Sans", sans-serif', body: B, upper: true }; }, true]
+  ];
+  function who(k, x, y, o) { o = o || {}; k.pill(k.d.business, x, y, { bg: o.bg || k.c.card, color: o.color || k.c.cardInk, align: o.align, max: o.max }); }
+  function head(k, x, y, w, h, o) { o = o || {}; if (o.upper == null) o.upper = k.c.upper; return k.text(k.d.headline, x, y, w, h, o); }
+  function foot(k, x, y, o) { k.pill(k.d.area + '  •  ' + k.d.cta, x, y, o); }
+  var layouts = [
+    ['Full photo', function (k) { var u = k.u; k.photo(0, 0, k.W, k.H); k.shade(k.H * 0.4, k.H, 0.92); who(k, 6 * u, 6 * u); head(k, 6 * u, k.H - 50 * u, k.W - 12 * u, 34 * u, { valign: 'bottom', size: 14 * u, color: '#fff' }); foot(k, 6 * u, k.H - 13 * u); }],
+    ['Cover story', function (k) { var u = k.u; k.photo(0, 0, k.W, k.H); k.shade(k.H * 0.5, k.H, 0.75); k.text(k.d.business, 5 * u, 5 * u, k.W - 10 * u, 16 * u, { align: 'center', size: 15 * u, upper: true, color: '#fff' }); var bh = 34 * u; k.fill(k.c.card, 6 * u, k.H - bh - 15 * u, k.W - 12 * u, bh, 3 * u); head(k, 10 * u, k.H - bh - 12 * u, k.W - 20 * u, bh - 6 * u, { valign: 'middle', align: 'center', color: k.c.cardInk, size: 10 * u }); foot(k, k.W / 2, k.H - 12 * u, { align: 'center' }); }],
+    ['Half and half', function (k) { var u = k.u, cut = k.H * 0.56; k.fill(k.c.bg, 0, 0, k.W, k.H); k.photo(0, 0, k.W, cut); who(k, 6 * u, 6 * u); head(k, 6 * u, cut + 4 * u, k.W - 12 * u, k.H - cut - 18 * u, { valign: 'middle', size: 12 * u }); foot(k, 6 * u, k.H - 12 * u); }],
+    ['Round window', function (k) { var u = k.u, r = 36 * u, cx = k.W - 30 * u, cy = 34 * u; k.fill(k.c.bg, 0, 0, k.W, k.H); k.photo(cx - r, cy - r, r * 2, r * 2, function (g) { g.arc(cx, cy, r, 0, 7); }); k.ctx.lineWidth = 1.6 * u; k.ctx.strokeStyle = k.c.acc; k.ctx.beginPath(); k.ctx.arc(cx, cy, r, 0, 7); k.ctx.stroke(); who(k, 6 * u, cy + r + 4 * u); head(k, 6 * u, cy + r + 14 * u, k.W - 12 * u, k.H - cy - r - 30 * u, { size: 13 * u }); foot(k, 6 * u, k.H - 12 * u); }],
+    ['Taped photo', function (k) { var u = k.u, pw = 68 * u, ph = k.H * 0.5, px = (k.W - pw) / 2, py = 15 * u, g = k.ctx; k.fill(k.c.bg, 0, 0, k.W, k.H); who(k, k.W / 2, 4 * u, { align: 'center' }); g.save(); g.translate(k.W / 2, py + ph / 2); g.rotate(-0.05); g.translate(-k.W / 2, -py - ph / 2); k.fill('#ffffff', px - 2.5 * u, py - 2.5 * u, pw + 5 * u, ph + 10 * u, u); k.photo(px, py, pw, ph); k.fill(k.c.acc, k.W / 2 - 11 * u, py - 5 * u, 22 * u, 6 * u); g.restore(); head(k, 8 * u, py + ph + 12 * u, k.W - 16 * u, k.H - py - ph - 27 * u, { align: 'center', valign: 'middle', size: 10 * u }); foot(k, k.W / 2, k.H - 12 * u, { align: 'center' }); }],
+    ['Arch', function (k) { var u = k.u, aw = 62 * u, x = (k.W - aw) / 2, y = 15 * u, ah = k.H * 0.52; k.fill(k.c.bg, 0, 0, k.W, k.H); who(k, k.W / 2, 4 * u, { align: 'center' }); k.photo(x, y, aw, ah, function (g) { g.moveTo(x, y + ah); g.lineTo(x, y + aw / 2); g.arc(x + aw / 2, y + aw / 2, aw / 2, Math.PI, 0); g.lineTo(x + aw, y + ah); g.closePath(); }); head(k, 7 * u, y + ah + 4 * u, k.W - 14 * u, k.H - y - ah - 19 * u, { align: 'center', valign: 'middle', size: 10.5 * u }); foot(k, k.W / 2, k.H - 12 * u, { align: 'center' }); }],
+    ['Slant band', function (k) { var u = k.u, g = k.ctx, mid = k.H * 0.68; k.photo(0, 0, k.W, k.H); k.shade(k.H * 0.6, k.H, 0.8); who(k, 6 * u, 6 * u); g.save(); g.translate(k.W / 2, mid); g.rotate(-0.07); k.fill(k.c.acc, -k.W, -17 * u, k.W * 2, 34 * u); head(k, -k.W / 2 + 8 * u, -15 * u, k.W - 16 * u, 30 * u, { align: 'center', valign: 'middle', color: k.c.on, size: 12 * u }); g.restore(); foot(k, 6 * u, k.H - 12 * u, { bg: '#fff', color: '#111' }); }],
+    ['Colour wash', function (k) { var u = k.u, g = k.ctx; k.photo(0, 0, k.W, k.H); g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.85; k.fill(k.c.bg === '#f6efe3' ? k.c.acc : k.c.bg, 0, 0, k.W, k.H); g.restore(); k.shade(0, k.H, 0.45); who(k, k.W / 2, 6 * u, { align: 'center' }); head(k, 7 * u, 18 * u, k.W - 14 * u, k.H - 36 * u, { align: 'center', valign: 'middle', size: 17 * u, color: '#fff' }); foot(k, k.W / 2, k.H - 13 * u, { align: 'center' }); }],
+    ['Ticket', function (k) { var u = k.u, cut = k.H * 0.5; k.fill(k.c.card, 0, 0, k.W, k.H); k.photo(0, 0, k.W, cut); k.fill(k.c.acc, 0, cut, k.W, 1.6 * u); var g = k.ctx; g.setLineDash([2 * u, 2 * u]); g.strokeStyle = k.c.acc; g.lineWidth = 0.7 * u; g.beginPath(); g.moveTo(6 * u, k.H - 17 * u); g.lineTo(k.W - 6 * u, k.H - 17 * u); g.stroke(); g.setLineDash([]); who(k, 6 * u, 6 * u); head(k, 7 * u, cut + 6 * u, k.W - 14 * u, k.H - cut - 27 * u, { valign: 'middle', align: 'center', color: k.c.cardInk, size: 11 * u }); foot(k, k.W / 2, k.H - 12.5 * u, { align: 'center' }); }],
+    ['Chat', function (k) { var u = k.u; k.photo(0, 0, k.W, k.H); k.fill('rgba(0,0,0,.35)', 0, 0, k.W, k.H); who(k, 6 * u, 6 * u); var y = k.H * 0.34, bh = 34 * u; k.fill('#ffffff', 6 * u, y, k.W - 16 * u, bh, 6 * u); head(k, 11 * u, y + 3 * u, k.W - 26 * u, bh - 6 * u, { valign: 'middle', color: '#141418', size: 9.5 * u, upper: false }); k.fill('#25D366', 24 * u, y + bh + 4 * u, k.W - 30 * u, 14 * u, 6 * u); k.text(k.d.cta, 29 * u, y + bh + 6 * u, k.W - 40 * u, 10 * u, { valign: 'middle', color: '#06210f', size: 5.4 * u, font: k.c.body }); k.pill(k.d.area, 6 * u, k.H - 13 * u); }],
+    ['Thick frame', function (k) { var u = k.u, p = 4.5 * u; k.fill(k.c.acc, 0, 0, k.W, k.H); k.photo(p, p, k.W - 2 * p, k.H - 2 * p); k.shade(k.H * 0.5, k.H - p, 0.85); who(k, k.W - 9 * u, 9 * u, { align: 'right' }); head(k, 10 * u, k.H - 48 * u, k.W - 20 * u, 30 * u, { valign: 'bottom', color: '#fff', size: 12 * u }); foot(k, 10 * u, k.H - 15 * u); }],
+    ['Words first', function (k) { var u = k.u, top = k.H * 0.4; k.fill(k.c.bg, 0, 0, k.W, k.H); who(k, 6 * u, 5 * u); head(k, 6 * u, 15 * u, k.W - 12 * u, top - 18 * u, { valign: 'middle', size: 13 * u }); k.photo(0, top, k.W, k.H - top, function (g) { if (g.roundRect) g.roundRect(0, top, k.W, k.H - top, [9 * u, 9 * u, 0, 0]); else g.rect(0, top, k.W, k.H - top); }); foot(k, 6 * u, k.H - 12 * u, { bg: '#fff', color: '#111' }); }],
+    ['Side column', function (k) { var u = k.u, col = k.W * 0.46; k.fill(k.c.bg, 0, 0, k.W, k.H); k.photo(col, 0, k.W - col, k.H); who(k, 5 * u, 6 * u, { max: col - 7 * u }); head(k, 5 * u, 18 * u, col - 9 * u, k.H - 38 * u, { valign: 'middle', size: 10 * u }); k.pill(k.d.area, 5 * u, k.H - 21 * u, { max: col - 7 * u }); k.pill(k.d.cta, 5 * u, k.H - 11 * u, { bg: '#fff', color: '#111', max: col - 7 * u }); }]
+  ];
+  SP.addDrop('2026-12-29', looks, layouts);
+})();
 </script>
 <script>
 (function () {
@@ -4275,7 +4395,7 @@ dlg.innerHTML = '<div class="pv-head"><h2 id="pvTitle"></h2><button type="button
 '<label><span class="pv-l2"></span><input id="pvName" maxlength="28" autocomplete="organization" spellcheck="false"></label>' +
 '<label><span class="pv-l3"></span><input id="pvOffer" maxlength="48" spellcheck="false"></label>' +
 '<div class="pv-looks" role="group" aria-label="Style"></div></div>' +
-'<p class="pv-note"></p><p class="pv-warn" role="status"></p><div id="pvStage"></div></div>' +
+'<button type="button" class="pd-designs" data-library="">Choose from all the designs instead</button><p class="pv-note"></p><p class="pv-warn" role="status"></p><div id="pvStage"></div></div>' +
 '<div class="pv-foot"><span class="pv-sum" role="status"></span><a class="btn wa" id="pvGo" target="_blank" rel="noopener"></a></div>';
 document.body.appendChild(dlg);
 stage = $('#pvStage', dlg); host = document.createElement('div'); host.className = 'pv-host'; stage.appendChild(host);
@@ -4453,6 +4573,7 @@ if (t.dataset.pay) st.three = t.dataset.pay === '3';
 if (t.dataset.lang) st.lang = t.dataset.lang;
 if (t.dataset.slide) st.slide = SLIDE[+t.dataset.slide];
 if (t.dataset.story) { var s = STORY[+t.dataset.story], at = st.stories.indexOf(s); if (at > -1) st.stories.splice(at, 1); else { if (st.stories.length >= P[st.plan].stories) st.stories.shift(); st.stories.push(s); } }
+if (t.hasAttribute('data-library')) return;
 if (t.hasAttribute('data-designs')) { dlg.close(); var b = $('.plans [data-see="' + st.plan + '"]'); if (b) b.click(); return; }
 draw(false, t);
 });
@@ -4466,7 +4587,7 @@ $('#pdTitle', dlg).textContent = p.name + ', ' + rs(price) + ' ' + per;
 var pill = function (on, attr, text) { return '<button type="button" ' + attr + ' aria-pressed="' + on + '">' + text + '</button>'; };
 body.innerHTML = '<div class="pv-plans" role="group" aria-label="Plan">' + ORDER.map(function (k) { return pill(k === st.plan, 'data-plan="' + k + '"', P[k].name + ' ' + rs(P[k].price)); }).join('') + '</div>' +
 '<p class="pd-for">' + p.for + '</p><h3>What you get, and what each thing is</h3><div class="pv-plans" role="group" aria-label="Show examples for">' + Object.keys(EX).map(function (k) { return pill(k === st.ex, 'data-ex="' + k + '"', EX[k][0]); }).join('') + '</div><ul class="pd-items">' + p.items.map(function (it) { var k = it.split(':')[0]; return '<li><div class="pd-pic" aria-hidden="true">' + PIC(k) + '</div><div><b>' + it.slice(k.length + 1) + '</b><p>' + WHAT[k] + '</p></div></li>'; }).join('') + '</ul>' +
-(p.stories ? '<button type="button" class="pd-designs" data-designs>See every design in this plan</button>' : '<p class="pd-for"><a href="#samples" class="pd-samples">Open the sample websites</a></p>') +
+(p.stories ? '<button type="button" class="pd-designs" data-library="' + st.plan + '">Choose from all the designs</button> <button type="button" class="pd-designs" data-designs>See this month’s sample pack</button>' : '<p class="pd-for"><a href="#samples" class="pd-samples">Open the sample websites</a></p>') +
 (p.stories ? '<h3>Choose your ' + (p.stories > 1 ? p.stories + ' stories' : 'story') + ' <small>(' + st.stories.length + ' of ' + p.stories + ' picked, or leave it to us)</small></h3><div class="pv-plans">' + chips(STORY, st.stories, 'data-story') + '</div>' : '') +
 (monthly ? '<h3>Choose your carousel topic</h3><div class="pv-plans">' + chips(SLIDE, [st.slide], 'data-slide') + '</div>' : '') +
 (p.stories ? '<h3>Language of the posts</h3><div class="pv-plans">' + ['English', 'Hindi', 'Hinglish'].map(function (l) { return pill(l === st.lang, 'data-lang="' + l + '"', l); }).join('') + '</div>' : '') +
@@ -4486,6 +4607,78 @@ document.addEventListener('click', function (e) {
 var a = e.target.closest('.plans [data-ask]');
 if (a) { e.preventDefault(); if (!dlg) make(); st.plan = a.dataset.ask; st.stories = []; st.three = st.post = false; st.lang = 'English'; st.slide = SLIDE[0]; dlg.showModal(); document.documentElement.classList.add('st-lock', 'pv-open'); return draw(true); }
 if (dlg && e.target.closest('.pd-samples')) dlg.close();
+});
+})();
+
+</script>
+<script>
+(function () {
+var SP = window.SP; if (!SP || !SP.CATALOG || !window.HTMLDialogElement || !window.PLANS) return;
+document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = window.SP.CATALOG.length; });
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var TYPES = { gym: 'Gym', yoga: 'Yoga', tuition: 'Coaching', salon: 'Salon', dental: 'Dental clinic', restaurant: 'Restaurant', cafe: 'Cafe', bakery: 'Bakery' };
+var MAX = { starter: 4, growth: 12, page: 12 };
+var st = { plan: 'growth', niche: 'gym', fam: 'all', picks: [], shown: 0 }, dlg, io;
+var newest = SP.CATALOG.reduce(function (a, d) { return d.added && d.added > a ? d.added : a; }, '');
+var FAMS = [['all', 'All'], ['new', 'New'], ['people', 'Real people'], ['light', 'Light'], ['dark', 'Dark']];
+function ok(d) { return st.fam === 'all' || (st.fam === 'new' ? d.added === newest : st.fam === 'people' ? d.family === 'people' || !!d.added : st.fam === 'dark' ? d.dark : !d.dark); }
+function list() { return SP.CATALOG.filter(ok).sort(function (a, b) { return (b.added || '') > (a.added || '') ? 1 : (b.added || '') < (a.added || '') ? -1 : a.id - b.id; }); }
+function over() { var n = $('#plName', dlg).value.trim(), o = $('#plOffer', dlg).value.trim(); if (o && SP.offerIssue(st.niche, o)) o = ''; return { business: n || 'Your Business', city: 'Aliganj, Lucknow', offer: o || SP.NICHES[st.niche].brief.offer }; }
+function paint(el) { var c = el.querySelector('canvas'); c.width = 400; c.height = 500; SP.paintDesign(c.getContext('2d'), 400, 500, { niche: st.niche, design: +el.dataset.id }, over()); el.dataset.p = '1'; }
+function make() {
+dlg = document.createElement('dialog'); dlg.id = 'pl'; dlg.setAttribute('aria-labelledby', 'plTitle');
+dlg.innerHTML = '<div class="pv-head"><h2 id="plTitle">Choose from all ' + SP.CATALOG.length + ' designs</h2><button type="button" class="pv-x" aria-label="Close">✕</button></div>' +
+'<div class="pv-body" data-lenis-prevent><div class="pv-ctl"><div class="pv-plans" role="group" aria-label="Plan">' + Object.keys(MAX).map(function (k) { return '<button type="button" data-plan="' + k + '">' + PLANS[k].name + ' ' + PLANS[k].price + '</button>'; }).join('') + '</div>' +
+'<label><span>Type of business</span><select id="plType">' + Object.keys(TYPES).map(function (k) { return '<option value="' + k + '">' + TYPES[k] + '</option>'; }).join('') + '</select></label>' +
+'<label><span>Business name</span><input id="plName" maxlength="28" autocomplete="organization"></label><label><span>Your offer</span><input id="plOffer" maxlength="48"></label>' +
+'<div class="pv-plans" role="group" aria-label="Show">' + FAMS.map(function (f) { return '<button type="button" data-fam="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div></div>' +
+'<p class="pv-note">Tap the designs you like. We use them in the order you tap. The people are sample models; yours use your name, offer and photos. These designs come in English and Hinglish. New ones are added about every three weeks.</p>' +
+'<div class="pl-grid"></div><button type="button" class="pd-designs pl-more">Show more designs</button></div>' +
+'<div class="pv-foot"><span class="pv-sum" role="status"></span><a class="btn wa" target="_blank" rel="noopener">Send my picks on WhatsApp</a></div>';
+document.body.appendChild(dlg);
+io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target.dataset.p) paint(e.target); }); }, { root: $('.pv-body', dlg), rootMargin: '300px' }) : null;
+dlg.addEventListener('close', function () { document.documentElement.classList.remove('st-lock', 'pv-open'); });
+var t; var again = function () { clearTimeout(t); t = setTimeout(function () { dlg.querySelectorAll('.pl-card[data-p]').forEach(paint); }, 220); };
+dlg.addEventListener('input', function (e) { if (e.target.id === 'plName' || e.target.id === 'plOffer') { again(); sum(); } });
+dlg.addEventListener('change', function (e) { if (e.target.id === 'plType') { st.niche = e.target.value; again(); sum(); } });
+document.addEventListener('stockchange', function () { if (dlg.open) again(); });
+if (document.fonts) document.fonts.addEventListener('loadingdone', function () { if (dlg.open) again(); });
+dlg.addEventListener('click', function (e) {
+var b = e.target.closest('button'); if (!b) return;
+if (b.classList.contains('pv-x')) return dlg.close();
+if (b.classList.contains('pl-more')) return grid(true);
+if (b.dataset.plan) { st.plan = b.dataset.plan; st.picks = st.picks.slice(0, MAX[st.plan]); return marks(); }
+if (b.dataset.fam) { st.fam = b.dataset.fam; grid(false); return marks(); }
+if (b.dataset.id !== undefined) { var id = +b.dataset.id, at = st.picks.indexOf(id); if (at > -1) st.picks.splice(at, 1); else if (st.picks.length < MAX[st.plan]) st.picks.push(id); else { $('.pv-sum', dlg).textContent = 'You have picked ' + MAX[st.plan] + '. Tap a picked one to swap it.'; return; } marks(); }
+});
+}
+function grid(more) {
+var g = $('.pl-grid', dlg), L = list(); if (!more) { g.innerHTML = ''; st.shown = 0; }
+L.slice(st.shown, st.shown + 24).forEach(function (d) {
+var b = document.createElement('button'); b.type = 'button'; b.className = 'pl-card'; b.dataset.id = d.id; b.setAttribute('aria-label', 'Design ' + (d.id + 1) + ', ' + d.name);
+b.innerHTML = '<canvas width="4" height="5"></canvas><span>' + (d.id + 1) + (d.added === newest && newest ? ' · new' : '') + '</span><em></em>'; g.appendChild(b); if (io) io.observe(b); else paint(b);
+});
+st.shown = Math.min(L.length, st.shown + 24); $('.pl-more', dlg).hidden = st.shown >= L.length;
+}
+function marks() {
+dlg.querySelectorAll('[data-plan]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.plan === st.plan)); });
+dlg.querySelectorAll('[data-fam]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.fam === st.fam)); });
+dlg.querySelectorAll('.pl-card').forEach(function (c) { var at = st.picks.indexOf(+c.dataset.id); c.setAttribute('aria-pressed', String(at > -1)); c.querySelector('em').textContent = at > -1 ? at + 1 : ''; });
+sum();
+}
+function sum() {
+var P = PLANS[st.plan], n = $('#plName', dlg).value.trim();
+$('.pv-sum', dlg).textContent = st.picks.length + ' of ' + MAX[st.plan] + ' picked. Leave the rest to us.';
+$('.pv-foot a', dlg).href = 'https://wa.me/917016401347?text=' + encodeURIComponent('Hi, I want the ' + P.name + ' plan (' + P.price + ' ' + P.per + '). Type: ' + TYPES[st.niche] + '.' + (n ? ' Business: ' + n + '.' : '') + (st.picks.length ? ' Design numbers: ' + st.picks.map(function (i) { return i + 1; }).join(', ') + '.' : ''));
+}
+SP.openLibrary = function (plan, niche) {
+if (!dlg) make(); if (MAX[plan]) st.plan = plan; if (TYPES[niche]) st.niche = niche; st.picks = st.picks.slice(0, MAX[st.plan]);
+$('#plType', dlg).value = st.niche; dlg.showModal(); document.documentElement.classList.add('st-lock', 'pv-open'); grid(false); marks(); $('.pv-body', dlg).scrollTop = 0;
+};
+document.addEventListener('click', function (e) {
+var b = e.target.closest('[data-library]'); if (!b) return; e.preventDefault();
+var from = b.closest('dialog'), plan = b.dataset.library || (b.closest('.plan') && b.closest('.plan').querySelector('[data-ask]').dataset.ask), type = from && from.querySelector('#pvType');
+if (from) from.close(); SP.openLibrary(plan, type && type.value);
 });
 })();
 
