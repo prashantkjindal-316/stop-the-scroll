@@ -3277,19 +3277,21 @@ window.SFX = { graph: function () { init(); return ctx && on ? { ctx: ctx, out: 
 <script>
 (function () {
 'use strict';
-var N = 12, WORD = ['A', 'D', 'S', 'T', 'U', 'D', 'I', 'O'], WIDE = [1, 1, 0.98, 0.94, 1, 1, 0.52, 1], CAST = [7, 1, 0, 3, 4, 5, 6, 2];
-var CUT = [1.9, 2.65, 3.35, 3.97, 4.52, 5.02], PULL = 5.42, HIT = 8.4, LEN = 11.7, imgs = [], tune = null, playing = null;
+var N = 16, HEROES = 6, WORD = ['A', 'D', 'S', 'T', 'U', 'D', 'I', 'O'], WIDE = [1, 1, 0.98, 0.94, 1, 1, 0.52, 1], CAST = [0, 4, 5, 7, 3, 1, 10, 9];
+var CUT = [1.9, 2.65, 3.35, 3.97, 4.52, 5.02], PULL = 5.42, STEP = 0.42, GLIDE = 3.36, HIT = 10.6, LEN = 13.9, imgs = [], cuts2 = [], tune = null, playing = null;
+var EYE = [[0.6, 0.4], [0.48, 0.5], [0.6, 0.45], [0.52, 0.45], [0.47, 0.5], [0.62, 0.4], [0.62, 0.35], [0.52, 0.45], [0.42, 0.55], [0.55, 0.45], [0.42, 0.5], [0.48, 0.4], [0.5, 0.45], [0.42, 0.4], [0.6, 0.6], [0.6, 0.45]];
 var SCENE = [
-{ a: [0.30, 0.012, 0.02], b: [1, 0.22, 0.06], lead: 2, back: 1, word: 'SALONS' },
-{ a: [0.01, 0.05, 0.26], b: [0.16, 0.5, 1], lead: 8, back: 3, word: 'BOUTIQUES' },
-{ a: [0.26, 0.07, 0.008], b: [1, 0.56, 0.12], lead: 4, back: 7, word: 'WEDDINGS' },
-{ a: [0.12, 0.01, 0.24], b: [0.85, 0.2, 1], lead: 6, back: 5, word: 'CAFES' },
-{ a: [0.28, 0.008, 0.012], b: [1, 0.12, 0.08], lead: 9, back: 10, word: 'GYMS' },
-{ a: [0.05, 0.015, 0.2], b: [0.42, 0.3, 1], lead: 0, back: 11, word: 'YOUR SHOP' }];
+{ a: [0.30, 0.012, 0.02], b: [1, 0.22, 0.06], pan: 0.05, e: 0.5, ov: 0.34, word: 'GYMS' },
+{ a: [0.01, 0.05, 0.26], b: [0.16, 0.5, 1], pan: -0.04, e: 0.4, ov: 0.5, word: 'DENTISTS' },
+{ a: [0.12, 0.01, 0.24], b: [0.85, 0.2, 1], pan: 0.05, e: 0.45, ov: 0.22, word: 'SALONS' },
+{ a: [0.26, 0.07, 0.008], b: [1, 0.56, 0.12], pan: 0.1, e: 0.12, ov: 0.3, word: 'RESTAURANTS' },
+{ a: [0.28, 0.008, 0.012], b: [1, 0.12, 0.08], pan: -0.03, e: 0.45, ov: 0.3, word: 'JEWELLERS' },
+{ a: [0.05, 0.015, 0.2], b: [0.42, 0.3, 1], pan: 0.05, e: 0.5, ov: 0.3, word: 'YOUR SHOP' }];
 
 function preload() {
 if (imgs.length) return;
-for (var i = 0; i < N; i++) { var im = new Image(); im.decoding = 'async'; im.src = 'film/' + i + '.webp'; imgs.push(im); }
+function get(f) { var im = new Image(); im.decoding = 'async'; im.src = 'film/' + f + '.webp'; return im; }
+for (var i = 0; i < N; i++) imgs.push(get('s' + i)); for (i = 0; i < HEROES; i++) cuts2.push(get('m' + i));
 if (window.fetch) tune = fetch('film/film.m4a').then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; });
 }
 
@@ -3299,6 +3301,8 @@ var NOISE = 'float h2(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*4375
 var VS = 'attribute vec2 p;uniform mat4 m;uniform mat4 v;varying vec2 u;varying vec3 w;void main(){u=p+.5;vec4 q=m*vec4(p,0.,1.);w=q.xyz;gl_Position=v*q;}';
 var FS = 'precision highp float;varying vec2 u;varying vec3 w;uniform sampler2D t;uniform sampler2D k;uniform vec4 c;uniform vec3 A,B;uniform float z,a,b,d,e,f,h,s,T;' + NOISE +
 'void main(){' +
+' if(z>6.5){vec2 q=c.xy+u*c.zw;vec3 y=vec3(0.);if(s>.001){for(int i=0;i<14;i++){float o=(float(i)/13.-.5)*s;y+=texture2D(t,q+vec2(o,o*.12)).rgb;}y/=14.;}else y=texture2D(t,q).rgb;float L=dot(y,vec3(.3,.59,.11));y=mix(y,A*1.5*(1.-L)+B*L*1.25,e);' +
+'  vec2 g=min(u,1.-u);float n=fb(w.xy*2.2+vec2(T*.15,-T*.3));float k1=h>0.?smoothstep(0.,h,g.y-n*h*.5):1.;float k2=b>0.?smoothstep(0.,b,g.x-n*b*.5):1.;float al=k1*k2*a;if(d>.5)al*=smoothstep(.25,.75,texture2D(k,q).r);gl_FragColor=vec4(y*f,al);return;}' +
 ' if(z>5.5){vec2 q=u-.5;float r=max(0.,1.-length(q)*2.);gl_FragColor=vec4(B*r*r*a,1.);return;}' +
 ' if(z>4.5){vec2 q=u-.5;float r=exp(-abs(q.y)*90.)*exp(-abs(q.x)*4.5)+.35*exp(-dot(q,q)*34.);gl_FragColor=vec4(B*r*a,1.);return;}' +
 ' if(z>3.5){vec2 q=w.xy*vec2(.92,.74);vec2 id=floor(q);vec2 g=fract(q)-.5;vec2 bx=abs(g)-vec2(.36,.38);float D=length(max(bx,0.))-.05;float D2=abs(D+.05)-.012;float l1=smoothstep(.03,.0,abs(D));float up=smoothstep(.02,-.03,D);' +
@@ -3308,13 +3312,10 @@ var FS = 'precision highp float;varying vec2 u;varying vec3 w;uniform sampler2D 
 ' if(z>2.5){float M=texture2D(t,u).r;float n=fb(w.xy*3.+T*.2);gl_FragColor=vec4(B*M*a*(.25+n),1.);return;}' +
 ' if(z>1.5){gl_FragColor=vec4(smoke(w.xy*c.z+c.xy,A,B,T)*f,1.);return;}' +
 ' vec2 q=c.xy+u*c.zw;' +
-' if(z>.5){vec4 x=vec4(0.);if(s>.001){for(int i=0;i<14;i++){float o=(float(i)/13.-.5)*s;x+=texture2D(t,q+vec2(o*.12,o));}x/=14.;}else x=texture2D(t,q);' +
-'  float ed=texture2D(t,q+vec2(.0065,.006)).a;float ed2=x.a;vec3 y=x.rgb/max(x.a,.02);float L=dot(y,vec3(.3,.59,.11));y=mix(y,y*(A*2.2+B*.62+.25),e);y+=B*max(0.,x.a-min(ed,ed2))*h*(.15+.85*smoothstep(.35,.7,fb(u*4.+c.xy)));y*=.42+.72*smoothstep(-.1,.75,u.y);' +
-'  gl_FragColor=vec4(y*f,x.a*a);return;}' +
 ' vec4 M=texture2D(k,u);float cut=smoothstep(.4,.6,M.r);float keep=1.;if(b>.001){float n=fb(u*vec2(5.,6.)+c.xy*9.)*.75+h2(floor(u*vec2(170.,230.)))*.25;keep=mix(1.,cut,smoothstep(n-.03,n+.03,b*1.3-.15));}' +
 ' if(keep<.02)discard;float nl=smoothstep(-.2,.55,.0);' +
 ' if(d>1.5){float sw=exp(-pow((w.x*.5+w.y*.25-h)*1.8,2.));vec3 sd=mix(vec3(.10,.07,.17),vec3(.008,.006,.016),e)+B*(1.-e)*.16*(.3+sw);gl_FragColor=vec4(sd*f,keep);return;}' +
-' vec4 x=texture2D(t,q);vec3 y=mix(smoke(u*.9+c.xy*3.,A,B,T),x.rgb*1.06,x.a);y*=.35+.65*smoothstep(0.,.25,min(min(u.x,1.-u.x),min(u.y,1.-u.y))+b);' +
+' vec4 x=texture2D(t,q);vec3 y=mix(smoke(u*.9+c.xy*3.,A,B,T),x.rgb*1.06,x.a);y*=.35+.65*smoothstep(0.,.25,min(min(u.x,1.-u.x),min(u.y,1.-u.y))+b);if(b>.99)y+=vec3(.62,.52,1.)*(1.-smoothstep(.5,.74,M.g))*.6*(1.-d);' +
 ' if(d>.001){vec2 px=vec2(.010,.0075);float gx=texture2D(k,u+vec2(px.x,0.)).g-texture2D(k,u-vec2(px.x,0.)).g;float gy=texture2D(k,u+vec2(0.,px.y)).g-texture2D(k,u-vec2(0.,px.y)).g;vec3 n=normalize(vec3(-gx*3.4,-gy*3.4,1.));' +
 '  float br=h2(vec2(floor(w.y*520.),2.))*.5+h2(vec2(floor(w.y*190.),5.))*.5;float gr=fb(w.xy*vec2(1.3,9.)+4.);float ly=u.y-.5;float hz=ly*.72+n.y*.95+gr*.3-.1;' +
 '  float refl=smoothstep(-.6,.06,hz)*.2+smoothstep(.13,.19,hz)*.62-smoothstep(.24,.7,hz)*.6;vec3 mt=vec3(.022,.02,.036)+vec3(.66,.67,.80)*max(0.,refl)*(.6+.55*br);' +
@@ -3379,12 +3380,13 @@ gl.useProgram(M.p); gl.uniform1i(M.U.t, 0); gl.uniform1i(M.U.k, 1); gl.useProgra
 function wrap() { [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q, gl.CLAMP_TO_EDGE); }); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); }
 function tex(src) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); wrap(); return t; }
 var blank = document.createElement('canvas'); blank.width = blank.height = 4;
-var pics = imgs.map(function (im) { return tex(im.complete && im.naturalWidth ? im : blank); });
-var words = SCENE.map(function (s) { var c = document.createElement('canvas'), x = c.getContext('2d'), w; c.width = 1024; c.height = 256; x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 256); x.fillStyle = '#fff'; x.font = '400 210px Anton, Impact, sans-serif'; w = x.measureText(s.word).width; x.translate(512, 208); x.scale(Math.min(1.35, 1000 / w), 1); x.fillText(s.word, -w / 2, 0); return tex(c); });
+function up(im) { return tex(im.complete && im.naturalWidth ? im : blank); } var pics = imgs.map(up), folk = cuts2.map(up);
+function late(from, to) { from.forEach(function (im, i) { if (!im.complete) im.addEventListener('load', function () { if (!over) to[i] = tex(im); }, { once: true }); }); } late(imgs, pics); late(cuts2, folk);
+var words = SCENE.map(function (s) { var c = document.createElement('canvas'), x = c.getContext('2d'), w; c.width = 1024; c.height = 256; x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 256); x.fillStyle = '#fff'; x.font = '400 210px Anton, Impact, sans-serif'; w = x.measureText(s.word).width; x.translate(512, 208); x.scale(Math.min(2.1, 1000 / w), 1); x.fillText(s.word, -w / 2, 0); return tex(c); });
 var masks = WORD.map(function (ch) {
-var c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), sharp, soft, i, m, b; c.width = 384; c.height = 512;
-function draw(blur) { x.filter = 'none'; x.fillStyle = '#000'; x.fillRect(0, 0, 384, 512); x.save(); if (blur) x.filter = 'blur(' + blur + 'px)'; x.font = '400 460px Anton, Impact, "Arial Narrow", sans-serif'; m = x.measureText(ch); var h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight; x.translate(192, 256); x.scale(364 / w, 488 / h); x.fillStyle = '#fff'; x.fillText(ch, -w / 2 + m.actualBoundingBoxLeft, h / 2 - m.actualBoundingBoxDescent); x.restore(); return x.getImageData(0, 0, 384, 512); }
-sharp = draw(0); soft = draw(7); b = sharp.data; for (i = 0; i < b.length; i += 4) b[i + 1] = soft.data[i]; x.putImageData(sharp, 0, 0); return tex(c);
+var c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), sharp, soft, i, m, b; c.width = 768; c.height = 1024;
+function draw(blur) { x.filter = 'none'; x.fillStyle = '#000'; x.fillRect(0, 0, 768, 1024); x.save(); if (blur) x.filter = 'blur(' + blur + 'px)'; x.font = '400 920px Anton, Impact, "Arial Narrow", sans-serif'; m = x.measureText(ch); var h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight; x.translate(384, 512); x.scale(728 / w, 976 / h); x.fillStyle = '#fff'; x.fillText(ch, -w / 2 + m.actualBoundingBoxLeft, h / 2 - m.actualBoundingBoxDescent); x.restore(); return x.getImageData(0, 0, 768, 1024); }
+sharp = draw(0); soft = draw(14); b = sharp.data; for (i = 0; i < b.length; i += 4) b[i + 1] = soft.data[i]; x.putImageData(sharp, 0, 0); return tex(c);
 });
 document.body.appendChild(box); if (window.SFX) SFX.wind(0);
 
@@ -3416,49 +3418,49 @@ var c = o.c || [0, 0, 1, 1]; gl.uniform4f(U.c, c[0], c[1], c[2], c[3]); gl.unifo
 gl.uniform1f(U.z, o.z || 0); gl.uniform1f(U.a, o.a == null ? 1 : o.a); gl.uniform1f(U.b, o.b || 0); gl.uniform1f(U.d, o.d || 0); gl.uniform1f(U.e, o.e || 0); gl.uniform1f(U.f, o.f == null ? 1 : o.f); gl.uniform1f(U.h, o.h == null ? -9 : o.h); gl.uniform1f(U.s, o.s || 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 function add() { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); } function over_() { gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
-function person(i, x, y, s, o) { var asp = W / H, sw = s * 0.8 / asp; o.t = pics[i]; o.z = 1; quad(model(x, y, 0, 0, 0, o.r || 0, sw * 2 * (o.flip ? -1 : 1), s * 2), o); }
+function crop(i, as, zoom, dx, dy) { var cw = as * zoom / 1.5; if (cw > 1) { zoom /= cw; cw = 1; } return [Math.min(1 - cw, Math.max(0, EYE[i][0] + (dx || 0) - cw / 2)), Math.min(1 - zoom, Math.max(0, 1 - EYE[i][1] + (dy || 0) - zoom / 2)), cw, zoom]; }
+function scene_(i, y, hh, zoom, o) { o.t = pics[i]; o.k = folk[i]; o.z = 7; o.c = crop(i, W / H / hh, zoom, o.dx, o.dy); quad(model(0, y, 0, 0, 0, o.r || 0, 2 * (o.g || 1), 2 * hh * (o.g || 1)), o); }
 
 function close(t) {
 var k = 0, asp = W / H; while (k < cuts.length - 1 && cuts[k + 1] <= t) k++;
-var age = t - cuts[k], len = (cuts[k + 1] || 1.9) - cuts[k], who = [2, 11, 4, 1, 7, 0, 6, 5, 8, 3, 9, 10][k % 12], lit = ss(0.1, 1.5, t) * (0.7 + 0.3 * Math.sin(t * 41 + k)) * (0.7 + 0.7 * Math.exp(-age * 13)), hot = [mix(0.9, 1, rnd(k)), mix(0.14, 0.5, rnd(k + 2) * t / 1.9), 0.04];
+var age = t - cuts[k], len = (cuts[k + 1] || 1.9) - cuts[k], who = [6, 7, 9, 12, 8, 13, 11, 10, 15, 2, 3, 0][k % 12], lit = ss(0.1, 1.5, t) * (0.7 + 0.3 * Math.sin(t * 41 + k)) * (0.7 + 0.7 * Math.exp(-age * 13)), hot = [mix(0.9, 1, rnd(k)), mix(0.14, 0.5, rnd(k + 2) * t / 1.9), 0.04];
 quad(model(0, 0, 0, 0, 0, 0, 2, 2), { z: 2, A: [0.2, 0.012, 0.008], B: hot, c: [k * 3.1, k * 1.7, 0.55], f: lit * 0.75 });
 if (t < cuts[0]) return; over_();
-person(who, (rnd(k + 5) - 0.5) * 0.5 + (age / len - 0.5) * 0.12 * (k % 2 ? 1 : -1), -0.95 - rnd(k) * 0.35, mix(2.9, 3.7, rnd(k + 8)) * (asp < 1 ? 0.8 : 1), { A: [0.3, 0.02, 0.01], B: hot, e: 0.92, f: lit * 1.0, s: mix(0.2, 0.012, cl(age / len * 1.7)), h: 0.5 });
+scene_(who, 0, asp < 0.9 ? 0.78 : 1, mix(0.92, 0.72, rnd(k + 8)) - 0.05 * age / len, { A: [0.16, 0.012, 0.006], B: hot, e: mix(0.72, 0.3, cl(t / 1.7)), f: lit * 0.95, s: mix(0.12, 0, cl(age / len * 2.2)), dx: (age / len - 0.5) * 0.05 * (k % 2 ? 1 : -1), h: asp < 0.9 ? 0.4 : 0.08, b: asp < 0.9 ? 0 : 0.06 });
 add(); quad(model(Math.sin(k * 2.1) * 0.4, Math.cos(k * 1.7) * 0.4, 0, 0, 0, rnd(k) * 0.5 - 0.25, 3.6, 1.2), { z: 5, B: hot, a: lit * Math.exp(-age * 8) * 0.8 });
 }
 function hero(n, t) {
-var s = SCENE[n], a = CUT[n], b = CUT[n + 1] || PULL + 0.06, age = t - a, p = age / (b - a), dir = n % 2 ? -1 : 1, asp = W / H, tall = asp < 0.9, arrive = Math.exp(-age * 13), leave = Math.pow(cl((p - 0.78) / 0.22), 2), push = 1 + p * 0.09 + arrive * 0.22;
+var s = SCENE[n], a = CUT[n], b = CUT[n + 1] || PULL + 0.06, age = t - a, p = age / (b - a), dir = n % 2 ? -1 : 1, asp = W / H, tall = asp < 0.9, arrive = Math.exp(-age * 13), leave = Math.pow(cl((p - 0.78) / 0.22), 2);
+var hh = tall ? 0.74 : 1, zoom = (tall ? 1 : 0.97) - p * 0.07 - arrive * 0.14, y = tall ? -0.12 : 0, o = function (x) { x.A = s.a; x.B = s.b; x.dx = (p - 0.5) * s.pan * (tall ? 1.6 : 1); x.s = arrive * 0.14 + leave * 0.1; x.h = tall ? 0.26 : 0.1; x.b = tall ? 0 : 0.1; return x; };
 quad(model(0, 0, 0, 0, 0, 0, 2, 2), { z: 2, A: s.a, B: s.b, c: [n * 4.3 + p * 0.05 * dir, n * 2.9, 0.62 * asp / (asp + 0.4)], f: 0.85 + arrive * 1.1 });
-add(); quad(model(dir * (0.1 - p * 0.16), tall ? 0.5 : 0.18, 0, 0, 0, 0, tall ? 2.6 : 2.15, tall ? 0.42 : 1.15), { t: words[n], z: 3, B: s.b, a: 0.26 });
-over_(); var bx = tall ? 0.42 : 0.5;
-person(s.back, dir * (-bx - p * 0.05), -0.12 + p * 0.02, 0.98 * (1 + p * 0.04), { A: s.a, B: s.b, e: 0.7, f: 0.6, h: 0.5, s: arrive * 0.2 + leave * 0.3, flip: dir > 0 });
-add(); quad(model(dir * -0.5, -0.3, 0, 0, 0, 0, 2.6, 2.2), { z: 6, B: s.b, a: 0.1 }); over_();
-person(s.lead, dir * ((tall ? 0.1 : 0.26) + p * 0.06), (tall ? -0.24 : -0.2) - p * 0.02, (tall ? 1.02 : 1.32) * push, { A: s.a, B: s.b, e: 0.3, f: 0.98 + arrive * 0.6, h: 0.75, s: arrive * 0.26 + leave * 0.4, flip: n === 4 });
-add(); quad(model(dir * 0.35, 0.34, 0, 0, 0, -0.12 * dir, 4.2, 1.5), { z: 5, B: s.b, a: 0.2 + arrive * 0.7 + leave * 0.6 });
+over_(); scene_(n, y, hh, zoom, o({ e: s.e, f: (s.e < 0.2 ? 0.8 : 0.62) + arrive * 0.5 }));
+var name = model(dir * (0.03 - p * 0.06), tall ? 0.6 : 0.4, 0, 0, 0, 0, 1.9, tall ? 0.34 : 0.86);
+add(); quad(name, { t: words[n], z: 3, B: s.b, a: tall ? 1.1 : 0.9 });
+over_(); scene_(n, y, hh, zoom, o({ e: 0.1, f: 1 + arrive * 0.6, d: 1, g: 1 + p * 0.012 }));
+if (!tall) { add(); quad(name, { t: words[n], z: 3, B: s.b, a: s.ov }); }
+add(); quad(model(dir * 0.35, 0.34, 0, 0, 0, -0.12 * dir, 4.2, 1.5), { z: 5, B: s.b, a: 0.1 + arrive * 0.7 + leave * 0.6 });
 for (var i = 0; i < 26; i++) { var fx = (rnd(i + n * 31) * 2.4 - 1.2) + p * 0.2 * (i % 2 ? 1 : -1), fy = ((rnd(i + 9 + n * 17) * 2.4 + age * (0.25 + rnd(i) * 0.5)) % 2.4) - 1.2, fs = 0.012 + rnd(i + 3) * 0.03; quad(model(fx, fy, 0, 0, 0, 0, fs, fs * asp), { z: 6, B: s.b, a: 0.9 * rnd(i + 77) }); }
 }
 function logo(t) {
-var asp = W / H, P = place(), u = t - PULL, len = HIT - PULL, back = io(u / (len + 0.12)), settle = out((t - HIT) / 3), kick = t > HIT ? Math.exp(-(t - HIT) * 6) : 0, S = P.L[2], i, k;
-var ang = mix(-0.98, 0, ss(0.22, 1, back)), dist = mix(1.15, P.far, Math.pow(back, 1.12)) - 0.42 * settle, foc = [mix(S[0], 0, ss(0, 0.8, back)), mix(S[1] + 0.22, 0, back), 0];
-var eye = [foc[0] + Math.sin(ang) * dist + kick * 0.06 * Math.sin(t * 90), foc[1] - 0.9 * (1 - back) * back * 3 + kick * 0.06 * Math.cos(t * 77), Math.cos(ang) * dist];
-var V = mul(persp(0.72, asp, 0.05, 80), look(eye, foc, mix(-0.2, 0, back))); gl.uniformMatrix4fv(M.U.v, false, V);
-var metal = ss(HIT - 0.42, HIT + 0.04, t), sweep = mix(-4, 4.6, cl((t - HIT - 0.1) / 2.1)), warm = mix(1, 0, ss(0.3, 0.9, u / len)), key = [mix(0.45, 1, warm), mix(0.3, 0.3, warm), mix(1, 0.12, warm)];
+var asp = W / H, P = place(), u = t - PULL, len = HIT - PULL, back = io((u - GLIDE + 0.25) / (len - GLIDE - 0.3)), settle = out((t - HIT) / 3), kick = t > HIT ? Math.exp(-(t - HIT) * 6) : 0, i, k;
+var at = Math.min(7, Math.max(0, u / STEP - 0.35)), li = Math.min(6, Math.floor(at)), lf = at - li, go = mix(lf, ss(0, 1, lf), 0.75), S = P.L[li], S2 = P.L[li + 1], near = Math.max(2.05, 1.12 / (0.753 * asp)), arrive = Math.exp(-u * 5);
+var ang = mix(mix(-0.5, 0.42, at / 7), 0, ss(0, 0.9, back)), dist = mix(near * (1 - arrive * 0.35), P.far, back) - 0.42 * settle, foc = [mix(mix(S[0], S2[0], go), 0, ss(0, 0.85, back)), mix(mix(S[1], S2[1], go), 0, back), 0];
+var eye = [foc[0] + Math.sin(ang) * dist + kick * 0.06 * Math.sin(t * 90), foc[1] - 0.16 * (1 - back) + kick * 0.06 * Math.cos(t * 77), Math.cos(ang) * dist];
+var V = mul(persp(0.72, asp, 0.05, 80), look(eye, foc, mix(-0.05, 0, back))); gl.uniformMatrix4fv(M.U.v, false, V);
+var metal = ss(HIT - 0.42, HIT + 0.04, t), sweep = mix(-4, 4.6, cl((t - HIT - 0.1) / 2.1)), warm = mix(1, 0, ss(0.5, 0.95, u / len)), key = [mix(0.45, 1, warm), mix(0.3, 0.3, warm), mix(1, 0.12, warm)];
 gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
-quad(model(0, 0, -2.6, 0, 0, 0, 60, 34), { z: 4, B: key, a: mix(0.55, 1, metal) + kick * 1.4, f: ss(0, 0.8, u) });
-for (i = 0; i < 20; i++) {
-var a0 = rnd(i + 2) * 6.283, rad = 1.9 + rnd(i + 40) * 3, z = -2 + rnd(i + 80) * 6.5, go = ss(1.5 + rnd(i + 5) * 0.7, 2.75, u), px = foc[0] + Math.cos(a0) * rad * 1.5 * (1 + go * go * 2.4), py = Math.sin(a0) * rad * 0.82 * (1 + go * go * 2.4), pz = z + u * 0.8, near = Math.hypot(px - eye[0], py - eye[1], pz - eye[2]), dim = ss(1.9, 3.2, near) * (1 - ss(2.2, 2.75, u)) * ss(0.05, 0.5, u); if (dim < 0.01) continue;
-var sc = SCENE[i % 6], fc = i % 12; quad(model(px, py, pz, Math.sin(u * 0.7 + i) * 0.55 + go * 1.6, (rnd(i + 12) - 0.5) * 0.4, (rnd(i + 60) - 0.5) * 0.25 + go, 1.12, 1.4), { t: pics[fc], c: [0.08, 0.16, 0.84, 0.84], A: sc.a, B: sc.b, f: dim * 0.62 });
-}
+quad(model(0, 0, -2.6, 0, 0, 0, 60, 34), { z: 4, B: key, a: mix(0.6, 1, metal) + kick * 1.4, f: ss(0, 0.8, u) });
 gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
 for (i = 0; i < 8; i++) {
-var A = P.L[i], own = i === 2, ar = own ? 1 : io((u - 0.05 - i * 0.09) / 1.45), b = ss(1.05 + i * 0.1, 2 + i * 0.1, u), dp = 0.6 * ss(1.15 + i * 0.09, 2.3 + i * 0.08, u), sl = 1 - ar, sg = i % 2 ? 1 : -1, sc2 = SCENE[[2, 1, 5, 1, 2, 3, 3, 0][i]];
-var X = A[0] + sl * sg * (1.3 + i * 0.25), Y = A[1] + sl * (rnd(i + 21) - 0.5) * 3.2, Z = sl * (rnd(i + 31) - 0.4) * 4, ry = sl * sg * 1.2, sx = A[2] * mix(1.05, 1, b), sy = A[3] * mix(1.04, 1, b), as = sx / sy;
-var zoom = 0.62, crop = [0.5 - as * zoom / 0.8 / 2, 0.64 - zoom * 0.62, as * zoom / 0.8, zoom]; if (own) crop = [0.5 - as * 0.8 / 0.8 / 2, 0.12, as * 0.8 / 0.8, 0.8];
-if (dp > 0.01 && b > 0.05) for (k = 22; k > 0; k--) quad(model(X, Y, Z - dp * k / 22, ry, 0, 0, sx, sy), { k: masks[i], c: crop, b: Math.max(b, 0.05), d: 2, e: k / 22, B: key, h: sweep });
-quad(model(X, Y, Z + 0.003, ry, 0, 0, sx, sy), { t: pics[CAST[i]], k: masks[i], c: crop, A: sc2.a, B: sc2.b, b: b, d: metal, h: sweep, f: mix(0.8, 0.95, back) + metal * 0.35 + (metal > 0 ? kick * 0.35 : 0) });
+var A = P.L[i], X = A[0], Y = A[1], sx = A[2], sy = A[3], age = u - i * STEP, turn = Math.ceil(-age / 0.17), pic = age > 0 ? CAST[i] : (CAST[i] + turn * 5) % N, pop = age > 0 ? Math.exp(-age * 9) : 0, far = Math.abs(X - foc[0]) > near * asp * 0.75 + 1 && back < 0.02;
+if (far) continue;
+var dp = 0.42 + 0.18 * back, part = crop(pic, sx / sy, 0.92 - 0.05 * cl(age / 2), age > 0 && WORD[i] === 'D' ? -0.075 : 0), under = 1 - ss(0.3, 0.75, back), lay = back < 0.4 ? 34 : 22;
+for (k = lay; k > 0; k--) quad(model(X, Y, -dp * k / lay, 0, 0, 0, sx, sy), { k: masks[i], c: part, b: 1, d: 2, e: k / lay, B: key, h: sweep });
+if (under > 0.01) quad(model(X, Y, -dp - 0.02, 0, 0, 0, sx * 1.05, sy * 1.05), { t: pics[pic], c: part, f: (0.24 + pop * 0.3) * under });
+quad(model(X, Y, 0.003, 0, 0, 0, sx, sy), { t: pics[pic], k: masks[i], c: part, b: 1, d: metal, h: sweep, f: 1.08 + pop * 0.7 + metal * 0.2 + (metal > 0 ? kick * 0.35 : 0) });
 }
 gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.depthMask(false); add();
-for (i = 0; i < 110; i++) { var sp = rnd(i + 200) * 6.283, sr = 0.6 + rnd(i + 300) * 5.4 + settle * rnd(i + 7) * 2.4 * (t > HIT ? 1 : 0), fs = 0.018 + rnd(i + 15) * 0.045; quad(model(Math.cos(sp) * sr * 1.5, Math.sin(sp) * sr * 0.75 + ((t * 0.12 * (0.4 + rnd(i))) % 1), -2 + rnd(i + 400) * 5.5, -ang, 0, 0, fs, fs), { z: 6, B: i % 3 ? [1, 0.42, 0.14] : [0.5, 0.4, 1], a: (0.3 + 0.7 * Math.abs(Math.sin(t * 1.9 + i * 1.9))) * ss(0.2, 1, u) }); }
+for (i = 0; i < 110; i++) { var sp = rnd(i + 200) * 6.283, sr = 0.6 + rnd(i + 300) * 5.4 + settle * rnd(i + 7) * 2.4 * (t > HIT ? 1 : 0), fs = 0.018 + rnd(i + 15) * 0.045; quad(model(Math.cos(sp) * sr * 1.5, Math.sin(sp) * sr * 0.75 + ((t * 0.12 * (0.4 + rnd(i))) % 1), (back < 0.5 ? -2.4 : -2) + rnd(i + 400) * (back < 0.5 ? 2 : 5.5), -ang, 0, 0, fs, fs), { z: 6, B: i % 3 ? [1, 0.42, 0.14] : [0.5, 0.4, 1], a: (0.3 + 0.7 * Math.abs(Math.sin(t * 1.9 + i * 1.9))) * ss(0.2, 1, u) }); }
 gl.disable(gl.DEPTH_TEST); gl.uniformMatrix4fv(M.U.v, false, ID);
 var fl = Math.exp(-Math.abs(t - HIT) * (t < HIT ? 10 : 2.6)); if (fl > 0.01) quad(model(0, 0, 0, 0, 0, 0, 5, 1.5), { z: 5, B: [0.55, 0.4, 1], a: fl * 0.75 });
 var f2 = Math.exp(-Math.abs(u) * 6); if (f2 > 0.01) quad(model(0.1, 0.1, 0, 0, 0, -0.1, 4.4, 2.6), { z: 5, B: [0.6, 0.4, 1], a: f2 });
