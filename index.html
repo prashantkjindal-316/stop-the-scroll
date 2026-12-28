@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ad Studio: Instagram and WhatsApp ads for local businesses in India</title>
 <meta name="claude:search" content="An immersive dark website for a done-for-you ad service for local businesses. You hold a button to stop a rushing feed, fly through a 3D tunnel of Instagram ad designs, type a business name to rewrite every ad, and pick from 26 kinds of business and seven designs. It looks like an award-style WebGL studio site with iridescent chrome, glowing cards and drifting dust.">
-<meta name="description" content="Done-for-you Instagram and WhatsApp ads for restaurants, shops, salons, gyms, coaching, property and local services in India. Plans from ₹4,999 a month. Type your name and see your own ads free.">
+<meta name="description" content="Done-for-you Instagram and WhatsApp ads for restaurants, shops, salons, gyms, coaching, property and local services in India. Start with 4 posts for ₹499, or 12 a month for ₹1,499. Type your name and see your own ads free.">
 <meta name="theme-color" content="#04050A">
 <meta property="og:title" content="Ad Studio · Stop the scroll">
 <meta property="og:description" content="Ads your next customers stop for. Done-for-you ad packs for local businesses.">
@@ -822,7 +822,7 @@ body[data-sec="enquiries"] { --sec-c: #2FE0B0; --sec-c2: #A58BFF; }
 .plan { min-width: 0; } .plan .btn { white-space: normal; text-align: center; max-width: 100%; } .consent { padding: 6px 0; } .consent a { display: inline-block; padding: 10px 0; }
 
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ad Studio","serviceType":"Instagram and WhatsApp ads for local businesses","areaServed":{"@type":"Country","name":"India"},"url":"https://prashantkjindal-316.github.io/stop-the-scroll/","provider":{"@type":"Organization","name":"Ad Studio","telephone":"+91 70164 01347"},"offers":[{"@type":"Offer","name":"Starter, per month","price":"4999","priceCurrency":"INR"},{"@type":"Offer","name":"Growth, per month","price":"9999","priceCurrency":"INR"},{"@type":"Offer","name":"Premium, per month","price":"17999","priceCurrency":"INR"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ad Studio","serviceType":"Instagram and WhatsApp ads for local businesses","areaServed":{"@type":"Country","name":"India"},"url":"https://prashantkjindal-316.github.io/stop-the-scroll/","provider":{"@type":"Organization","name":"Ad Studio","telephone":"+91 70164 01347"},"offers":[{"@type":"Offer","name":"First pack, 4 posts, once","price":"499","priceCurrency":"INR"},{"@type":"Offer","name":"Monthly, 12 posts, per month","price":"1499","priceCurrency":"INR"},{"@type":"Offer","name":"One-page website, once","price":"3999","priceCurrency":"INR"}]}</script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -833,7 +833,7 @@ body[data-sec="enquiries"] { --sec-c: #2FE0B0; --sec-c2: #A58BFF; }
     <p class="g-eyebrow"><span class="logo-mark" aria-hidden="true"></span>Ad Studio</p>
     <p id="gateTitle" class="g-title">Everyone is scrolling.</p>
     <p class="g-sub">Your customers too. <b>Hold the button to stop the feed.</b></p>
-    <p class="g-what">Instagram and WhatsApp ads for local businesses in India, from ₹4,999 a month.</p>
+    <p class="g-what">Instagram and WhatsApp ads for local businesses in India. Start with ₹499.</p>
     <button id="hold" class="hold" type="button" aria-describedby="holdHelp">
       <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="54"/><circle class="bar" cx="60" cy="60" r="54"/></svg>
       <span class="hold-in"><span class="hold-word">Hold</span><span class="hold-sub">with sound</span></span>
@@ -869,7 +869,7 @@ body[data-sec="enquiries"] { --sec-c: #2FE0B0; --sec-c2: #A58BFF; }
     <p class="eyebrow" data-reveal>Done-for-you ads for local businesses</p>
     <h1 class="h-xl" data-split>Ads your next customers <b class="hi">stop</b> for.</h1>
     <p class="lede" data-reveal>Instagram and WhatsApp ad packs for restaurants, shops, salons, gyms, coaching, property and local services. See your own ads before you pay. <span class="only-fine">Click one to open it.</span><span class="only-touch">Tap one to open it.</span></p>
-    <div class="ctas hero-cta" data-reveal><a class="btn" href="#name"><span data-roll>See my ads free</span></a><a class="btn ghost" href="#packages"><span data-roll>Plans from ₹4,999</span></a></div>
+    <div class="ctas hero-cta" data-reveal><a class="btn" href="#name"><span data-roll>See my ads free</span></a><a class="btn ghost" href="#packages"><span data-roll>Start from ₹499</span></a></div>
     <div class="cue" data-reveal><span class="cue-line" aria-hidden="true"></span>Scroll to fly through the feed</div>
     <div id="fallback" class="fallback" hidden></div>
   </section>
@@ -888,7 +888,7 @@ body[data-sec="enquiries"] { --sec-c: #2FE0B0; --sec-c2: #A58BFF; }
           <label class="field sel"><span>City</span><select id="mkCity"><option value="">Choose a city</option><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Pune</option><option>Hyderabad</option><option>Chennai</option><option>Kolkata</option><option>Ahmedabad</option><option>Jaipur</option><option>Indore</option><option>Kota</option><option>Lucknow</option><option>Chandigarh</option><option>Surat</option><option value="other">Somewhere else</option></select></label>
           <label class="field"><span>Area or locality <em>optional</em></span><input id="mkArea" maxlength="32" placeholder="e.g. Baner" spellcheck="false"></label>
           <label class="field sel"><span>What you want most</span><select id="mkGoal"><option value="walkin">More people walking in</option><option value="calls" selected>More calls and WhatsApp chats</option><option value="book">More online bookings</option><option value="launch">Launch something new</option></select></label>
-          <label class="field sel"><span>Monthly budget for us</span><select id="mkBudget"><option value="">Not sure yet</option><option value="starter">Up to ₹5,000</option><option value="growth">₹5,000 to ₹10,000</option><option value="premium">₹10,000 to ₹18,000</option></select></label>
+          <label class="field sel"><span>Start with</span><select id="mkBudget"><option value="">Not sure yet</option><option value="starter">4 posts, ₹499 once</option><option value="growth">12 posts, ₹1,499 a month</option><option value="premium">A website, ₹3,999 once</option></select></label>
           <label class="field sel"><span>Website today</span><select id="mkSite"><option value="none">I don't have one</option><option value="old">I have one, it needs work</option><option value="ok">I have one I'm happy with</option></select></label>
         </div>
       </div>
@@ -954,7 +954,7 @@ body[data-sec="enquiries"] { --sec-c: #2FE0B0; --sec-c2: #A58BFF; }
     <div class="panel wide web" data-reveal>
       <p class="eyebrow">Websites</p>
       <h2 class="h-l" data-split>Your website, <b class="hi">built or upgraded.</b></h2>
-      <p class="body">Ads work better when they land somewhere good. We build you a fast, mobile-first website, or upgrade the one you have, as part of your plan.</p>
+      <p class="body">Ads work better when they land somewhere good. We build you a fast, mobile-first website, or upgrade the one you have, for one price.</p>
       <div class="web-pick" role="group" aria-label="What do you need?">
         <button type="button" class="chip" data-web="new" aria-pressed="true">I need a new website</button>
         <button type="button" class="chip" data-web="upgrade" aria-pressed="false">Upgrade my current site</button>
@@ -968,7 +968,7 @@ body[data-sec="enquiries"] { --sec-c: #2FE0B0; --sec-c2: #A58BFF; }
         <li><b>Google basics</b><small>Page titles, descriptions and your Google Business link set up.</small></li>
         <li><b>Your words, checked</b><small>Same rules as the ads: no invented claims or numbers.</small></li>
       </ul>
-      <p class="web-plans"><b>In your plan:</b> Starter gets a free website check. Growth includes a one-page website, new or upgraded. Premium includes a full website of up to 5 pages with monthly updates.</p>
+      <p class="web-plans"><b>₹3,999 once</b> for a one-page website, new or upgraded, with the first year of hosting. After that, ₹999 a year. A domain name is extra and stays in your name.</p>
       <div class="ctas">
         <a class="btn" id="webWa" href="https://wa.me/917016401347" target="_blank" rel="noopener"><span data-roll>Ask about my website</span></a>
         <a class="btn ghost" href="#samples"><span data-roll>See sample websites</span></a>
@@ -992,7 +992,7 @@ body[data-sec="enquiries"] { --sec-c: #2FE0B0; --sec-c2: #A58BFF; }
         <p class="eyebrow">Enquiry list</p>
         <h2 class="h-l" data-split>Every enquiry gets <b class="hi">a reply.</b></h2>
         <p class="body">Your ads bring messages. This list on your phone shows who needs a reply today, writes the WhatsApp message and sets the next follow-up date. You press send.</p>
-        <p class="web-plans"><b>In your plan:</b> included with Growth and Premium.</p>
+        <p class="web-plans"><b>Included</b> with the Monthly plan.</p>
         <div class="ctas">
           <a class="btn" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener"><span data-roll>Open the enquiry list</span></a>
           <a class="btn ghost" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20to%20know%20more%20about%20the%20enquiry%20list." target="_blank" rel="noopener"><span data-roll>Ask about it</span></a>
@@ -1009,45 +1009,45 @@ body[data-sec="enquiries"] { --sec-c: #2FE0B0; --sec-c2: #A58BFF; }
 
   <section id="packages" class="sec center">
     <p class="eyebrow" data-reveal>Packages</p>
-    <h2 class="h-l" data-split>Pick how much you <b class="hi">want done.</b></h2>
-    <p class="every" data-reveal><b>Every plan includes:</b> a story, a carousel and a check for risky claims.</p>
+    <h2 class="h-l" data-split>Start with ₹499. <b class="hi">Stay if you like it.</b></h2>
+    <p class="every" data-reveal><b>Always included:</b> your name and photos on every picture, one round of changes and a check for risky claims.</p>
     <div class="plans">
       <article class="plan" data-reveal>
-        <h3>Starter</h3><div class="price"><b>₹4,999</b><span>per month</span></div><p>Try it with one offer.</p>
-        <ul><li>4 feed ads, each in 7 designs</li><li>2 WhatsApp follow-ups</li><li>Free website check</li><li>12-day post calendar</li></ul>
-        <a class="btn ghost" data-ask="starter" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20to%20know%20more%20about%20the%20Starter%20plan." target="_blank" rel="noopener"><span data-roll>Start Starter on WhatsApp</span></a>
-        <a class="ask" href="#studio" data-studio data-tier="starter">See my Starter ads first</a>
+        <h3>First pack</h3><div class="price"><b>₹499</b><span>once</span></div><p>See your own posts before you commit.</p>
+        <ul><li>4 posts with captions</li><li>1 story</li><li>2 WhatsApp replies</li><li>₹499 comes off your first month if you continue within 30 days</li></ul>
+        <a class="btn ghost" data-ask="starter" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20First%20pack%20for%20%E2%82%B9499." target="_blank" rel="noopener"><span data-roll>Start with ₹499 on WhatsApp</span></a>
+        <a class="ask" href="#studio" data-studio data-tier="starter">See my ads first, free</a>
       </article>
       <article class="plan pop" data-reveal>
         <span class="tag">Recommended</span>
-        <h3>Growth</h3><div class="price"><b>₹9,999</b><span>per month</span></div><p>Ads, a lead form and a one-page website.</p>
-        <ul><li>6 feed ads, each in 7 designs</li><li>3 WhatsApp follow-ups</li><li>Instant lead form</li><li>One-page website, new or upgraded</li><li>20-day post calendar</li><li>Enquiry follow-up list for your phone <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">See the enquiry list</a></li></ul>
-        <a class="btn" data-ask="growth" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20to%20know%20more%20about%20the%20Growth%20plan." target="_blank" rel="noopener"><span data-roll>Start Growth on WhatsApp</span></a>
-        <a class="ask" href="#studio" data-studio data-tier="growth">See my Growth ads first</a>
+        <h3>Monthly</h3><div class="price"><b>₹1,499</b><span>per month</span></div><p>A full month of posts, ready to put up.</p>
+        <ul><li>12 posts with captions</li><li>4 stories and 1 carousel</li><li>3 WhatsApp replies</li><li>Posting dates for the month</li><li>Enquiry follow-up list for your phone <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">See the enquiry list</a></li><li>Pay for 3 months together: ₹3,999</li></ul>
+        <a class="btn" data-ask="growth" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20Monthly%20plan%20for%20%E2%82%B91%2C499." target="_blank" rel="noopener"><span data-roll>Start Monthly on WhatsApp</span></a>
+        <a class="ask" href="#studio" data-studio data-tier="growth">See my ads first, free</a>
       </article>
       <article class="plan" data-reveal>
-        <h3>Premium</h3><div class="price"><b>₹17,999</b><span>per month</span></div><p>The whole month handled, website included.</p>
-        <ul><li>8 feed ads, each in 7 designs</li><li>5 WhatsApp follow-ups</li><li>Instant lead form</li><li>Full website up to 5 pages, with monthly updates</li><li>30-day post calendar</li><li>Enquiry follow-up list for your phone <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">See the enquiry list</a></li></ul>
-        <a class="btn ghost" data-ask="premium" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20to%20know%20more%20about%20the%20Premium%20plan." target="_blank" rel="noopener"><span data-roll>Start Premium on WhatsApp</span></a>
-        <a class="ask" href="#studio" data-studio data-tier="premium">See my Premium ads first</a>
+        <h3>Website</h3><div class="price"><b>₹3,999</b><span>once</span></div><p>One page that turns visitors into WhatsApp chats.</p>
+        <ul><li>One-page website, new or upgraded</li><li>WhatsApp, call and map buttons</li><li>First year of hosting included, then ₹999 a year</li><li>Domain name extra, in your name</li><li>With 3 months of posts: ₹6,999 together</li></ul>
+        <a class="btn ghost" data-ask="premium" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20a%20one-page%20website%20for%20%E2%82%B93%2C999." target="_blank" rel="noopener"><span data-roll>Ask for my website</span></a>
+        <a class="ask" href="#samples" data-tier="premium">See sample websites</a>
       </article>
     </div>
-    <p class="fine" data-reveal>Your Meta ad budget is separate and paid to Meta directly.</p>
+    <p class="fine" data-reveal>No contract. You pay before each month and can stop before the next one. Want us to put the posts up and boost one? Add ₹999 a month. Ad money is separate and goes to Meta directly.</p>
     <div class="steps" data-reveal>
       <h3>What happens after you message us</h3>
       <ol>
         <li><b>You message us</b><small>Tell us about your business on WhatsApp.</small></li>
         <li><b>A short form</b><small>Your name, area, offer, photos and goal.</small></li>
-        <li><b>A plan and a payment link</b><small>Work starts once payment is made.</small></li>
-        <li><b>You approve</b><small>Ads run in your own Meta account. Nothing goes live without your yes.</small></li>
+        <li><b>You pay for what you picked</b><small>Work starts after payment. A website is half to start, half when you approve it.</small></li>
+        <li><b>You approve</b><small>You get the pictures and captions, ready to post. Nothing goes live without your yes.</small></li>
       </ol>
     </div>
     <div class="faq" data-reveal>
       <h3>Before you choose</h3>
-      <details><summary>Will the ads run in my account?</summary><p>Yes. They run in your own Meta ad account, in your name, with the access you choose to give. We never ask for a password.</p></details>
+      <details><summary>Who puts the posts up?</summary><p>You do, from your own Instagram, on the dates we give you. If you add posting for ₹999 a month, we do it with the access you choose to give. We never ask for a password.</p></details>
       <details><summary>Do I see everything first?</summary><p>Yes. Nothing goes live until you approve it.</p></details>
       <details><summary>Can you promise enquiries or sales?</summary><p>No. Results depend on your offer, your area and your budget. Anyone who promises a number is guessing.</p></details>
-      <details><summary>Are reels included?</summary><p>No. The plans cover pictures, a story, a carousel, WhatsApp messages and a post plan. Each ad also comes with a short video idea you can film yourself.</p></details>
+      <details><summary>Are reels included?</summary><p>No. You get pictures, captions, stories and WhatsApp replies; the Monthly plan adds a carousel and posting dates. In the studio, each ad also comes with a short video idea you can film yourself.</p></details>
       <details><summary>What about changes, cancelling and refunds?</summary><p>They are written in the service agreement, which you read before you pay. <a href="how-it-works.html">See how it works</a>.</p></details>
     </div>
   </section>
@@ -1149,7 +1149,7 @@ body[data-sec="enquiries"] { --sec-c: #2FE0B0; --sec-c2: #A58BFF; }
         <button type="button" class="st-ed-x" data-sub-close aria-label="Close">×</button>
         <p class="eyebrow">Subscribe</p>
         <h3 class="st-h3" id="stSubH">Your free sample is used. <span class="hi">Get them all.</span></h3>
-        <p class="st-small">Pick a plan and message us on WhatsApp. We make your ads every month, and send you a code that unlocks every download here.</p>
+        <p class="st-small">Pick one and message us on WhatsApp. The Monthly plan also comes with a code that unlocks every download here.</p>
         <div class="st-subts" id="stSubTiers"></div>
         <form class="st-code" id="stCodeForm"><label class="st-f"><span>Already paid? Enter your unlock code</span><input id="stCode" autocomplete="off" autocapitalize="characters" placeholder="ADS-XXXX-XXXX"></label><button class="btn" type="submit"><span>Unlock</span></button></form>
         <p id="stCodeMsg" role="status"></p>
@@ -3645,12 +3645,20 @@ window.__adstudio = { split: split, roll: roll, S: S, scr: scr, pick: pick, ovTi
 
 </script>
 <script>
+window.PLANS = {
+starter: { name: 'First pack', price: '₹499', per: 'once', perHi: 'ek baar', line: '4 posts with captions · 1 story · 2 WhatsApp replies', lineHi: '4 posts captions ke saath · 1 story · 2 WhatsApp replies' },
+growth: { name: 'Monthly', price: '₹1,499', per: 'a month', perHi: 'mahina', line: '12 posts with captions · 4 stories · 1 carousel · 3 WhatsApp replies · posting dates · unlimited downloads here', lineHi: '12 posts captions ke saath · 4 stories · 1 carousel · 3 WhatsApp replies · posting dates · yahan unlimited downloads' },
+premium: { name: 'Website', price: '₹3,999', per: 'once', perHi: 'ek baar', line: 'One-page website with WhatsApp button, first year of hosting included', lineHi: 'Ek page ki website, WhatsApp button ke saath, pehle saal ki hosting shaamil' }
+};
+
+</script>
+<script>
 (function(){
 
 const TIERS = {
-starter: { label: 'Starter', variants: 4, calendar: 12, leadForm: false, followUps: 2 },
-growth: { label: 'Growth', variants: 6, calendar: 20, leadForm: true, followUps: 3 },
-premium: { label: 'Premium', variants: 8, calendar: 30, leadForm: true, followUps: 5 },
+starter: { label: 'First pack', variants: 4, calendar: 4, leadForm: false, followUps: 2 },
+growth: { label: 'Monthly', variants: 8, calendar: 12, leadForm: false, followUps: 3 },
+premium: { label: 'Website', variants: 8, calendar: 30, leadForm: true, followUps: 5 },
 };
 
 const COMMON_BANNED = [
@@ -4253,7 +4261,7 @@ var root = $('#studio'); if (!root || !SP || !ADB) return;
 var form = $('#stForm', root), out = $('#stOut', root), wrap = $('.st-wrap', root);
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var STATUS = ADB.status();
-var PRICE = { starter: '₹4,999', growth: '₹9,999', premium: '₹17,999' };
+var PLANS = window.PLANS;
 var KEY = 'adstudio.brief.v2';
 var GUARD = window.ADGuard;
 var st = { niche: 'restaurant', tier: 'growth', pack: null, lastFocus: null };
@@ -4269,10 +4277,11 @@ return '<button type="button" class="chip" data-n="' + n + '" aria-pressed="fals
 }).join('');
 form.language.innerHTML = '<option value="English">English</option><option value="Hinglish">Hinglish (Hindi in English letters)</option>';
 form.tone.innerHTML = STATUS.tones.map(function (l) { return '<option>' + esc(l) + '</option>'; }).join('');
-$('#stTiers', root).innerHTML = STATUS.tiers.map(function (t) {
+var POSTS = STATUS.tiers.filter(function (t) { return t.id !== 'premium'; }); /* the website is not an ad pack */
+$('#stTiers', root).innerHTML = POSTS.map(function (t) {
 return '<label class="st-tier"><input type="radio" name="tier" value="' + t.id + '"><span class="st-tier-in">' +
-'<b>' + esc(t.label) + '</b><em>' + (PRICE[t.id] || '') + '<small> / month</small></em>' +
-'<span>' + t.variants + ' ads · ' + t.calendar + '-day post plan · ' + t.followUps + ' WhatsApp replies' + (t.leadForm ? ' · lead form' : '') + '</span></span></label>';
+'<b>' + esc(t.label) + '</b><em>' + PLANS[t.id].price + '<small> ' + PLANS[t.id].per + '</small></em>' +
+'<span>' + PLANS[t.id].line + '</span></span></label>';
 }).join('');
 
 var chg = $('#stChg', root);
@@ -4515,7 +4524,7 @@ document.addEventListener('photochange', function () { if (root.hidden) return; 
 function LL(en, hi) { return window.L ? L(en, hi) : en; }
 function firstHtml(b) {
 var plan = (STATUS.tiers.filter(function (t) { return t.id === st.tier; })[0] || {}).label || '';
-var msg = 'Hi, I made an ad on Ad Studio for ' + b.business + ' (' + b.city + ').' + (SP.isNoOffer(b.offer) ? '' : ' My offer: ' + b.offer + '.') + ' I am looking at the ' + plan + ' plan. Can we talk?';
+var msg = 'Hi, I made an ad on Ad Studio for ' + b.business + ' (' + b.city + ').' + (SP.isNoOffer(b.offer) ? '' : ' My offer: ' + b.offer + '.') + ' I am looking at: ' + plan + '. Can we talk?';
 return '<div class="st-first"><button type="button" class="st-fc" data-first aria-label="Your ad: change or download it"></button><div class="st-fb"><h4>' + LL('Here is your ad, ', 'Ye raha aapka ad, ') + esc(b.business) + '.</h4><p>We can make a month of these, and nothing goes live until you say yes.</p>' +
 '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(waLink(msg)) + '"><span>' + LL('Get these made on WhatsApp', 'WhatsApp par banwaiye') + '</span></a><button type="button" class="btn ghost" data-first><span>' + LL('Change it or download free', 'Badaliye ya free download') + '</span></button></div></div>';
 }
@@ -4852,15 +4861,14 @@ $('img', box).src = url; $('img', box).alt = name;
 $('#stSave', root).addEventListener('click', function (e) { if (e.target.closest('[data-save-close]')) $('#stSave', root).hidden = true; });
 
 var sub = $('#stSub', root);
-var WEBLINE = { starter: 'free website check', growth: 'one-page website, new or upgraded', premium: 'full website up to 5 pages' };
 function openSub() {
 var b = brief(), name = b.business || 'my business';
-$('#stSubH', sub).innerHTML = (window.Unlock.canDownloadFree() ? 'All 5 slides come with a plan. ' : 'Your free sample is used. ') + '<span class="hi">Get them all.</span>';
-$('#stSubTiers', sub).innerHTML = STATUS.tiers.map(function (t) {
+$('#stSubH', sub).innerHTML = (window.Unlock.canDownloadFree() ? 'All 5 slides come with the Monthly plan. ' : 'Your free sample is used. ') + '<span class="hi">Get them all.</span>';
+$('#stSubTiers', sub).innerHTML = POSTS.map(function (t) {
 var web = window.__web && window.__web.mode === 'upgrade' ? ' Please include upgrading my website' + (window.__web.url ? ' (' + window.__web.url + ')' : '') + '.' : '';
-var msg = 'Hi, I tried Ad Studio for ' + name + (b.city ? ' (' + b.city + ')' : '') + ' and want the ' + t.label + ' plan (' + (PRICE[t.id] || '') + ' a month).' + web + ' Please send me the payment details and my unlock code.';
-return '<a class="st-subt" target="_blank" rel="noopener" href="' + waLink(msg) + '"><b>' + esc(t.label) + '</b><em>' + (PRICE[t.id] || '') + '<small> / month</small></em>' +
-'<span>' + t.variants + ' ads a month, done for you · ' + t.calendar + '-day post plan · ' + (WEBLINE[t.id] || '') + ' · unlimited downloads here</span><i>Choose on WhatsApp →</i></a>';
+var msg = 'Hi, I tried Ad Studio for ' + name + (b.city ? ' (' + b.city + ')' : '') + ' and want: ' + t.label + ' (' + PLANS[t.id].price + ' ' + PLANS[t.id].per + ').' + web + ' Please send me the payment details' + (t.id === 'growth' ? ' and my unlock code.' : '.');
+return '<a class="st-subt" target="_blank" rel="noopener" href="' + waLink(msg) + '"><b>' + esc(t.label) + '</b><em>' + PLANS[t.id].price + '<small> ' + PLANS[t.id].per + '</small></em>' +
+'<span>' + PLANS[t.id].line + '</span><i>Choose on WhatsApp →</i></a>';
 }).join('');
 $('#stCodeMsg', sub).textContent = ''; sub.hidden = false; SFX.pop();
 requestAnimationFrame(function () { $('#stCode', sub).focus({ preventScroll: true }); });
@@ -5006,9 +5014,9 @@ tuition: 'coaching', online: 'coaching', restaurant: 'restaurant', cafe: 'restau
 salon: 'salon', gym: 'gym', yoga: 'gym' };
 var SITENAME = { dental: 'clinic', realestate: 'real estate', coaching: 'coaching', restaurant: 'restaurant', salon: 'salon', gym: 'gym' };
 var PHOTO = { dental: 'photo-1629909613654-28e377c37b09', restaurant: 'photo-1585937421612-70a008356fbe', coaching: 'photo-1571260899304-425eee4c7efc', realestate: 'photo-1545324418-cc1a3fa10c00', salon: 'photo-1634449571010-02389ed0f9b0', gym: 'photo-1517836357463-d25dfeac3438' };
-var PLAN = { starter: ['Starter', '₹4,999'], growth: ['Growth', '₹9,999'], premium: ['Premium', '₹17,999'] };
+var PLAN = window.PLANS;
 var WANT = { walkin: 'more people walking in', calls: 'more calls and WhatsApp chats', book: 'more online bookings', launch: 'to launch something new' };
-var GOAL = { walkin: 'ads with your offer and your area on them', calls: 'click-to-WhatsApp ads and ready follow-up messages', book: 'a website with booking, and ads that send people to it', launch: 'launch ads, a countdown story and a burst of posts' };
+var GOAL = { walkin: 'ads with your offer and your area on them', calls: 'posts with your WhatsApp number and ready replies', book: 'a website where people book on WhatsApp', launch: 'launch posts, a story and WhatsApp replies' };
 
 type.innerHTML = '<option value="">Pick one</option>' + SP.ORDER.map(function (n) { return '<option value="' + n + '">' + SP.NICHES[n].label + '</option>'; }).join('');
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -5017,8 +5025,8 @@ var label = function (n) { return n ? SP.NICHES[n].label.toLowerCase().replace(/
 function where() { var c = city.value === 'other' ? '' : city.value, a = area.value.trim(); return [a, c].filter(Boolean).join(', '); }
 function plan() {
 if (budget.value) return budget.value;
-if (site.value === 'none' || goal.value === 'book') return 'growth';
-return 'starter';
+if (goal.value === 'book') return 'premium';
+return goal.value === 'launch' ? 'starter' : 'growth';
 }
 
 var box = $('#mkAds'), wrap = $('#mkAdsBox'), PICK = [];
@@ -5061,14 +5069,14 @@ var sk = SITE[n] || '', p = plan(), P = PLAN[p], loc = S.city;
 var q = '?n=' + encodeURIComponent(name) + (loc ? '&a=' + encodeURIComponent(loc) : '') + (S.offer && !bad ? '&o=' + encodeURIComponent(S.offer) : '');
 var siteUrl = sk ? 'sites/' + sk + '.html' + q : '#samples';
 var siteLine = site.value === 'ok' ? 'Keep yours, or see what a fresh one could look like.' : site.value === 'old' ? 'Here is what an upgrade could look like.' : 'Here is what yours could look like.';
-var siteIn = p === 'starter' ? 'Starter includes a free check of your site. A one-page site comes with Growth.' : p === 'growth' ? 'A one-page site is included in Growth.' : 'Up to 5 pages, updated monthly, in Premium.';
-var wa = 'Hi, I am ' + name + (n ? ' (' + label(n) + ')' : '') + (loc ? ' in ' + loc : '') + '. I want ' + WANT[goal.value] + '. ' + (S.offer ? (bad ? 'Please write a safe version of my offer: ' : 'My offer: ') + S.offer + '. ' : '') + 'The ' + P[0] + ' plan looks right. Can we talk?';
+var siteIn = 'A one-page site is ' + PLAN.premium.price + ' once.';
+var wa = 'Hi, I am ' + name + (n ? ' (' + label(n) + ')' : '') + (loc ? ' in ' + loc : '') + '. I want ' + WANT[goal.value] + '. ' + (S.offer ? (bad ? 'Please write a safe version of my offer: ' : 'My offer: ') + S.offer + '. ' : '') + 'I am looking at: ' + P.name + ' (' + P.price + ' ' + P.per + '). Can we talk?';
 var cards = [
 ['site', 'Your website', esc(name) + (loc ? ', ' + esc(loc.split(',')[0]) : ''), (sk ? siteLine : (n ? 'We design yours from scratch. The samples show the standard of work.' : 'Pick your type of business above and we will open the closest sample.')) + ' ' + siteIn, sk ? '<a class="btn" href="' + esc(siteUrl) + '" target="_blank" rel="noopener"><span data-roll>Open my preview</span></a>' : '<a class="btn ghost" href="#samples"><span data-roll>See all samples</span></a>', PHOTO[sk]],
 ['ads', 'Your ads', '7 designs, your name on each', 'You saw three above. Open the studio to edit them.', '<a class="btn ghost" href="#studio" data-studio><span data-roll>Make my ads</span></a>'],
 ['posts', 'Your posts', 'A post plan', 'A day-by-day plan of what to post.', '<a class="btn ghost" href="#studio" data-studio><span data-roll>See the calendar</span></a>'],
 ['wa', 'WhatsApp replies', 'Follow-ups, ready to send', 'Short messages for a new enquiry, a reminder and a thank you.', '<a class="btn ghost" href="#studio" data-studio><span data-roll>See the replies</span></a>'],
-['plan', 'Your plan', P[0] + ' · ' + P[1] + ' a month', 'For ' + GOAL[goal.value] + '.', '<a class="btn ghost" href="#packages" data-plan="' + p + '"><span data-roll>Compare plans</span></a>']
+['plan', 'Your plan', P.name + ' · ' + P.price + ' ' + P.per, 'For ' + GOAL[goal.value] + '.', '<a class="btn ghost" href="#packages" data-plan="' + p + '"><span data-roll>Compare plans</span></a>']
 ];
 out.hidden = false;
 out.innerHTML = '<div class="mk-out-head"><p class="mk-eye"><i></i>For ' + esc(name) + '</p><h3 class="mk-h sm">' + (window.L ? L('What you would get', 'Aapko kya milega') : 'What you would get') + ', <b>' + esc(name) + '.</b></h3>' +
@@ -5081,7 +5089,7 @@ $$plans(p); planLinks();
 function planLinks() {
 document.querySelectorAll('.btn[data-ask]').forEach(function (a) {
 var P = PLAN[a.dataset.ask], n = type.value || S.niche;
-a.href = 'https://wa.me/917016401347?text=' + encodeURIComponent('Hi, I want to start the ' + P[0] + ' plan (' + P[1] + ' a month)' + (S.business.length > 1 ? ' for ' + S.business + (n ? ', ' + label(n) : '') + (S.city ? ', ' + S.city : '') + '.' + (S.offer && !bad ? ' My offer: ' + S.offer + '.' : '') : '.') + ' What are the next steps?');
+a.href = 'https://wa.me/917016401347?text=' + encodeURIComponent('Hi, I want to start with: ' + P.name + ' (' + P.price + ' ' + P.per + ')' + (S.business.length > 1 ? ' for ' + S.business + (n ? ', ' + label(n) : '') + (S.city ? ', ' + S.city : '') + '.' + (S.offer && !bad ? ' My offer: ' + S.offer + '.' : '') : '.') + ' What are the next steps?');
 });
 }
 function $$plans(p) { document.querySelectorAll('.plans .plan').forEach(function (el, i) { el.classList.toggle('fit', ['starter', 'growth', 'premium'][i] === p); }); }
@@ -5151,7 +5159,7 @@ var HI = {
 '#hero .h-xl': 'Aise ads jo scroll <b class="hi">rok</b> dein.',
 '#hero .lede': 'Restaurant, shop, salon, gym, coaching, property aur local services ke liye Instagram aur WhatsApp ads. Paise dene se pehle apne ads dekhiye.',
 '#hero .ctas .btn:nth-child(1) [data-roll]': 'Mere ads free dikhao',
-'#hero .ctas .btn:nth-child(2) [data-roll]': 'Plans ₹4,999 se',
+'#hero .ctas .btn:nth-child(2) [data-roll]': '₹499 se shuru',
 '#name .mk-eye': '<i></i>30 second mein, aapke liye',
 '#name .mk-h': 'Apna business bataiye.<br><b>Aapke ads yahin dikhenge.</b>',
 '#name .mk > .body': 'Business ka naam likhiye. Aapke ads, website aur plan usi hisaab se ban jayenge.',
@@ -5170,8 +5178,8 @@ var HI = {
 '#checks h2': 'Risky words <b class="hi">wahin ruk jaate hain.</b>',
 '#website .eyebrow': 'Website',
 '#website h2': 'Aapki website, <b class="hi">nayi ya upgrade.</b>',
-'#website .body': 'Achha ad tabhi kaam aata hai jab click ke baad achha page khule. Fast, phone-first website aapke plan ka hissa hai.',
-'#website .web-plans': '<b>Aapke plan mein:</b> Starter mein website ka free check. Growth mein ek page ki website, nayi ya upgrade. Premium mein 5 page tak ki website, har mahine update ke saath.',
+'#website .body': 'Achha ad tabhi kaam aata hai jab click ke baad achha page khule. Ek page ki fast, phone-first website, alag se.',
+'#website .web-plans': '<b>₹3,999 ek baar</b>, ek page ki website, nayi ya upgrade, pehle saal ki hosting ke saath. Uske baad ₹999 saal. Domain name alag hai aur aapke naam par rehta hai.',
 '#webWa [data-roll]': 'Website ke baare mein poochiye',
 '#samples .eyebrow': 'Sample websites',
 '#samples h2': 'Ek kholiye. <b class="hi">Apni wali sochiye.</b>',
@@ -5179,52 +5187,56 @@ var HI = {
 '#enquiries .eyebrow': 'Enquiry list',
 '#enquiries h2': 'Har enquiry ko <b class="hi">milega jawab.</b>',
 '#enquiries .body': 'Aapke ads se message aate hain. Phone par yeh list dikhati hai ki aaj kisko jawab dena hai, WhatsApp message likh deti hai aur agli date yaad rakhti hai. Send aap dabate hain.',
-'#enquiries .web-plans': '<b>Aapke plan mein:</b> Growth aur Premium ke saath shaamil.',
+'#enquiries .web-plans': 'Monthly plan mein <b>shaamil.</b>',
 '#enquiries .ctas .btn:nth-child(1) [data-roll]': 'Enquiry list kholiye',
 '#enquiries .ctas .btn:nth-child(2) [data-roll]': 'Iske baare mein poochiye',
 '.enq-top strong': '<b class="hi">3 logon</b> ko aaj jawab dena hai',
 '.enq-msg': '<small>WhatsApp message, bhejne ke liye taiyaar</small>Namaste Neha, aapne Membership ke baare mein poocha tha. Aap gym dekhne kis din aa sakti hain, subah ya shaam?',
 '#packages > .eyebrow': 'Packages',
-'#packages > h2': 'Kitna kaam <b class="hi">hum karein?</b>',
-'#packages .fine': 'Meta ka ad budget alag hai, jo aap seedha Meta ko dete hain.',
-'.every': '<b>Har plan mein:</b> ek story, ek carousel aur risky claims ka check.',
+'#packages > h2': '₹499 se shuru. <b class="hi">Pasand aaye to aage.</b>',
+'#packages .fine': 'Koi contract nahi. Har mahine pehle payment, aur agle mahine se pehle kabhi bhi rok sakte hain. Post hum daalein aur ek post boost karein? ₹999 mahina aur. Ad ka paisa alag hai, seedha Meta ko.',
+'.every': '<b>Hamesha shaamil:</b> har picture par aapka naam aur photo, ek baar changes, aur risky claims ka check.',
 '.steps h3': 'WhatsApp karne ke baad kya hota hai',
 '.steps li:nth-child(1)': '<b>Aap message karte hain</b><small>Apne business ke baare mein bataiye.</small>',
 '.steps li:nth-child(2)': '<b>Chhota sa form</b><small>Naam, area, offer, photos aur goal.</small>',
-'.steps li:nth-child(3)': '<b>Plan aur payment link</b><small>Payment ke baad kaam shuru hota hai.</small>',
-'.steps li:nth-child(4)': '<b>Aap approve karte hain</b><small>Ads aapke apne Meta account mein chalte hain. Aapke haan ke bina kuch live nahi hota.</small>',
+'.steps li:nth-child(3)': '<b>Jo chuna, uska payment</b><small>Payment ke baad kaam shuru. Website mein aadha pehle, aadha approve karne par.</small>',
+'.steps li:nth-child(4)': '<b>Aap approve karte hain</b><small>Pictures aur captions post karne ke liye taiyaar milte hain. Aapke haan ke bina kuch live nahi hota.</small>',
 '.faq h3': 'Chunne se pehle',
-'.faq details:nth-of-type(1) summary': 'Kya ads mere account mein chalenge?',
-'.faq details:nth-of-type(1) p': 'Haan. Ads aapke apne Meta ad account mein, aapke naam se chalte hain. Hum kabhi password nahi maangte.',
+'.faq details:nth-of-type(1) summary': 'Post kaun daalega?',
+'.faq details:nth-of-type(1) p': 'Aap, apne Instagram se, hamari di hui dates par. ₹999 mahina aur dein to hum daal denge, jo access aap dein usi se. Hum kabhi password nahi maangte.',
 '.faq details:nth-of-type(2) summary': 'Kya main sab pehle dekh sakta/sakti hoon?',
 '.faq details:nth-of-type(2) p': 'Haan. Aapke approve kiye bina kuch live nahi hota.',
 '.faq details:nth-of-type(3) summary': 'Enquiries ya sales ki guarantee hai?',
 '.faq details:nth-of-type(3) p': 'Nahi. Result aapke offer, area aur budget par depend karta hai. Jo number ka vaada kare, woh andaza laga raha hai.',
 '.faq details:nth-of-type(4) summary': 'Kya reels bhi milti hain?',
-'.faq details:nth-of-type(4) p': 'Nahi. Plan mein pictures, story, carousel, WhatsApp messages aur post plan hai. Har ad ke saath ek chhota video idea milta hai jo aap khud shoot kar sakte hain.',
+'.faq details:nth-of-type(4) p': 'Nahi. Pictures, captions, stories aur WhatsApp replies milte hain; Monthly mein carousel aur posting dates bhi. Studio mein har ad ke saath ek chhota video idea milta hai jo aap khud shoot kar sakte hain.',
 '.faq details:nth-of-type(5) summary': 'Changes, cancel aur refund ka kya?',
 '.faq details:nth-of-type(5) p': 'Ye sab service agreement mein likha hai, jo aap payment se pehle padhte hain. <a href="how-it-works.html">Poora process dekhiye</a>.',
 '#checks li:nth-child(1) div': '<b>Risky claims nahi</b><small>English, Hindi aur Hinglish ke aam risky words pakde jaate hain. Sabse risky words download rok dete hain.</small>',
 '#checks li:nth-child(2) div': '<b>Banaye hue numbers nahi</b><small>Jo review, rating, price ya offer aapne nahi diya, woh hum kabhi nahi jodte.</small>',
 '#checks li:nth-child(3) div': '<b>Pehle aapki haan</b><small>Aapke haan kehne tak kuch live nahi hota.</small>',
 '#checks li:nth-child(4) div': '<b>Local lagta hai</b><small>Ad mein aapka area hota hai, taaki log jaanein aap paas mein hain.</small>',
-'.plan:nth-child(1) > p': 'Ek offer ke saath shuru kijiye.',
-'.plan:nth-child(2) > p': 'Ads, lead form aur ek page ki website.',
-'.plan:nth-child(2) .enq': 'Enquiry list dekhiye', '.plan:nth-child(3) .enq': 'Enquiry list dekhiye',
-'.plan:nth-child(3) > p': 'Poora mahina hum sambhalenge, website ke saath.',
+'.plan:nth-child(1) > p': 'Pehle apne posts dekhiye, phir aage badhiye.',
+'.plan:nth-child(1) .price span': 'ek baar', '.plan:nth-child(2) .price span': 'har mahine', '.plan:nth-child(3) .price span': 'ek baar',
+'.plan:nth-child(1) ul': '<li>4 posts, captions ke saath</li><li>1 story</li><li>2 WhatsApp replies</li><li>30 din mein aage badhein to ₹499 pehle mahine mein kam</li>',
+'.plan:nth-child(2) ul': '<li>12 posts, captions ke saath</li><li>4 stories aur 1 carousel</li><li>3 WhatsApp replies</li><li>Mahine bhar ki posting dates</li><li>Phone par enquiry list <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">Enquiry list dekhiye</a></li><li>3 mahine ek saath: ₹3,999</li>',
+'.plan:nth-child(3) ul': '<li>Ek page ki website, nayi ya upgrade</li><li>WhatsApp, call aur map button</li><li>Pehle saal ki hosting shaamil, phir ₹999 saal</li><li>Domain name alag, aapke naam par</li><li>3 mahine ke posts ke saath: ₹6,999</li>',
+'.plan:nth-child(2) > p': 'Poore mahine ke posts, daalne ke liye taiyaar.',
+'.plan:nth-child(3) > p': 'Ek page, jahan se log seedha WhatsApp karein.',
 '#end .ctas .btn:nth-child(1) [data-roll]': 'Studio kholiye',
 '.nav .btn.small [data-roll]': 'Mere ads',
 '#end .eyebrow': 'Aakhri card',
 '#endTitle': 'Ye wala <b class="hi">aapka hai.</b>',
 '.lead-t': 'Ya apni details WhatsApp par bhejiye.',
 '#mkMore .field:nth-child(1) > span': 'Kis tarah ka business', '#mkMore .field:nth-child(2) > span': 'Sheher', '#mkMore .field:nth-child(3) > span': 'Area ya locality <em>optional</em>',
-'#mkMore .field:nth-child(4) > span': 'Sabse zyada kya chahiye', '#mkMore .field:nth-child(5) > span': 'Har mahine hamare liye budget', '#mkMore .field:nth-child(6) > span': 'Abhi website hai?',
+'#mkMore .field:nth-child(4) > span': 'Sabse zyada kya chahiye', '#mkMore .field:nth-child(5) > span': 'Kis se shuru karein', '#mkMore .field:nth-child(6) > span': 'Abhi website hai?',
 '.wa-fab span': 'WhatsApp par baat karein'
 };
-[['starter', 'Starter'], ['growth', 'Growth'], ['premium', 'Premium']].forEach(function (p) {
-HI['.ask[data-tier="' + p[0] + '"]'] = 'Pehle mere ' + p[1] + ' ads dikhao';
-HI['[data-ask="' + p[0] + '"] [data-roll]'] = 'WhatsApp par ' + p[1] + ' shuru karein';
-});
+HI['.ask[data-tier="starter"]'] = HI['.ask[data-tier="growth"]'] = 'Pehle mere ads free dikhao';
+HI['.ask[data-tier="premium"]'] = 'Sample websites dekhiye';
+HI['[data-ask="starter"] [data-roll]'] = '₹499 se WhatsApp par shuru';
+HI['[data-ask="growth"] [data-roll]'] = 'Monthly WhatsApp par shuru';
+HI['[data-ask="premium"] [data-roll]'] = 'Meri website banwaiye';
 var EN = {}, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 Object.keys(HI).forEach(function (k) { var e = document.querySelector(k); if (e) EN[k] = e.__src || e.innerHTML; });
 window.L = function (en, hi) { return document.documentElement.dataset.lang === 'hi' ? hi : en; };
