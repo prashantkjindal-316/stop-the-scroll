@@ -916,10 +916,10 @@ html.pv-open { overflow: hidden; }
 .v-fan img:nth-child(1) { --r: -12deg; --y: 22px; } .v-fan img:nth-child(2) { --r: -6deg; --y: 6px; animation-delay: .08s; } .v-fan img:nth-child(3) { --r: 0deg; --y: -6px; z-index: 2; animation-delay: .16s; } .v-fan img:nth-child(4) { --r: 6deg; --y: 6px; animation-delay: .24s; } .v-fan img:nth-child(5) { --r: 12deg; --y: 22px; animation-delay: .32s; }
 .v-fan img { transform: translateY(var(--y)) rotate(var(--r)); } .v-fan img:hover { transform: translateY(-14px) scale(1.12); z-index: 3; }
 @keyframes fan { from { opacity: 0; transform: translateY(70px) rotate(0); } }
-.v-stories { display: flex; gap: 10px; } .v-stories span { position: relative; border-radius: 14px; overflow: hidden; border: 2px solid #ffffff33; } .v-stories img { width: 118px; aspect-ratio: 9/16; object-fit: cover; }
+.v-stories { display: flex; gap: 10px; } .v-stories span { position: relative; border-radius: 14px; overflow: hidden; border: 2px solid #ffffff33; } .v-stories canvas { display: block; width: 118px; height: auto; } .v-stories img { width: 118px; aspect-ratio: 9/16; object-fit: cover; }
 .v-stories b { position: absolute; top: 6px; left: 8px; right: 8px; height: 3px; border-radius: 2px; background: #fff5; z-index: 1; } .v-stories b:after { content: ""; display: block; height: 100%; width: 0; background: #fff; animation: fill 6s linear var(--d) infinite; }
 @keyframes fill { 25%, 100% { width: 100%; } }
-.v-car { width: 190px; position: relative; } .v-strip { display: flex; width: 100%; animation: slide 10s cubic-bezier(.7,0,.2,1) infinite; } .v-strip img { width: 190px; flex: none; aspect-ratio: 4/5; object-fit: cover; }
+.v-car { width: 190px; position: relative; } .v-strip { display: flex; width: 100%; animation: slide 10s cubic-bezier(.7,0,.2,1) infinite; } .v-strip canvas { width: 190px; height: 237.5px; flex: none; display: block; } .v-strip img { width: 190px; flex: none; aspect-ratio: 4/5; object-fit: cover; }
 .v-car { overflow: hidden; border-radius: 12px; box-shadow: 0 12px 30px #000a; } .v-car em { position: absolute; right: 8px; bottom: 8px; font: 700 12px var(--f-body); background: #000c; color: #fff; border-radius: 99px; padding: 4px 10px; }
 @keyframes slide { 0%, 14% { transform: none; } 20%, 34% { transform: translateX(-100%); } 40%, 54% { transform: translateX(-200%); } 60%, 74% { transform: translateX(-300%); } 80%, 94% { transform: translateX(-400%); } }
 .v-wa { width: min(340px, 100%); display: flex; flex-direction: column; gap: 7px; background: #0b141a; border-radius: 16px; padding: 0 12px 14px; overflow: hidden; } .v-wa u { text-decoration: none; margin: 0 -12px 4px; padding: 10px 14px; background: #1f2c34; font: 700 13.5px var(--f-body); color: #fff; }
@@ -936,7 +936,7 @@ html.pv-open { overflow: hidden; }
 .v-web { width: min(360px, 100%); height: 214px; overflow: hidden; border-radius: 12px; background: #fff; } .v-web u, .v-dom u { display: flex; justify-content: space-between; gap: 8px; text-decoration: none; background: #e9e9ef; color: #14141a; font: 600 12.5px var(--f-body); padding: 9px 14px; overflow-wrap: anywhere; } .v-web i { font-style: normal; color: #0a8f3c; white-space: nowrap; } .v-web img { width: 100%; }
 .v-dom { display: grid; gap: 14px; justify-items: center; } .v-dom u { border-radius: 99px; font-size: 18px; padding: 14px 26px; } .v-dom span { font: 700 14px var(--f-body); color: #8FF5D2; }
 @media (prefers-reduced-motion: reduce) { .pd-pic * { animation: none !important; } }
-@media (max-width: 560px) { .pd-pic { padding: 14px 8px; } .v-fan img { width: 92px; margin: 0 -20px; } .v-stories { gap: 5px; } .v-stories img { width: 66px; } .v-pin img { width: 92px; } .v-phones { gap: 10px; } }
+@media (max-width: 560px) { .pd-pic { padding: 14px 8px; } .v-fan img { width: 92px; margin: 0 -20px; } .v-stories { gap: 5px; } .v-stories img, .v-stories canvas { width: 62px; } .v-pin img { width: 92px; } .v-phones { gap: 10px; } }
 .pd-designs, #pd .pv-plans button { min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink); padding: 0 14px; font: 600 13.5px var(--f-body); cursor: pointer; }
 #pd .pv-plans button[aria-pressed=true] { background: #EEEDF7; color: #04050A; } .pd-designs { margin-top: 16px; }
 .pd-add { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 14px; color: var(--ink-2); min-height: 44px; } .pd-add input { width: 22px; height: 22px; flex: none; }
@@ -979,6 +979,10 @@ html.pv-open { overflow: hidden; }
 .end-bot > .body { background: rgba(8,9,16,.84); }
 
 .paynote { margin: 6px 0 0; text-align: center; font: 400 13px/1.45 var(--f-body); color: rgba(238,237,247,.78); }
+
+.pd-try { display: inline-flex; align-items: center; text-decoration: none; background: #8FF5D2; color: #05271d; border-color: #8FF5D2; font-weight: 800; font-size: 16px; min-height: 50px; padding: 0 22px; }
+.pv-sw { margin: 0 0 22px; } .pv-sw b { display: block; margin-bottom: 2px; } .pv-sw div { display: flex; overflow-x: auto; border-radius: 14px; scroll-snap-type: x proximity; margin-top: 8px; } .pv-sw canvas { flex: 0 0 20%; min-width: 168px; aspect-ratio: 4/5; height: auto; scroll-snap-align: start; display: block; }
+.pd-items .pd-pick { margin: 12px 0 8px; font-weight: 700; color: var(--ink); }
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ad Studio","serviceType":"Instagram and WhatsApp ads for local businesses","areaServed":{"@type":"Country","name":"India"},"url":"https://prashantkjindal-316.github.io/stop-the-scroll/","provider":{"@type":"Organization","name":"Ad Studio","telephone":"+91 70164 01347"},"offers":[{"@type":"Offer","name":"First pack, 4 posts, once","price":"499","priceCurrency":"INR"},{"@type":"Offer","name":"Monthly, 12 posts, per month","price":"1499","priceCurrency":"INR"},{"@type":"Offer","name":"Monthly + Page, 12 posts and Instagram page setup, per month","price":"1999","priceCurrency":"INR"},{"@type":"Offer","name":"One-page website, once","price":"3999","priceCurrency":"INR"}]}</script>
@@ -1193,19 +1197,19 @@ html.pv-open { overflow: hidden; }
     <div class="plans">
       <article class="plan" data-reveal>
         <h3>First pack</h3><div class="price"><b>₹499</b><span>once</span></div><p>See your own posts before you commit.</p>
-        <ul><li>4 posts, each a picture with its caption</li><li>1 story: a full-screen picture that shows for 24 hours</li><li>2 ready WhatsApp messages</li><li>Your Instagram bio, written for you</li><li>₹499 comes off your first month if you continue within 30 days</li></ul>
+        <ul><li>4 posts, each a picture with its caption</li><li>1 story from 12 special designs: a vote, a chat, a map and more</li><li>2 WhatsApp messages written for your trade, in your name</li><li>Your Instagram bio, written for you</li><li>₹499 comes off your first month if you continue within 30 days</li></ul>
         <button type="button" class="see" data-see="starter">See this month’s sample pack</button>
         <button type="button" class="see" data-library="starter">Choose from all <i data-count>200+</i> designs</button>
-        <a class="btn ghost" data-ask="starter" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20First%20pack%20for%20%E2%82%B9499." target="_blank" rel="noopener"><span data-roll>See details and start at ₹499</span></a>
+        <a class="btn ghost" data-ask="starter" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20First%20pack%20for%20%E2%82%B9499." target="_blank" rel="noopener"><span data-roll>See the First pack</span></a>
         <a class="ask" href="#studio" data-studio data-tier="starter">See my ads first, free</a>
       </article>
       <article class="plan pop" data-reveal>
         <span class="tag">Recommended</span>
         <h3>Monthly</h3><div class="price"><b>₹1,499</b><span>per month</span></div><p>A full month of posts, ready to put up.</p>
-        <ul><li>12 posts with captions, about 3 a week</li><li>4 stories and 1 carousel: one post with 5 pictures to swipe</li><li>3 ready WhatsApp messages: welcome, follow-up and visit reminder</li><li>A posting date on every post</li><li>Your Instagram bio, written for you</li><li>Enquiry follow-up list for your phone <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">See the enquiry list</a></li><li>Pay for 3 months together: ₹3,999</li></ul>
+        <ul><li>12 posts with captions, about 3 a week</li><li>4 stories, from 12 designs, and 1 carousel, from 6 designs</li><li>3 WhatsApp messages written for your trade, in your name</li><li>A posting date on every post</li><li>Your Instagram bio, written for you</li><li>Enquiry follow-up list for your phone <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">See the enquiry list</a></li><li>Pay for 3 months together: ₹3,999</li></ul>
         <button type="button" class="see" data-see="growth">See this month’s sample pack</button>
         <button type="button" class="see" data-library="growth">Choose from all <i data-count>200+</i> designs</button>
-        <a class="btn" data-ask="growth" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20Monthly%20plan%20for%20%E2%82%B91%2C499." target="_blank" rel="noopener"><span data-roll>See details and start Monthly</span></a>
+        <a class="btn" data-ask="growth" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20Monthly%20plan%20for%20%E2%82%B91%2C499." target="_blank" rel="noopener"><span data-roll>See the Monthly plan</span></a>
         <a class="ask" href="#studio" data-studio data-tier="growth">See my ads first, free</a>
       </article>
       <article class="plan" data-reveal>
@@ -1213,24 +1217,24 @@ html.pv-open { overflow: hidden; }
         <ul><li>Everything in Monthly</li><li>Page setup in month one: name line, bio, profile picture and WhatsApp button steps</li><li>5 highlight covers, the round buttons under your bio</li><li>3 pinned posts: your offer, how it works, how to reach you</li><li>Each month your bio and offer cover change with your new offer</li><li>3 months: ₹5,499. With a website too: ₹8,499</li></ul>
         <button type="button" class="see" data-see="page">See this month’s sample pack</button>
         <button type="button" class="see" data-library="page">Choose from all <i data-count>200+</i> designs</button>
-        <a class="btn ghost" data-ask="page" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20Monthly%20%2B%20Page%20plan%20for%20%E2%82%B91%2C999." target="_blank" rel="noopener"><span data-roll>See details: posts + page</span></a>
+        <a class="btn ghost" data-ask="page" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20Monthly%20%2B%20Page%20plan%20for%20%E2%82%B91%2C999." target="_blank" rel="noopener"><span data-roll>See Monthly + Page</span></a>
         <a class="ask" href="#studio" data-studio data-tier="page">See my ads first, free</a>
       </article>
       <article class="plan" data-reveal>
         <h3>Website</h3><div class="price"><b>₹3,999</b><span>once</span></div><p>One page that turns visitors into WhatsApp chats.</p>
         <ul><li>One-page website, new or upgraded</li><li>WhatsApp, call and map buttons</li><li>First year of hosting included, then ₹999 a year</li><li>Domain name extra, in your name</li><li>With 3 months of posts: ₹6,999 together</li></ul>
-        <a class="btn ghost" data-ask="premium" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20a%20one-page%20website%20for%20%E2%82%B93%2C999." target="_blank" rel="noopener"><span data-roll>See details: website</span></a>
+        <a class="btn ghost" data-ask="premium" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20a%20one-page%20website%20for%20%E2%82%B93%2C999." target="_blank" rel="noopener"><span data-roll>See the Website plan</span></a>
         <a class="ask" href="#samples" data-tier="premium">See sample websites</a>
       </article>
     </div>
     <p class="fine" data-reveal>No contract. We never ask for your password. You pay before each month and can stop before the next one. Want us to put the posts up and boost one? Add ₹999 a month. Ad money is separate and goes to Meta directly.</p>
     <div class="steps" data-reveal>
-      <h3>What happens after you message us</h3>
+      <h3>How it works</h3>
       <ol>
-        <li><b>You message us</b><small>Tell us about your business on WhatsApp.</small></li>
-        <li><b>A short form</b><small>Your name, area, offer, photos and goal.</small></li>
-        <li><b>You pay for what you picked</b><small>Work starts after payment. A website is half to start, half when you approve it.</small></li>
-        <li><b>You approve</b><small>You get the pictures and captions, ready to post. Nothing goes live without your yes.</small></li>
+        <li><b>Try it free</b><small>See posts, stories and messages with your own shop name. <a href="my-pack.html?plan=starter">Try it now</a></small></li>
+        <li><b>Pay for the plan you want</b><small>Razorpay handles the payment. You get a private link that opens your plan. A website is half to start, half when you approve it.</small></li>
+        <li><b>Choose, or let us choose</b><small>Pick your designs and change any word. Or tap “Do it for me” and we make it for you.</small></li>
+        <li><b>Download and post</b><small>Pictures, captions and messages in one file, with a simple guide. Nothing goes live without your yes.</small></li>
       </ol>
     </div>
     <div class="faq" data-reveal>
@@ -2866,6 +2870,460 @@ return big || get('s/' + name) || (px > 420 ? null : cache[name] && cache[name].
 };
 SP.models = function (n) { var a = [], i; for (i = 0; i < SP.photoCount(n); i++) a.push('people/s/' + n + '-' + (i + 1) + '.webp'); return a; };
 SP.stockReady = function (n, k) { var c = cache[n + '-' + (k % SP.photoCount(n) + 1)]; return !!(c && c.ok); };
+})();
+
+</script>
+<script>
+(function () {
+'use strict';
+var SP = window.SP; if (!SP) return;
+var S = `
+dental.en|Your teeth called. *They miss you.*|When was your last check-up?|Honestly, which one are you?|Night brusher|Too sleepy|Bring old X-rays or reports|Note the medicines you take|Write your questions on your phone|Only sweets harm teeth.|Skipping the night brush matters too.|Cold water makes one tooth zing. Is that okay?|Please let the dentist see it. Which day suits you?|Check-up|Cleaning|Fillings|Braces advice
+dental.hg|Aapke daant *yaad kar rahe hain.*|Pichla check-up kab hua tha?|Sach bataiye, aap kaun hain?|Raat ko brush|Neend aa gayi|Purane X-ray ya report le aaiye|Apni dawaiyan likh lijiye|Sawaal phone mein note kijiye|Sirf meetha daant kharab karta hai.|Raat ka brush chhodna bhi utna hi bura hai.|Thande paani se ek daant mein jhunjhunahat hoti hai. Theek hai?|Ek baar doctor ko dikha lijiye. Kaunsa din sahi rahega?|Check-up|Cleaning|Filling|Braces ki salah
+dental.hi|आपके दाँत *याद कर रहे हैं।*|पिछला चेक-अप कब हुआ था?|सच बताइए, आप कौन हैं?|रात को ब्रश|नींद आ गई|पुराने एक्स-रे या रिपोर्ट ले आइए|अपनी दवाइयाँ लिख लीजिए|सवाल फ़ोन में नोट कीजिए|सिर्फ़ मीठा दाँत ख़राब करता है।|रात का ब्रश छोड़ना भी उतना ही बुरा है।|ठंडे पानी से एक दाँत में झनझनाहट होती है। ठीक है?|एक बार डॉक्टर को दिखा लीजिए। कौन सा दिन सही रहेगा?|चेक-अप|क्लीनिंग|फ़िलिंग|ब्रेसेस की सलाह
+skin.en|Stop asking *your cousin* about your skin.|Ask someone who studied it.|Be honest. Sunscreen today?|Yes, applied|Forgot again|Come with a clean face|Bring the creams you use|Note when it started|Sunscreen is only for summer.|Daylight reaches your skin all year.|I get the same pimple every month. Why?|There can be many reasons. The doctor will look and explain.|Acne|Pigmentation|Hair fall|Dry skin
+skin.hg|Skin ka sawaal *cousin se* mat poochhiye.|Jisne padha hai, usse poochhiye.|Sach bataiye, aaj sunscreen lagaya?|Haan, lagaya|Phir bhool gaye|Saaf chehre ke saath aaiye|Jo cream lagate hain, le aaiye|Kab shuru hua, likh lijiye|Sunscreen sirf garmi mein lagta hai.|Dhoop poore saal skin tak pahunchti hai.|Har mahine wahi pimple aata hai. Kyun?|Kai wajah ho sakti hain. Doctor dekhkar samjhayenge.|Acne|Pigmentation|Baal jhadna|Dry skin
+physio.en|Your chair is *winning.*|Eight hours sitting. Your back noticed.|Right now, how are you sitting?|Straight, promise|Like a prawn|Wear loose clothes|Bring scans and reports|Show us where it hurts|Rest is always the answer.|Often the right movement helps more.|My neck is stiff by evening. Can I come?|Yes. We will check how you move first. Morning or evening?|Back and neck|Knee and shoulder|After surgery|Sports injury
+physio.hg|Aapki kursi *jeet rahi hai.*|Aath ghante baithe. Kamar ko pata hai.|Abhi kaise baithe hain?|Bilkul seedhe|Jhinge jaise|Dheele kapde pehniye|Scan aur report le aaiye|Dard ki jagah bataiye|Dard mein bas aaram karna chahiye.|Aksar sahi movement zyada kaam aati hai.|Shaam tak gardan jakad jaati hai. Aa sakte hain?|Haan. Pehle dekhenge aap kaise hilte hain. Subah ya shaam?|Kamar aur gardan|Ghutna aur kandha|Surgery ke baad|Sports injury
+builder.en|Come see it *in daylight.*|A plan on paper hides a lot.|What matters more to you?|Morning sun|Short commute|Visit in daylight|Ask for the RERA number|Check the carpet area|Bigger number means bigger home.|Carpet area is what you walk on.|Can I see the site this weekend?|Yes. Saturday or Sunday, which works?|Site visit|Floor plans|Carpet area|Papers to check
+builder.hg|*Din ki roshni* mein dekhiye.|Kaagaz par plan bahut kuch chhupata hai.|Aapke liye zyada zaroori kya hai?|Subah ki dhoop|Kam travel|Din mein visit kijiye|RERA number poochhiye|Carpet area dekhiye|Bada number matlab bada ghar.|Chalte aap carpet area par hain.|Is weekend site dekh sakte hain?|Haan. Shanivaar ya Ravivaar?|Site visit|Floor plan|Carpet area|Zaroori papers
+agent.en|Ten visits or *three good ones?*|Tell us what you need first.|Pick one.|Close to work|Close to family|Fix your budget first|List three must-haves|Visit at rush hour too|The first flat you see is never right.|If it fits your list, it is right.|2 BHK near the metro. Anything?|Tell me your budget and move date, I will shortlist.|Rent|Buy|Sell|Shops
+agent.hg|Das visit ya *teen sahi wali?*|Pehle bataiye kya chahiye.|Ek chuniye.|Office ke paas|Family ke paas|Pehle budget tay kijiye|Teen zaroori cheezein likhiye|Rush hour mein bhi dekhiye|Pehla flat kabhi sahi nahi hota.|List se match kare to sahi hai.|Metro ke paas 2 BHK milega?|Budget aur shift ki date bataiye, shortlist bhejte hain.|Rent|Kharidna|Bechna|Dukaan
+tuition.en|One doubt today saves *ten in March.*|Ask it now, not the night before.|How do you study best?|Early morning|Late night|Bring your last test paper|Tell us the hard chapter|Sit in one class first|Toppers study all day.|A fixed daily hour beats one long Sunday.|My child is stuck in maths. Can we try a class?|Yes, sit in one class first. Which class and board?|Maths|Science|English|Board exam practice
+tuition.hg|Aaj ka ek doubt, *March ke das bachata hai.*|Abhi poochhiye, exam se ek raat pehle nahi.|Padhai kab best hoti hai?|Subah jaldi|Raat ko|Pichla test paper le aaiye|Mushkil chapter bataiye|Pehle ek class mein baithiye|Topper din bhar padhte hain.|Roz ka ek ghanta, Sunday ke paanch se behtar.|Bachcha maths mein atak raha hai. Demo class milegi?|Haan, pehle ek class dekhiye. Kaunsi class aur board?|Maths|Science|English|Board exam practice
+tuition.hi|आज का एक सवाल, *मार्च के दस बचाता है।*|अभी पूछिए, परीक्षा से एक रात पहले नहीं।|पढ़ाई कब अच्छी होती है?|सुबह जल्दी|रात को|पिछला टेस्ट पेपर ले आइए|मुश्किल चैप्टर बताइए|पहले एक क्लास में बैठिए|टॉपर दिन भर पढ़ते हैं।|रोज़ का एक घंटा, रविवार के पाँच से बेहतर।|बच्चा गणित में अटक रहा है। डेमो क्लास मिलेगी?|हाँ, पहले एक क्लास देखिए। कौन सी क्लास और बोर्ड?|गणित|विज्ञान|अंग्रेज़ी|बोर्ड की तैयारी
+online.en|Closed the tab again? *Same.*|Start with one lesson, not the whole course.|When will you learn?|Lunch break|After dinner|Pick a fixed time|Keep a notebook open|Finish one lesson fully|You need hours every day.|Thirty steady minutes add up.|I work full time. Can I manage?|Tell me your free hours and I will suggest a start.|Course outline|Class timings|Fees|Who it suits
+online.hg|Phir se tab band kiya? *Hum bhi.*|Poora course nahi, bas ek lesson se shuru.|Kab seekhenge?|Lunch break|Dinner ke baad|Ek time pakka kijiye|Notebook khuli rakhiye|Ek lesson poora kijiye|Roz ghanton chahiye.|Roz ke 30 minute bhi jud jaate hain.|Full time job hai. Ho payega?|Free time bataiye, kahan se shuru karein bata denge.|Course outline|Class timing|Fees|Kiske liye hai
+restaurant.en|*Nobody* is cooking tonight.|Say yes before someone opens the fridge.|Settle it. Tonight?|Biryani|Butter naan|Message us your headcount|Tell us about allergies|Come a little before rush|Good food needs a special day.|Tuesday works perfectly.|Table for six at 8. Possible?|Let me check. Anyone vegetarian or with allergies?|Family table|Lunch|Takeaway|Party orders
+restaurant.hg|Aaj raat *koi khana nahi banayega.*|Fridge khulne se pehle haan bol dijiye.|Faisla kijiye. Aaj raat?|Biryani|Butter naan|Kitne log hain, bata dijiye|Allergy ho to pehle bataiye|Rush se thoda pehle aaiye|Accha khana sirf khaas din par.|Mangalvaar bhi chalega.|8 baje 6 logon ki table milegi?|Dekhte hain. Koi vegetarian ya allergy hai?|Family table|Lunch|Takeaway|Party order
+restaurant.hi|आज रात *कोई खाना नहीं बनाएगा।*|फ्रिज खुलने से पहले हाँ बोल दीजिए।|फ़ैसला कीजिए। आज रात?|बिरयानी|बटर नान|कितने लोग हैं, बता दीजिए|एलर्जी हो तो पहले बताइए|भीड़ से थोड़ा पहले आइए|अच्छा खाना सिर्फ़ ख़ास दिन पर।|मंगलवार भी चलेगा।|8 बजे 6 लोगों की टेबल मिलेगी?|देखते हैं। कोई शाकाहारी या एलर्जी है?|फ़ैमिली टेबल|लंच|टेकअवे|पार्टी ऑर्डर
+cafe.en|Your *"five minute"* coffee.|We both know it is an hour.|Today's mood?|Hot coffee|Cold coffee|Come before 5 for a quiet seat|Ask what goes with your drink|Bring the book you never finish|Coffee is only for mornings.|4 pm would like a word.|Do you have a quiet corner to work?|Tell me your time, I will say when it is calm.|Coffee|Shakes|Snacks|Birthday table
+cafe.hg|Aapki *"paanch minute"* wali coffee.|Dono jaante hain, ek ghanta lagega.|Aaj ka mood?|Garam coffee|Cold coffee|Shaant seat ke liye 5 se pehle aaiye|Drink ke saath kya lein, poochhiye|Woh adhoori kitaab le aaiye|Coffee sirf subah ki cheez hai.|Shaam ke 4 baje kuch kehna hai.|Kaam ke liye shaant kona milega?|Time bataiye, kab bheed kam hoti hai bata denge.|Coffee|Shakes|Snacks|Birthday table
+cafe.hi|आपकी *"पाँच मिनट"* वाली कॉफ़ी।|दोनों जानते हैं, एक घंटा लगेगा।|आज का मूड?|गरम कॉफ़ी|कोल्ड कॉफ़ी|शांत सीट के लिए 5 से पहले आइए|ड्रिंक के साथ क्या लें, पूछिए|वह अधूरी किताब ले आइए|कॉफ़ी सिर्फ़ सुबह की चीज़ है।|शाम के 4 बजे कुछ कहना है।|काम के लिए शांत कोना मिलेगा?|समय बताइए, कब भीड़ कम होती है बता देंगे।|कॉफ़ी|शेक|स्नैक्स|बर्थडे टेबल
+salon.en|That bun has done *enough.*|Give your hair one good hour.|Your next look?|Just a trim|Something bold|Save a photo you like|Tell us your last colour date|Come with dry hair|Trimming makes hair grow faster.|It removes split ends so hair looks fuller.|I saw this cut online. Will it suit me?|Send the photo. We will tell you honestly.|Cut and style|Colour|Facial|Bridal
+salon.hg|Us bun ne *bahut kaam kar liya.*|Baalon ko ek accha ghanta dijiye.|Agla look?|Bas trim|Kuch bold|Pasand ki photo save kijiye|Pichla colour kab hua, bataiye|Sookhe baalon mein aaiye|Trim se baal jaldi badhte hain.|Split ends hatte hain, isliye ghane lagte hain.|Ye cut online dekha. Mujh par jamega?|Photo bhejiye. Sach sach bata denge.|Cut aur style|Colour|Facial|Bridal
+salon.hi|उस जूड़े ने *बहुत काम कर लिया।*|बालों को एक अच्छा घंटा दीजिए।|अगला लुक?|बस ट्रिम|कुछ नया|पसंद की फ़ोटो सेव कीजिए|पिछला कलर कब हुआ, बताइए|सूखे बालों में आइए|ट्रिम से बाल जल्दी बढ़ते हैं।|दोमुँहे सिरे हटते हैं, इसलिए घने लगते हैं।|यह कट ऑनलाइन देखा। मुझ पर जँचेगा?|फ़ोटो भेजिए। सच-सच बता देंगे।|कट और स्टाइल|कलर|फ़ेशियल|ब्राइडल
+gym.en|Monday *is not coming.*|Start on whatever today is.|When do you train?|Before work|After work|Bring water and a towel|Wear shoes that grip|Tell the coach any old injury|You need to be fit to join.|You join to begin. Everyone did.|I have never been to a gym. Is that okay?|That is how most people start. Morning or evening?|Strength|Cardio|Beginner batch|Personal training
+gym.hg|Monday *nahi aane wala.*|Aaj jo bhi din hai, wahin se shuru.|Workout kab?|Office se pehle|Office ke baad|Paani aur towel le aaiye|Grip wale joote pehniye|Purani chot coach ko bataiye|Join karne ke liye fit hona zaroori hai.|Shuru karne ke liye hi join karte hain.|Kabhi gym nahi gaye. Chalega?|Zyadatar log aise hi shuru karte hain. Subah ya shaam?|Strength|Cardio|Beginner batch|Personal training
+gym.hi|सोमवार *नहीं आने वाला।*|आज जो भी दिन है, वहीं से शुरू।|वर्कआउट कब?|ऑफ़िस से पहले|ऑफ़िस के बाद|पानी और तौलिया ले आइए|ग्रिप वाले जूते पहनिए|पुरानी चोट कोच को बताइए|जॉइन करने के लिए फ़िट होना ज़रूरी है।|शुरू करने के लिए ही जॉइन करते हैं।|कभी जिम नहीं गए। चलेगा?|ज़्यादातर लोग ऐसे ही शुरू करते हैं। सुबह या शाम?|स्ट्रेंथ|कार्डियो|बिगिनर बैच|पर्सनल ट्रेनिंग
+yoga.en|Can't touch your toes? *Perfect.*|That is what day one looks like.|Your kind of practice?|Slow and calm|Strong and sweaty|Come on a light stomach|Bring your own mat|Tell the teacher about any pain|Yoga is only for flexible people.|Flexible is where some people end up.|I am very stiff. Can I join?|Yes. Start with the beginners batch. Morning or evening?|Beginners|Morning batch|Evening batch|Breathing
+yoga.hg|Haath pair tak nahi pahunchta? *Badhiya.*|Pehla din aisa hi hota hai.|Aapka style?|Dheema aur shaant|Zor wala|Halke pet aaiye|Apni mat le aaiye|Dard ho to teacher ko bataiye|Yoga sirf lachile logon ke liye hai.|Lachila to log baad mein bante hain.|Sharir bahut jakda hai. Aa sakte hain?|Haan. Beginners batch se shuru kijiye. Subah ya shaam?|Beginners|Subah ka batch|Shaam ka batch|Pranayam
+yoga.hi|हाथ पैर तक नहीं पहुँचता? *बढ़िया।*|पहला दिन ऐसा ही होता है।|आपका तरीक़ा?|धीमा और शांत|ज़ोर वाला|हल्के पेट आइए|अपनी मैट ले आइए|दर्द हो तो टीचर को बताइए|योग सिर्फ़ लचीले लोगों के लिए है।|लचीले तो लोग बाद में बनते हैं।|शरीर बहुत जकड़ा है। आ सकते हैं?|हाँ। बिगिनर बैच से शुरू कीजिए। सुबह या शाम?|बिगिनर|सुबह का बैच|शाम का बैच|प्राणायाम
+jewellery.en|She already *hinted twice.*|Come before the third one.|Which would you wear?|Everyday gold|One big set|Check the hallmark|Ask for the making charge|Keep the bill safe|Jewellery is only for weddings.|Light pieces are made for office days.|Do you have light earrings for daily wear?|Yes, shall I send photos here? What is your budget?|Daily wear|Bridal sets|Exchange|Repair and polish
+jewellery.hg|Unhone *do baar hint* de diya.|Teesre se pehle aa jaiye.|Kya pehnenge?|Roz ka sona|Ek bada set|Hallmark dekhiye|Making charge poochhiye|Bill sambhaal kar rakhiye|Gehne sirf shaadi ke liye hain.|Halke piece office ke liye hi bante hain.|Roz pehnne wali halki baaliyan hain?|Haan, yahin photo bhej dein? Budget kya hai?|Daily wear|Bridal set|Exchange|Repair aur polish
+boutique.en|Full wardrobe. *Nothing to wear.*|We know this story well.|Tonight's pick?|Cotton suit|Silk saree|Bring your best fitting kurta|Send the function date|Try it with your footwear|Custom fitting takes forever.|Give the date first and we plan around it.|I need a blouse stitched by the 20th. Possible?|Send the fabric photo. I will check the date and confirm.|Suits|Sarees|Blouse stitching|Alterations
+boutique.hg|Almari bhari. *Pehnne ko kuch nahi.*|Ye kahani hum jaante hain.|Aaj kya?|Cotton suit|Silk saree|Best fitting wali kurti le aaiye|Function ki date bataiye|Footwear ke saath try kijiye|Fitting mein bahut time lagta hai.|Pehle date bataiye, usi hisaab se karte hain.|20 tareekh tak blouse sil jayega?|Kapde ki photo bhejiye. Date dekhkar pakka batate hain.|Suit|Saree|Blouse silai|Alteration
+mobile.en|9% battery *by lunch?*|Your phone is asking for help.|What do you check first?|Camera|Battery|Back up your photos first|Bring the bill if you have it|Remove your screen lock|Slow phone means new phone.|Sometimes it only needs storage or a battery.|Screen cracked. Repair or replace?|Tell me the model. I will share both costs.|New phones|Screen repair|Battery|Accessories
+mobile.hg|Lunch tak *9% battery?*|Phone madad maang raha hai.|Pehle kya dekhte hain?|Camera|Battery|Pehle photo backup kijiye|Bill ho to le aaiye|Screen lock hata dijiye|Phone slow matlab naya phone.|Kabhi sirf storage ya battery ki baat hoti hai.|Screen toot gayi. Repair ya naya?|Model bataiye. Dono ka kharcha bata denge.|Naye phone|Screen repair|Battery|Accessories
+bakery.en|Diet starts *after this slice.*|We will not tell anyone.|Team?|Chocolate|Fresh fruit|Order a day ahead|Tell us how many people|Spell the name for the cake|Eggless cake is dry.|Done right, most people cannot tell.|Cake for 15 people on Friday?|Yes, tell me the flavour and the name to write.|Birthday cakes|Eggless|Pastries|Sweets box
+bakery.hg|Diet *is slice ke baad.*|Hum kisi ko nahi batayenge.|Kaunsi team?|Chocolate|Fresh fruit|Ek din pehle order kijiye|Kitne log hain, bataiye|Cake par naam ki spelling bhejiye|Eggless cake sookha hota hai.|Sahi bane to pata hi nahi chalta.|Shukravaar ko 15 logon ka cake?|Haan, flavour aur naam bata dijiye.|Birthday cake|Eggless|Pastry|Mithai box
+bakery.hi|डाइट *इस स्लाइस के बाद।*|हम किसी को नहीं बताएँगे।|कौन सी टीम?|चॉकलेट|ताज़ा फल|एक दिन पहले ऑर्डर कीजिए|कितने लोग हैं, बताइए|केक पर नाम की स्पेलिंग भेजिए|एगलेस केक सूखा होता है।|सही बने तो पता ही नहीं चलता।|शुक्रवार को 15 लोगों का केक?|हाँ, फ़्लेवर और नाम बता दीजिए।|बर्थडे केक|एगलेस|पेस्ट्री|मिठाई बॉक्स
+autoservice.en|That noise *is not a feature.*|Let us listen to it.|Last service?|This year|What service?|Note when the noise starts|Take your papers and valuables out|Ask for the old parts back|If it runs, it is fine.|Small sounds become big bills.|My brakes squeak in the morning. Serious?|Best to check it. Can you bring it tomorrow?|General service|Brakes|AC check|Tyres
+autoservice.hg|Woh awaaz *feature nahi hai.*|Ek baar sunne dijiye.|Pichli service?|Isi saal|Kaunsi service?|Awaaz kab aati hai, note kijiye|Papers aur saamaan nikaal lijiye|Purane parts wapas maangiye|Chal rahi hai to theek hai.|Chhoti awaaz, bada bill ban jaati hai.|Subah brake se awaaz aati hai. Serious hai?|Check karwa lijiye. Kal la sakte hain?|General service|Brake|AC check|Tyre
+interior.en|That one corner *bothers you daily.*|Let us start there.|Your home should feel?|Calm and light|Warm and rich|Take photos in daylight|Measure the wall|List what must stay|Good design needs a big flat.|Small rooms gain the most from planning.|Only my living room. Do you take small work?|Send two photos and the size. We will talk ideas.|Living room|Kitchen|Bedroom|Wardrobes
+interior.hg|Woh ek kona *roz khatakta hai.*|Wahin se shuru karte hain.|Ghar kaisa lage?|Halka aur shaant|Garm aur rich|Din mein photo lijiye|Deewar naap lijiye|Kya rakhna hai, likhiye|Accha design bade flat mein hi hota hai.|Chhote kamre ko planning ka fayda zyada hota hai.|Sirf living room karna hai. Chhota kaam lete hain?|Do photo aur size bhejiye. Ideas par baat karte hain.|Living room|Kitchen|Bedroom|Wardrobe
+finance.en|July *always* sneaks up.|Send your papers before it does.|Your receipts live in?|A neat folder|A biscuit tin|Collect Form 16 and bank statements|List your deductions|Check your PAN and Aadhaar details|Salaried people can skip filing.|Many still need to file. Ask before you skip.|I changed jobs this year. Is filing harder?|Not much. Send both Form 16s and I will guide you.|Income tax return|GST|Company registration|Bookkeeping
+finance.hg|July *hamesha achanak* aata hai.|Usse pehle papers bhej dijiye.|Receipts kahan rehti hain?|Saaf folder mein|Biscuit ke dabbe mein|Form 16 aur bank statement nikaaliye|Deductions ki list banaiye|PAN aur Aadhaar ki details dekhiye|Salary walon ko return ki zaroorat nahi.|Kai logon ko phir bhi bharna hota hai. Pehle poochhiye.|Is saal job badli. Mushkil hoga?|Zyada nahi. Dono Form 16 bhejiye, hum samjha denge.|Income tax return|GST|Company registration|Bookkeeping
+pets.en|He heard *"bath"* and vanished.|We are patient with the shy ones.|Who rules your home?|The dog|The cat|Bring the vaccination card|Walk them before you come|Pack their favourite toy|Dogs need a bath every few days.|Too many baths can dry their skin.|He is scared of strangers. Will he be okay?|We go slowly. Tell me his name and what he likes.|Bath and brush|Nail trim|Food|Boarding
+pets.hg|*"Nahana"* suna aur gayab.|Sharmeele bachchon ke saath hum dheere chalte hain.|Ghar ka boss kaun?|Dog|Cat|Vaccination card le aaiye|Aane se pehle ghuma lijiye|Pasand ka khilauna rakhiye|Dog ko har kuch din mein nehlana chahiye.|Zyada nehlane se skin sookh sakti hai.|Ajnabiyon se darta hai. Theek rahega?|Hum dheere shuru karte hain. Naam aur pasand bataiye.|Bath aur brush|Nail trim|Food|Boarding
+travel.en|The group chat *needs a hero.*|Send one date. We will plan the rest.|This year?|Mountains|Beach|Fix dates before places|Keep ID copies on your phone|Tell us your real budget|Planning kills the fun.|It saves the fun from bad trains.|Four of us, five days, not too costly. Ideas?|Nice. Which month, and hills or sea?|Family trips|Honeymoon|Flights and trains|Visa papers
+travel.hg|Group chat ko *hero chahiye.*|Ek date bhejiye. Baaki plan hum banayenge.|Is saal?|Pahaad|Beach|Pehle date, phir jagah|ID ki copy phone mein rakhiye|Asli budget bataiye|Planning se maza chala jaata hai.|Planning maze ko kharab train se bachati hai.|Chaar log, paanch din, zyada mehnga nahi. Kuch bataiye?|Badhiya. Kaunsa mahina, pahaad ya samundar?|Family trip|Honeymoon|Flight aur train|Visa papers
+wedding.en|He said *"small wedding."*|The list has 400 names.|Your kind of wedding?|Intimate|The whole town|Lock the date first|Split must-have and nice-to-have|Keep one family decision maker|Planners are only for big weddings.|Small ones have just as many details.|Our date is in February. Too late?|Tell me the date and guest count. I will check what is open.|Decor|Venue|Catering|Guest planning
+wedding.hg|Unhone kaha *"chhoti si shaadi."*|List mein 400 naam hain.|Kaisi shaadi?|Sirf apne log|Poora sheher|Pehle date pakki kijiye|Zaroori aur extra alag likhiye|Family se ek hi faisla lene wala|Planner sirf badi shaadi ke liye.|Chhoti shaadi mein bhi utni hi details hoti hain.|February mein shaadi hai. Der ho gayi?|Date aur guest count bataiye. Kya khaali hai, dekhte hain.|Decor|Venue|Catering|Guest planning
+clinic.en|The internet says *seventeen things.*|A doctor will say one. Come in.|When you fall ill, you?|See a doctor|Search online|Bring old prescriptions|Note when it began|Carry your medicine list|Stop medicines once you feel better.|Finish the course your doctor gave.|Fever since two days. Is the doctor in today?|Let me check the timing and tell you. How old is the patient?|Consultation|Child care|Health check|Vaccination
+clinic.hg|Internet *satrah bimariyan* batata hai.|Doctor ek batayenge. Dikha lijiye.|Bimar hone par?|Doctor ke paas|Online search|Purane parche le aaiye|Kab shuru hua, likhiye|Dawaiyon ki list rakhiye|Theek lage to dawai band kar do.|Doctor ne jitne din bataye, utne din lijiye.|Do din se bukhar hai. Doctor aaj hain?|Time dekhkar batate hain. Patient ki umar kya hai?|Consultation|Bachchon ki dekhbhaal|Health check|Vaccination
+homeservice.en|Tap. Drip. *Tap. Drip.*|You can sleep tonight. Send a photo.|Broken at home. You?|Call someone|Watch a video|Send a clear photo|Switch off the main supply|Tell us your floor and lift|A small leak can wait.|Water finds the wall first.|The kitchen tap will not stop. Can you come today?|Send a photo and your area. I will tell you the earliest time.|Plumbing|Wiring|AC and geyser|Fitting work
+homeservice.hg|Tap. Tap. *Tap. Tap.*|Aaj raat neend aa sakti hai. Photo bhejiye.|Ghar mein kuch toota. Aap?|Kisi ko bulate hain|Video dekhte hain|Saaf photo bhejiye|Main supply band kijiye|Floor aur lift bataiye|Chhota leak ruk sakta hai.|Paani pehle deewar tak pahunchta hai.|Kitchen ka nal band nahi ho raha. Aaj aa sakte hain?|Photo aur area bhejiye. Jaldi se jaldi ka time batate hain.|Plumbing|Wiring|AC aur geyser|Fitting ka kaam
+grocery.en|You went for milk. *Came back with 12 things.*|No milk, though.|Shopping style?|Written list|Pure memory|Send your list on WhatsApp|Check what is over first|Say if you want a substitute|Monthly lists are old fashioned.|One list saves five trips.|Can I send my list and collect later?|Yes, send it here. What time will you come?|Atta and rice|Fresh vegetables|Dairy|Monthly list
+grocery.hg|Doodh lene gaye. *12 cheezein le aaye.*|Doodh phir bhi bhool gaye.|Kaise khareedte hain?|List likhkar|Yaad se|List WhatsApp par bhejiye|Pehle dekhiye kya khatam hai|Badle mein kya chalega, bataiye|Mahine ki list purani baat hai.|Ek list, paanch chakkar bachati hai.|List bhejkar baad mein le sakte hain?|Haan, yahin bhejiye. Kitne baje aayenge?|Atta aur chawal|Taazi sabzi|Doodh aur dahi|Mahine ki list
+other.en|You have been *meaning to ask.*|This is a good time.|How should we talk?|Message|Come over|Tell us what you need|Send a photo if it helps|Ask before you travel|You must visit to ask.|A message is enough to begin.|Do you do this kind of work?|Tell me a little more and I will say yes or no.|What we do|Timings|Prices|How to reach
+other.hg|Kab se *poochhna tha.*|Ab sahi time hai.|Kaise baat karein?|Message|Mil kar|Kya chahiye, bataiye|Photo ho to bhejiye|Aane se pehle poochh lijiye|Poochhne ke liye aana padega.|Ek message se shuru ho jaata hai.|Aap ye kaam karte hain?|Thoda aur bataiye, haan ya na bata denge.|Hum kya karte hain|Timing|Rate|Kaise pahunchein`;
+var M = `
+dental.en|Is something hurting, or is it a regular check-up?|The fee depends on what the dentist finds, so I don't want to guess. I can tell you the check-up fee now and the rest after they have looked. Shall I book a time?|You had asked about seeing the dentist. Is it still bothering you?|Please bring any old X-rays and the names of medicines you take.|How is the tooth today? If anything feels odd while eating, message me and I will ask the dentist.
+dental.hg|Kahin dard hai, ya normal check-up karwana hai?|Kharcha dekhne ke baad hi sahi pata chalega, isliye andaza nahi bata rahe. Check-up ki fees abhi bata dete hain, baaki doctor dekhkar batayenge. Time book kar dein?|Aapne dentist ke liye poochha tha. Takleef ab bhi hai?|Purane X-ray aur jo dawai lete hain unke naam le aaiye.|Aaj daant kaisa hai? Khaate waqt kuch ajeeb lage to yahin likh dijiye, doctor se poochh lenge.
+dental.hi|कहीं दर्द है, या सामान्य चेक-अप करवाना है?|ख़र्च देखने के बाद ही सही पता चलेगा, इसलिए अंदाज़ा नहीं बता रहे। चेक-अप की फ़ीस अभी बता देते हैं, बाक़ी डॉक्टर देखकर बताएँगे। समय बुक कर दें?|आपने डेंटिस्ट के लिए पूछा था। तकलीफ़ अब भी है?|पुराने एक्स-रे और जो दवाई लेते हैं उनके नाम ले आइए।|आज दाँत कैसा है? खाते समय कुछ अजीब लगे तो यहीं लिख दीजिए, डॉक्टर से पूछ लेंगे।
+skin.en|What is troubling you, and since when?|The consultation fee is fixed and I can share it now. Any treatment cost comes only after the doctor sees your skin. Shall I find you a slot?|You wrote about your skin some days back. Has it settled or is it the same?|Come with a clean face, and bring the creams you use now.|How is your skin feeling after the visit? If the cream stings or you see redness, stop and message me.
+skin.hg|Kya takleef hai aur kab se?|Consultation fees fixed hai, abhi bata dete hain. Treatment ka kharcha doctor ke dekhne ke baad hi pata chalega. Slot dekh lein?|Kuch din pehle aapne skin ke baare mein likha tha. Theek hua ya waisa hi hai?|Chehra saaf karke aaiye, aur jo cream lagate hain woh le aaiye.|Visit ke baad skin kaisi lag rahi hai? Cream se jalan ya laali ho to band karke yahin batayein.
+physio.en|Where does it hurt, and what makes it worse?|It depends on how many sessions you need. The first visit has one fixed fee, and after that you will know the plan. Would you like to come this week?|How is the pain since we last spoke? Better, or still slowing you down?|Wear loose clothes and bring any scan or report you have.|Were you able to do the exercises today? If one of them hurts, skip it and tell me which.
+physio.hg|Dard kahan hai aur kab badhta hai?|Kitne session lagenge, uspar depend karta hai. Pehli visit ki fees fixed hai, uske baad poora plan pata chal jayega. Is hafte aana chahenge?|Baat hone ke baad se dard kaisa hai? Kam hua ya ab bhi pareshan kar raha hai?|Dheele kapde pehniye, aur koi scan ya report ho to le aaiye.|Aaj exercise ho payi? Kisi ek se dard ho to use chhod dijiye aur humein bataiye.
+builder.en|Are you looking for yourself or to invest, and what size?|I will send the current price sheet with the carpet area, so you can compare fairly. Which size should I send?|You had asked about the project. Would a daytime site visit help you decide?|Meet us at the site office. Ask to see the RERA details and the carpet area on paper.|Thank you for visiting. What did your family think? Tell me what did not feel right too.
+builder.hg|Apne rehne ke liye dekh rahe hain ya investment ke liye? Kitna bada?|Carpet area ke saath price sheet bhej dete hain, taaki sahi compare kar sakein. Kaunsa size bhejein?|Aapne project ke baare mein poochha tha. Din mein site dekhna madad karega?|Site office par miliye. RERA details aur carpet area kaagaz par zaroor dekhiye.|Aane ke liye shukriya. Ghar walon ko kaisa laga? Jo theek nahi laga, woh bhi bataiye.
+agent.en|Rent or buy, which area, and when do you need to move?|Tell me your budget and I will only send places that fit it. Is there one thing you cannot compromise on?|Still looking for a place, or did you find one?|I will share the exact address and a map pin in the morning. Keep one ID handy for the gate.|Which of the places felt closest to right? Even a "none" helps me search better.
+agent.hg|Rent ya kharidna, kaunsa area, aur kab tak shift karna hai?|Budget bata dijiye, usi mein aane wali jagah bhejenge. Kaunsi ek cheez bilkul zaroori hai?|Ghar abhi bhi dhoondh rahe hain ya mil gaya?|Subah address aur map pin bhej denge. Gate ke liye ek ID saath rakhiye.|Kaunsi jagah sabse sahi lagi? "Koi nahi" bhi bataiye, usse aage ka search aasaan hota hai.
+tuition.en|Which class and board, and which subject needs help?|Fees depend on the class and number of subjects. Tell me those two and I will send the exact amount. Would you like a demo class first?|You had asked about classes. Has the school test been given back yet? It helps us see where to start.|Please bring the last test paper and the school notebook.|How did the class feel? Ask what was clear and what was not, and tell me both.
+tuition.hg|Kaunsi class aur board, aur kis subject mein madad chahiye?|Fees class aur subject par depend karti hai. Ye do cheezein bata dijiye, exact amount bhej dete hain. Pehle demo class dekhna chahenge?|Aapne classes ke liye poochha tha. School ka test paper mil gaya? Usse pata chalta hai kahan se shuru karein.|Pichla test paper aur school ki notebook le aaiye.|Class kaisi lagi? Kya samajh aaya aur kya nahi, dono bataiye.
+tuition.hi|कौन सी क्लास और बोर्ड, और किस विषय में मदद चाहिए?|फ़ीस क्लास और विषय पर निर्भर करती है। ये दो बातें बता दीजिए, सही रक़म भेज देते हैं। पहले डेमो क्लास देखना चाहेंगे?|आपने क्लास के लिए पूछा था। स्कूल का टेस्ट पेपर मिल गया? उससे पता चलता है कहाँ से शुरू करें।|पिछला टेस्ट पेपर और स्कूल की कॉपी ले आइए।|क्लास कैसी लगी? क्या समझ आया और क्या नहीं, दोनों बताइए।
+online.en|What do you want to be able to do after the course?|I will send the fee with exactly what is included. Are you learning for a job, or for yourself?|You were looking at the course. Is it the time or the fee that is holding you back?|Join five minutes early, use earphones and keep a notebook next to you.|Did you finish the first lesson? Tell me where you got stuck, even if it feels small.
+online.hg|Course ke baad aap kya kar paana chahte hain?|Fees ke saath ye bhi bhej dete hain ki kya kya milega. Job ke liye seekh rahe hain ya apne liye?|Aap course dekh rahe the. Time ki dikkat hai ya fees ki?|Paanch minute pehle join kijiye, earphone lagaiye aur notebook saath rakhiye.|Pehla lesson poora hua? Kahan atke, chhoti baat bhi ho to bataiye.
+restaurant.en|How many of you, and what time are you thinking?|I will send the menu with prices right here. Any vegetarians, or a dish you always order?|You had asked about a table. Shall I keep one, or did the plan move?|If anyone has an allergy or it is a birthday, tell me now and I will let the kitchen know.|How was the food last night? Tell me the one dish you would order again, and the one you would not.
+restaurant.hg|Kitne log hain aur kitne baje aane ka soch rahe hain?|Menu rate ke saath yahin bhej dete hain. Koi vegetarian hai, ya koi dish jo aap hamesha mangate hain?|Aapne table ke liye poochha tha. Rakh dein, ya plan badal gaya?|Kisi ko allergy ho ya birthday ho to abhi bata dijiye, kitchen ko bol denge.|Kal khana kaisa laga? Ek dish jo dobara mangayenge, aur ek jo nahi, dono bataiye.
+restaurant.hi|कितने लोग हैं और कितने बजे आने का सोच रहे हैं?|मेन्यू रेट के साथ यहीं भेज देते हैं। कोई शाकाहारी है, या कोई डिश जो आप हमेशा मँगाते हैं?|आपने टेबल के लिए पूछा था। रख दें, या प्लान बदल गया?|किसी को एलर्जी हो या बर्थडे हो तो अभी बता दीजिए, किचन को बोल देंगे।|कल खाना कैसा लगा? एक डिश जो दोबारा मँगाएँगे, और एक जो नहीं, दोनों बताइए।
+cafe.en|Is it a quick coffee, some work, or a table for friends?|Here is the menu with prices. Do you like your coffee strong or on the sweeter side?|You had asked about a table. Are you still planning to come by?|It is calmer before the evening rush. If you need a plug point, tell me and I will keep that table.|Was the coffee how you like it? Tell me and I will get it right next time.
+cafe.hg|Jaldi wali coffee, thoda kaam, ya doston ke saath table?|Menu rate ke saath bhej rahe hain. Coffee strong pasand hai ya thodi meethi?|Aapne table ke liye poochha tha. Aane ka plan hai abhi?|Shaam ki bheed se pehle shaanti rehti hai. Charging point chahiye to bataiye, wahi table rakh denge.|Coffee aapki pasand ki thi? Bata dijiye, agli baar waisi hi banegi.
+cafe.hi|जल्दी वाली कॉफ़ी, थोड़ा काम, या दोस्तों के साथ टेबल?|मेन्यू रेट के साथ भेज रहे हैं। कॉफ़ी कड़क पसंद है या थोड़ी मीठी?|आपने टेबल के लिए पूछा था। आने का प्लान है अभी?|शाम की भीड़ से पहले शांति रहती है। चार्जिंग पॉइंट चाहिए तो बताइए, वही टेबल रख देंगे।|कॉफ़ी आपकी पसंद की थी? बता दीजिए, अगली बार वैसी ही बनेगी।
+salon.en|What are you thinking of, and is it for a special day?|It depends on your hair length, so a photo helps. Send me one from the back and I will tell you the exact price before you come.|You were thinking about a new look. Did you decide, or shall we talk it over?|Come with dry hair, and save one photo of what you like and one of what you don't.|How is your hair behaving after the first wash? If the style will not sit right, come by and we will show you.
+salon.hg|Kya karwane ka soch rahe hain, aur koi khaas din hai?|Baalon ki length par depend karta hai, isliye peeche se ek photo bhej dijiye. Aane se pehle exact rate bata denge.|Aap naye look ka soch rahe the. Decide hua, ya baat kar lein?|Sookhe baalon mein aaiye. Ek photo jo pasand hai aur ek jo pasand nahi, dono save kar lijiye.|Pehle wash ke baad baal kaise hain? Set nahi ho rahe to aa jaiye, tareeka dikha denge.
+salon.hi|क्या करवाने का सोच रहे हैं, और कोई ख़ास दिन है?|बालों की लंबाई पर निर्भर करता है, इसलिए पीछे से एक फ़ोटो भेज दीजिए। आने से पहले सही रेट बता देंगे।|आप नए लुक का सोच रहे थे। तय हुआ, या बात कर लें?|सूखे बालों में आइए। एक फ़ोटो जो पसंद है और एक जो पसंद नहीं, दोनों सेव कर लीजिए।|पहली धुलाई के बाद बाल कैसे हैं? सेट नहीं हो रहे तो आ जाइए, तरीक़ा दिखा देंगे।
+gym.en|Have you trained before, or is this your first time?|I will send every plan with its price so you can compare at home. Do you prefer mornings or evenings?|You had asked about joining. What is making it hard, the time or the starting?|Wear shoes with grip, bring water, and tell the coach about any old injury before you begin.|Sore today? That is normal after a first day. Drink water, walk a little, and tell me when you are coming next.
+gym.hg|Pehle kabhi workout kiya hai, ya pehli baar hai?|Saare plan rate ke saath bhej dete hain, ghar par aaram se dekh lijiye. Subah aana pasand hai ya shaam?|Aapne join karne ke liye poochha tha. Time ki dikkat hai ya bas shuru karne ki?|Grip wale joote pehniye, paani laiye, aur purani chot ho to shuru karne se pehle coach ko bataiye.|Aaj badan dard hai? Pehle din ke baad normal hai. Paani peejiye, thoda chaliye, aur bataiye agla din kaunsa.
+gym.hi|पहले कभी वर्कआउट किया है, या पहली बार है?|सारे प्लान रेट के साथ भेज देते हैं, घर पर आराम से देख लीजिए। सुबह आना पसंद है या शाम?|आपने जॉइन करने के लिए पूछा था। समय की दिक़्क़त है या बस शुरू करने की?|ग्रिप वाले जूते पहनिए, पानी लाइए, और पुरानी चोट हो तो शुरू करने से पहले कोच को बताइए।|आज बदन दर्द है? पहले दिन के बाद सामान्य है। पानी पीजिए, थोड़ा चलिए, और बताइए अगला दिन कौन सा।
+yoga.en|Is it for stiffness, for calm, or just to start moving?|I will send the monthly fee and the batch timings together. Would mornings or evenings be easier to keep up?|You had asked about yoga. Would sitting in on one class help you decide?|Eat light for two hours before class, bring your mat, and tell the teacher if anything hurts.|How did you sleep after class? Tell me which pose felt hard and the teacher will show an easier version.
+yoga.hg|Jakdan ke liye, shaanti ke liye, ya bas shuru karna hai?|Mahine ki fees aur batch timing saath mein bhej dete hain. Subah aasaan rahegi ya shaam?|Aapne yoga ke liye poochha tha. Ek class dekh lein to decide karna aasaan hoga?|Class se do ghante pehle halka khaiye, mat laiye, aur kahin dard ho to teacher ko bataiye.|Class ke baad neend kaisi aayi? Kaunsa aasan mushkil laga bataiye, teacher aasaan tareeka dikhayenge.
+yoga.hi|जकड़न के लिए, शांति के लिए, या बस शुरू करना है?|महीने की फ़ीस और बैच का समय साथ में भेज देते हैं। सुबह आसान रहेगी या शाम?|आपने योग के लिए पूछा था। एक क्लास देख लें तो तय करना आसान होगा?|क्लास से दो घंटे पहले हल्का खाइए, मैट लाइए, और कहीं दर्द हो तो टीचर को बताइए।|क्लास के बाद नींद कैसी आई? कौन सा आसन मुश्किल लगा बताइए, टीचर आसान तरीक़ा दिखाएँगे।
+jewellery.en|Is it for you or a gift, and what is the occasion?|The price moves with today's gold rate. Tell me the design you like and I will send weight, making charge and total in writing.|You liked some pieces last time. Shall I send a few more photos in that style?|Bring the outfit or its photo, it makes choosing much easier.|Did it go well with the outfit? Bring it in any time if the clasp feels loose, and keep the bill safe.
+jewellery.hg|Apne liye hai ya gift? Mauka kya hai?|Rate aaj ke gold rate par depend karta hai. Design bata dijiye, weight, making charge aur total likhkar bhej denge.|Pichli baar aapko kuch piece pasand aaye the. Usi style ki aur photo bhejein?|Outfit ya uski photo le aaiye, chunna bahut aasaan ho jaata hai.|Outfit ke saath kaisa laga? Kunda dheela lage to kabhi bhi le aaiye, aur bill sambhaal kar rakhiye.
+boutique.en|What is the function, and what date do you need it by?|Fabric and stitching are priced separately, so I will write both for you. Do you have the fabric already?|You had asked about an outfit. Is the function date still the same? I want to be sure there is time.|Bring one kurta that fits you well and the footwear you will wear.|How was the fitting on the day? If anything needs a small change, bring it over.
+boutique.hg|Kaunsa function hai aur kis date tak chahiye?|Kapda aur silai ka rate alag hai, dono likhkar bhej dete hain. Kapda aapke paas hai?|Aapne outfit ke liye poochha tha. Function ki date wahi hai? Time dekhna hoga.|Ek kurti jo sahi fit hoti hai aur footwear le aaiye.|Us din fitting kaisi rahi? Chhota sa change chahiye to le aaiye.
+mobile.en|Which phone do you use now, and what is going wrong?|I will send the price with bill and warranty details. Which matters most to you, camera, battery or budget?|Did you decide on the phone, or is the old one still managing?|Please back up your photos and keep the box and bill if you have them.|Is the phone working well? If something in the settings is confusing, send me a screenshot.
+mobile.hg|Abhi kaunsa phone hai aur dikkat kya hai?|Bill aur warranty ki details ke saath rate bhej dete hain. Sabse zaroori kya hai, camera, battery ya budget?|Phone decide hua, ya purana abhi chal raha hai?|Photo ka backup le lijiye, aur box aur bill ho to saath laiye.|Phone theek chal raha hai? Setting mein kuch samajh na aaye to screenshot bhej dijiye.
+bakery.en|What are we celebrating, when, and for how many people?|It depends on the weight and design. Tell me the number of people and I will suggest the size and price.|You had asked about a cake. Is the date fixed? I would like to keep a slot for it.|Send me the exact spelling for the cake and your pick-up time.|How was the cake? A photo from the party would make our day.
+bakery.hg|Kya celebrate kar rahe hain, kab, aur kitne log?|Weight aur design par depend karta hai. Kitne log hain bata dijiye, size aur rate bata denge.|Aapne cake ke liye poochha tha. Date pakki hai? Uske liye jagah rakhna chahte hain.|Cake par naam ki sahi spelling aur lene ka time bhej dijiye.|Cake kaisa laga? Party ki ek photo bhejiye, humein bahut accha lagega.
+bakery.hi|क्या मना रहे हैं, कब, और कितने लोग?|वज़न और डिज़ाइन पर निर्भर करता है। कितने लोग हैं बता दीजिए, साइज़ और रेट बता देंगे।|आपने केक के लिए पूछा था। तारीख़ पक्की है? उसके लिए जगह रखना चाहते हैं।|केक पर नाम की सही स्पेलिंग और लेने का समय भेज दीजिए।|केक कैसा लगा? पार्टी की एक फ़ोटो भेजिए, हमें बहुत अच्छा लगेगा।
+autoservice.en|Which vehicle, and what have you noticed?|I will check it first and send you the estimate in writing. No work starts till you say yes. When can you bring it?|How is that sound in the vehicle? Same, or louder?|Take out your papers and valuables, and note when the problem happens.|How does it drive now? If the old sound comes back, bring it straight to me.
+autoservice.hg|Kaunsi gaadi hai aur kya dikkat dikhi?|Pehle check karenge, phir estimate likhkar bhejenge. Aapke haan bolne se pehle kaam shuru nahi hoga. Kab la sakte hain?|Gaadi ki woh awaaz kaisi hai? Waisi hi ya badh gayi?|Papers aur saamaan nikaal lijiye, aur dikkat kab hoti hai note kar lijiye.|Ab gaadi kaisi chal rahi hai? Purani awaaz wapas aaye to seedha le aaiye.
+interior.en|Which room, and what bothers you most about it?|A price without seeing the space would be a guess. Send me two photos and the size, and I will give you a rough range first.|You had asked about your home. Is the plan still on, or waiting for the right month?|Keep the floor plan ready if you have one, and a few photos of homes you like.|How is the room feeling now that you are living in it? Tell me the one thing you would still change.
+interior.hg|Kaunsa kamra hai aur usmein sabse zyada kya khatakta hai?|Bina dekhe rate bas andaza hoga. Do photo aur size bhejiye, pehle ek mota range bata denge.|Aapne ghar ke liye poochha tha. Plan abhi hai ya sahi mahine ka intezaar hai?|Floor plan ho to rakhiye, aur pasand ke gharon ki kuch photo bhi.|Ab kamre mein rehkar kaisa lag raha hai? Ek cheez jo ab bhi badalna chahenge, bataiye.
+finance.en|Is it for you or your business, and is there a deadline or notice?|My fee depends on the income sources and papers involved. Tell me those and I will quote once, in writing.|Did you manage to collect the papers? If one is missing, tell me which and I will suggest where to get it.|Please keep your PAN, Form 16 or bank statements ready. Don't send passwords or OTPs to anyone, including us.|Your work is done from our side. Save the acknowledgement I sent, you will need it for loans and visas.
+finance.hg|Apne liye hai ya business ke liye? Koi deadline ya notice hai?|Fees income sources aur papers par depend karti hai. Bata dijiye, ek hi baar likhkar quote de denge.|Papers ikatthe ho gaye? Koi ek nahi mil raha to bataiye, kahan milega bata denge.|PAN, Form 16 ya bank statement taiyaar rakhiye. Password ya OTP kisi ko mat bhejiye, humein bhi nahi.|Humari taraf se kaam ho gaya. Jo acknowledgement bheja hai use save kar lijiye, loan aur visa mein kaam aata hai.
+pets.en|What is your pet's name, breed and age?|It depends on size and coat. Send me a photo and I will tell you the price before you come.|How is your little one? You had asked about a visit.|Bring the vaccination card and take a short walk before you come. It helps them settle.|How is he after the visit? Some pets sleep a lot the first day. If anything worries you, message me.
+pets.hg|Aapke pet ka naam, breed aur umar kya hai?|Size aur baalon par depend karta hai. Photo bhej dijiye, aane se pehle rate bata denge.|Aapka chhota dost kaisa hai? Aapne visit ke liye poochha tha.|Vaccination card laiye aur aane se pehle thoda ghuma lijiye. Isse woh shaant rehte hain.|Visit ke baad kaisa hai? Pehle din kai pets zyada sote hain. Kuch chinta ho to message kijiye.
+travel.en|Where are you dreaming of, how many people, and which dates?|I will send the cost with what is included and what is not, line by line. What budget feels comfortable?|Is the trip still on? Fares change, so tell me your dates and I will check today's price.|Keep your ID ready, reach early, and save my number for the journey.|Welcome back! What was the best part, and what should I plan better next time?
+travel.hg|Kahan jaane ka mann hai, kitne log, aur kaunsi dates?|Kya shaamil hai aur kya nahi, sab likhkar rate bhejenge. Kitne budget mein aaram rahega?|Trip ka plan abhi hai? Kiraya badalta rehta hai, dates bataiye to aaj ka rate dekh lete hain.|ID taiyaar rakhiye, thoda jaldi pahunchiye, aur ye number safar ke liye save kar lijiye.|Wapsi mubarak! Sabse accha kya laga, aur agli baar kya behtar karein?
+wedding.en|Congratulations! What is the date, the city, and roughly how many guests?|Every wedding is priced by date, guests and decor. Give me those three and I will send a clear first estimate.|How is the planning going? Is there one thing that is stressing you the most right now?|Bring two or three photos you both like, and your guest estimate. One family decision maker makes it quicker.|I hope you both got some sleep! What did your families talk about the most?
+wedding.hg|Bahut badhai! Date, sheher aur kareeb kitne guest?|Har shaadi ka rate date, guest aur decor par hota hai. Ye teen bata dijiye, saaf estimate bhej denge.|Taiyaari kaisi chal rahi hai? Abhi sabse zyada tension kis cheez ki hai?|Do teen photo jo dono ko pasand hon, aur guest ka andaza le aaiye. Faisla ek hi insaan le to jaldi hota hai.|Umeed hai ab neend poori hui! Ghar walon ne sabse zyada kis cheez ki baat ki?
+clinic.en|Who is the patient, how old, and since when?|The consultation fee is fixed and I can share it now. Tests are suggested only if the doctor feels they are needed. Shall I book a time?|You had asked to see the doctor. How is the patient now? If it is serious, please go to the nearest emergency.|Bring old prescriptions and the medicines being taken now.|How is the patient today? Please finish the medicines as advised, and come back if the fever returns.
+clinic.hg|Patient kaun hai, umar kya hai, aur kab se takleef hai?|Consultation fees fixed hai, abhi bata dete hain. Test tabhi hoga jab doctor zaroori samjhein. Time book kar dein?|Aapne doctor ko dikhane ke liye poochha tha. Ab tabiyat kaisi hai? Zyada kharab ho to paas ki emergency mein jaiye.|Purane parche aur abhi chal rahi dawaiyan le aaiye.|Aaj tabiyat kaisi hai? Dawai bataye hue din tak lijiye, aur bukhar wapas aaye to dobara dikhaiye.
+homeservice.en|What is the problem, which area, and which floor?|There is a visiting charge, and I tell you the repair cost before touching anything. Can you send a photo?|Is that repair still pending, or did someone fix it?|Please keep the area around it clear, and tell me where the main switch or valve is.|Is it still working fine? If the same problem comes back, call me before you call anyone else.
+homeservice.hg|Kya dikkat hai, kaunsa area, aur kaunsa floor?|Aane ka charge hota hai, aur kaam chhoone se pehle repair ka rate bata dete hain. Ek photo bhej sakte hain?|Woh kaam abhi baaki hai ya ho gaya?|Aas paas ki jagah khaali rakhiye, aur main switch ya valve kahan hai bata dijiye.|Ab theek chal raha hai? Wahi dikkat wapas aaye to pehle humein phone kijiye.
+grocery.en|Will you send the list here, or are you looking for one thing?|Send me the item and brand, and I will tell you today's price and if it is in stock.|Is it time for the monthly list? Send it whenever you are free and I will keep it packed.|I will message when it is packed. If something is over, shall I choose a similar brand or leave it?|Was everything fresh and right? If one item was wrong, tell me and I will change it.
+grocery.hg|List yahin bhejenge, ya koi ek cheez chahiye?|Item aur brand bhejiye, aaj ka rate aur stock bata dete hain.|Mahine ki list ka time ho gaya? Jab free hon bhej dijiye, pack karke rakh denge.|Pack hote hi message karenge. Kuch khatam ho to milta julta brand rakhein ya chhod dein?|Sab taaza aur sahi tha? Kuch galat aaya ho to bataiye, badal denge.
+other.en|Tell me a little about what you need, and by when.|I would rather give you the right price than a quick one. What size or how many?|You had written to us. Do you still need this, or is it sorted?|Tell me if you need directions. A map pin is on its way.|Is everything working the way you wanted? If not, tell me first.
+other.hg|Aapko kya chahiye aur kab tak, thoda bataiye.|Jaldi wala nahi, sahi rate batana chahte hain. Kitna ya kaunsa size chahiye?|Aapne humein likha tha. Zaroorat abhi hai ya kaam ho gaya?|Raasta samajhna ho to bataiye. Map pin bhej rahe hain.|Sab waisa hi hai jaisa chahiye tha? Nahi to pehle humein bataiye.`;
+function read(t, n) {
+var o = {}; t.trim().split('\n').forEach(function (l) {
+var p = l.split('|'), k = p.shift().split('.'); if (p.length !== n) throw new Error('story words: ' + k.join('.') + ' has ' + p.length + ' parts, not ' + n);
+(o[k[0]] = o[k[0]] || {})[k[1]] = p;
+}); return o;
+}
+var ST = read(S, 16), MS = read(M, 5);
+SP.hasHindi = function (n) { return !!(ST[n] && ST[n].hi); };
+SP.storyWords = function (n, lang) {
+var x = ST[n] || ST.other, p = x[lang] || x.hg || x.en;
+if (lang === 'en') p = x.en;
+return { hook: p[0], sub: p[1], pollQ: p[2], a: p[3], b: p[4], tips: p.slice(5, 8), myth: p[8], fact: p[9], q: p[10], reply: p[11], list: p.slice(12, 16) };
+};
+
+var CLINIC = ['dental', 'skin', 'physio', 'clinic'];
+var T = {
+en: { titles: ['When someone first writes', 'When they ask the price', 'If they go quiet for 2 days (send once)', 'One day before they come', 'The day after they came'],
+hi: { warm: 'Hi [name]! ', short: 'Hi [name], ', polite: 'Hello [name], ' },
+me: { warm: function (o, b) { return o ? 'This is ' + o + ' from ' + b + '. ' : 'Thanks for writing to ' + b + '. '; }, short: function (o, b) { return (o ? o + ', ' : '') + b + ' here. '; }, polite: function (o, b) { return 'thank you for writing to ' + b + (o ? '. This is ' + o : '') + '. '; } },
+offer: function (o) { return 'Right now we have: ' + o + '. '; }, no: { warm: ' If plans changed, no problem at all, just tell me and I won\u2019t message again.', short: ' If not, just say no. I won\u2019t message again.', polite: ' If you no longer need this, please tell me and I will not message again.' },
+day: function (b, a) { return 'see you tomorrow at [time], ' + b + ', ' + a + '. '; }, late: { warm: ' Running late? Just message me.', short: ' Late? Message me.', polite: ' If you are delayed, please message me.' }, came: { warm: 'Thank you for coming to ', short: 'Thanks for coming to ', polite: 'Thank you for visiting ' } },
+hg: { titles: ['Jab koi pehli baar likhe', 'Jab rate poochhein', '2 din jawab na aaye (sirf ek baar bhejein)', 'Aane se ek din pehle', 'Aane ke agle din'],
+hi: { warm: 'Namaste [name] ji! ', short: 'Hi [name] ji, ', polite: 'Namaste [name] ji, ' },
+me: { warm: function (o, b) { return o ? 'Main ' + o + ', ' + b + ' se. ' : b + ' ko message karne ke liye shukriya. '; }, short: function (o, b) { return (o ? o + ', ' : '') + b + ' se. '; }, polite: function (o, b) { return b + ' ko likhne ke liye dhanyavaad' + (o ? '. Main ' + o : '') + '. '; } },
+offer: function (o) { return 'Abhi chal raha hai: ' + o + '. '; }, no: { warm: ' Plan badal gaya ho to koi baat nahi, bas bata dijiye, dobara message nahi karenge.', short: ' Nahi chahiye to bas "nahi" likh dijiye, dobara message nahi karenge.', polite: ' Ab zaroorat na ho to kripya bata dijiye, hum dobara message nahi karenge.' },
+day: function (b, a) { return 'kal [time] baje milte hain, ' + b + ', ' + a + '. '; }, late: { warm: ' Der ho rahi ho to bas ek message kar dijiye.', short: ' Der ho to message kijiye.', polite: ' Der ho to kripya message kar dijiye.' }, came: { warm: 'Aane ke liye dil se shukriya. ', short: 'Aane ka shukriya. ', polite: 'Aane ke liye dhanyavaad. ' } },
+hi: { titles: ['जब कोई पहली बार लिखे', 'जब रेट पूछें', '2 दिन जवाब न आए (सिर्फ़ एक बार भेजें)', 'आने से एक दिन पहले', 'आने के अगले दिन'],
+hi: { warm: 'नमस्ते [name] जी! ', short: 'नमस्ते [name] जी, ', polite: 'नमस्ते [name] जी, ' },
+me: { warm: function (o, b) { return o ? 'मैं ' + o + ', ' + b + ' से। ' : b + ' को मैसेज करने के लिए शुक्रिया। '; }, short: function (o, b) { return (o ? o + ', ' : '') + b + ' से। '; }, polite: function (o, b) { return b + ' को लिखने के लिए धन्यवाद' + (o ? '। मैं ' + o : '') + '। '; } },
+offer: function (o) { return 'अभी चल रहा है: ' + o + '। '; }, no: { warm: ' प्लान बदल गया हो तो कोई बात नहीं, बस बता दीजिए, दोबारा मैसेज नहीं करेंगे।', short: ' नहीं चाहिए तो बस "नहीं" लिख दीजिए, दोबारा मैसेज नहीं करेंगे।', polite: ' अब ज़रूरत न हो तो कृपया बता दीजिए, हम दोबारा मैसेज नहीं करेंगे।' },
+day: function (b, a) { return 'कल [time] बजे मिलते हैं, ' + b + ', ' + a + '। '; }, late: { warm: ' देर हो रही हो तो बस एक मैसेज कर दीजिए।', short: ' देर हो तो मैसेज कीजिए।', polite: ' देर हो तो कृपया मैसेज कर दीजिए।' }, came: { warm: 'आने के लिए दिल से शुक्रिया। ', short: 'आने का शुक्रिया। ', polite: 'आने के लिए धन्यवाद। ' } }
+};
+SP.messages = function (o) {
+var lang = T[o.lang] ? o.lang : 'en', x = MS[o.niche] || MS.other; if (lang === 'hi' && !x.hi) lang = 'hg';
+var t = T[lang], p = x[lang] || x.en, tone = t.hi[o.tone] ? o.tone : 'warm', b = o.business, a = o.area, w = String(o.owner || '').trim();
+var hi = t.hi[tone], me = t.me[tone](w, b), offer = o.offer ? t.offer(String(o.offer).replace(/[.।]+$/, '')) : '';
+var came = lang === 'en' ? t.came[tone] + b + '. ' : t.came[tone];
+var again = lang === 'en' ? (w ? w + ' here, from ' + b + '. ' : b + ' here. ') : lang === 'hg' ? (w ? w + ', ' + b + ' se. ' : b + ' se. ') : (w ? w + ', ' + b + ' से। ' : b + ' से। ');
+var up = function (s) { return s.replace(/^([^!,]*! )([a-z])/, function (_, h, c) { return h + c.toUpperCase(); }).replace(/^((?:Hi|Hello) \[name\], )([A-Z])(?=[a-z])/, function (m0, h, c, at, all) { var rest = all.slice(h.length); return (w && rest.indexOf(w) === 0) || rest.indexOf(b) === 0 ? m0 : h + c.toLowerCase(); }); };
+return [hi + me + offer + p[0], hi + p[1], hi + again + p[2] + t.no[tone], hi + t.day(b, a) + p[3] + t.late[tone], hi + came + p[4]].map(function (s, i) { return { id: ['first', 'price', 'quiet', 'before', 'after'][i], title: t.titles[i], text: up(s) }; });
+};
+SP.isClinic = function (n) { return CLINIC.indexOf(n) >= 0; };
+})();
+
+</script>
+<script>
+(function () {
+'use strict';
+var SP = window.SP; if (!SP || !SP._h || !SP.storyWords) return;
+var X = SP._h, rgb = X.rgb, css = X.css, mix = X.mixc, light = X.lighten, dark = X.darken;
+var WHITE = [255, 255, 255], INK = [18, 17, 24];
+function lum(c) { return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255; }
+function on(c) { return lum(c) > 0.56 ? INK : WHITE; }
+function lin(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+function rl(c) { return 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]); }
+function ratio(a, b) { var x = rl(a) + 0.05, y = rl(b) + 0.05; return x > y ? x / y : y / x; }
+function clear(c, bg, min) { var k = 0, up = lum(bg) < 0.5; while (ratio(c, bg) < (min || 3.2) && k++ < 14) c = up ? light(c, 0.12) : dark(c, 0.12); return c; }
+var MOODS = ['Night', 'Colour', 'Paper', 'Soft'];
+function mood(n, m) {
+var p = SP.NICHES[n].pal.map(rgb), A = p[0], L = p[1], D = p[2], W = p[3], bg = [dark(D, 0.35), A, [246, 240, 228], W][m], ink = on(bg);
+if (m === 3) ink = dark(D, 0.1); if (m === 2) ink = [32, 26, 22];
+return { A: A, L: L, D: D, bg: bg, ink: ink, acc: clear(m === 1 ? light(L, 0.25) : m === 0 ? L : A, bg, 3.4), dark: lum(bg) < 0.5, card: lum(bg) < 0.5 ? mix(bg, WHITE, 0.1) : WHITE };
+}
+var FONTS = { en: { big: 'Anton, Impact, sans-serif', bw: 400, serif: 'Fraunces, Georgia, serif', fun: '"Bricolage Grotesque", sans-serif', hand: 'Caveat, cursive', body: 'Figtree, sans-serif', lh: 1.06 },
+hi: { big: 'Mukta, sans-serif', bw: 800, serif: 'Mukta, sans-serif', fun: 'Mukta, sans-serif', hand: 'Mukta, sans-serif', body: 'Mukta, Figtree, sans-serif', lh: 1.24 } };
+FONTS.hg = FONTS.en;
+var TXT = {
+en: { ab: 'Reply A or B', ask: 'Just ask us', askS: 'Reply to this story. A real person answers.', save: 'Save this', before: 'Before you come', think: 'People think', truth: 'Actually', about: 'Ask us about', how: 'How it goes', find: 'Come find us', use: 'Message us to use it', now: 'On now', msg: 'Message us', dir: 'Message us for directions', issue: 'This month', open: 'Open', tap: 'Screenshot it for later' },
+hg: { ab: 'A ya B, reply kijiye', ask: 'Bas poochh lijiye', askS: 'Is story par reply kijiye. Jawab hum khud dete hain.', save: 'Save kar lijiye', before: 'Aane se pehle', think: 'Log sochte hain', truth: 'Asal mein', about: 'Humse poochhiye', how: 'Kaise hota hai', find: 'Yahan aaiye', use: 'Lene ke liye message kijiye', now: 'Abhi chal raha hai', msg: 'Message kijiye', dir: 'Raaste ke liye message kijiye', issue: 'Is mahine', open: 'Khula', tap: 'Screenshot le lijiye' },
+hi: { ab: 'A या B, जवाब दीजिए', ask: 'बस पूछ लीजिए', askS: 'इस स्टोरी पर जवाब दीजिए। हम ख़ुद लिखते हैं।', save: 'सेव कर लीजिए', before: 'आने से पहले', think: 'लोग सोचते हैं', truth: 'असल में', about: 'हमसे पूछिए', how: 'कैसे होता है', find: 'यहाँ आइए', use: 'लेने के लिए मैसेज कीजिए', now: 'अभी चल रहा है', msg: 'मैसेज कीजिए', dir: 'रास्ते के लिए मैसेज कीजिए', issue: 'इस महीने', open: 'खुला', tap: 'स्क्रीनशॉट ले लीजिए' } };
+var SPECIAL = { en: {}, hg: {}, hi: {} };
+['dental', 'skin', 'physio', 'clinic', 'finance'].forEach(function (n) { SPECIAL.en[n] = { use: 'Message us for a time' }; SPECIAL.hg[n] = { use: 'Time ke liye message kijiye' }; SPECIAL.hi[n] = { use: 'समय के लिए मैसेज कीजिए' }; });
+SPECIAL.en.finance.before = 'Keep these ready'; SPECIAL.hg.finance.before = 'Ye taiyaar rakhiye';
+SPECIAL.en.online = { before: 'Before you start', find: 'Online classes from' }; SPECIAL.hg.online = { before: 'Shuru karne se pehle' };
+SPECIAL.en.homeservice = { before: 'Before we come', find: 'We come to' }; SPECIAL.hg.homeservice = { before: 'Hamare aane se pehle', find: 'Hum aate hain' };
+SPECIAL.en.grocery = { before: 'Before you order' }; SPECIAL.hg.grocery = { before: 'Order se pehle' };
+SPECIAL.en.travel = { before: 'Before you book' }; SPECIAL.hg.travel = { before: 'Booking se pehle' };
+SPECIAL.en.wedding = { before: 'Before you plan' }; SPECIAL.hg.wedding = { before: 'Planning se pehle' };
+SPECIAL.en.agent = { before: 'Before you look' }; SPECIAL.hg.agent = { before: 'Dekhne se pehle' };
+var HISTEPS = { gym: ['WhatsApp पर मैसेज कीजिए', 'आने का समय चुनिए', 'कोच के साथ शुरू कीजिए'], yoga: ['WhatsApp पर मैसेज कीजिए', 'सुबह या शाम का बैच चुनिए', 'बस मैट ले आइए'], tuition: ['डेमो क्लास बुक कीजिए', 'टीचर से मिलिए', 'अपना बैच चुनिए'], salon: ['WhatsApp पर मैसेज कीजिए', 'स्टाइलिस्ट और समय चुनिए', 'आराम से बैठिए'], dental: ['WhatsApp पर मैसेज कीजिए', 'अपना समय चुनिए', 'अपने स्लॉट पर आइए'], restaurant: ['WhatsApp पर मैसेज कीजिए', 'टेबल और समय चुनिए', 'बस भूख लेकर आइए'], cafe: ['मैप पर ढूँढिए', 'खिड़की वाली सीट लीजिए', 'काउंटर पर ऑर्डर कीजिए'], bakery: ['WhatsApp पर आइडिया भेजिए', 'साइज़ और फ़्लेवर चुनिए', 'तैयार होने पर ले जाइए'] };
+
+function kit(g, W, H, n, m, o) {
+var u = W / 100, C = mood(n, m), F = FONTS[o.lang] || FONTS.en, T = TXT[o.lang] || TXT.en, k = { g: g, W: W, H: H, u: u, C: C, F: F, T: T, o: o, n: n, w: SP.storyWords(n, o.lang), small: false };
+k.rr = function (x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r || 0); else g.rect(x, y, w, h); };
+k.box = function (col, x, y, w, h, r) { g.fillStyle = typeof col === 'string' ? col : css(col); k.rr(x, y, w, h, r); g.fill(); };
+k.lift = function (fn, a, b) { g.save(); g.shadowColor = 'rgba(0,0,0,' + (a || 0.35) + ')'; g.shadowBlur = (b || 5) * u; g.shadowOffsetY = 1.6 * u; fn(); g.restore(); };
+k.ph = function (i) { var own = o.photos || []; return own.length ? own[i % own.length] : SP.stock ? SP.stock(n, (o.shift || 0) + i, W * 0.9) : null; };
+k.photo = function (i, x, y, w, h, clip, up) {
+var im = k.ph(i); g.save(); g.beginPath(); if (clip) clip(); else g.rect(x, y, w, h); g.clip();
+if (!im) { g.fillStyle = css(mix(C.A, C.D, 0.4)); g.fillRect(x, y, w, h); g.restore(); return; }
+var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, z = Math.max(w / iw, h / ih), dw = iw * z, dh = ih * z, fy = im.faceY == null ? 0.38 : im.faceY;
+g.drawImage(im, x + (w - dw) / 2, y + Math.min(0, Math.max(h - dh, h * (up || 0.4) - dh * fy)), dw, dh); g.restore();
+};
+k.fade = function (y0, y1, a0, a1, c) { var q = g.createLinearGradient(0, y0, 0, y1), v = c || [8, 7, 14]; q.addColorStop(0, css(v, a0)); q.addColorStop(1, css(v, a1)); g.fillStyle = q; g.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0) + 1); };
+k.blurBg = function (i, tint, a) { g.save(); if ('filter' in g) g.filter = 'blur(' + 5 * u + 'px)'; k.photo(i, -8 * u, -8 * u, W + 16 * u, H + 16 * u); g.restore(); g.fillStyle = css(tint, a); g.fillRect(0, 0, W, H); };
+k.grain = function (a) { var pt = X.patterns(g); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = a; g.fillStyle = pt.noise; g.fillRect(0, 0, W, H); g.restore(); };
+k.text = function (t, x, y, w, h, s) {
+s = s || {}; var fam = s.font || F.big, wt = s.weight || (fam === F.big ? F.bw : 800), lh = (s.lh || (fam === F.hand ? 1.02 : F.lh)), size = (s.size || 12) * u, L, i;
+var hot = false, words = String(t).split(/\s+/).filter(Boolean).map(function (v) { var a = v.charAt(0) === '*', b = /\*[.!?,।"]*$/.test(v) && (v.length > 1 || !a); if (a) hot = true; var r = { t: v.replace(/\*/g, ''), hot: hot }; if (b && !(a && v.length === 1)) hot = false; if (s.upper) r.t = r.t.toUpperCase(); return r; });
+for (;;) {
+g.font = wt + ' ' + size + 'px ' + fam; var sp = g.measureText(' ').width, cur = [], cw = 0; L = [];
+words.forEach(function (v) { v.w = g.measureText(v.t).width; if (cur.length && cw + sp + v.w > w) { L.push({ v: cur, w: cw }); cur = []; cw = 0; } cw += (cur.length ? sp : 0) + v.w; cur.push(v); }); if (cur.length) L.push({ v: cur, w: cw });
+if ((L.length * size * lh <= h && L.every(function (l) { return l.w <= w + 1; }) && (!s.lines || L.length <= s.lines)) || size < 2.4 * u) break; size *= 0.95;
+}
+if (size < 2.7 * u) k.small = true;
+var tot = L.length * size * lh, ty = s.v === 'bottom' ? y + h - tot : s.v === 'middle' ? y + (h - tot) / 2 : y; g.textBaseline = 'middle'; g.textAlign = 'left';
+for (i = 0; i < L.length; i++) { var lx = s.align === 'center' ? x + (w - L[i].w) / 2 : s.align === 'right' ? x + w - L[i].w : x, my = ty + (i + 0.5) * size * lh; L[i].v.forEach(function (v) { if (s.band && v.hot) { g.fillStyle = css(s.band); g.fillRect(lx - size * 0.1, my - size * 0.5, v.w + size * 0.2, size); } g.fillStyle = css(v.hot ? s.hot || C.acc : s.color || C.ink); g.fillText(v.t, lx, my + size * 0.03); if (s.strike) { g.fillRect(lx - size * 0.05, my - size * 0.02, v.w + size * 0.1 + (v === L[i].v[L[i].v.length - 1] ? 0 : sp), Math.max(2, size * 0.07)); } lx += v.w + sp; }); }
+return tot;
+};
+k.pill = function (t, x, y, s) { s = s || {}; var z = (s.size || 4.2) * u, mx = (s.max || 84) * u; do { g.font = '800 ' + z + 'px ' + F.body; if (g.measureText(t).width + z * 2.2 <= mx) break; z *= 0.95; } while (z > 2.2 * u); var w = g.measureText(t).width + z * 2.2, h = z * 2.3, px = s.align === 'center' ? x - w / 2 : s.align === 'right' ? x - w : x, c = s.bg || C.acc; k.box(c, px, y, w, h, s.r == null ? h / 2 : s.r * u); g.fillStyle = css(s.color || on(c)); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(t, px + z * 1.1, y + h / 2 + z * 0.05); return { w: w, h: h, x: px }; };
+k.brand = function (x, y, col, align) {
+var r = 4.3 * u, z = 4.3 * u, nm = o.business; g.font = '800 ' + z + 'px ' + F.body; while (g.measureText(nm).width > 62 * u && z > 2.6 * u) { z *= 0.96; g.font = '800 ' + z + 'px ' + F.body; }
+var tw = g.measureText(nm).width, tx = align === 'center' ? x - (tw + r * 2 + 2.4 * u) / 2 : x;
+if (o.logo) { g.save(); g.beginPath(); g.arc(tx + r, y + r, r, 0, 6.3); g.fillStyle = '#fff'; g.fill(); g.clip(); var q = Math.min(2 * r / o.logo.width, 2 * r / o.logo.height) * 0.86; g.drawImage(o.logo, tx + r - o.logo.width * q / 2, y + r - o.logo.height * q / 2, o.logo.width * q, o.logo.height * q); g.restore(); }
+else { var bc = ratio(C.acc, col) < 1.7 ? col : C.acc; g.fillStyle = css(bc); g.beginPath(); g.arc(tx + r, y + r, r, 0, 6.3); g.fill(); g.fillStyle = css(on(bc)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 ' + 4.4 * u + 'px ' + F.body; g.fillText(X.initial(nm), tx + r, y + r * 1.06); }
+g.font = '800 ' + z + 'px ' + F.body; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = css(col); g.fillText(nm, tx + 2 * r + 2.4 * u, y + r * 1.04);
+};
+k.contact = function (y, s) { s = s || {}; var t = o.phone ? 'WhatsApp ' + o.phone : T.msg; return k.pill(t, s.x == null ? W / 2 : s.x, y, { align: s.align || 'center', bg: s.bg, color: s.color, size: s.size || 4.3 }); };
+k.pola = function (i, x, y, w, rot, cap) { g.save(); g.translate(x, y); g.rotate(rot); var h = w * 1.18; k.lift(function () { k.box('#fffdf8', -w / 2, -h / 2, w, h, 0.6 * u); }, 0.32, 4); var p = w * 0.055; k.photo(i, -w / 2 + p, -h / 2 + p, w - 2 * p, h - p - w * 0.2); if (cap) k.text(cap, -w / 2 + p, h / 2 - w * 0.19, w - 2 * p, w * 0.17, { font: F.hand, weight: 700, size: 6.4, align: 'center', v: 'middle', color: [40, 34, 40], lines: 1 }); g.restore(); };
+k.tape = function (x, y, w, rot, c) { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = css(c || C.L, 0.78); g.fillRect(-w / 2, -2.2 * u, w, 4.4 * u); g.restore(); };
+return k;
+}
+
+var TOP = 25, BOT = 151; /* in u: the safe band for words */
+var L = [];
+L.push(['Film', 0, 'Full-screen photo with one line people remember', '', function (k) {
+var u = k.u, C = k.C; k.photo(0, 0, 0, k.W, k.H, null, 0.34); k.fade(0, 48 * u, 0.78, 0); k.fade(66 * u, 124 * u, 0, 0.86, dark(C.D, 0.55)); g(k, dark(C.D, 0.55), 0.86, 124 * u, k.H);
+k.grain(0.2); k.brand(7 * u, TOP * u, WHITE); var a = clear(light(C.L, 0.1), dark(C.D, 0.5), 5);
+var h = k.text(k.w.hook, 7 * u, 84 * u, 86 * u, 45 * u, { size: 19, v: 'bottom', color: WHITE, hot: a, upper: k.o.lang !== 'hi' });
+k.text(k.w.sub, 7 * u, 131.5 * u, 86 * u, 8 * u, { font: k.F.body, weight: 600, size: 4.7, color: WHITE, lines: 2 }); k.contact(142 * u, { x: 7 * u, align: 'left', bg: a });
+}]);
+function g(k, c, a, y0, y1) { k.g.fillStyle = css(c, a); k.g.fillRect(0, y0, k.W, y1 - y0); }
+L.push(['This or that', 1, 'A quick vote. People love to answer', 'Poll sticker with the same two answers, placed over the coloured band', function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W, y0 = 56 * u, y1 = 137 * u; c.fillStyle = css(C.bg); c.fillRect(0, 0, W, k.H);
+k.brand(W / 2, TOP * u, C.ink, 'center'); k.text(k.w.pollQ, 6 * u, 36 * u, 88 * u, 19 * u, { size: 12.5, align: 'center', v: 'middle', upper: k.o.lang !== 'hi' });
+k.photo(0, 0, y0, W * 0.62, y1 - y0, function () { c.moveTo(0, y0); c.lineTo(57 * u, y0); c.lineTo(43 * u, y1); c.lineTo(0, y1); }, 0.4); k.photo(3, W * 0.38, y0, W * 0.62, y1 - y0, function () { c.moveTo(59 * u, y0); c.lineTo(W, y0); c.lineTo(W, y1); c.lineTo(45 * u, y1); }, 0.4);
+c.save(); c.beginPath(); c.rect(0, y0, W, y1 - y0); c.clip(); var q = c.createLinearGradient(0, y1 - 34 * u, 0, y1); q.addColorStop(0, 'rgba(8,7,14,0)'); q.addColorStop(1, 'rgba(8,7,14,.82)'); c.fillStyle = q; c.beginPath(); c.moveTo(0, y0); c.lineTo(57 * u, y0); c.lineTo(43 * u, y1); c.lineTo(0, y1); c.moveTo(59 * u, y0); c.lineTo(W, y0); c.lineTo(W, y1); c.lineTo(45 * u, y1); c.fill(); c.restore();
+var lab = function (t, l, x, w) { k.pill(l, x + w / 2, y1 - 31 * u, { align: 'center', size: 6, bg: C.L, color: on(C.L) }); k.text(t, x, y1 - 15 * u, w, 13 * u, { font: k.F.fun, size: 6.6, align: 'center', v: 'middle', color: WHITE }); };
+lab(k.w.a, 'A', 3 * u, 37 * u); lab(k.w.b, 'B', 53 * u, 44 * u);
+k.lift(function () { c.fillStyle = css(C.ink); c.beginPath(); c.arc(51 * u, 90 * u, 8 * u, 0, 6.3); c.fill(); }, 0.4, 4); k.text(k.o.lang === 'en' ? 'or' : k.o.lang === 'hi' ? 'या' : 'ya', 43 * u, 84 * u, 16 * u, 12 * u, { font: k.F.serif, weight: 700, size: 7.5, align: 'center', v: 'middle', color: C.bg });
+k.text(k.T.ab, 8 * u, 139 * u, 84 * u, 12 * u, { font: k.F.fun, size: 7.6, align: 'center', v: 'middle', color: C.acc });
+}]);
+L.push(['Chat', 0, 'A real-looking chat that makes asking feel easy', 'Question sticker: "Ask us anything"', function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W, px = 12 * u, pw = 76 * u, py = 55 * u, ph = 90 * u; k.blurBg(1, C.bg, 0.74);
+k.brand(W / 2, TOP * u, C.ink, 'center'); k.text(k.T.ask, 6 * u, 36 * u, 88 * u, 14 * u, { size: 14, align: 'center', v: 'middle', upper: k.o.lang !== 'hi', color: C.ink });
+k.lift(function () { k.box([20, 20, 26], px, py, pw, ph, 7 * u); }, 0.55, 8); k.box([239, 234, 226], px + 1.8 * u, py + 1.8 * u, pw - 3.6 * u, ph - 3.6 * u, 5.4 * u);
+c.save(); k.rr(px + 1.8 * u, py + 1.8 * u, pw - 3.6 * u, ph - 3.6 * u, 5.4 * u); c.clip(); k.box(dark(C.A, 0.25), px, py, pw, 16 * u, 0); k.photo(0, px + 5 * u, py + 4.6 * u, 9 * u, 9 * u, function () { c.arc(px + 9.5 * u, py + 9.1 * u, 4.5 * u, 0, 6.3); }, 0.5); k.text(k.o.business, px + 17 * u, py + 5 * u, pw - 23 * u, 8 * u, { font: k.F.body, size: 4.3, v: 'middle', color: on(dark(C.A, 0.25)), lines: 2 }); c.restore();
+var bub = function (t, me, y, h) { var w = 57 * u, x = me ? px + pw - 5 * u - w : px + 5 * u; k.lift(function () { k.box(me ? light(C.A, 0.8) : WHITE, x, y, w, h, 3.6 * u); }, 0.12, 1.4); k.text(t, x + 3.6 * u, y + 2 * u, w - 7.2 * u, h - 4 * u, { font: k.F.body, weight: 600, size: 4.6, v: 'middle', color: [28, 26, 34], lh: 1.28 }); };
+bub(k.w.q, false, py + 21 * u, 25 * u); bub(k.w.reply, true, py + 50 * u, 27 * u);
+c.fillStyle = css(WHITE); k.box(WHITE, px + 5 * u, py + 80 * u, pw - 10 * u, 6.4 * u, 3.2 * u);
+[0, 1, 2].forEach(function (i) { c.fillStyle = css([150, 146, 156]); c.beginPath(); c.arc(px + 10 * u + i * 2.6 * u, py + 83.2 * u, 0.8 * u, 0, 6.3); c.fill(); });
+}]);
+L.push(['Offer ticket', 1, 'Your offer, big enough to stop on', 'Link sticker to your WhatsApp, or a countdown if the offer ends on a real date', function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W; k.photo(0, 0, 0, W, 92 * u, null, 0.46); k.fade(0, 48 * u, 0.85, 0); c.fillStyle = css(C.bg); c.fillRect(0, 92 * u, W, k.H); k.fade(66 * u, 92.5 * u, 0, 1, C.bg); k.brand(W / 2, TOP * u, WHITE, 'center');
+var tc = C.dark ? [255, 252, 244] : dark(C.D, 0.05), ti = on(tc), x = 8 * u, y = 74 * u, w = 84 * u, h = 63 * u, cut = y + 43 * u;
+c.save(); c.translate(W / 2, y + h / 2); c.rotate(-0.035); c.translate(-W / 2, -(y + h / 2));
+k.lift(function () { c.fillStyle = css(tc); c.beginPath(); c.moveTo(x + 4 * u, y); c.lineTo(x + w - 4 * u, y); c.quadraticCurveTo(x + w, y, x + w, y + 4 * u); c.lineTo(x + w, cut - 4 * u); c.arc(x + w, cut, 4 * u, -Math.PI / 2, Math.PI / 2, true); c.lineTo(x + w, y + h - 4 * u); c.quadraticCurveTo(x + w, y + h, x + w - 4 * u, y + h); c.lineTo(x + 4 * u, y + h); c.quadraticCurveTo(x, y + h, x, y + h - 4 * u); c.lineTo(x, cut + 4 * u); c.arc(x, cut, 4 * u, Math.PI / 2, -Math.PI / 2, true); c.lineTo(x, y + 4 * u); c.quadraticCurveTo(x, y, x + 4 * u, y); c.fill(); }, 0.5, 7);
+var ac = clear(C.A, tc, 3.4); k.pill(k.T.now, x + 7 * u, y + 6 * u, { size: 3.8, bg: ac }); k.text(k.o.offer, x + 7 * u, y + 17 * u, w - 14 * u, 23 * u, { size: 15, v: 'middle', color: ti, upper: k.o.lang !== 'hi' });
+c.strokeStyle = css(ti, 0.35); c.lineWidth = 0.6 * u; c.setLineDash([2 * u, 2 * u]); c.beginPath(); c.moveTo(x + 6 * u, cut); c.lineTo(x + w - 6 * u, cut); c.stroke(); c.setLineDash([]);
+k.text(k.T.use, x + 7 * u, cut + 4 * u, w - 14 * u, 7 * u, { font: k.F.body, size: 5, v: 'middle', color: ti, lines: 1 }); k.text((k.o.phone ? 'WhatsApp ' + k.o.phone + ' · ' : '') + k.o.area, x + 7 * u, cut + 11 * u, w - 14 * u, 5.4 * u, { font: k.F.body, weight: 600, size: 4, v: 'middle', color: ti, lines: 1 }); c.restore();
+}]);
+L.push(['Save this', 2, 'A short list people screenshot and keep', 'A "Remind me" or emoji slider sticker near the bottom', function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W, i; c.fillStyle = css(C.bg); c.fillRect(0, 0, W, k.H); var pc = [255, 253, 246], ink = [38, 44, 66], ac = clear(C.A, pc, 3.2);
+c.save(); c.translate(W / 2, 92 * u); c.rotate(0.022); k.lift(function () { k.box(pc, -42 * u, -52 * u, 84 * u, 100 * u, 1.4 * u); }, 0.28, 6); c.strokeStyle = 'rgba(80,120,190,.22)'; c.lineWidth = 0.3 * u; for (i = 0; i < 11; i++) { c.beginPath(); c.moveTo(-42 * u, (-24 + i * 6.6) * u); c.lineTo(42 * u, (-24 + i * 6.6) * u); c.stroke(); } c.strokeStyle = 'rgba(220,70,80,.4)'; c.beginPath(); c.moveTo(-31 * u, -52 * u); c.lineTo(-31 * u, 48 * u); c.stroke();
+k.text(k.T.before, -27 * u, -28 * u, 65 * u, 15 * u, { font: k.F.hand, weight: 700, size: 15, v: 'middle', color: ac, lines: 1 });
+k.w.tips.forEach(function (t, j) { var y = (-9 + j * 18) * u; c.strokeStyle = css(ink); c.lineWidth = 0.8 * u; k.rr(-27 * u, y + 1.5 * u, 8 * u, 8 * u, 1.4 * u); c.stroke(); c.strokeStyle = css(ac); c.lineWidth = 1.7 * u; c.lineCap = 'round'; c.beginPath(); c.moveTo(-25.4 * u, y + 5 * u); c.lineTo(-23 * u, y + 8 * u); c.lineTo(-17 * u, y - 0.4 * u); c.stroke(); k.text(t, -14 * u, y - 2.5 * u, 52 * u, 16 * u, { font: k.F.hand, weight: 700, size: 9, v: 'middle', color: ink, lines: 2 }); }); c.restore();
+k.pola(0, 74 * u, 44 * u, 34 * u, 0.12); k.tape(74 * u, 25 * u, 18 * u, 0.05); k.pola(2, 25 * u, 48 * u, 27 * u, -0.1); k.tape(24 * u, 33 * u, 15 * u, -0.2);
+k.brand(W / 2, 142.5 * u, C.ink, 'center');
+}]);
+L.push(['Myth or fact', 0, 'Clears up something people get wrong', 'Quiz sticker: "True or false?"', function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W, mid = 88 * u; c.fillStyle = css(dark(C.D, 0.3)); c.fillRect(0, 0, W, k.H); var fb = k.m === 1 ? C.L : C.dark ? C.A : C.bg; k.photo(1, 0, 0, W, mid + 10 * u, null, 0.4); g(k, [12, 10, 18], 0.66, 0, mid + 10 * u);
+c.fillStyle = css(fb); c.beginPath(); c.moveTo(0, mid + 8 * u); c.lineTo(W, mid - 6 * u); c.lineTo(W, k.H); c.lineTo(0, k.H); c.fill(); k.brand(7 * u, TOP * u, WHITE);
+k.text(k.T.think, 7 * u, 38 * u, 80 * u, 7 * u, { font: k.F.hand, weight: 700, size: 8, v: 'middle', color: light(C.L, 0.2), lines: 1 }); k.text(k.w.myth, 7 * u, 46 * u, 86 * u, 32 * u, { font: k.F.fun, size: 10, v: 'middle', color: [226, 222, 232], strike: true });
+var fi = on(fb); k.pill(k.T.truth, 7 * u, 97 * u, { size: 5, bg: fi, color: fb }); k.text(k.w.fact, 7 * u, 110 * u, 86 * u, 29 * u, { size: 14, v: 'middle', color: fi, upper: k.o.lang !== 'hi' }); k.contact(142 * u, { x: 7 * u, align: 'left', bg: fi, color: fb, size: 4 });
+}]);
+L.push(['Scrapbook', 3, 'Three photos, handwritten note. Warm and personal', 'Your location sticker', function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W, i; c.fillStyle = css(C.bg); c.fillRect(0, 0, W, k.H); c.save(); c.globalAlpha = 0.5; c.fillStyle = css(C.acc, 0.3); c.beginPath(); c.arc(86 * u, 40 * u, 34 * u, 0, 6.3); c.fill(); c.fillStyle = css(C.L, 0.4); c.beginPath(); c.arc(10 * u, 128 * u, 38 * u, 0, 6.3); c.fill(); c.restore(); k.grain(0.14);
+k.pola(0, 34 * u, 53 * u, 50 * u, -0.09, null); k.tape(34 * u, 24.5 * u, 22 * u, -0.12); k.pola(1, 72 * u, 80 * u, 42 * u, 0.1, null); k.tape(74 * u, 56 * u, 18 * u, 0.14); k.pola(2, 29 * u, 98 * u, 36 * u, 0.05, null);
+k.text(k.w.hook, 7 * u, 118 * u, 86 * u, 21 * u, { font: k.F.hand, weight: 700, size: 14, align: 'center', v: 'middle', hot: C.acc }); k.brand(W / 2, 141.5 * u, C.ink, 'center');
+}]);
+L.push(['The board', 0, 'What you do, written like a menu board', 'Question sticker: "What would you like to know?"', function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W, list = (k.o.services && k.o.services.length ? k.o.services : k.w.list).slice(0, 5); k.photo(0, 0, 0, W, 78 * u, null, 0.5); k.fade(0, 48 * u, 0.85, 0); k.brand(7 * u, TOP * u, WHITE);
+var bc = k.m === 0 ? mix(dark(C.D, 0.45), [18, 24, 22], 0.35) : k.m === 1 ? dark(C.A, 0.35) : k.m === 2 ? [246, 240, 228] : WHITE, bi = on(bc), ac = clear(C.L, bc, 3.4), x = 6 * u, y = 62 * u, w = 88 * u, h = 88 * u; k.box(k.m > 1 ? C.bg : dark(bc, 0.3), 0, 78 * u, W, k.H, 0);
+k.lift(function () { k.box(bc, x, y, w, h, 3 * u); }, 0.5, 7); c.strokeStyle = css(ac, 0.75); c.lineWidth = 0.5 * u; k.rr(x + 2.4 * u, y + 2.4 * u, w - 4.8 * u, h - 4.8 * u, 1.6 * u); c.stroke();
+k.text(k.T.about, x + 8 * u, y + 6 * u, w - 16 * u, 13 * u, { font: k.F.hand, weight: 700, size: 13, align: 'center', v: 'middle', color: ac, lines: 1 }); var row = 52 / list.length;
+list.forEach(function (t, i) { var yy = y + (21 + i * row) * u; k.text(t, x + 8 * u, yy, w - 16 * u, row * u - 2 * u, { font: k.F.serif, weight: 700, size: 9, align: 'center', v: 'middle', color: bi, lines: 2 }); if (i < list.length - 1) { c.fillStyle = css(ac, 0.8); [-3, 0, 3].forEach(function (d) { c.beginPath(); c.arc(W / 2 + d * u, yy + (row - 1) * u, 0.55 * u, 0, 6.3); c.fill(); }); } });
+k.contact(y + 75 * u, { size: 4 });
+}]);
+L.push(['Three stops', 3, 'Shows how easy the first visit is', '', function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W, st = k.steps; c.fillStyle = css(C.bg); c.fillRect(0, 0, W, k.H); k.brand(W / 2, TOP * u, C.ink, 'center'); k.text(k.T.how, 6 * u, 35.5 * u, 88 * u, 13 * u, { size: 14, align: 'center', v: 'middle', upper: k.o.lang !== 'hi' });
+var P = [[27, 66], [73, 98], [27, 130]]; c.strokeStyle = css(C.acc, 0.55); c.lineWidth = 1.6 * u; c.lineCap = 'round'; c.setLineDash([0.1, 4 * u]); c.beginPath(); c.moveTo(27 * u, 66 * u); c.bezierCurveTo(70 * u, 62 * u, 84 * u, 78 * u, 73 * u, 98 * u); c.bezierCurveTo(60 * u, 116 * u, 24 * u, 104 * u, 27 * u, 130 * u); c.stroke(); c.setLineDash([]);
+P.forEach(function (p, i) { var x = p[0] * u, y = p[1] * u, r = 16 * u; k.lift(function () { c.fillStyle = css(C.card); c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill(); }, 0.3, 5); k.photo(i, x - r * 0.9, y - r * 0.9, r * 1.8, r * 1.8, function () { c.arc(x, y, r * 0.9, 0, 6.3); }, 0.45); var bx = x + (i === 1 ? -1 : 1) * r * 0.78, by = y - r * 0.72; c.fillStyle = css(C.acc); c.beginPath(); c.arc(bx, by, 5.4 * u, 0, 6.3); c.fill(); k.text(String(i + 1), bx - 5 * u, by - 5 * u, 10 * u, 10 * u, { font: k.F.fun, size: 6.6, align: 'center', v: 'middle', color: on(C.acc) }); k.text(st[i], i === 1 ? 6 * u : 49 * u, y - 10 * u, i === 1 ? 47 * u : 46 * u, 21 * u, { font: k.F.fun, size: 7, v: 'middle', align: i === 1 ? 'right' : 'left' }); });
+}]);
+L.push(['Find us', 2, 'Your area and timings on a small map', 'Location sticker with your exact address', function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W, land = C.dark ? mix(C.bg, WHITE, 0.07) : mix(C.bg, C.A, 0.08), road = C.dark ? mix(C.bg, WHITE, 0.2) : WHITE; c.fillStyle = css(land); c.fillRect(0, 0, W, k.H);
+c.save(); c.translate(50 * u, 72 * u); c.rotate(-0.24); [[-60, -70, 34, 30], [-20, -70, 40, 30], [26, -70, 50, 30], [-60, -32, 34, 44], [26, -32, 24, 20], [56, -32, 30, 20], [26, -6, 54, 18], [-60, 20, 34, 40], [-20, 20, 40, 18], [26, 20, 54, 40]].forEach(function (b, i) { k.box(i === 5 || i === 7 ? mix(land, [90, 170, 110], 0.35) : mix(land, C.dark ? WHITE : C.D, 0.07), b[0] * u, b[1] * u, b[2] * u, b[3] * u, 2 * u); }); c.strokeStyle = css(road); c.lineCap = 'round'; c.lineWidth = 5 * u; [[-90, 16, 90, 16], [-23, -90, -23, 90], [23, -90, 23, 90]].forEach(function (r) { c.beginPath(); c.moveTo(r[0] * u, r[1] * u); c.lineTo(r[2] * u, r[3] * u); c.stroke(); }); c.lineWidth = 2.4 * u; [[-90, -35, 90, -35], [53, -90, 53, 20]].forEach(function (r) { c.beginPath(); c.moveTo(r[0] * u, r[1] * u); c.lineTo(r[2] * u, r[3] * u); c.stroke(); }); c.restore();
+k.fade(0, 40 * u, 0.9, 0, C.bg); k.brand(W / 2, TOP * u, C.ink, 'center'); var x = 50 * u, y = 63 * u, r = 21 * u; c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(x, y + 32 * u, 8 * u, 2.2 * u, 0, 0, 6.3); c.fill();
+k.lift(function () { c.fillStyle = css(C.A); c.beginPath(); c.arc(x, y, r, Math.PI * 0.84, Math.PI * 0.16); c.quadraticCurveTo(x + 7 * u, y + 20 * u, x, y + 32 * u); c.quadraticCurveTo(x - 7 * u, y + 20 * u, x + Math.cos(Math.PI * 0.84) * r, y + Math.sin(Math.PI * 0.84) * r); c.fill(); }, 0.4, 6); k.photo(0, x - r * 0.86, y - r * 0.86, r * 1.72, r * 1.72, function () { c.arc(x, y, r * 0.86, 0, 6.3); }, 0.45);
+k.lift(function () { k.box(C.dark ? mix(C.bg, WHITE, 0.12) : WHITE, 6 * u, 101 * u, 88 * u, 49 * u, 5 * u); }, 0.3, 6); var ci = C.dark ? WHITE : INK, ca = clear(C.A, C.dark ? mix(C.bg, WHITE, 0.12) : WHITE, 3.4);
+k.text(k.T.find, 12 * u, 104.5 * u, 76 * u, 8 * u, { font: k.F.hand, weight: 700, size: 8.6, v: 'middle', color: ca, lines: 1 }); k.text(k.o.area, 12 * u, 113 * u, 76 * u, 14 * u, { size: 14, v: 'middle', color: ci, upper: k.o.lang !== 'hi' }); k.text(k.o.hours || k.T.dir, 12 * u, 128 * u, 76 * u, 8 * u, { font: k.F.body, weight: 700, size: 4.8, v: 'middle', color: ci, lines: 2 }); k.contact(138 * u, { x: 12 * u, align: 'left', bg: ca, size: 3.8 });
+}]);
+L.push(['Magazine cover', 0, 'Your shop on the cover, like a real magazine', 'Mention sticker for anyone in the photo', function (k) {
+var u = k.u, C = k.C, W = k.W, a = clear(k.m === 1 ? light(C.A, 0.35) : k.m === 2 ? [255, 214, 90] : light(C.L, 0.15), [30, 28, 34], 4.5); k.photo(1, 0, 0, W, k.H, null, 0.5); k.fade(0, 62 * u, 0.78, 0); k.fade(84 * u, 132 * u, 0, 0.84); g(k, [8, 7, 14], 0.84, 132 * u, k.H); k.grain(0.14);
+k.text(k.o.business, 5 * u, 25 * u, 90 * u, 22 * u, { font: k.F.serif, weight: 700, size: 24, align: 'center', v: 'middle', color: WHITE, lines: 2, lh: k.o.lang === 'hi' ? 1.2 : 0.98 }); k.box(a, 7 * u, 49 * u, 86 * u, 0.5 * u, 0); k.text(k.T.issue, 7 * u, 50 * u, 42 * u, 6 * u, { font: k.F.body, weight: 700, size: 3.6, v: 'middle', color: WHITE, lines: 1 }); k.text(k.o.area, 51 * u, 50 * u, 42 * u, 6 * u, { font: k.F.body, weight: 700, size: 3.6, v: 'middle', align: 'right', color: WHITE, lines: 1 });
+k.text(k.w.hook, 7 * u, 96 * u, 86 * u, 31 * u, { font: k.F.serif, weight: 700, size: 13, v: 'bottom', color: WHITE, hot: a }); k.text(k.w.sub, 7 * u, 129.5 * u, 86 * u, 9 * u, { font: k.F.body, weight: 600, size: 4.5, v: 'middle', color: WHITE, lines: 2 }); k.text(k.o.offer, 7 * u, 140 * u, 86 * u, 9 * u, { font: k.F.fun, size: 6, v: 'middle', color: a, lines: 2 });
+}]);
+L.push(['Big question', 1, 'One honest question that gets replies', 'Question sticker in the open space under the words', function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W; c.fillStyle = css(C.bg); c.fillRect(0, 0, W, k.H); k.brand(7 * u, TOP * u, C.ink); var h = k.text(k.w.q, 7 * u, 37 * u, 86 * u, 38 * u, { font: k.F.fun, size: 13, v: 'top', lh: k.o.lang === 'hi' ? 1.24 : 1.04 });
+var x = 7 * u, y = 79 * u, w = 86 * u, hh = 53 * u, r = 8 * u; k.lift(function () { k.box(C.card, x, y, w, hh, r); }, 0.3, 6); k.photo(2, x, y, w, hh, function () { if (c.roundRect) c.roundRect(x, y, w, hh, r); else c.rect(x, y, w, hh); }, 0.42);
+c.fillStyle = css(C.bg); c.beginPath(); c.moveTo(20 * u, y + 0.4 * u); c.lineTo(34 * u, y + 0.4 * u); c.lineTo(24 * u, y + 9 * u); c.fill(); k.pill(k.T.ask, W - 11 * u, y + hh - 6 * u, { align: 'right', size: 5.4 }); k.text(k.T.askS, 7 * u, 140 * u, 86 * u, 10 * u, { font: k.F.body, weight: 700, size: 4.8, v: 'middle' });
+}]);
+
+SP.STORY_LAYOUTS = L.map(function (x, i) { return { id: i, name: x[0], mood: x[1], why: x[2], sticker: x[3] }; });
+SP.STORY_MOODS = MOODS;
+SP._storyKit = function (g0, W, H, niche, md, o) {
+var q = {}, i; for (i in o) q[i] = o[i];
+q.lang = q.lang === 'hi' && !SP.hasHindi(niche) ? 'hg' : q.lang || 'en'; q.business = q.business || 'Your Business'; q.area = q.area || (q.city ? SP.area(q.city) : 'Your area'); q.offer = q.offer || SP.NICHES[niche].brief.offer; 
+var k = kit(g0, W, H, niche, md, q), was = SP.lang; k.m = md; k.T = Object.assign({}, k.T, (SPECIAL[q.lang] || {})[niche] || {}); if (q.lang !== 'hi') { SP.lang = q.lang === 'hg' ? 'Hinglish' : 'English'; k.steps = SP.copyFor(niche).steps; SP.lang = was; } else k.steps = HISTEPS[niche] || SP.copyFor(niche).steps;
+if (q.words) for (i in q.words) if (q.words[i]) k.w[i] = q.words[i];
+k.on = on; k.clear = clear; return k;
+};
+SP.paintStory = function (g0, W, H, niche, id, m, o) {
+var d = L[id] || L[0], q = {}, i; for (i in o) q[i] = o[i]; if (q.shift == null) q.shift = id * 2 + 1;
+var k = SP._storyKit(g0, W, H, niche, m == null ? d[1] : m, q); g0.save(); d[4](k); g0.restore(); SP.lastSmall = k.small; return k;
+};
+SP.storiesFor = function (niche, month) {
+var ids = L.map(function (_, i) { return i; }).filter(function (i) { return !(i === 9 && niche === 'online'); }), k = (month || 0) * 5 % ids.length;
+return ids.slice(k).concat(ids.slice(0, k));
+};
+SP.STORY_FIELDS = [['hook', 'sub'], ['pollQ', 'a', 'b'], ['q', 'reply'], [], ['tips'], ['myth', 'fact'], ['hook'], [], [], [], ['hook', 'sub'], ['q']];
+})();
+
+</script>
+<script>
+(function () {
+'use strict';
+var SP = window.SP; if (!SP || !SP._storyKit) return;
+var X = SP._h, css = X.css, light = X.lighten, dark = X.darken, WHITE = [255, 255, 255];
+var CT = {
+en: { swipe: 'Swipe', about: 'Ask us about', now: 'This month', q0: 'Myth or fact?', q0s: 'One thing people often get wrong', ask: 'Go on, ask.', askS: 'A real person replies.', any: 'Anything on this month?', all: 'All in one place', talk: 'Shall we talk?', go: 'Your first visit', goS: 'Three small steps', keep: 'Save this for later', here: 'We are here', you: 'You', us: 'Us', start: 'Start here' },
+hg: { swipe: 'Swipe', about: 'Humse poochhiye', now: 'Is mahine', q0: 'Sach ya galat?', q0s: 'Ek baat jo log aksar galat samajhte hain', ask: 'Poochhiye na.', askS: 'Jawab hum khud dete hain.', any: 'Is mahine kuch khaas hai?', all: 'Sab ek jagah', talk: 'Baat karein?', go: 'Aapki pehli visit', goS: 'Bas teen chhote step', keep: 'Baad ke liye save kijiye', here: 'Hum yahan hain', you: 'Aap', us: 'Hum', start: 'Yahan se shuru' },
+hi: { swipe: 'आगे देखिए', about: 'हमसे पूछिए', now: 'इस महीने', q0: 'सच या ग़लत?', q0s: 'एक बात जो लोग अक्सर ग़लत समझते हैं', ask: 'पूछिए ना।', askS: 'जवाब हम ख़ुद देते हैं।', any: 'इस महीने कुछ ख़ास है?', all: 'सब एक जगह', talk: 'बात करें?', go: 'आपकी पहली विज़िट', goS: 'बस तीन छोटे क़दम', keep: 'बाद के लिए सेव कीजिए', here: 'हम यहाँ हैं', you: 'आप', us: 'हम', start: 'यहाँ से शुरू' }
+};
+var GO = { online: { en: 'Your first class', hg: 'Aapki pehli class', hi: 'आपकी पहली क्लास' }, grocery: { en: 'Your first order', hg: 'Aapka pehla order', hi: 'आपका पहला ऑर्डर' }, travel: { en: 'Planning your trip', hg: 'Trip ki planning', hi: 'यात्रा की योजना' }, wedding: { en: 'Planning your day', hg: 'Aapke din ki planning', hi: 'आपके दिन की योजना' }, homeservice: { en: 'How we come to you', hg: 'Hum aap tak kaise aate hain', hi: 'हम आप तक कैसे आते हैं' }, finance: { en: 'Your first meeting', hg: 'Aapki pehli meeting', hi: 'आपकी पहली मीटिंग' } };
+function fill(k, c) { k.g.fillStyle = css(c); k.g.fillRect(-2, -2, 504 * k.u, 130 * k.u); }
+function round(k, x, y, w, h, r) { return function () { if (k.g.roundRect) k.g.roundRect(x, y, w, h, r); else k.g.rect(x, y, w, h); }; }
+function shade(k, x, y0, y1, a0, a1, c) { var q = k.g.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, css(c || [8, 7, 14], a0)); q.addColorStop(1, css(c || [8, 7, 14], a1)); k.g.fillStyle = q; k.g.fillRect(x, y0, k.W, y1 - y0); }
+function up(k) { return k.o.lang !== 'hi'; }
+function arrow(k, x, y, col) { var c = k.g, u = k.u; c.strokeStyle = css(col); c.lineWidth = 1.1 * u; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 11 * u, y); c.moveTo(x + 7.4 * u, y - 3.4 * u); c.lineTo(x + 11 * u, y); c.lineTo(x + 7.4 * u, y + 3.4 * u); c.stroke(); }
+function swipe(k, y, col, x0) { var u = k.u, c = k.g; c.font = '800 ' + 4.4 * u + 'px ' + k.F.body; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = css(col); var t = k.S.swipe, w = c.measureText(t).width, x = x0 == null ? 93 * u - w - 14 * u : x0; c.fillText(t, x, y); arrow(k, x + w + 3 * u, y, col); }
+function end(k, x, y, w, col, bg) { var u = k.u; k.text(k.S.talk, x, y, w, 24 * u, { size: 17, v: 'middle', color: col, upper: up(k) }); k.text(k.o.offer, x, y + 27 * u, w, 13 * u, { font: k.F.fun, size: 6.4, v: 'top', color: col, lines: 2 }); k.contact(y + 43 * u, { x: x, align: 'left', bg: bg, size: 5 }); k.text(k.o.area + (k.o.hours ? '. ' + k.o.hours : ''), x, y + 56 * u, w, 9 * u, { font: k.F.body, weight: 700, size: 4.4, v: 'middle', color: col, lines: 2 }); }
+var L = [];
+
+L.push(['One long picture', 1, 'Photos and a ribbon run on from slide to slide', ['hook', 'sub'], function (k) {
+var u = k.u, C = k.C, c = k.g, i; fill(k, C.bg);
+c.save(); c.strokeStyle = css(C.acc, C.dark ? 0.9 : 0.8); c.lineWidth = 4.6 * u; c.lineCap = 'round'; c.beginPath(); c.moveTo(-10 * u, 66 * u); c.bezierCurveTo(25 * u, 66 * u, 60 * u, 84 * u, 100 * u, 86 * u); for (i = 1; i < 4; i++) c.bezierCurveTo((i * 100 + 26) * u, (i % 2 ? 70 : 52) * u, (i * 100 + 74) * u, (i % 2 ? 52 : 70) * u, (i * 100 + 100) * u, (i % 2 ? 36 : 86) * u); c.bezierCurveTo(430 * u, 54 * u, 468 * u, 64 * u, 510 * u, 62 * u); c.stroke(); c.restore();
+[[70, 58, 60, 56, 0], [172, 9, 56, 54, 1], [270, 62, 60, 54, 2], [372, 9, 56, 54, 3]].forEach(function (p) { k.lift(function () { k.box(C.card, p[0] * u, p[1] * u, p[2] * u, p[3] * u, 9 * u); }, 0.35, 5); k.photo(p[4], p[0] * u, p[1] * u, p[2] * u, p[3] * u, round(k, p[0] * u, p[1] * u, p[2] * u, p[3] * u, 9 * u), 0.42); });
+k.brand(7 * u, 8 * u, C.ink); k.text(k.w.hook, 7 * u, 22 * u, 86 * u, 34 * u, { size: 17, v: 'top', upper: up(k) }); k.pill(k.S.swipe + '  →', 7 * u, 104 * u, { size: 5, bg: C.ink, color: C.bg });
+k.text(k.w.sub, 107 * u, 9 * u, 60 * u, 37 * u, { font: k.F.fun, size: 9.5, v: 'middle' }); k.pill(k.S.about, 135 * u, 70 * u, { size: 3.9, max: 58 });
+k.list.slice(0, 4).forEach(function (t, j) { k.text(t, 135 * u, (80.5 + j * 8.6) * u, 59 * u, 8.2 * u, { font: k.F.fun, size: 6.6, v: 'middle', lines: 1 }); });
+k.pill(k.S.now, 234 * u, 14 * u, { size: 4 }); k.text(k.o.offer, 234 * u, 24 * u, 60 * u, 23 * u, { size: 12, v: 'top', upper: up(k) }); k.text(k.w.tips[0], 207 * u, 76 * u, 58 * u, 32 * u, { font: k.F.fun, size: 7.4, v: 'middle' });
+k.text(k.steps[0], 307 * u, 9 * u, 60 * u, 37 * u, { font: k.F.fun, size: 9, v: 'middle' }); k.text(k.steps[1], 336 * u, 72 * u, 58 * u, 38 * u, { font: k.F.fun, size: 8, v: 'middle' });
+k.text(k.S.talk, 434 * u, 9 * u, 60 * u, 38 * u, { size: 15, v: 'middle', upper: up(k) }); k.text(k.o.area, 407 * u, 76 * u, 86 * u, 12 * u, { font: k.F.fun, size: 8, v: 'middle', lines: 1 }); k.contact(91 * u, { x: 407 * u, align: 'left', size: 5.2, bg: C.ink, color: C.bg }); if (k.o.hours) k.text(k.o.hours, 407 * u, 107 * u, 86 * u, 8 * u, { font: k.F.body, weight: 700, size: 4.4, v: 'middle', lines: 1 });
+}]);
+
+L.push(['Pinned notes', 2, 'Three tips worth saving, under photos on a string', ['tips'], function (k) {
+var u = k.u, C = k.C, c = k.g, i, y; fill(k, C.bg); k.C.ink = C.ink;
+for (i = 0; i < 5; i++) { c.strokeStyle = css(C.ink, 0.55); c.lineWidth = 0.7 * u; c.beginPath(); c.moveTo(i * 100 * u, 9 * u); c.quadraticCurveTo((i * 100 + 50) * u, 21 * u, (i * 100 + 100) * u, 9 * u); c.stroke(); }
+var peg = function (x, y0) { k.box([196, 150, 98], x - 1.2 * u, y0 - 3 * u, 2.4 * u, 8 * u, 0.8 * u); };
+[[100, 30, 40, 0.05, 1], [200, 30, 40, -0.05, 2], [300, 30, 40, 0.04, 3], [400, 30, 40, -0.05, 4]].forEach(function (p) { k.pola(p[4], p[0] * u, (p[1] + 3) * u, p[2] * u, p[3]); peg(p[0] * u, 10 * u); });
+k.pola(0, 42 * u, 37 * u, 43 * u, -0.05); peg(42 * u, 15 * u);
+k.text(k.T.before, 7 * u, 66 * u, 86 * u, 28 * u, { size: 19, v: 'middle', upper: up(k) }); k.text(k.S.keep, 7 * u, 95 * u, 70 * u, 11 * u, { font: k.F.hand, weight: 700, size: 9, v: 'middle', color: C.acc, lines: 1 }); k.brand(7 * u, 109 * u, C.ink); arrow(k, 82 * u, 113.5 * u, C.ink);
+k.w.tips.forEach(function (t, j) { var x = 100 * (j + 1); c.save(); c.translate((x + 50) * u, 88 * u); c.rotate(j % 2 ? 0.018 : -0.018); k.lift(function () { k.box(C.dark ? [255, 252, 243] : WHITE, -41 * u, -26 * u, 82 * u, 54 * u, 1.4 * u); }, 0.2, 5); k.text(String(j + 1), -36 * u, -24 * u, 18 * u, 48 * u, { font: k.F.serif, weight: 700, size: 30, v: 'middle', color: X.lighten(C.A, 0), lines: 1 }); k.text(t, -15 * u, -21 * u, 51 * u, 43 * u, { font: k.F.fun, size: 9.4, v: 'middle', color: [32, 27, 24] }); c.restore(); k.tape((x + 50) * u, 62 * u, 17 * u, j % 2 ? 0.06 : -0.05); });
+end(k, 407 * u, 54 * u, 86 * u, C.ink);
+}]);
+
+L.push(['Myth or fact', 0, 'A small surprise people like to share', ['myth', 'fact', 'q', 'reply'], function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W, A = C.bg === C.A ? dark(C.D, 0.1) : C.A, ia = k.on(A); fill(k, C.bg);
+k.photo(0, 0, 0, W, 125 * u, null, 0.36); shade(k, 0, 0, 38 * u, 0.7, 0); shade(k, 0, 40 * u, 125 * u, 0, 0.92); k.brand(7 * u, 8 * u, WHITE);
+k.text(k.S.q0, 7 * u, 56 * u, 86 * u, 38 * u, { size: 25, v: 'bottom', color: WHITE, upper: up(k) }); k.text(k.S.q0s, 7 * u, 97 * u, 62 * u, 14 * u, { font: k.F.body, weight: 700, size: 5.4, v: 'middle', color: WHITE }); arrow(k, 82 * u, 104 * u, WHITE);
+k.box(A, 200 * u, -2, 100 * u + 1, 130 * u, 0);
+k.pill(k.T.think, 107 * u, 10 * u, { size: 5, bg: C.ink, color: C.bg }); k.text(k.w.myth, 107 * u, 27 * u, 84 * u, 42 * u, { font: k.F.fun, size: 12.5, v: 'middle', strike: true });
+k.pill(k.T.truth, 209 * u, 10 * u, { size: 5, bg: ia, color: A }); k.text(k.w.fact, 209 * u, 27 * u, 84 * u, 42 * u, { font: k.F.fun, size: 12.5, v: 'middle', color: ia, hot: ia });
+k.lift(function () { k.box(C.card, 152 * u, 74 * u, 96 * u, 60 * u, 14 * u); }, 0.4, 5); k.photo(1, 152 * u, 74 * u, 96 * u, 52 * u, round(k, 152 * u, 74 * u, 96 * u, 70 * u, 14 * u), 0.55);
+c.fillStyle = css(WHITE); c.beginPath(); c.arc(200 * u, 75 * u, 9 * u, 0, 6.3); c.fill(); c.strokeStyle = css(k.clear(C.A, WHITE, 3)); c.lineWidth = 2 * u; c.lineCap = 'round'; c.beginPath(); c.moveTo(194 * u, 72.5 * u); c.lineTo(197 * u, 77.5 * u); c.moveTo(197.4 * u, 72.5 * u); c.lineTo(193.6 * u, 77.5 * u); c.moveTo(202.4 * u, 75.4 * u); c.lineTo(204.4 * u, 77.8 * u); c.lineTo(207.4 * u, 72 * u); c.stroke();
+k.text(k.w.q, 307 * u, 12 * u, 86 * u, 48 * u, { font: k.F.fun, size: 11, v: 'middle' }); c.fillStyle = css(C.acc); k.box(C.acc, 307 * u, 64 * u, 16 * u, 1.6 * u, 1 * u); k.text(k.w.reply, 307 * u, 70 * u, 86 * u, 42 * u, { font: k.F.body, weight: 700, size: 7, v: 'top', lh: k.o.lang === 'hi' ? 1.4 : 1.28 });
+k.photo(3, 400 * u, 0, W, 60 * u, null, 0.45); shade(k, 400 * u, 30 * u, 60.5 * u, 0, 1, C.bg); end(k, 407 * u, 52 * u, 86 * u, C.ink);
+}]);
+
+L.push(['The menu', 0, 'One service on each slide, like a fine menu', [], function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W, S = { font: k.F.serif, weight: 700 }, arch = function (x, y, w, h) { return function () { c.moveTo(x, y + h); c.lineTo(x, y + w / 2); c.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); c.lineTo(x + w, y + h); c.closePath(); }; }; fill(k, C.bg);
+c.strokeStyle = css(C.acc, 0.85); c.lineWidth = 0.6 * u; c.strokeRect(5 * u, 5 * u, 490 * u, 115 * u); c.lineWidth = 0.3 * u; c.strokeRect(6.6 * u, 6.6 * u, 486.8 * u, 111.8 * u);
+k.photo(0, 14 * u, 13 * u, 72 * u, 56 * u, arch(14 * u, 13 * u, 72 * u, 56 * u), 0.42); k.text(k.o.business, 10 * u, 73 * u, 80 * u, 25 * u, Object.assign({ size: 14, align: 'center', v: 'middle', lines: 2 }, S)); k.text(k.S.about, 12 * u, 98 * u, 76 * u, 10 * u, { font: k.F.hand, weight: 700, size: 9, align: 'center', v: 'middle', color: C.acc, lines: 1 }); arrow(k, 44.5 * u, 112.5 * u, C.acc);
+k.list.slice(0, 3).forEach(function (t, j) { var x = 100 * (j + 1), low = j === 1, y = low ? 42 : 13; k.photo(j + 1, (x + 17) * u, y * u, 66 * u, 70 * u, arch((x + 17) * u, y * u, 66 * u, 70 * u), 0.42); c.strokeStyle = css(C.acc); c.lineWidth = 0.6 * u; c.beginPath(); arch((x + 14.5) * u, (y - 2.5) * u, 71 * u, 72.5 * u)(); c.stroke(); k.text(t, (x + 10) * u, (low ? 11 : 88) * u, 80 * u, 25 * u, Object.assign({ size: 13.5, align: 'center', v: 'middle', lines: 2 }, S)); });
+k.text(k.S.all, 412 * u, 13 * u, 76 * u, 12 * u, { font: k.F.hand, weight: 700, size: 10, align: 'center', v: 'middle', color: C.acc, lines: 1 });
+k.list.slice(0, 4).forEach(function (t, j) { k.text(t, 412 * u, (28 + j * 12.4) * u, 76 * u, 11 * u, Object.assign({ size: 8.6, align: 'center', v: 'middle', lines: 1 }, S)); }); k.box(C.acc, 440 * u, 80 * u, 20 * u, 0.5 * u, 0);
+k.text(k.o.offer, 412 * u, 83 * u, 76 * u, 11 * u, { font: k.F.fun, size: 5.6, align: 'center', v: 'middle', lines: 2 }); k.contact(96.5 * u, { x: 450 * u, size: 4.8 }); k.text(k.o.area, 412 * u, 109.5 * u, 76 * u, 7 * u, { font: k.F.body, weight: 700, size: 4.2, align: 'center', v: 'middle', lines: 1 });
+}]);
+
+L.push(['The walk in', 3, 'A winding path shows how easy the first step is', [], function (k) {
+var u = k.u, C = k.C, c = k.g, i, P = function (d) { c.beginPath(); c.moveTo(-10 * u, 96 * u); c.bezierCurveTo(40 * u, 128 * u, 70 * u, 108 * u, 100 * u, 84 * u); c.bezierCurveTo(130 * u, 60 * u, 170 * u, 30 * u, 200 * u, 60 * u); c.bezierCurveTo(230 * u, 90 * u, 270 * u, 118 * u, 300 * u, 84 * u); c.bezierCurveTo(330 * u, 50 * u, 370 * u, 26 * u, 400 * u, 52 * u); c.bezierCurveTo(415 * u, 64 * u, 432 * u, 62 * u, 446 * u, 46 * u); c.lineCap = 'round'; c.lineWidth = (d ? 1 : 13) * u; c.strokeStyle = css(d ? (C.dark ? C.bg : WHITE) : C.acc, d ? 0.95 : 0.88); c.setLineDash(d ? [3.4 * u, 4.4 * u] : []); c.stroke(); c.setLineDash([]); };
+fill(k, C.bg); [[88, 14, 17], [176, 104, 21], [262, 14, 19], [352, 108, 20], [478, 100, 18]].forEach(function (b) { c.fillStyle = css(C.acc, 0.13); c.beginPath(); c.arc(b[0] * u, b[1] * u, b[2] * u, 0, 6.3); c.fill(); }); P(0); P(1);
+k.brand(7 * u, 8 * u, C.ink); k.text(k.go, 7 * u, 22 * u, 80 * u, 44 * u, { size: 22, v: 'top', upper: up(k) }); k.text(k.S.goS, 7 * u, 70 * u, 60 * u, 11 * u, { font: k.F.hand, weight: 700, size: 9.5, v: 'middle', color: k.clear(C.acc, C.bg, 4.2), lines: 1 }); k.pill(k.S.start, 20 * u, 106 * u, { size: 4.4, bg: C.ink, color: C.bg });
+[[150, 47, 24, 82, 0], [250, 82, 24, 14, 1], [350, 46, 24, 82, 2]].forEach(function (s) { var x = s[0] * u, y = s[1] * u, r = s[2] * u; k.lift(function () { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r + 1.6 * u, 0, 6.3); c.fill(); }, 0.35, 5); k.photo(s[4], x - r, y - r, 2 * r, 2 * r, function () { c.arc(x, y, r, 0, 6.3); }, 0.42); c.fillStyle = css(C.ink); c.beginPath(); c.arc(x - r * 0.78, y - r * 0.72, 7.4 * u, 0, 6.3); c.fill(); k.text(String(s[4] + 1), x - r * 0.78 - 7 * u, y - r * 0.72 - 7 * u, 14 * u, 14 * u, { font: k.F.fun, size: 9, align: 'center', v: 'middle', color: C.bg, lines: 1 }); k.text(k.steps[s[4]] || '', (s[0] - 43) * u, s[3] * u, 86 * u, 32 * u, { font: k.F.fun, size: 11, align: 'center', v: 'middle' }); });
+c.save(); c.translate(450 * u, 42 * u); k.lift(function () { c.fillStyle = css(C.ink); c.beginPath(); c.arc(0, -10 * u, 17 * u, Math.PI * 0.82, Math.PI * 0.18); c.lineTo(0, 22 * u); c.closePath(); c.fill(); }, 0.35, 4); k.photo(3, -13 * u, -23 * u, 26 * u, 26 * u, function () { c.arc(0, -10 * u, 13 * u, 0, 6.3); }, 0.42); c.restore();
+k.text(k.T.find === undefined ? k.S.here : k.T.find, 407 * u, 66 * u, 86 * u, 9 * u, { font: k.F.hand, weight: 700, size: 8.6, align: 'center', v: 'middle', color: k.clear(C.acc, C.bg, 4.2), lines: 1 }); k.text(k.o.area, 407 * u, 75 * u, 86 * u, 15 * u, { size: 14, align: 'center', v: 'middle', upper: up(k), lines: 1 }); k.text(k.o.offer, 407 * u, 91 * u, 86 * u, 9 * u, { font: k.F.fun, size: 5.6, align: 'center', v: 'middle', lines: 2 }); k.contact(103 * u, { x: 450 * u, size: 5 });
+}]);
+
+L.push(['The chat', 1, 'A real question and answer, in big bubbles', ['q', 'reply'], function (k) {
+var u = k.u, C = k.C, c = k.g, W = k.W, i; fill(k, C.bg);
+k.photo(0, 0, 0, W, 125 * u, null, 0.36); shade(k, 0, 0, 40 * u, 0.72, 0); shade(k, 0, 44 * u, 125 * u, 0, 0.92); k.brand(7 * u, 8 * u, WHITE); k.text(k.S.ask, 7 * u, 56 * u, 86 * u, 38 * u, { size: 26, v: 'bottom', color: WHITE, upper: up(k) }); k.text(k.S.askS, 7 * u, 97 * u, 66 * u, 12 * u, { font: k.F.body, weight: 700, size: 5.8, v: 'middle', color: WHITE, lines: 2 }); arrow(k, 82 * u, 103 * u, WHITE);
+var bub = function (x, y, w, h, me, t, size) { var b = me ? (C.dark ? light(C.A, C.bg === C.A ? 0.82 : 0.72) : C.A) : (C.dark ? WHITE : C.ink), tx = k.on(b); k.lift(function () { c.fillStyle = css(b); c.beginPath(); if (me) { c.moveTo((x + w - 20) * u, (y + h - 2) * u); c.lineTo((x + w - 3) * u, (y + h + 9) * u); c.lineTo((x + w - 5) * u, (y + h - 14) * u); } else { c.moveTo((x + 20) * u, (y + h - 2) * u); c.lineTo((x + 3) * u, (y + h + 9) * u); c.lineTo((x + 5) * u, (y + h - 14) * u); } c.fill(); k.box(b, x * u, y * u, w * u, h * u, 9 * u); }, 0.18, 3); k.text(t, (x + 7) * u, (y + 5) * u, (w - 14) * u, (h - 10) * u, { font: k.F.fun, size: size, v: 'middle', color: tx, hot: tx, lh: k.o.lang === 'hi' ? 1.3 : 1.12 }); };
+var who = function (p, x, y, r) { c.fillStyle = css(C.card); c.beginPath(); c.arc(x * u, y * u, (r + 1) * u, 0, 6.3); c.fill(); k.photo(p, (x - r) * u, (y - r) * u, 2 * r * u, 2 * r * u, function () { c.arc(x * u, y * u, r * u, 0, 6.3); }, 0.45); };
+bub(107, 13, 86, 62, false, k.w.q, 12); who(2, 200, 99, 20); bub(207, 13, 86, 62, true, k.w.reply, 11); bub(307, 13, 80, 36, false, k.S.any, 10); bub(313, 68, 80, 38, true, k.o.offer, 10.4); 
+k.photo(4, 400 * u, 0, W, 60 * u, null, 0.45); shade(k, 400 * u, 30 * u, 60.5 * u, 0, 1, C.bg); end(k, 407 * u, 52 * u, 86 * u, C.ink);
+}]);
+
+SP.CAROUSELS = L.map(function (x, i) { return { id: i, name: x[0], mood: x[1], why: x[2], fields: x[3] }; });
+SP.paintSwipe = function (g, W, H, niche, id, i, m, o) {
+var d = L[id] || L[0], q = {}, x; for (x in o) q[x] = o[x]; if (q.shift == null) q.shift = id * 2;
+var k = SP._storyKit(g, W, H, niche, m == null ? d[1] : m, q); k.S = CT[k.o.lang] || CT.en; k.go = (GO[niche] || {})[k.o.lang] || k.S.go;
+k.list = (q.services && q.services.length ? q.services.concat(k.w.list) : k.w.list).filter(function (t, n, a) { return a.indexOf(t) === n; });
+g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); g.translate(-i * W, 0); d[4](k); g.restore(); SP.lastSmall = k.small; return k;
+};
+SP.carouselsFor = function (month) { var a = L.map(function (_, i) { return i; }), k = (month || 0) % a.length; return a.slice(k).concat(a.slice(0, k)); };
 })();
 
 </script>
@@ -4578,6 +5036,19 @@ else { t.setAttribute('role', 'img'); t.setAttribute('aria-label', x[0].replace(
 g.appendChild(t); j.into = t; window.draw(c, j, seed);
 });
 }
+function storyTiles(title, small, c) {
+var s = section(title, small), g = document.createElement('div'); g.className = 'grid'; s.appendChild(g);
+SP.storiesFor(st.niche, 0).forEach(function (id) { var t = document.createElement('div'), v = document.createElement('canvas'), d = SP.STORY_LAYOUTS[id]; t.className = 'tile tall'; t.setAttribute('role', 'img'); t.setAttribute('aria-label', d.name + ': ' + d.why); v.dataset.story = id; v.width = 360; v.height = 640; v.style.cssText = 'width:100%;height:100%;display:block'; t.appendChild(v); g.appendChild(t); });
+paintStories(c);
+}
+function paintStories(c) { Array.prototype.forEach.call(root.querySelectorAll('[data-story]'), function (v) { SP.paintStory(v.getContext('2d'), 360, 640, st.niche, +v.dataset.story, null, { business: c.business, area: c.area, offer: c.offer, phone: c.phone, lang: st.lang }); }); }
+var pst; document.addEventListener('stockchange', function () { if (dlg && dlg.open) { clearTimeout(pst); pst = setTimeout(function () { paintStories(client()); paintSwipes(client()); }, 150); } });
+function swipes(title, small, c) {
+var s = section(title, small), css = document.createElement('style'); css.textContent = '.pv-sw{margin:0 0 22px;font:500 15px Figtree,sans-serif}.pv-sw b{display:block}.pv-sw div{display:flex;overflow-x:auto;border-radius:14px;margin-top:8px}.pv-sw canvas{flex:0 0 20%;min-width:168px;aspect-ratio:4/5;display:block}'; s.appendChild(css);
+SP.CAROUSELS.forEach(function (d) { var w = document.createElement('div'), r = document.createElement('div'), i, v; w.className = 'pv-sw'; w.innerHTML = '<b>' + d.name + '</b>' + d.why; r.tabIndex = 0; r.setAttribute('role', 'img'); r.setAttribute('aria-label', d.name + ', five slides'); for (i = 0; i < 5; i++) { v = document.createElement('canvas'); v.width = 336; v.height = 420; v.dataset.swipe = d.id + '-' + i; r.appendChild(v); } w.appendChild(r); s.appendChild(w); });
+paintSwipes(c);
+}
+function paintSwipes(c) { Array.prototype.forEach.call(root.querySelectorAll('[data-swipe]'), function (v) { var a = v.dataset.swipe.split('-'); SP.paintSwipe(v.getContext('2d'), 336, 420, st.niche, +a[0], +a[1], null, { business: c.business, area: c.area, offer: c.offer, phone: c.phone, lang: st.lang }); }); }
 function lines(title, small, rows) {
 var s = section(title, small), d = document.createElement('div'); d.className = 'msgs'; s.appendChild(d);
 d.innerHTML = rows.map(function (r) { return '<p><b>' + esc(r[0]) + '</b>' + esc(r[1]) + '</p>'; }).join('');
@@ -4601,12 +5072,12 @@ if (run !== st.run || !dlg.open) return;
 var bank = D.banks[st.lang][GROUP[st.niche] || st.niche], W = window.packWords(bank, c, 'sample', null);
 var seed = 3, photos = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return 'people/' + st.niche + '-' + i + '.webp'; });
 var J = window.packJobs(c, W, null, photos, seed, st.plan === 'page');
-var first = st.plan === 'starter', wa = window.packReplies(c), bio = window.packBio(c), top = stage.parentNode.scrollTop;
+var first = st.plan === 'starter', wa = SP.messages({ niche: st.niche, lang: st.lang, tone: 'warm', business: c.business, area: c.area, owner: '', offer: c.offer }).map(function (m) { return [m.title, m.text]; }), bio = window.packBio(c), top = stage.parentNode.scrollTop;
 root.innerHTML = '<style>' + D.css + '</style>';
 tiles(first ? tr('4 posts', '4 posts') : tr('12 posts, about 3 a week', '12 posts, hafte mein kareeb 3'), tr('Yours come with a caption and a posting date on each.', 'Aapke har post ke saath caption aur posting date aayegi.'), first ? J.posts.slice(0, 4) : J.posts, c, seed, 'post');
-tiles(first ? '1 story' : '4 stories', tr('Full screen, shows for 24 hours.', 'Poori screen, 24 ghante dikhti hai.'), first ? J.stories.slice(0, 1) : J.stories, c, seed);
-if (!first) tiles(tr('1 carousel of 5 pictures', '1 carousel, 5 pictures'), tr('One post you swipe through.', 'Ek post jise swipe karke dekhte hain.'), J.carousel, c, seed);
-lines(tr('WhatsApp messages', 'WhatsApp messages'), tr('Ready to paste. You press send.', 'Taiyaar message. Send aap karte hain.'), first ? wa.slice(0, 2) : wa);
+storyTiles(first ? '1 story, choose from 12 ideas' : '4 stories, choose from 12 ideas', tr('Full screen, gone in 24 hours. Made to get a vote, a reply or a visit today, each in 4 colours.', 'Poori screen, 24 ghante. Vote, reply ya visit ke liye bani, har ek 4 rang mein.'), c);
+if (!first) swipes(tr('1 carousel, choose from 6', '1 carousel, 6 mein se chuniye'), tr('One post of 5 pictures that run on into each other. Each comes in 4 colours.', '5 pictures ka ek post, swipe karke dekhte hain. Har ek 4 rang mein.'), c);
+lines(tr('WhatsApp messages', 'WhatsApp messages'), tr('Written for your trade. Choose ', 'Aapke trade ke liye likhe. Chuniye ') + (first ? 2 : 3) + tr(', change any word, and sign with your name.', ', koi bhi shabd badliye, apne naam se bhejiye.'), wa);
 lines(tr('Your Instagram bio', 'Aapka Instagram bio'), '', [[bio.name, bio.bio]]);
 if (J.kit.length) tiles(tr('Your page kit', 'Aapka page kit'), tr('Profile picture, 5 highlight covers and 3 pinned posts.', 'Profile picture, 5 highlight covers aur 3 pinned posts.'), J.kit, c, seed);
 scale(); stage.parentNode.scrollTop = top;
@@ -4637,14 +5108,14 @@ var C = window.SITE_CONFIG || {}, ORDER = ['starter', 'growth', 'page', 'premium
 var P = {
 starter: { name: 'First pack', price: 499, per: 'once', for: 'For trying us once before you commit.', stories: 1, items: ['post:4 posts, each with its caption', 'story:1 story', 'chat:2 WhatsApp messages', 'bio:Your Instagram bio'] },
 growth: { name: 'Monthly', price: 1499, three: 3999, per: 'a month', for: 'For a shop that wants something new on the page every week.', stories: 4, items: ['post:12 posts with captions, about 3 a week', 'story:4 stories', 'carousel:1 carousel', 'chat:3 WhatsApp messages', 'dates:A posting date on every post', 'bio:Your Instagram bio', 'list:Enquiry follow-up list for your phone'] },
-page: { name: 'Monthly + Page', price: 1999, three: 5499, per: 'a month', for: 'For a page that is new, empty or untidy.', stories: 4, items: ['post:Everything in Monthly: 12 posts, 4 stories, 1 carousel, messages, dates and the list', 'bio:Name line, bio, profile picture and WhatsApp button steps', 'high:5 highlight covers', 'pin:3 pinned posts'] },
+page: { name: 'Monthly + Page', price: 1999, three: 5499, per: 'a month', for: 'For a page that is new, empty or untidy.', stories: 4, items: ['post:Everything in Monthly: 12 posts with captions', 'story:4 stories', 'carousel:1 carousel', 'chat:3 WhatsApp messages', 'dates:A posting date on every post, and the enquiry list', 'bio:Name line, bio, profile picture and WhatsApp button steps', 'high:5 highlight covers', 'pin:3 pinned posts'] },
 premium: { name: 'Website', price: 3999, per: 'once', for: 'For when people search for you and should find one clear page.', stories: 0, items: ['site:One-page website, new or upgraded', 'tap:WhatsApp, call and map buttons', 'host:First year of hosting, then ₹999 a year', 'domain:Domain name is extra and stays in your name'] }
 };
 var WHAT = {
-post: 'A square or tall picture that stays on your page, with the words to paste under it.',
-story: 'A full-screen picture at the top of Instagram or WhatsApp status. It disappears after 24 hours, so it suits today’s news.',
-carousel: 'One post with 5 pictures that people swipe through. Good for services, prices or common questions.',
-chat: 'Ready replies you keep on your phone: welcome, follow-up and visit reminder. You press send yourself; nothing is automated.',
+post: 'A picture that stays on your page for good, with the words to paste under it. One clear message.',
+story: 'A richer full-screen design for the top of Instagram and WhatsApp status: a vote, a chat, a map or a magazine cover. It is gone in 24 hours, so it is made to get a reply today. Choose from 12 ideas for your trade, each in 4 colours.',
+carousel: 'One post made of 5 pictures that run on into each other, so people keep swiping. Six kinds to choose from: tips, myth or fact, your services, a first visit, a chat, or one long picture. ',
+chat: 'Written for your kind of shop and signed with your name, so they sound like you: first reply, price question, follow-up, reminder and thank-you. Choose, edit, then press send yourself.',
 bio: 'The few lines under your name: what you do, where, and how to reach you.',
 dates: 'A simple list: which post to put up on which date.',
 list: 'A page on your phone showing who needs a reply today. You add the enquiry; it writes the message and the next date.',
@@ -4656,6 +5127,20 @@ host: 'Keeping the site online. Small text changes are included in the yearly fe
 domain: 'Your own address such as yourshop.in, bought from a registrar.'
 };
 var EX = { salon: ['Salon', 'Sample Beauty Lounge', 'Weekday slots open', 'Indira Nagar'], gym: ['Gym', 'Sample Fitness Point', '3-day trial for ₹199', 'Aliganj'], dental: ['Dental', 'Sample Dental Care', 'Check-up by appointment', 'Gomti Nagar'], restaurant: ['Restaurant', 'Sample Awadhi Rasoi', 'Lunch thali, 12 to 3', 'Hazratganj'], coaching: ['Coaching', 'Sample Study Circle', 'Demo class on Saturday', 'Kapoorthala'] };
+var SAY = {
+salon: ['Hi Priya! This is Neha from Sample Beauty Lounge. Send me a photo of your hair from the back and I will tell you the exact price.', 'Come with dry hair, and save one photo of a look you like.', 'Hi, how much for a haircut and colour?'],
+gym: ['Hi Rahul! This is Amit from Sample Fitness Point. That is how most people start. Do you prefer mornings or evenings?', 'Wear shoes with grip, and tell the coach about any old injury first.', 'I have never been to a gym. Is that okay?'],
+dental: ['Hi Sana! Please let the dentist see it. Is it hurting all day, or only with cold water?', 'Please bring any old X-rays and the names of medicines you take.', 'One tooth hurts with cold water.'],
+restaurant: ['Hi Karan! This is Imran from Sample Awadhi Rasoi. Let me check. Is anyone vegetarian, or is it a birthday?', 'If anyone has an allergy, tell me now and I will let the kitchen know.', 'Table for six at 8 pm. Possible?'],
+coaching: ['Hello Mrs Gupta! Which class and board is she in? Sit in one demo class first, then decide.', 'Please bring her last test paper, so we know where to start.', 'My daughter is stuck in maths. Can we try a class?'] };
+function drawStories() {
+var SP = window.SP; if (!SP || !SP.paintStory || !dlg) return; var x = EX[st.ex], n = st.ex === 'coaching' ? 'tuition' : st.ex;
+var o = { business: x[1], area: x[3], offer: x[2], phone: '98XXXXXX10', lang: st.lang === 'Hindi' ? 'hi' : st.lang === 'Hinglish' ? 'hg' : 'en' }, show = st.stories.map(function (t) { return STORY().indexOf(t); }); [1, 10, 2, 3, 6].forEach(function (i) { if (show.indexOf(i) < 0) show.push(i); });
+$$('[data-sw]', dlg).forEach(function (c) { c.width = 360; c.height = 450; SP.paintSwipe(c.getContext('2d'), 360, 450, n, SLIDE().indexOf(st.slide), +c.dataset.sw, null, o); });
+$$('[data-st]', dlg).forEach(function (c) { var id = show[+c.dataset.st]; c.width = 360; c.height = 640; SP.paintStory(c.getContext('2d'), 360, 640, n, id, null, o); });
+}
+var redraw = function () { if (dlg && dlg.open) drawStories(); };
+document.addEventListener('stockchange', redraw); if (document.fonts) document.fonts.addEventListener('loadingdone', redraw);
 function PIC(k) {
 var x = EX[st.ex], at = function (n) { return 'pages/img/' + st.ex + '/' + n + '.webp'; };
 var im = function (n, c) { return '<img' + (c ? ' class="' + c + '"' : '') + ' src="' + at(n) + '" alt="" loading="lazy">'; };
@@ -4663,9 +5148,9 @@ var shot = '<img src="pages/img/site-' + st.ex + '.webp" alt="" loading="lazy">'
 var say = function (t, me, n) { return '<i class="w-b' + (me ? ' me' : '') + '" style="--d:' + n + 's">' + t + '</i>'; };
 switch (k) {
 case 'post': return '<div class="v-fan">' + ['p1', 'p2', 'x1', 'p3', 'p4'].map(function (n) { return im(n); }).join('') + '</div>';
-case 'story': return '<div class="v-stories">' + [1, 2, 3, 4].map(function (n) { return '<span style="--d:' + (n - 1) * 1.5 + 's"><b></b>' + im('s' + n) + '</span>'; }).join('') + '</div>';
-case 'carousel': return '<div class="v-car"><div class="v-strip">' + [1, 2, 3, 4, 5].map(function (n) { return im('c' + n); }).join('') + '</div><em>swipe ›</em></div>';
-case 'chat': return '<div class="v-wa"><u>' + x[1] + '</u>' + say('Hi, what are your timings?', false, 0) + say('Hello! Welcome to ' + x[1] + ', ' + x[3] + '. ' + x[2] + '. Which day works for you?', true, .5) + say('Saturday 👍', false, 1.1) + say('See you then. Shall we keep the same time?', true, 1.6) + '</div>';
+case 'story': return '<div class="v-stories">' + [0, 1, 2, 3].map(function (n) { return '<span style="--d:' + n * 1.5 + 's"><b></b><canvas width="4" height="7" data-st="' + n + '"></canvas></span>'; }).join('') + '</div>';
+case 'carousel': return '<div class="v-car"><div class="v-strip">' + [0, 1, 2, 3, 4].map(function (n) { return '<canvas width="4" height="5" data-sw="' + n + '"></canvas>'; }).join('') + '</div><em>swipe ›</em></div>';
+case 'chat': return '<div class="v-wa"><u>' + x[1] + '</u>' + say(SAY[st.ex][2], false, 0) + say(SAY[st.ex][0], true, .5) + say('Saturday 👍', false, 1.1) + say(SAY[st.ex][1], true, 1.6) + '</div>';
 case 'bio': return '<div class="v-bio">' + im('me', 'av') + '<span><b>' + x[1] + '</b>' + x[2] + '<br>' + x[3] + ', Lucknow<br>WhatsApp 98XXXXXX10</span></div>';
 case 'dates': return '<div class="v-cal">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (d) { return '<b>' + d + '</b>'; }).join('') + Array.apply(null, Array(14)).map(function (_, n) { var at2 = [0, 2, 4, 7, 9, 11].indexOf(n); return '<span>' + (at2 > -1 ? im('p' + (at2 + 1)) : '') + '<i>' + (n + 4) + '</i></span>'; }).join('') + '</div>';
 case 'list': return '<div class="v-list">' + [['N', 'Neha', 'Asked about price', 'New'], ['A', 'Amit', 'Wants to visit', '2 days late'], ['P', 'Pooja', 'Coming tomorrow, 6:30', 'Today']].map(function (r) { return '<p><i>' + r[0] + '</i><span><b>' + r[1] + '</b>' + r[2] + '</span><em>' + r[3] + '</em></p>'; }).join('') + '</div>';
@@ -4678,10 +5163,10 @@ case 'domain': return '<div class="v-dom"><u>🔍 <b>yourshop.in</b></u><span>�
 }
 return '';
 }
-var STORY = ['This month’s offer', 'Meet the owner or team', 'Opening hours', 'Festival greeting', 'A common question, answered', 'What is new this week', 'Behind the scenes', 'How to reach us'];
-var SLIDE = ['5 reasons to visit', 'Our services', 'Price or menu list', 'What to know before you come', 'Questions people ask'];
+function STORY() { return window.SP.STORY_LAYOUTS.map(function (d) { return d.name; }); }
+function SLIDE() { return window.SP.CAROUSELS.map(function (d) { return d.name; }); }
 var TABLE = [['Posts with captions', '4', '12', '12', '·'], ['Stories', '1', '4', '4', '·'], ['Carousel', '·', '1', '1', '·'], ['WhatsApp messages', '2', '3', '3', '·'], ['Instagram bio', '✓', '✓', '✓', '·'], ['Posting dates', '·', '✓', '✓', '·'], ['Enquiry list', '·', '✓', '✓', '·'], ['Page setup, highlights, pinned posts', '·', '·', '✓', '·'], ['Website', '·', '·', '·', '✓']];
-var st = { plan: 'growth', three: false, post: false, stories: [], slide: SLIDE[0], lang: 'English', ex: 'salon' }, dlg;
+var st = { plan: 'growth', three: false, post: false, stories: [], slide: 'One long picture', lang: 'English', ex: 'salon' }, dlg;
 var rs = function (n) { return '₹' + n.toLocaleString('en-IN'); };
 var chips = function (list, on, attr) { return list.map(function (t, i) { return '<button type="button" ' + attr + '="' + i + '" aria-pressed="' + (on.indexOf(t) > -1) + '">' + t + '</button>'; }).join(''); };
 
@@ -4697,13 +5182,19 @@ if (t.dataset.plan) { st.plan = t.dataset.plan; st.stories = st.stories.slice(0,
 if (t.dataset.ex) st.ex = t.dataset.ex;
 if (t.dataset.pay) st.three = t.dataset.pay === '3';
 if (t.dataset.lang) st.lang = t.dataset.lang;
-if (t.dataset.slide) st.slide = SLIDE[+t.dataset.slide];
-if (t.dataset.story) { var s = STORY[+t.dataset.story], at = st.stories.indexOf(s); if (at > -1) st.stories.splice(at, 1); else { if (st.stories.length >= P[st.plan].stories) st.stories.shift(); st.stories.push(s); } }
+if (t.dataset.slide) st.slide = SLIDE()[+t.dataset.slide];
+if (t.dataset.story) { var s = STORY()[+t.dataset.story], at = st.stories.indexOf(s); if (at > -1) st.stories.splice(at, 1); else { if (st.stories.length >= P[st.plan].stories) st.stories.shift(); st.stories.push(s); } }
 if (t.hasAttribute('data-library')) return;
 if (t.hasAttribute('data-designs')) { dlg.close(); var b = $('.plans [data-see="' + st.plan + '"]'); if (b) b.click(); return; }
 draw(false, t);
 });
 dlg.addEventListener('change', function (e) { if (e.target.id === 'pdPost') { st.post = e.target.checked; draw(false, e.target); } });
+}
+
+function PICK(k, p) {
+if (k === 'story' && p.stories) return '<p class="pd-pick">Tap to see it' + (p.stories > 1 ? '. Pick up to ' + p.stories + ', ' + st.stories.length + ' picked' : '. Pick one') + '</p><div class="pv-plans">' + chips(STORY(), st.stories, 'data-story') + '</div>';
+if (k === 'carousel') return '<p class="pd-pick">Tap to see it</p><div class="pv-plans">' + chips(SLIDE(), [st.slide], 'data-slide') + '</div>';
+return '';
 }
 
 function draw(top, from) {
@@ -4712,16 +5203,14 @@ var price = monthly && st.three ? p.three : p.price, per = monthly && st.three ?
 $('#pdTitle', dlg).textContent = p.name + ', ' + rs(price) + ' ' + per;
 var pill = function (on, attr, text) { return '<button type="button" ' + attr + ' aria-pressed="' + on + '">' + text + '</button>'; };
 body.innerHTML = '<div class="pv-plans" role="group" aria-label="Plan">' + ORDER.map(function (k) { return pill(k === st.plan, 'data-plan="' + k + '"', P[k].name + ' ' + rs(P[k].price)); }).join('') + '</div>' +
-'<p class="pd-for">' + p.for + '</p><h3>What you get, and what each thing is</h3><div class="pv-plans" role="group" aria-label="Show examples for">' + Object.keys(EX).map(function (k) { return pill(k === st.ex, 'data-ex="' + k + '"', EX[k][0]); }).join('') + '</div><ul class="pd-items">' + p.items.map(function (it) { var k = it.split(':')[0]; return '<li><div class="pd-pic" aria-hidden="true">' + PIC(k) + '</div><div><b>' + it.slice(k.length + 1) + '</b><p>' + WHAT[k] + '</p></div></li>'; }).join('') + '</ul>' +
+'<p class="pd-for">' + p.for + '</p><h3>What you get, and what each thing is</h3><div class="pv-plans" role="group" aria-label="Show examples for">' + Object.keys(EX).map(function (k) { return pill(k === st.ex, 'data-ex="' + k + '"', EX[k][0]); }).join('') + '</div><ul class="pd-items">' + p.items.map(function (it) { var k = it.split(':')[0]; return '<li><div class="pd-pic" aria-hidden="true">' + PIC(k) + '</div><div><b>' + it.slice(k.length + 1) + '</b><p>' + WHAT[k] + '</p>' + PICK(k, p) + '</div></li>'; }).join('') + '</ul>' +
 (p.stories ? '<button type="button" class="pd-designs" data-library="' + st.plan + '">Choose from all the designs</button> <button type="button" class="pd-designs" data-designs>See this month’s sample pack</button>' : '<p class="pd-for"><a href="#samples" class="pd-samples">Open the sample websites</a></p>') +
-(p.stories ? '<h3>Choose your ' + (p.stories > 1 ? p.stories + ' stories' : 'story') + ' <small>(' + st.stories.length + ' of ' + p.stories + ' picked, or leave it to us)</small></h3><div class="pv-plans">' + chips(STORY, st.stories, 'data-story') + '</div>' : '') +
-(monthly ? '<h3>Choose your carousel topic</h3><div class="pv-plans">' + chips(SLIDE, [st.slide], 'data-slide') + '</div>' : '') +
 (p.stories ? '<h3>Language of the posts</h3><div class="pv-plans">' + ['English', 'Hindi', 'Hinglish'].map(function (l) { return pill(l === st.lang, 'data-lang="' + l + '"', l); }).join('') + '</div>' : '') +
 (monthly ? '<h3>How you pay</h3><div class="pv-plans">' + pill(!st.three, 'data-pay="1"', rs(p.price) + ' every month') + pill(st.three, 'data-pay="3"', rs(p.three) + ' for 3 months, you save ' + rs(p.price * 3 - p.three)) + '</div><label class="pd-add"><input type="checkbox" id="pdPost"' + (st.post ? ' checked' : '') + '> Post for me and set up one boost: ₹999 a month extra. Ad money goes to Meta directly.</label>' : '') +
-'<h3>What happens next</h3><ol class="pd-steps"><li>You send the WhatsApp message below. Nothing is charged by tapping it.</li><li>We reply with a short form: name, area, offer, photos and goal, plus your services or prices if you chose that topic.</li><li>You read the service agreement, then pay. ' + (st.plan === 'premium' ? 'A website is half to start, half when you approve it.' : 'Work starts after payment.') + '</li><li>You see everything and approve it. One round of changes is included.</li></ol>' +
+'<h3>What happens next</h3><ol class="pd-steps">' + (p.stories ? '<li>Try it first: see every post, story and message with your own shop name. Free, no sign-up.</li><li>Pay securely on Razorpay. You get a private link that opens your plan, so there is no password to remember.</li><li>Choose your designs, change any word, add your photos. Or tap “Choose for me”, or “Do it for me” and we make it.</li><li>Download your pack and post it. A guide inside tells you what goes where.</li>' : '<li>Tell us what the page should say. Nothing is charged by sending it.</li><li>Pay half to start. The other half is due when you approve the page.</li><li>You see a private preview and ask for changes. One round is included.</li><li>We put it live after you approve it.</li>') + '</ol><p><a class="pd-designs pd-try" href="my-pack.html?plan=' + st.plan + '">' + (p.stories ? 'Try it with my shop name, free' : 'Fill in my website details') + '</a></p>' +
 '<h3>All plans side by side</h3><div class="pd-scroll" tabindex="0" role="region" aria-label="Plan comparison"><table><thead><tr><th scope="col">What</th>' + ORDER.map(function (k) { return '<th scope="col"' + (k === st.plan ? ' class="on"' : '') + '>' + P[k].name + '<span>' + rs(P[k].price) + '</span></th>'; }).join('') + '</tr></thead><tbody>' + TABLE.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(function (v, i) { return '<td' + (ORDER[i] === st.plan ? ' class="on"' : '') + '>' + (v === '·' ? '<span aria-label="not included">–</span>' : v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
 '<p class="pd-for">No contract. We never ask for your password. We cannot promise enquiries or sales.' + (C.payLinks && C.payLinks[st.plan] ? ' <a href="' + encodeURI(C.payLinks[st.plan]) + '" target="_blank" rel="noopener">' + (st.plan === 'premium' ? 'Already agreed? Pay the first half, ₹2,000.' : 'Already agreed? Pay securely.') + '</a> Payments are final. No refunds, unless charged twice, not delivered, late, or not as described.' : '') + '</p>';
-body.scrollTop = top ? 0 : y;
+drawStories(); body.scrollTop = top ? 0 : y;
 if (key) { var f = $(key, dlg); if (f) f.focus({ preventScroll: true }); }
 var total = rs(price) + ' ' + per + (add ? ' + ₹999 a month for posting' : '');
 $('.pv-sum', dlg).textContent = 'Your choice: ' + total;
@@ -4731,7 +5220,7 @@ $('.pv-foot a', dlg).href = 'https://wa.me/917016401347?text=' + encodeURICompon
 
 document.addEventListener('click', function (e) {
 var a = e.target.closest('.plans [data-ask]');
-if (a) { e.preventDefault(); if (!dlg) make(); st.plan = a.dataset.ask; st.stories = []; st.three = st.post = false; st.lang = 'English'; st.slide = SLIDE[0]; dlg.showModal(); document.documentElement.classList.add('st-lock', 'pv-open'); return draw(true); }
+if (a) { e.preventDefault(); if (!dlg) make(); st.plan = a.dataset.ask; st.stories = []; st.three = st.post = false; st.lang = 'English'; st.slide = SLIDE()[0]; dlg.showModal(); document.documentElement.classList.add('st-lock', 'pv-open'); return draw(true); }
 if (dlg && e.target.closest('.pd-samples')) dlg.close();
 });
 })();
@@ -6386,11 +6875,11 @@ var HI = {
 '#packages > h2': '₹499 se shuru. <b class="hi">Pasand aaye to aage.</b>',
 '#packages .fine': 'Koi contract nahi. Hum kabhi password nahi maangte. Har mahine pehle payment, aur agle mahine se pehle kabhi bhi rok sakte hain. Post hum daalein aur ek post boost karein? ₹999 mahina aur. Ad ka paisa alag hai, seedha Meta ko.',
 '.every': '<b>Hamesha shaamil:</b> har picture par aapka naam aur photo, ek baar changes, aur risky claims ka check. Posts English, Hindi ya Hinglish mein, jo aap chahein.',
-'.steps h3': 'WhatsApp karne ke baad kya hota hai',
-'.steps li:nth-child(1)': '<b>Aap message karte hain</b><small>Apne business ke baare mein bataiye.</small>',
-'.steps li:nth-child(2)': '<b>Chhota sa form</b><small>Naam, area, offer, photos aur goal.</small>',
-'.steps li:nth-child(3)': '<b>Jo chuna, uska payment</b><small>Payment ke baad kaam shuru. Website mein aadha pehle, aadha approve karne par.</small>',
-'.steps li:nth-child(4)': '<b>Aap approve karte hain</b><small>Pictures aur captions post karne ke liye taiyaar milte hain. Aapke haan ke bina kuch live nahi hota.</small>',
+'.steps h3': 'Kaise kaam karta hai',
+'.steps li:nth-child(1)': '<b>Free mein try kijiye</b><small>Apne shop ke naam ke saath posts, stories aur messages dekhiye. <a href="my-pack.html?plan=starter">Abhi dekhiye</a></small>',
+'.steps li:nth-child(2)': '<b>Jo plan chahiye, uska payment</b><small>Payment Razorpay par hota hai. Aapko ek private link milta hai jo aapka plan kholta hai. Website mein aadha pehle, aadha approve karne par.</small>',
+'.steps li:nth-child(3)': '<b>Khud chuniye, ya hum chun dein</b><small>Designs chuniye, koi bhi shabd badliye. Ya “Do it for me” dabaiye, hum bana denge.</small>',
+'.steps li:nth-child(4)': '<b>Download karke post kijiye</b><small>Pictures, captions aur messages ek file mein, saath mein aasaan guide. Aapke haan ke bina kuch live nahi hota.</small>',
 '.faq h3': 'Chunne se pehle',
 '.faq details:nth-of-type(1) summary': 'Post kaun daalega?',
 '.faq details:nth-of-type(1) p': 'Aap, apne Instagram se, hamari di hui dates par. ₹999 mahina aur dein to hum daal denge, jo access aap dein usi se. Hum kabhi password nahi maangte.',
@@ -6476,11 +6965,11 @@ var HIN = {
 '#packages > h2': '₹499 से शुरू। <b class="hi">पसंद आए तो आगे।</b>',
 '#packages .fine': 'कोई कॉन्ट्रैक्ट नहीं। हम कभी पासवर्ड नहीं माँगते। हर महीने पहले भुगतान, और अगले महीने से पहले कभी भी रोक सकते हैं। पोस्ट हम डालें और एक पोस्ट बूस्ट करें? ₹999 महीना और। विज्ञापन का पैसा अलग है, सीधे Meta को।',
 '.every': '<b>हमेशा शामिल:</b> हर तस्वीर पर आपका नाम और फ़ोटो, एक बार बदलाव, और जोखिम वाले दावों की जाँच। पोस्ट English, हिंदी या Hinglish में, जो आप चाहें।',
-'.steps h3': 'मैसेज करने के बाद क्या होता है',
-'.steps li:nth-child(1)': '<b>आप मैसेज करते हैं</b><small>अपने बिज़नेस के बारे में बताइए।</small>',
-'.steps li:nth-child(2)': '<b>छोटा सा फ़ॉर्म</b><small>नाम, इलाक़ा, ऑफ़र, फ़ोटो और लक्ष्य।</small>',
-'.steps li:nth-child(3)': '<b>जो चुना, उसका भुगतान</b><small>भुगतान के बाद काम शुरू। वेबसाइट में आधा पहले, आधा मंज़ूरी पर।</small>',
-'.steps li:nth-child(4)': '<b>आप मंज़ूरी देते हैं</b><small>तस्वीरें और कैप्शन पोस्ट करने के लिए तैयार मिलते हैं। आपकी हाँ के बिना कुछ लाइव नहीं होता।</small>',
+'.steps h3': 'कैसे काम करता है',
+'.steps li:nth-child(1)': '<b>मुफ़्त में देखिए</b><small>अपनी दुकान के नाम के साथ पोस्ट, स्टोरी और मैसेज देखिए। <a href="my-pack.html?plan=starter">अभी देखिए</a></small>',
+'.steps li:nth-child(2)': '<b>जो प्लान चाहिए, उसका भुगतान</b><small>भुगतान Razorpay पर होता है। आपको एक निजी लिंक मिलता है जो आपका प्लान खोलता है। वेबसाइट में आधा पहले, आधा मंज़ूरी पर।</small>',
+'.steps li:nth-child(3)': '<b>ख़ुद चुनिए, या हम चुन दें</b><small>डिज़ाइन चुनिए, कोई भी शब्द बदलिए। या “Do it for me” दबाइए, हम बना देंगे।</small>',
+'.steps li:nth-child(4)': '<b>डाउनलोड करके पोस्ट कीजिए</b><small>तस्वीरें, कैप्शन और मैसेज एक फ़ाइल में, साथ में आसान गाइड। आपकी हाँ के बिना कुछ लाइव नहीं होता।</small>',
 '.faq h3': 'चुनने से पहले',
 '.faq details:nth-of-type(1) summary': 'पोस्ट कौन डालेगा?',
 '.faq details:nth-of-type(1) p': 'आप, अपने Instagram से, हमारी दी हुई तारीख़ों पर। ₹999 महीना और दें तो हम डाल देंगे, जो एक्सेस आप दें उसी से। हम कभी पासवर्ड नहीं माँगते।',
