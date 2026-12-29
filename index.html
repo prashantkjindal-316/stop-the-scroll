@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Ad Studio: ads your next customers stop for">
 <meta name="twitter:image" content="https://prashantkjindal-316.github.io/stop-the-scroll/share.jpg">
 <link rel="canonical" href="https://prashantkjindal-316.github.io/stop-the-scroll/">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='.55' stop-color='%23EC4B7E'/%3E%3Cstop offset='1' stop-color='%23FF9F43'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='20' y='14' width='24' height='30' rx='5' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M22 52h20' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,7 +107,7 @@ display: grid; place-items: center; transition: width .35s var(--ease), height .
 .fine-pointer input { cursor: text; }
 
 .nav { position: fixed; top: 14px; left: 14px; right: 14px; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-padding: 10px 10px 10px 18px; border-radius: 999px; background: rgba(8,9,16,.62); border: 1px solid rgba(255,255,255,.12);
+padding: 10px 10px 10px 18px; border-radius: 999px; background: rgba(8,9,16,.93); border: 1px solid rgba(255,255,255,.14);
 box-shadow: 0 0 40px rgba(126,240,255,.08), 0 10px 40px rgba(0,0,0,.4); transform: translateY(-140%); transition: transform 1s var(--ease) .2s; }
 .ready .nav { transform: none; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; letter-spacing: -.01em; }
@@ -963,6 +963,20 @@ html.pv-open { overflow: hidden; }
 .pl-more { display: block; margin: 18px auto 0; } .plan .see + .see { margin-top: -2px; }
 
 .off-screen, .off-screen * { animation-play-state: paused !important; }
+
+.paylink { display: grid; place-items: center; min-height: 48px; margin-top: 2px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 14px; color: #EEEDF7; font: 700 14px/1.3 var(--f-body); text-decoration: none; }
+.paylink:hover, .paylink:focus-visible { border-color: #8FF5D2; color: #8FF5D2; }
+#packages > .every, #packages > .fine { position: relative; max-width: 62ch; margin-inline: auto; padding: 12px 18px; border-radius: 18px; background: rgba(8,9,16,.86); color: #D9D7E8; }
+.prof-top small { font-size: 12px; }
+@media (max-width: 640px) {
+.profs { display: flex; gap: 14px; width: calc(100% + 32px); margin-inline: -16px; padding: 6px 16px 22px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.profs::-webkit-scrollbar { display: none; }
+.prof { flex: 0 0 82%; scroll-snap-align: center; transform: none; }
+.idea-links { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; justify-items: start; overflow-x: auto; overscroll-behavior-x: contain; margin-inline: -4px; padding: 2px 4px 10px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+.idea-links::-webkit-scrollbar { display: none; }
+}
+.end-top::before { inset: -14px -18px; border-radius: 20px; background: rgba(8,9,16,.84); }
+.end-bot > .body { background: rgba(8,9,16,.84); }
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ad Studio","serviceType":"Instagram and WhatsApp ads for local businesses","areaServed":{"@type":"Country","name":"India"},"url":"https://prashantkjindal-316.github.io/stop-the-scroll/","provider":{"@type":"Organization","name":"Ad Studio","telephone":"+91 70164 01347"},"offers":[{"@type":"Offer","name":"First pack, 4 posts, once","price":"499","priceCurrency":"INR"},{"@type":"Offer","name":"Monthly, 12 posts, per month","price":"1499","priceCurrency":"INR"},{"@type":"Offer","name":"Monthly + Page, 12 posts and Instagram page setup, per month","price":"1999","priceCurrency":"INR"},{"@type":"Offer","name":"One-page website, once","price":"3999","priceCurrency":"INR"}]}</script>
@@ -4023,7 +4037,8 @@ if (S.intro) return;
 if (reduce || !T || !window.INTRO) { finishGate(); return; }
 S.intro = true; S.holding = false; INTRO.play(function () { finishGate(); setTimeout(function () { S.intro = false; }, 100); });
 }
-if (window.INTRO && !reduce && location.hash.length < 2) setTimeout(INTRO.preload, 400);
+var net = navigator.connection || {}, thrifty = net.saveData || /2g|3g/.test(net.effectiveType || '');
+if (window.INTRO && !reduce && !thrifty && location.hash.length < 2) setTimeout(INTRO.preload, 400);
 function finishGate() {
 if (!S.gate) return;
 S.gate = false; S.holding = false;
@@ -6305,7 +6320,13 @@ function say(t, bad, field) { ['lname', 'lphone', 'lconsent'].forEach(function (
 ['starter', 'growth', 'page', 'premium'].forEach(function (k) {
 var url = C.payLinks && C.payLinks[k], ask = document.querySelector('.plans [data-ask="' + k + '"]'), plan = ask && ask.closest('.plan');
 if (!url || !plan) return;
-var a = document.createElement('a'); a.className = 'paylink'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = k === 'premium' ? 'Already agreed? Pay the first half, ₹2,000' : 'Already agreed? Pay securely and start';
+var a = document.createElement('a'); a.className = 'paylink'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; var say = function () {
+var m = document.documentElement.dataset.lang, half = k === 'premium';
+a.textContent = m === 'hi' ? (half ? 'बात हो गई? पहला आधा भुगतान, ₹2,000' : 'बात हो गई? सुरक्षित भुगतान कीजिए') :
+m === 'hg' ? (half ? 'Baat ho gayi? Pehla aadha payment, ₹2,000' : 'Baat ho gayi? Secure payment kijiye') :
+half ? 'Already agreed? Pay the first half, ₹2,000' : 'Already agreed? Pay securely';
+};
+say(); document.addEventListener('langchange', say);
 plan.appendChild(a);
 });
 })();
@@ -6747,5 +6768,6 @@ window.__smooth = { to: to };
 })();
 
 </script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });</script>
 </body>
 </html>
