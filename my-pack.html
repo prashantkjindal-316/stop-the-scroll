@@ -22,6 +22,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradi
 h1{font:800 clamp(30px,5.4vw,52px)/1.06 "Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.02em;margin:14px 0 10px;text-wrap:balance}h2{font:800 clamp(23px,3.6vw,32px)/1.15 "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 6px}h3{font-size:18px;margin:26px 0 8px}
 p{margin:0 0 12px;max-width:62ch}.soft{color:var(--soft)}.small{font-size:15px}
 .badge{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:16px 0}.badge b{display:block;font-size:18px}.badge i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#062a20;font:800 21px/1 Figtree}.badge.wait i{background:var(--amber);color:#2b1a00}.badge.bad i{background:#ff8d8d;color:#300}
+.acc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 18px;margin:-4px 0 16px}.acc summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.acc summary:after{content:"+";margin-left:auto;font-size:22px;color:var(--mint)}.acc[open] summary:after{content:"–"}.acc dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 22px;margin:4px 0 14px}.acc dt{color:var(--soft);font-size:14px}.acc dd{margin:0;font-weight:700}.lk{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
 .steps{display:flex;gap:8px;list-style:none;margin:22px 0;padding:0;overflow-x:auto;scrollbar-width:none}.steps li{flex:none}.steps button{white-space:nowrap;background:none;border:1px solid var(--line);color:var(--soft);border-radius:999px;min-height:44px;padding:0 16px;font:600 15px Figtree;cursor:pointer}.steps button[aria-current]{background:var(--ink);color:#0b0a18;border-color:var(--ink)}.steps button.ok:before{content:"✓ ";color:var(--mint)}.steps button[aria-current].ok:before{color:#0b7a56}
 [hidden]{display:none!important}.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}.way{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--ink);font:inherit;cursor:pointer}.way b{display:block;font-size:18px;margin-bottom:4px}.way span{color:var(--soft);font-size:15px}.way[aria-pressed=true]{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:14px 0}label{display:block;font-weight:600;font-size:15px}label small{display:block;font-weight:400;color:var(--soft);font-size:14px}input,select,textarea{width:100%;margin-top:6px;background:#0c0c17;border:1px solid #ffffff3d;border-radius:12px;color:var(--ink);font:500 17px/1.4 Figtree,Mukta,sans-serif;padding:12px 14px;min-height:48px}textarea{min-height:104px;resize:vertical}[aria-invalid=true]{border-color:#ff8d8d}
@@ -2494,6 +2495,7 @@ window.PACK_KEYS = {"E":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDa7meZHMQVUFdIKcJEw
     $('#steps').innerHTML = L.map(function (t, i) { return '<li><button type="button" data-step="' + i + '"' + (i === st.step ? ' aria-current="step"' : '') + (i < st.step && c[i] !== false ? ' class="ok"' : '') + '>' + t + '</button></li>'; }).join('');
     caps = SP.captions(st.f.niche, st.f.lang, MONTH, facts());
     if (sec === 1) lists('p'); if (sec === 2) lists('s'); if (sec === 5) cars(); if (sec === 3) msgs(); if (sec === 4) ready();
+    var ac = $('.acc'); if (ac) ac.open = st.step === 0;
     bar(); save(); window.scrollTo(0, 0);
   }
   function bar() {
@@ -2554,6 +2556,7 @@ window.PACK_KEYS = {"E":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDa7meZHMQVUFdIKcJEw
     if (b.id === 'ask') { window.open(wa(summary(false)), '_blank', 'noopener'); return; }
     if (b.id === 'get') return download();
     if (b.id === 'claimGo') return claim();
+    if (b.id === 'cpLink') { var L = A.link(), ok = function () { b.textContent = 'Copied ✓'; }, no = function () { window.prompt('Copy your private link:', L); }; if (navigator.clipboard) navigator.clipboard.writeText(L).then(ok, no); else no(); return; }
   });
   document.addEventListener('input', function (e) { var t = e.target; if (t.dataset.text) { st.me[t.dataset.text] = t.value; save(); } if (t.id === 'bio') { st.bio = t.value; save(); } });
   $('#shop').addEventListener('submit', function (e) { e.preventDefault(); go(1); });
@@ -2621,9 +2624,14 @@ window.PACK_KEYS = {"E":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDa7meZHMQVUFdIKcJEw
 
   /* ---- payment and access ---- */
   function send(action, more) { if (!C.orderEndpoint) return Promise.reject(new Error('none')); var d = Object.assign({ action: action, order: order && order.o, plan: st.plan, shop: st.f.business, city: st.f.city, phone: st.f.phone }, more); return fetch(C.orderEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(function (r) { return r.json(); }); }
+  /* What a login would give, without a password: who, which plan, until when, and the private link to come back with */
+  function access() {
+    var p = P(), row = function (a, b) { return '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>'; };
+    return '<details class="acc"' + (st.step ? '' : ' open') + '><summary>Your access details</summary><dl>' + row('Customer ID', esc(order.o)) + row('Shop', esc(order.b)) + row('Plan', p.name) + row('You can use', p.site ? 'Website details form and private preview' : p.posts + ' posts, ' + p.stories + (p.stories > 1 ? ' stories' : ' story') + (p.month ? ', 1 carousel' : '') + ', ' + p.msgs + ' messages' + (p.kit ? ', page kit' : '')) + row('Open until', new Date(order.u + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })) + '</dl><p class="small soft">No password needed. This private link is your key, so do not share it. Save it to open your plan on any phone.</p><div class="chips"><button type="button" id="cpLink">Copy my link</button><a class="b2 lk" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('My Ad Studio plan (' + p.name + ', ' + order.o + '): ' + A.link()) + '">Save it on WhatsApp</a></div></details>';
+  }
   function status() {
-    var p = P(), el = $('#status'), box = function (c, i, b, t) { el.innerHTML = '<div class="badge ' + c + '"><i aria-hidden="true">' + i + '</i><span><b>' + b + '</b>' + t + '</span></div>'; }; document.body.classList.toggle('lock', !(order && !order.expired)); $('#claim').hidden = !!(order && !order.expired);
-    if (order && !order.expired) box('', '✓', 'Plan purchased: ' + p.name, 'Order ' + esc(order.o) + ' for ' + esc(order.b) + '. Open until ' + new Date(order.u + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Keep this private link; it is your key.');
+    var p = P(), el = $('#status'), box = function (c, i, b, t, paid) { el.innerHTML = '<div class="badge ' + c + '"><i aria-hidden="true">' + i + '</i><span><b>' + b + '</b>' + t + '</span></div>' + (paid ? access() : ''); }; document.body.classList.toggle('lock', !(order && !order.expired)); $('#claim').hidden = !!(order && !order.expired);
+    if (order && !order.expired) box('', '✓', 'Plan purchased: ' + p.name, 'Payment received. Thank you, ' + esc(order.b) + '.', true);
     else if (order) box('bad', '!', 'This link has ended', 'Your ' + p.name + ' was open until ' + esc(order.u) + '. Renew to make next month’s pack.'); else box('wait', '…', p.name + ', ₹' + p.price.toLocaleString('en-IN'), 'You can start now. Downloads open once your payment is confirmed.');
   }
   function claimBox() {
