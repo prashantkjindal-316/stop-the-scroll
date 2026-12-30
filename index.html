@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="locked">
 <head>
+<script>if (/[?&]lang=hi/.test(location.search) || /^h[ig]$/.test((function () { try { return localStorage.getItem('adstudio.lang2'); } catch (e) { return ''; } })() || '')) document.documentElement.translate = false;</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Instagram &amp; WhatsApp Ads for Local Business | Ad Studio</title>
@@ -194,11 +195,11 @@ box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 60px rgba(126,240,255,.05), inset 0
 .plan li { padding-left: 24px; position: relative; font-size: 15px; }
 .plan li::before { content: ''; position: absolute; left: 2px; top: 5px; width: 6px; height: 10px; border: solid var(--cyan); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .price { display: flex; align-items: baseline; gap: 8px; }
-.price b { font: 300 48px/1 var(--f-head); letter-spacing: -.045em; }
+.price b { font: 800 clamp(34px, 3.1vw, 46px)/1 var(--f-head); letter-spacing: -.045em; color: #fff; }
 .price span { color: var(--ink-3); font-size: 14px; font-weight: 600; }
 .plan.pop { background: rgba(14,12,28,.82); box-shadow: 0 0 90px rgba(165,139,255,.28); outline: 2px solid transparent; }
 .plan.pop::before { content: ''; position: absolute; inset: -2px; border-radius: 28px; padding: 2px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
-.plan.pop .price b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 400; }
+.plan.pop .price b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
 .tag { align-self: flex-start; font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: #04050A; background: var(--grad); padding: 7px 11px; border-radius: 999px; }
 .tag.soft { background: #F1EEF8; color: #4B4566; }
 
@@ -617,28 +618,21 @@ a, button, input, select, textarea, [role="button"] { touch-action: manipulation
 will-change: transform; opacity: 0; transition: opacity .8s var(--ease) calc(.6s + var(--i) * 90ms); }
 body.ready .stk { opacity: 1; }
 .stk.held { cursor: grabbing; z-index: 5; }
-.stk-in { display: block; transform: rotate(var(--r)); transition: transform .35s var(--ease), box-shadow .35s var(--ease);
-box-shadow: 0 0 0 3px #fff, 0 14px 30px -8px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.35); white-space: nowrap; }
-.stk:hover .stk-in, .stk:focus-visible .stk-in { transform: rotate(calc(var(--r) * .4)) scale(1.08); box-shadow: 0 0 0 3px #fff, 0 22px 44px -10px rgba(0,0,0,.65), 0 0 40px color-mix(in srgb, var(--sec-c) 45%, transparent); }
-.stk.held .stk-in { transform: rotate(calc(var(--r) * .2)) scale(1.12); }
+.stk-in { display: flex; align-items: center; gap: 13px; padding: 7px 22px 7px 7px; border-radius: 22px; transform: rotate(var(--r)); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s; white-space: nowrap;
+font: 600 17px/1 var(--f-body); letter-spacing: -.01em; color: #fff; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 24%, rgba(12,13,24,.9)), rgba(12,13,24,.9) 62%); border: 1px solid color-mix(in srgb, var(--c) 55%, rgba(255,255,255,.12));
+box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 18px 40px -12px rgba(0,0,0,.7), 0 0 34px color-mix(in srgb, var(--c) 22%, transparent); }
+.stk-in img { width: 54px; height: 54px; border-radius: 16px; object-fit: cover; display: block; flex: none; pointer-events: none; }
+.stk:hover .stk-in, .stk:focus-visible .stk-in { transform: rotate(0deg) scale(1.06); border-color: var(--c); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 22px 46px -12px rgba(0,0,0,.75), 0 0 54px color-mix(in srgb, var(--c) 50%, transparent); }
+.stk.held .stk-in { transform: rotate(0deg) scale(1.1); }
 .stk:focus-visible { outline: none; }
-.stk:focus-visible .stk-in { outline: 2px solid var(--cyan); outline-offset: 6px; }
-.stk.on .stk-in { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--cyan), 0 18px 40px -8px rgba(0,0,0,.6); }
+.stk:focus-visible .stk-in { outline: 2px solid var(--cyan); outline-offset: 5px; }
+.stk.on .stk-in { border-color: var(--c); box-shadow: 0 0 0 2px var(--c), 0 0 60px color-mix(in srgb, var(--c) 55%, transparent); }
 .stk.pop .stk-in { animation: stkPop .45s var(--ease); }
-@keyframes stkPop { 40% { transform: rotate(0deg) scale(1.22); } }
+@keyframes stkPop { 40% { transform: rotate(0deg) scale(1.13); } }
 .stk-wrap.float .stk { position: absolute; left: var(--x); top: var(--y); margin: -22px 0 0 -70px; }
 
-.s-dental .stk-in { background: #F2FBF9; color: #0B6F6E; font: 800 17px/1 'Bricolage Grotesque', var(--f-body); padding: 13px 18px 13px 40px; border-radius: 999px; position: relative; }
-.s-dental .stk-in::before { content: ''; position: absolute; left: 14px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8EE3D3, #0EA5A4); }
-.s-gym .stk-in { background: #111; color: #C8FF3D; font: 400 26px/1 Anton, var(--f-head); letter-spacing: .04em; text-transform: uppercase; padding: 10px 18px 8px; border-radius: 6px; }
-.s-cafe .stk-in { background: #F5E6CC; color: #6B3E1E; font: 400 24px/1 Shrikhand, serif; padding: 12px 22px 14px; border-radius: 22px 22px 22px 4px; }
-.s-estate .stk-in { background: #14243B; color: #E8CD8F; font: italic 500 22px/1 Fraunces, serif; padding: 13px 20px; border-radius: 4px; border-bottom: 3px solid #D8B878; }
-.s-salon .stk-in { background: #FFD3E2; color: #B0275C; font: 700 30px/1 Caveat, cursive; padding: 8px 20px 10px; border-radius: 50% 46% 52% 44% / 60% 55% 45% 40%; }
-.s-coach .stk-in { background: #FFE14D; color: #1B1A22; font: 700 15px/1 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .06em; padding: 14px 18px;
-border-radius: 2px; background-image: repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 6px, transparent 6px 12px); }
-
-.stk-hint { display: none; position: absolute; left: calc(11% - 34px); top: calc(27% + 30px); margin: 0; color: #F4F1FA; font: 700 21px/1.05 Caveat, cursive;
-transform: rotate(-4deg); opacity: 0; transition: opacity .8s var(--ease) 1.6s; align-items: flex-start; gap: 6px; padding: 6px 12px 8px 6px; border-radius: 14px;
+.stk-hint { display: none; position: absolute; left: calc(11% - 34px); top: calc(28% + 58px); margin: 0; color: #F4F1FA; font: 500 14px/1.35 var(--f-body);
+opacity: 0; transition: opacity .8s var(--ease) 1.6s; align-items: flex-start; gap: 6px; padding: 6px 12px 8px 6px; border-radius: 14px;
 background: rgba(4,5,10,.62); }
 .stk-hint svg { width: 30px; height: 30px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; margin-top: -10px; }
 .stk-wrap.float .stk-hint { display: flex; }
@@ -647,13 +641,13 @@ body.ready .stk-hint { opacity: .85; }
 .stk-now { margin: 0; font: 500 12px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cyan); min-height: 1.3em; }
 .stk-wrap.float .stk-now { position: absolute; left: 0; right: 0; bottom: 92px; text-align: center; }
 
-.stk-wrap.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; margin: 6px auto 4px; max-width: 560px; }
+.stk-wrap.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px auto 4px; width: min(100%, 560px); }
 .stk-wrap.row .stk { position: static; cursor: pointer; touch-action: manipulation; }
-.stk-wrap.row .stk-in { font-size: 15px; padding: 10px 14px; }
-.stk-wrap.row .s-dental .stk-in { padding-left: 34px; } .stk-wrap.row .s-dental .stk-in::before { left: 11px; width: 14px; height: 14px; margin-top: -7px; }
-.stk-wrap.row .s-gym .stk-in { font-size: 20px; } .stk-wrap.row .s-cafe .stk-in { font-size: 18px; } .stk-wrap.row .s-estate .stk-in { font-size: 17px; }
-.stk-wrap.row .s-salon .stk-in { font-size: 23px; } .stk-wrap.row .s-coach .stk-in { font-size: 12px; }
-.stk-wrap.row .stk-now { width: 100%; text-align: center; }
+.stk-wrap.row .stk-in { position: relative; height: 92px; padding: 0; border-radius: 18px; overflow: hidden; transform: none; font-size: 15px; }
+.stk-wrap.row .stk-in img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.stk-wrap.row .stk-in::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,7,14,.05) 30%, color-mix(in srgb, var(--c) 20%, rgba(6,7,14,.92))); }
+.stk-wrap.row .stk-t { position: absolute; z-index: 1; left: 12px; right: 8px; bottom: 11px; text-align: left; line-height: 1.2; }
+.stk-wrap.row .stk-now { grid-column: 1 / -1; text-align: center; }
 
 .feed-count { position: absolute; left: 6vw; bottom: 34px; margin: 0; text-align: left; font: 400 13px/1.45 var(--f-body); color: var(--ink-2); max-width: 30ch;
 opacity: 0; transition: opacity .8s var(--ease) 1s; pointer-events: none; text-shadow: 0 0 18px rgba(4,5,10,.9); }
@@ -872,8 +866,8 @@ background: radial-gradient(60% 55% at 50% 46%, rgba(108,76,255,.30), transparen
 #stModelRow, .st-ed-side, .st-ed-view { min-width: 0; } .st-models { max-width: 100%; }
 @media (max-width: 960px) { .st-ed-in { grid-template-columns: minmax(0, 1fr); } }
 
-.plan .see { border: 1px solid rgba(143,245,210,.55); background: rgba(143,245,210,.1); color: #8FF5D2; border-radius: 14px; min-height: 46px; padding: 10px; font: 700 14px/1.3 var(--f-body); cursor: pointer; }
-.plan .see:hover { background: rgba(143,245,210,.2); }
+.plan .see { border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.07); color: #fff; border-radius: 14px; min-height: 46px; padding: 10px; font: 700 14px/1.3 var(--f-body); cursor: pointer; }
+.plan .see:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.6); }
 html.pv-open { overflow: hidden; }
 #pv { padding: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 22px; background: #0B0C18; color: var(--ink); width: min(1100px, calc(100vw - 20px)); height: min(900px, calc(100dvh - 20px)); max-width: none; max-height: none; }
 #pv[open] { display: flex; flex-direction: column; }
@@ -984,6 +978,33 @@ html.pv-open { overflow: hidden; }
 .pd-try { display: inline-flex; align-items: center; text-decoration: none; background: #8FF5D2; color: #05271d; border-color: #8FF5D2; font-weight: 800; font-size: 16px; min-height: 50px; padding: 0 22px; }
 .pv-sw { margin: 0 0 22px; } .pv-sw b { display: block; margin-bottom: 2px; } .pv-sw div { display: flex; overflow-x: auto; border-radius: 14px; scroll-snap-type: x proximity; margin-top: 8px; } .pv-sw canvas { flex: 0 0 20%; min-width: 168px; aspect-ratio: 4/5; height: auto; scroll-snap-align: start; display: block; }
 .pd-items .pd-pick { margin: 12px 0 8px; font-weight: 700; color: var(--ink); }
+
+#stream { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+html.locked #stream { opacity: 0; } #stream { transition: opacity .8s; }
+.plan.pop { transition: box-shadow .9s; } .plan.pop.lit { box-shadow: 0 0 0 1px rgba(255,176,100,.5), 0 0 110px rgba(255,95,184,.5), 0 0 200px rgba(150,130,255,.32); }
+.plan .charge { margin: -4px 0 0; font-size: 14px; color: var(--ink); }
+
+.chat { position: fixed; right: 18px; bottom: 82px; z-index: 72; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100dvh - 180px)); display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #0B0D16; color: var(--ink); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 70px rgba(37,211,102,.16); animation: chIn .32s var(--ease); font-family: var(--f-body); }
+.chat[hidden] { display: none; } @keyframes chIn { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+.ch-h { display: flex; align-items: center; gap: 12px; padding: 14px 10px 14px 16px; background: #0B5D4A; } .ch-h p { margin: 0; flex: 1; display: grid; gap: 2px; } .ch-h b { font-size: 16px; } .ch-h small { font-size: 13px; line-height: 1.35; color: #D5F7E8; }
+.ch-a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--grad); color: #04050A; font: 800 20px var(--f-body); } .ch-x { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #fff; font-size: 26px; cursor: pointer; } .ch-x:hover { background: rgba(255,255,255,.14); }
+.ch-b { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.ch-m { max-width: 86%; padding: 11px 14px; font-size: 15px; line-height: 1.45; animation: chIn .25s var(--ease); } .ch-m b { display: block; margin-bottom: 4px; }
+.ch-m.us { align-self: flex-start; background: #1B1E2C; border-radius: 4px 16px 16px 16px; } .ch-m.me { align-self: flex-end; background: #0B5D4A; border-radius: 16px 4px 16px 16px; }
+.ch-m.typing { display: flex; gap: 5px; padding: 15px 14px; } .ch-m.typing i { width: 7px; height: 7px; border-radius: 50%; background: #9AA0B8; animation: chDot .9s infinite; } .ch-m.typing i:nth-child(2) { animation-delay: .15s; } .ch-m.typing i:nth-child(3) { animation-delay: .3s; } @keyframes chDot { 40% { transform: translateY(-4px); opacity: .5; } }
+.ch-c { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; } .ch-c button { min-height: 44px; padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(143,245,210,.55); background: rgba(143,245,210,.08); color: #8FF5D2; font: 600 14px/1.25 var(--f-body); cursor: pointer; } .ch-c button:hover { background: #8FF5D2; color: #04120C; }
+.ch-go { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 14px 14px; min-height: 50px; border-radius: 999px; background: #25D366; color: #06210F; font: 700 15px var(--f-body); text-decoration: none; } .ch-go svg { width: 24px; height: 24px; }
+.wa-fab.open.away { opacity: 1; visibility: visible; } html.st-lock .chat, html.locked .chat { display: none; }
+@media (max-width: 600px) { .chat { right: 12px; left: 12px; width: auto; bottom: 80px; height: min(540px, calc(100dvh - 170px)); } }
+@media (prefers-reduced-motion: reduce) { .chat, .ch-m, .ch-m.typing i { animation: none; } #stream, .plan.pop { transition: none; } }
+
+.plan .paylink { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; gap: 4px 12px; min-height: 64px; margin-top: 4px; padding: 11px 14px; border: 1.5px solid #E9C46A; border-radius: 16px; background: linear-gradient(180deg, #12B877, #079060); color: #fff; text-align: left; font: 700 15px/1.25 var(--f-body); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 12px 30px -10px rgba(18,184,119,.6); transition: transform .25s var(--ease), box-shadow .25s; }
+.plan .paylink:hover, .plan .paylink:focus-visible { color: #fff; border-color: #FFE08F; transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 18px 40px -10px rgba(18,184,119,.85); }
+.paylink svg { width: 30px; height: 30px; grid-row: span 2; } .pay-m { display: flex; flex-wrap: wrap; gap: 4px; } .pay-m i { display: inline-grid; place-items: center; min-width: 30px; height: 18px; padding: 0 5px; border-radius: 4px; background: #fff; color: #1A2B6B; font: 800 10px/1 var(--f-body); }
+.pay-m .mc { background: #fff radial-gradient(circle at 40% 50%, #EB001B 5px, transparent 5.5px) ; position: relative; } .pay-m .mc::after { content: ''; position: absolute; left: 14px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #F79E1B; mix-blend-mode: multiply; }
+.plan .btn[data-ask] { background: rgba(255,255,255,.06); color: #fff; border: 1px solid rgba(255,255,255,.34); } .plan .btn[data-ask]:hover, .plan .btn[data-ask]:focus-visible { background: #EEEDF7; color: #04050A; }
+@media (prefers-reduced-motion: reduce) { .plan .paylink { transition: none; } }
+@media (max-width: 960px) { .price b { font-size: 46px; } } .price span { white-space: nowrap; }
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ad Studio","serviceType":"Instagram and WhatsApp ads for local businesses","areaServed":{"@type":"Country","name":"India"},"url":"https://prashantkjindal-316.github.io/stop-the-scroll/","provider":{"@type":"Organization","name":"Ad Studio","telephone":"+91 70164 01347"},"offers":[{"@type":"Offer","name":"First pack, 4 posts, once","price":"499","priceCurrency":"INR"},{"@type":"Offer","name":"Monthly, 12 posts, per month","price":"1499","priceCurrency":"INR"},{"@type":"Offer","name":"Monthly + Page, 12 posts and Instagram page setup, per month","price":"1999","priceCurrency":"INR"},{"@type":"Offer","name":"One-page website, once","price":"3999","priceCurrency":"INR"}]}</script>
@@ -1206,16 +1227,16 @@ html.pv-open { overflow: hidden; }
       </article>
       <article class="plan pop" data-reveal>
         <span class="tag">Recommended</span>
-        <h3>Monthly</h3><div class="price"><b>₹1,499</b><span>per month</span></div><p>A full month of posts, ready to put up.</p>
-        <ul><li>12 posts with captions, about 3 a week</li><li>4 stories, from 12 designs, and 1 carousel, from 6 designs</li><li>3 WhatsApp messages written for your trade, in your name</li><li>A posting date on every post</li><li>Your Instagram bio, written for you</li><li>Enquiry follow-up list for your phone <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">See the enquiry list</a></li><li>Pay for 3 months together: ₹3,999</li></ul>
+        <h3>Monthly</h3><div class="price"><b>₹1,499</b><span>per month</span></div><p>A full month of posts, ready to put up.</p><p class="charge">You pay each month yourself. Nothing is taken automatically.</p>
+        <ul><li>12 posts with captions, about 3 a week</li><li>4 stories, from 12 designs, and 1 carousel, from 6 designs</li><li>3 WhatsApp messages written for your trade, in your name</li><li>A posting date on every post</li><li>Your Instagram bio, written for you</li><li>Enquiry follow-up list for your phone <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">See the enquiry list</a></li><li>Pay for 3 months together: ₹3,999. You save ₹498</li></ul>
         <button type="button" class="see" data-see="growth">See this month’s sample pack</button>
         <button type="button" class="see" data-library="growth">Choose from all <i data-count>200+</i> designs</button>
         <a class="btn" data-ask="growth" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20Monthly%20plan%20for%20%E2%82%B91%2C499." target="_blank" rel="noopener"><span data-roll>See the Monthly plan</span></a>
         <a class="ask" href="#studio" data-studio data-tier="growth">See my ads first, free</a>
       </article>
       <article class="plan" data-reveal>
-        <h3>Monthly + Page</h3><div class="price"><b>₹1,999</b><span>per month</span></div><p>Your posts, and the Instagram page they sit on.</p>
-        <ul><li>Everything in Monthly</li><li>Page setup in month one: name line, bio, profile picture and WhatsApp button steps</li><li>5 highlight covers, the round buttons under your bio</li><li>3 pinned posts: your offer, how it works, how to reach you</li><li>Each month your bio and offer cover change with your new offer</li><li>3 months: ₹5,499. With a website too: ₹8,499</li></ul>
+        <h3>Monthly + Page</h3><div class="price"><b>₹1,999</b><span>per month</span></div><p>Your posts, and the Instagram page they sit on.</p><p class="charge">You pay each month yourself. Nothing is taken automatically.</p>
+        <ul><li>Everything in Monthly</li><li>Page setup in month one: name line, bio, profile picture and WhatsApp button steps</li><li>5 highlight covers, the round buttons under your bio</li><li>3 pinned posts: your offer, how it works, how to reach you</li><li>Each month your bio and offer cover change with your new offer</li><li>3 months: ₹5,499. You save ₹498. With a website too: ₹8,499</li></ul>
         <button type="button" class="see" data-see="page">See this month’s sample pack</button>
         <button type="button" class="see" data-library="page">Choose from all <i data-count>200+</i> designs</button>
         <a class="btn ghost" data-ask="page" href="https://wa.me/917016401347?text=Hi%2C%20I%20want%20the%20Monthly%20%2B%20Page%20plan%20for%20%E2%82%B91%2C999." target="_blank" rel="noopener"><span data-roll>See Monthly + Page</span></a>
@@ -4325,6 +4346,61 @@ window.INTRO = { preload: preload, play: play, state: function () { return playi
 <script>
 (function () {
 'use strict';
+var main = document.getElementById('main'), end = document.querySelector('.plan.pop'); if (!main || !end) return;
+var cv = document.createElement('canvas'); cv.id = 'stream'; cv.setAttribute('aria-hidden', 'true'); main.parentNode.insertBefore(cv, main);
+var c = cv.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W = 0, H = 0, P = [], top = 0, bottom = 0, head = 0, stale = true, lit = false, blank = true;
+var COL = [[90, 224, 255], [150, 130, 255], [255, 95, 184], [255, 176, 100]];
+function mix(t) { t = Math.max(0, Math.min(.9999, t)) * 3; var i = t | 0, f = t - i, a = COL[i], b = COL[i + 1]; return a.map(function (v, k) { return Math.round(v + (b[k] - v) * f); }).join(','); }
+function plan() {
+stale = false; W = innerWidth; H = innerHeight; var k = Math.min(devicePixelRatio || 1, 1.25); cv.width = W * k; cv.height = H * k; c.setTransform(k, 0, 0, k, 0, 0);
+var sy = scrollY, side = 1, phone = W < 961; P = [];
+[].forEach.call(main.querySelectorAll('section.sec'), function (s) {
+if (s.id === 'packages' || s.id === 'end' || !s.offsetHeight) return;
+var r = s.getBoundingClientRect(), y = r.top + sy;
+if (s.id === 'hero') { P.push([W * .5, y + r.height * .62], [W * (phone ? .9 : .74), y + r.height * .9]); return; }
+var x = s.classList.contains('left') ? .78 : s.classList.contains('right') ? .2 : side > 0 ? .9 : .1; side = -side;
+if (phone) x = side > 0 ? .06 : .94;
+P.push([W * x, y + r.height * .3], [W * (phone ? x : x + (x > .5 ? -.07 : .07)), y + r.height * .72]);
+});
+var e = end.getBoundingClientRect(); P.push([e.left + e.width / 2, e.top + sy - 120], [e.left + e.width / 2, e.top + sy + 6]);
+top = P[0][1]; bottom = P[P.length - 1][1];
+}
+function at(y) {
+var i = 0; while (i < P.length - 2 && P[i + 1][1] < y) i++;
+var a = P[i], b = P[i + 1], t = Math.max(0, Math.min(1, (y - a[1]) / Math.max(1, b[1] - a[1]))); t = t * t * (3 - 2 * t); return a[0] + (b[0] - a[0]) * t;
+}
+function draw(y, time) {
+if (stale) plan();
+var want = Math.min(bottom, y + H * .72); head += (want - head) * (reduce ? 1 : .14); if (Math.abs(want - head) > H * 2) head = want;
+var on = head > bottom - 8; if (on !== lit) { lit = on; end.classList.toggle('lit', on); }
+var from = Math.max(top, y - 40), to = Math.min(head, y + H + 40);
+if (from >= to) { if (!blank) { c.clearRect(0, 0, W, H); blank = true; } return; }
+c.clearRect(0, 0, W, H); blank = false; c.globalCompositeOperation = 'lighter'; c.lineCap = c.lineJoin = 'round';
+var n = 34, len = bottom - top, g = c.createLinearGradient(0, from - y, 0, to - y), soft = c.createLinearGradient(0, from - y, 0, to - y);
+for (var q = 0; q <= 3; q++) { var m = mix((from + (to - from) * q / 3 - top) / len); g.addColorStop(q / 3, 'rgba(' + m + ',.8)'); soft.addColorStop(q / 3, 'rgba(' + m + ',.13)'); }
+var tm = reduce ? 0 : time, strands = W < 700 ? 3 : 5;
+for (var s = -1; s < strands; s++) {
+var path = new Path2D();
+for (var i = 0; i <= n; i++) {
+var yy = from + (to - from) * i / n, p = (yy - top) / len, x = at(yy);
+if (s >= 0) { var fan = (6 + 60 * Math.pow(Math.max(0, 1 - (yy - top) / (H * .9)), 2) + 9 * Math.sin(yy / 260)) * Math.min(1, (bottom - yy) / 160); x += (s - (strands - 1) / 2) * fan * .5 + Math.sin(yy / 90 + s * 1.7 + tm * .9) * 4 * Math.min(1, (bottom - yy) / 160); }
+if (i) path.lineTo(x, yy - y); else path.moveTo(x, yy - y);
+}
+if (s < 0) { c.strokeStyle = soft; c.lineWidth = 46; c.stroke(path); c.lineWidth = 20; c.stroke(path); }
+else { c.strokeStyle = g; c.globalAlpha = s === (strands - 1) / 2 ? 1 : .42; c.lineWidth = s === (strands - 1) / 2 ? 2.6 : 1.3; c.stroke(path); c.globalAlpha = 1; }
+}
+if (to === head) { var hx = at(head), hy = head - y, r = c.createRadialGradient(hx, hy, 0, hx, hy, 46), hc = mix((head - top) / len); r.addColorStop(0, 'rgba(255,255,255,.95)'); r.addColorStop(.12, 'rgba(' + hc + ',.8)'); r.addColorStop(1, 'rgba(' + hc + ',0)'); c.fillStyle = r; c.fillRect(hx - 46, hy - 46, 92, 92); }
+c.globalCompositeOperation = 'source-over';
+}
+addEventListener('resize', function () { stale = true; }); if (window.ResizeObserver) new ResizeObserver(function () { stale = true; }).observe(main);
+window.STREAM = { draw: draw };
+})();
+
+</script>
+<script>
+(function () {
+'use strict';
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
@@ -4774,6 +4850,7 @@ if (S.hold >= 1) opening();
 } else S.gateSpeed = lerp(S.gateSpeed, 0, 1 - Math.pow(0.02, dt));
 
 var y = nowY = scrollY;
+if (window.STREAM && !S.gate) STREAM.draw(y, S.time);
 S.sy = reduce ? y : lerp(S.sy, y, 1 - Math.pow(0.0008, dt));
 var rawVel = (y - S.sy) / H;
 S.vel = lerp(S.vel, clamp(rawVel * 3.2, -1.2, 1.2), 1 - Math.pow(0.01, dt));
@@ -5237,7 +5314,7 @@ body.innerHTML = '<div class="pv-plans" role="group" aria-label="Plan">' + ORDER
 (monthly ? '<h3>How you pay</h3><div class="pv-plans">' + pill(!st.three, 'data-pay="1"', rs(p.price) + ' every month') + pill(st.three, 'data-pay="3"', rs(p.three) + ' for 3 months, you save ' + rs(p.price * 3 - p.three)) + '</div><label class="pd-add"><input type="checkbox" id="pdPost"' + (st.post ? ' checked' : '') + '> Post for me and set up one boost: ₹999 a month extra. Ad money goes to Meta directly.</label>' : '') +
 '<h3>What happens next</h3><ol class="pd-steps">' + (p.stories ? '<li>Try it first: see every post, story and message with your own shop name. Free, no sign-up.</li><li>Pay securely on Razorpay. You get a private link that opens your plan, so there is no password to remember.</li><li>Choose your designs, change any word, add your photos. Or tap “Choose for me”, or “Do it for me” and we make it.</li><li>Download your pack and post it. A guide inside tells you what goes where.</li>' : '<li>Tell us what the page should say. Nothing is charged by sending it.</li><li>Pay half to start. The other half is due when you approve the page.</li><li>You see a private preview and ask for changes. One round is included.</li><li>We put it live after you approve it.</li>') + '</ol><p><a class="pd-designs pd-try" href="my-pack.html?plan=' + st.plan + '">' + (p.stories ? 'Try it with my shop name, free' : 'Fill in my website details') + '</a></p>' +
 '<h3>All plans side by side</h3><div class="pd-scroll" tabindex="0" role="region" aria-label="Plan comparison"><table><thead><tr><th scope="col">What</th>' + ORDER.map(function (k) { return '<th scope="col"' + (k === st.plan ? ' class="on"' : '') + '>' + P[k].name + '<span>' + rs(P[k].price) + '</span></th>'; }).join('') + '</tr></thead><tbody>' + TABLE.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(function (v, i) { return '<td' + (ORDER[i] === st.plan ? ' class="on"' : '') + '>' + (v === '·' ? '<span aria-label="not included">–</span>' : v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
-'<p class="pd-for">No contract. We never ask for your password. We cannot promise enquiries or sales.' + (C.payLinks && C.payLinks[st.plan] ? ' <a href="' + encodeURI(C.payLinks[st.plan]) + '" target="_blank" rel="noopener">' + (st.plan === 'premium' ? 'Already agreed? Pay the first half, ₹2,000.' : 'Already agreed? Pay securely.') + '</a> Payments are final. No refunds, unless charged twice, not delivered, late, or not as described.' : '') + '</p>';
+'<p class="pd-for">No contract. We never ask for your password. We cannot promise enquiries or sales.' + (C.payLinks && C.payLinks[st.plan] ? ' <a href="' + encodeURI(C.payLinks[st.plan]) + '" target="_blank" rel="noopener">' + (st.plan === 'premium' ? 'Pay the first half, ₹2,000.' : 'Pay ₹' + P[st.plan].price.toLocaleString('en-IN') + ' securely.') + '</a> Payments are final. No refunds, unless charged twice, not delivered, late, or not as described.' : '') + '</p>';
 drawStories(); body.scrollTop = top ? 0 : y;
 if (key) { var f = $(key, dlg); if (f) f.focus({ preventScroll: true }); }
 var total = rs(price) + ' ' + per + (add ? ' + ₹999 a month for posting' : '');
@@ -6837,13 +6914,13 @@ if (!C.leadEndpoint) { var bt = $('button[type=submit] [data-roll], button[type=
 function say(t, bad, field) { ['lname', 'lphone', 'lconsent'].forEach(function (n) { form[n].removeAttribute('aria-invalid'); }); if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); } note.textContent = t; note.className = 'hint' + (bad ? ' bad' : ' ok'); }
 }
 ['starter', 'growth', 'page', 'premium'].forEach(function (k) {
-var url = C.payLinks && C.payLinks[k], ask = document.querySelector('.plans [data-ask="' + k + '"]'), plan = ask && ask.closest('.plan');
+var amt = window.PLANS && PLANS[k] ? PLANS[k].price : '', url = C.payLinks && C.payLinks[k], ask = document.querySelector('.plans [data-ask="' + k + '"]'), plan = ask && ask.closest('.plan');
 if (!url || !plan) return;
-var a = document.createElement('a'); a.className = 'paylink'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; var say = function () {
+var a = document.createElement('a'); a.className = 'paylink'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="24" height="17" rx="3"/><path d="M3 12h24"/><path d="M20 21v-2.5a3 3 0 0 1 6 0V21"/><rect x="18" y="20" width="10" height="8" rx="2" fill="#079060"/></svg><span class="pay-t"></span><span class="pay-m"><i>UPI</i><i>VISA</i><i class="mc" role="img" aria-label="Mastercard"></i><i>RuPay</i></span>'; var say = function () {
 var m = document.documentElement.dataset.lang, half = k === 'premium';
-a.textContent = m === 'hi' ? (half ? 'बात हो गई? पहला आधा भुगतान, ₹2,000' : 'बात हो गई? सुरक्षित भुगतान कीजिए') :
-m === 'hg' ? (half ? 'Baat ho gayi? Pehla aadha payment, ₹2,000' : 'Baat ho gayi? Secure payment kijiye') :
-half ? 'Already agreed? Pay the first half, ₹2,000' : 'Already agreed? Pay securely';
+a.querySelector('.pay-t').textContent = m === 'hi' ? (half ? 'पहला आधा भुगतान, ₹2,000' : amt + ' सुरक्षित भुगतान कीजिए') :
+m === 'hg' ? (half ? 'Pehla aadha payment, ₹2,000' : amt + ' secure payment kijiye') :
+half ? 'Pay the first half, ₹2,000' : 'Pay ' + amt + ' securely';
 };
 var no = document.createElement('p'); no.className = 'paynote'; var sayNo = function () {
 var m = document.documentElement.dataset.lang;
@@ -6854,6 +6931,70 @@ m === 'hg' ? 'Payment final hai. Refund sirf tab jab do baar kate, kaam na mile,
 say(); sayNo(); document.addEventListener('langchange', function () { say(); sayNo(); });
 plan.appendChild(a); plan.appendChild(no);
 });
+})();
+
+</script>
+<script>
+(function () {
+'use strict';
+var fab = document.querySelector('.wa-fab'), PL = window.PLANS, SP = window.SP, C = window.SITE_CONFIG || {}; if (!fab || !PL || !SP) return;
+var L = function (en, hg, hi) { var m = document.documentElement.dataset.lang; return m === 'hi' ? hi : m === 'hg' ? hg : en; };
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, box = null, body, st = {}, run = 0;
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+var NEED = [
+['starter', 'Try it once', 'Ek baar try karna hai', 'एक बार आज़माना है'], ['growth', 'Posts every month', 'Har mahine posts', 'हर महीने पोस्ट'],
+['page', 'Posts and a better page', 'Posts aur behtar page', 'पोस्ट और बेहतर पेज'], ['premium', 'A website', 'Website chahiye', 'वेबसाइट चाहिए'], ['', 'I just have a question', 'Bas ek sawaal hai', 'बस एक सवाल है']];
+var HINDI = { starter: '4 पोस्ट, कैप्शन के साथ · 1 स्टोरी · 2 WhatsApp मैसेज · Instagram बायो', growth: '12 पोस्ट, कैप्शन के साथ · 4 स्टोरी · 1 कैरोसेल · 3 WhatsApp मैसेज · पोस्ट की तारीख़ें', page: 'Monthly का सब कुछ · Instagram पेज सेटअप · हाइलाइट कवर · पिन पोस्ट · हर महीने नया बायो', premium: 'WhatsApp बटन वाली एक पेज की वेबसाइट, पहले साल की होस्टिंग शामिल' };
+var ASK = [
+['Can I see mine first?', 'Pehle apna dekh sakte hain?', 'पहले अपना देख सकते हैं?', 'Yes, free. Open the studio, type your shop name and your ads appear.', 'Haan, free. Studio kholiye, shop ka naam likhiye aur aapke ads dikh jayenge.', 'हाँ, मुफ़्त। स्टूडियो खोलिए, दुकान का नाम लिखिए और आपके विज्ञापन दिख जाएँगे।'],
+['Who puts the posts up?', 'Posts kaun daalta hai?', 'पोस्ट कौन डालता है?', 'You do, from your own Instagram. If you want us to do it, add ₹999 a month. We never ask for your password.', 'Aap, apne Instagram se. Hum daalein to ₹999 mahina alag. Hum password kabhi nahi maangte.', 'आप, अपने Instagram से। हम डालें तो ₹999 महीना अलग। हम पासवर्ड कभी नहीं माँगते।'],
+['Will I get customers?', 'Customers milenge?', 'ग्राहक मिलेंगे?', 'We can’t promise a number. It depends on your offer, your area and your budget.', 'Hum koi number promise nahi karte. Ye aapke offer, area aur budget par hai.', 'हम कोई संख्या का वादा नहीं करते। यह आपके ऑफ़र, इलाके और बजट पर है।'],
+['Can I stop?', 'Band kar sakte hain?', 'बंद कर सकते हैं?', 'Yes, any time. You pay each month yourself, so just don’t pay for the next one.', 'Haan, kabhi bhi. Har mahine payment aap khud karte hain, agla mat kijiye.', 'हाँ, कभी भी। हर महीने भुगतान आप ख़ुद करते हैं, अगला मत कीजिए।'],
+['Hindi or English?', 'Hindi ya English?', 'हिंदी या अंग्रेज़ी?', 'English, Hindi or Hinglish. You choose.', 'English, Hindi ya Hinglish. Aap chuniye.', 'अंग्रेज़ी, हिंदी या हिंग्लिश। आप चुनिए।']];
+function shop() { var S = window.__adstudio && window.__adstudio.S; return S && S.business && S.business.length > 1 ? S.business : ''; }
+function msg() {
+var p = st.plan && PL[st.plan], t = 'Hi, I saw Ad Studio.'; if (st.trade) t += ' I have a ' + st.trade.toLowerCase() + ' business' + (shop() ? ' called ' + shop() : '') + '.'; else if (shop()) t += ' My business is ' + shop() + '.';
+if (p) t += ' I am interested in ' + p.name + ' (' + p.price + ' ' + p.per + ').'; if (st.asked) t += ' My question: ' + st.asked; return t + (p || st.asked ? '' : ' I want to know more about the ad plans.');
+}
+function link() { return 'https://wa.me/' + (C.botWhatsapp || C.whatsapp || '917016401347') + '?text=' + encodeURIComponent(msg()); }
+function foot() { box.querySelector('.ch-go').href = link(); }
+function add(who, html) { var d = document.createElement('div'); d.className = 'ch-m ' + who; d.innerHTML = html; body.appendChild(d); body.scrollTop = body.scrollHeight; return d; }
+function chips(list, on) {
+var d = document.createElement('div'); d.className = 'ch-c';
+list.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.textContent = x[1]; b.onclick = function () { d.remove(); add('me', esc(x[1])); on(x[0], x[1]); }; d.appendChild(b); });
+body.appendChild(d); body.scrollTop = body.scrollHeight; var f = d.querySelector('button'); if (f && st.started) f.focus({ preventScroll: true }); st.started = 1;
+}
+function say(html, then) { var me = run, w = add('us', '<i></i><i></i><i></i>'); w.classList.add('typing'); setTimeout(function () { if (me !== run) return; w.classList.remove('typing'); w.innerHTML = html; body.scrollTop = body.scrollHeight; if (then) then(); }, reduce ? 0 : 450); }
+function start() {
+run++; st = {}; body.innerHTML = ''; foot(); var top = ['salon', 'gym', 'restaurant', 'dental', 'tuition', 'realestate', 'boutique', 'bakery'].filter(function (k) { return SP.NICHES[k]; });
+say(L('Hello! What kind of business do you have?', 'Namaste! Aapka business kis tarah ka hai?', 'नमस्ते! आपका बिज़नेस किस तरह का है?'), function () {
+chips(top.map(function (k) { return [k, SP.NICHES[k].label]; }).concat([['', L('Something else', 'Kuch aur', 'कुछ और')]]), function (k, t) { st.trade = k ? SP.NICHES[k].label.replace(/([^s])s$/, '$1') : ''; foot(); need(); });
+});
+}
+function need() { say(L('What do you need?', 'Aapko kya chahiye?', 'आपको क्या चाहिए?'), function () { chips(NEED.map(function (n) { return [n[0], L(n[1], n[2], n[3])]; }), function (k) { st.plan = k; foot(); if (k) offer(k); else ask(); }); }); }
+function offer(k) {
+var p = PL[k]; say('<b>' + esc(p.name) + ', ' + p.price + ' ' + L(p.per, p.perHi, p.per === 'once' ? 'एक बार' : 'महीना') + '</b>' + esc(L(p.line.replace(' · unlimited downloads here', ''), p.lineHi.replace(' · yahan unlimited downloads', ''), HINDI[k])), function () {
+chips([['see', L('Show me this plan', 'Ye plan dikhaiye', 'यह प्लान दिखाइए')], ['ask', L('Ask a question', 'Sawaal poochna hai', 'सवाल पूछना है')], ['back', L('Pick something else', 'Kuch aur chunein', 'कुछ और चुनें')]], function (x) {
+if (x === 'see') { close(); var a = document.querySelector('.plans [data-ask="' + k + '"]'); if (a) a.click(); } else if (x === 'ask') ask(); else need(); });
+});
+}
+function ask() {
+say(L('Ask away. Pick one, or send your own on WhatsApp.', 'Poochiye. Ek chuniye, ya apna sawaal WhatsApp par bhejiye.', 'पूछिए। एक चुनिए, या अपना सवाल WhatsApp पर भेजिए।'), function () { menu(); });
+function menu() { chips(ASK.map(function (a, i) { return [i, L(a[0], a[1], a[2])]; }).concat([['p', L('Show me the plans', 'Plans dikhaiye', 'प्लान दिखाइए')]]), function (i) { if (i === 'p') return need(); st.asked = ASK[i][0]; foot(); say(esc(L(ASK[i][3], ASK[i][4], ASK[i][5])), menu); }); }
+}
+function close() { if (!box || box.hidden) return; run++; box.hidden = true; fab.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); fab.focus({ preventScroll: true }); }
+function open() {
+if (!box) {
+box = document.createElement('div'); box.className = 'chat'; box.setAttribute('role', 'dialog'); document.body.appendChild(box);
+box.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+}
+box.setAttribute('aria-label', L('Chat with Ad Studio', 'Ad Studio se chat', 'Ad Studio से चैट'));
+box.innerHTML = '<div class="ch-h"><span class="ch-a" aria-hidden="true">A</span><p><b>Ad Studio</b><small>' + L('Ready answers here. A person replies on WhatsApp.', 'Yahan taiyaar jawab. WhatsApp par insaan jawab deta hai.', 'यहाँ तैयार जवाब। WhatsApp पर इंसान जवाब देता है।') + '</small></p><button type="button" class="ch-x" aria-label="' + L('Close', 'Band karein', 'बंद करें') + '">×</button></div><div class="ch-b" aria-live="polite"></div><a class="ch-go" target="_blank" rel="noopener">' + fab.querySelector('svg').outerHTML + '<span>' + L('Continue on WhatsApp', 'WhatsApp par baat karein', 'WhatsApp पर बात करें') + '</span></a>';
+body = box.querySelector('.ch-b'); box.querySelector('.ch-x').onclick = close; box.hidden = false; fab.classList.add('open'); fab.setAttribute('aria-expanded', 'true'); start(); box.querySelector('.ch-x').focus({ preventScroll: true });
+}
+fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-haspopup', 'dialog');
+fab.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); if (box && !box.hidden) close(); else open(); });
+document.addEventListener('langchange', close);
 })();
 
 </script>
@@ -6923,7 +7064,7 @@ var HI = {
 '#checks li:nth-child(2) div': '<b>Banaye hue numbers nahi</b><small>Jo review, rating, price ya offer aapne nahi diya, woh hum kabhi nahi jodte.</small>',
 '#checks li:nth-child(3) div': '<b>Pehle aapki haan</b><small>Aapke haan kehne tak kuch live nahi hota.</small>',
 '#checks li:nth-child(4) div': '<b>Local lagta hai</b><small>Ad mein aapka area hota hai, taaki log jaanein aap paas mein hain.</small>',
-'.plan:nth-child(3) > p': 'Aapke posts, aur jis Instagram page par woh lagte hain.',
+'.plan:nth-child(3) > p:not(.charge)': 'Aapke posts, aur jis Instagram page par woh lagte hain.',
 '.plan:nth-child(3) .price span': 'har mahine',
 '.plan:nth-child(3) ul': '<li>Monthly ka sab kuch</li><li>Pehle mahine page setup: name line, bio, profile picture aur WhatsApp button ke steps</li><li>5 highlight covers, bio ke neeche wale gol button</li><li>3 pinned posts: offer, kaise hota hai, aur kaise sampark karein</li><li>Har mahine bio aur offer cover naye offer ke saath</li><li>3 mahine: ₹5,499. Website ke saath: ₹8,499</li>',
 '.faq details:nth-of-type(5) summary': 'Story, carousel aur highlight cover kya hote hain?',
@@ -6931,9 +7072,9 @@ var HI = {
 '.plan:nth-child(1) > p': 'Pehle apne posts dekhiye, phir aage badhiye.',
 '.plan:nth-child(1) .price span': 'ek baar', '.plan:nth-child(2) .price span': 'har mahine', '.plan:nth-child(4) .price span': 'ek baar',
 '.plan:nth-child(1) ul': '<li>4 posts, har ek picture aur caption ke saath</li><li>1 story: poori screen wali picture, 24 ghante dikhti hai</li><li>2 taiyaar WhatsApp messages</li><li>Aapka Instagram bio, likha hua</li><li>30 din mein aage badhein to ₹499 pehle mahine mein kam</li>',
-'.plan:nth-child(2) ul': '<li>12 posts captions ke saath, hafte mein kareeb 3</li><li>4 stories aur 1 carousel: ek post mein 5 pictures, swipe karke dekhein</li><li>3 taiyaar WhatsApp messages: welcome, follow-up aur visit reminder</li><li>Har post par posting date</li><li>Aapka Instagram bio, likha hua</li><li>Phone par enquiry list <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">Enquiry list dekhiye</a></li><li>3 mahine ek saath: ₹3,999</li>',
+'.plan:nth-child(2) ul': '<li>12 posts captions ke saath, hafte mein kareeb 3</li><li>4 stories aur 1 carousel: ek post mein 5 pictures, swipe karke dekhein</li><li>3 taiyaar WhatsApp messages: welcome, follow-up aur visit reminder</li><li>Har post par posting date</li><li>Aapka Instagram bio, likha hua</li><li>Phone par enquiry list <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">Enquiry list dekhiye</a></li><li>3 mahine ek saath: ₹3,999, ₹498 ki bachat</li>',
 '.plan:nth-child(4) ul': '<li>Ek page ki website, nayi ya upgrade</li><li>WhatsApp, call aur map button</li><li>Pehle saal ki hosting shaamil, phir ₹999 saal</li><li>Domain name alag, aapke naam par</li><li>3 mahine ke posts ke saath: ₹6,999</li>',
-'.plan:nth-child(2) > p': 'Poore mahine ke posts, daalne ke liye taiyaar.',
+'.plan:nth-child(2) > p:not(.charge)': 'Poore mahine ke posts, daalne ke liye taiyaar.',
 '.plan:nth-child(4) > p': 'Ek page, jahan se log seedha WhatsApp karein.',
 '#end .ctas .btn:nth-child(1) [data-roll]': 'Studio kholiye',
 '.nav .btn.small [data-roll]': 'Mere ads',
@@ -6942,6 +7083,8 @@ var HI = {
 '.lead-t': 'Ya apni details WhatsApp par bhejiye.',
 '#mkMore .field:nth-child(1) > span': 'Kis tarah ka business', '#mkMore .field:nth-child(2) > span': 'Sheher', '#mkMore .field:nth-child(3) > span': 'Area ya locality <em>optional</em>',
 '#mkMore .field:nth-child(4) > span': 'Sabse zyada kya chahiye', '#mkMore .field:nth-child(5) > span': 'Kis se shuru karein', '#mkMore .field:nth-child(6) > span': 'Abhi website hai?',
+'.plan:nth-child(2) .charge': 'Payment har mahine aap khud karte hain. Apne aap kuch nahi katta.',
+'.plan:nth-child(3) .charge': 'Payment har mahine aap khud karte hain. Apne aap kuch nahi katta.',
 '.wa-fab span': 'WhatsApp par baat karein'
 };
 HI['.ask[data-tier="starter"]'] = HI['.ask[data-tier="growth"]'] = HI['.ask[data-tier="page"]'] = 'Pehle mere ads free dikhao';
@@ -7016,12 +7159,12 @@ var HIN = {
 '#checks li:nth-child(3) div': '<b>पहले आपकी हाँ</b><small>आपकी हाँ तक कुछ लाइव नहीं होता।</small>',
 '#checks li:nth-child(4) div': '<b>लोकल लगता है</b><small>विज्ञापन में आपका इलाक़ा होता है, ताकि लोग जानें आप पास में हैं।</small>',
 '.plan:nth-child(1) > p': 'पहले अपनी पोस्ट देखिए, फिर आगे बढ़िए।',
-'.plan:nth-child(2) > p': 'पूरे महीने की पोस्ट, डालने के लिए तैयार।',
-'.plan:nth-child(3) > p': 'आपकी पोस्ट, और जिस Instagram पेज पर वे लगती हैं।',
+'.plan:nth-child(2) > p:not(.charge)': 'पूरे महीने की पोस्ट, डालने के लिए तैयार।',
+'.plan:nth-child(3) > p:not(.charge)': 'आपकी पोस्ट, और जिस Instagram पेज पर वे लगती हैं।',
 '.plan:nth-child(4) > p': 'एक पेज, जहाँ से लोग सीधे WhatsApp करें।',
 '.plan:nth-child(1) .price span': 'एक बार', '.plan:nth-child(2) .price span': 'हर महीने', '.plan:nth-child(3) .price span': 'हर महीने', '.plan:nth-child(4) .price span': 'एक बार',
 '.plan:nth-child(1) ul': '<li>4 पोस्ट, हर एक तस्वीर और कैप्शन के साथ</li><li>1 स्टोरी: पूरी स्क्रीन वाली तस्वीर, 24 घंटे दिखती है</li><li>2 तैयार WhatsApp मैसेज</li><li>आपका Instagram बायो, लिखा हुआ</li><li>30 दिन में आगे बढ़ें तो ₹499 पहले महीने में कम</li>',
-'.plan:nth-child(2) ul': '<li>12 पोस्ट कैप्शन के साथ, हफ़्ते में क़रीब 3</li><li>4 स्टोरी और 1 कैरोसेल: एक पोस्ट में 5 तस्वीरें</li><li>3 तैयार WhatsApp मैसेज: स्वागत, फ़ॉलो-अप और विज़िट याद दिलाना</li><li>हर पोस्ट पर तारीख़</li><li>आपका Instagram बायो, लिखा हुआ</li><li>फ़ोन पर एन्क्वायरी सूची <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">सूची देखिए</a></li><li>3 महीने एक साथ: ₹3,999</li>',
+'.plan:nth-child(2) ul': '<li>12 पोस्ट कैप्शन के साथ, हफ़्ते में क़रीब 3</li><li>4 स्टोरी और 1 कैरोसेल: एक पोस्ट में 5 तस्वीरें</li><li>3 तैयार WhatsApp मैसेज: स्वागत, फ़ॉलो-अप और विज़िट याद दिलाना</li><li>हर पोस्ट पर तारीख़</li><li>आपका Instagram बायो, लिखा हुआ</li><li>फ़ोन पर एन्क्वायरी सूची <a class="enq" href="https://prashantkjindal-316.github.io/ad-studio-enquiries/" target="_blank" rel="noopener">सूची देखिए</a></li><li>3 महीने एक साथ: ₹3,999, ₹498 की बचत</li>',
 '.plan:nth-child(3) ul': '<li>Monthly का सब कुछ</li><li>पहले महीने पेज सेटअप: नाम लाइन, बायो, प्रोफ़ाइल तस्वीर और WhatsApp बटन के क़दम</li><li>5 हाइलाइट कवर, बायो के नीचे वाले गोल बटन</li><li>3 पिन पोस्ट: ऑफ़र, कैसे होता है, और संपर्क कैसे करें</li><li>हर महीने बायो और ऑफ़र कवर नए ऑफ़र के साथ</li><li>3 महीने: ₹5,499। वेबसाइट के साथ: ₹8,499</li>',
 '.plan:nth-child(4) ul': '<li>एक पेज की वेबसाइट, नई या अपग्रेड</li><li>WhatsApp, कॉल और मैप बटन</li><li>पहले साल की होस्टिंग शामिल, फिर ₹999 साल</li><li>डोमेन नाम अलग, आपके नाम पर</li><li>3 महीने की पोस्ट के साथ: ₹6,999</li>',
 '#end .ctas .btn:nth-child(1) [data-roll]': 'स्टूडियो खोलिए',
@@ -7031,6 +7174,8 @@ var HIN = {
 '.lead-t': 'या अपनी जानकारी WhatsApp पर भेजिए।',
 '#mkMore .field:nth-child(1) > span': 'किस तरह का बिज़नेस', '#mkMore .field:nth-child(2) > span': 'शहर', '#mkMore .field:nth-child(3) > span': 'इलाक़ा <em>वैकल्पिक</em>',
 '#mkMore .field:nth-child(4) > span': 'सबसे ज़्यादा क्या चाहिए', '#mkMore .field:nth-child(5) > span': 'किससे शुरू करें', '#mkMore .field:nth-child(6) > span': 'अभी वेबसाइट है?',
+'.plan:nth-child(2) .charge': 'भुगतान हर महीने आप ख़ुद करते हैं। अपने आप कुछ नहीं कटता।',
+'.plan:nth-child(3) .charge': 'भुगतान हर महीने आप ख़ुद करते हैं। अपने आप कुछ नहीं कटता।',
 '.wa-fab span': 'WhatsApp पर बात करें'
 };
 HIN['.ask[data-tier="starter"]'] = HIN['.ask[data-tier="growth"]'] = HIN['.ask[data-tier="page"]'] = 'पहले मेरे विज्ञापन मुफ़्त दिखाइए';
@@ -7063,7 +7208,7 @@ window.L = function (en, hg) { return mode === 'hg' ? hg : mode === 'hi' ? (HT[e
 function set(lang, keep) {
 mode = lang === 'hi' || lang === 'hg' ? lang : 'en';
 var T = mode === 'hg' ? HI : mode === 'hi' ? HIN : EN;
-document.documentElement.dataset.lang = mode; document.documentElement.lang = mode === 'hg' ? 'hi-Latn' : mode;
+document.documentElement.dataset.lang = mode; document.documentElement.translate = mode === 'en'; /* our own Hindi must not be machine-translated back */ document.documentElement.lang = mode === 'hg' ? 'hi-Latn' : mode;
 Object.keys(EN).forEach(function (k) {
 var e = document.querySelector(k); if (!e) return;
 e.innerHTML = T[k] || EN[k];
@@ -7098,12 +7243,12 @@ var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fine = matchMedia('(pointer: fine)').matches;
 
 var LIST = [
-{ n: 'restaurant', t: 'Restaurant', c: 's-dental', x: 11, y: 27, r: -9 },
-{ n: 'gym', t: 'Gym', c: 's-gym', x: 86, y: 25, r: 7 },
-{ n: 'cafe', t: 'Café', c: 's-cafe', x: 8, y: 57, r: 6 },
-{ n: 'builder', t: 'Real estate', c: 's-estate', x: 89, y: 55, r: -6 },
-{ n: 'salon', t: 'Salon', c: 's-salon', x: 15, y: 84, r: -4 },
-{ n: 'tuition', t: 'Coaching', c: 's-coach', x: 83, y: 83, r: 5 }
+{ n: 'restaurant', t: 'Restaurant', hi: 'रेस्टोरेंट', x: 11, y: 28, r: -4, c: '#FFA04D' },
+{ n: 'gym', t: 'Gym', hi: 'जिम', x: 87, y: 26, r: 3, c: '#7EF0FF' },
+{ n: 'cafe', t: 'Café', hi: 'कैफ़े', x: 8, y: 57, r: 3, c: '#FFC37A' },
+{ n: 'builder', t: 'Real estate', hi: 'प्रॉपर्टी', x: 89, y: 55, r: -3, c: '#5C8DFF' },
+{ n: 'salon', t: 'Salon', hi: 'सैलून', x: 14, y: 84, r: -2, c: '#FF6FB1' },
+{ n: 'tuition', t: 'Coaching', hi: 'कोचिंग', x: 84, y: 82, r: 3, c: '#A58BFF' }
 ].filter(function (d) { return SP.NICHES[d.n]; });
 
 var wrap = document.createElement('div');
@@ -7112,8 +7257,8 @@ wrap.setAttribute('role', 'group');
 wrap.setAttribute('aria-label', 'See ads for your kind of business');
 wrap.innerHTML = '<p class="stk-hint" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M28 36 C 26 24, 22 14, 12 5"/><path d="M10 14 L 11 4 L 21 6"/></svg><span>drag me, or tap<br>to see your ads</span></p>' +
 LIST.map(function (d, i) {
-return '<button type="button" class="stk ' + d.c + '" data-n="' + d.n + '" style="--x:' + d.x + '%;--y:' + d.y + '%;--r:' + d.r + 'deg;--i:' + i + '">' +
-'<span class="stk-in">' + d.t + '</span></button>';
+return '<button type="button" class="stk" data-n="' + d.n + '" style="--x:' + d.x + '%;--y:' + d.y + '%;--r:' + d.r + 'deg;--i:' + i + ';--c:' + d.c + '">' +
+'<span class="stk-in"><img src="people/b/' + d.n + '.webp" alt="" width="120" height="120" decoding="async" draggable="false"><span class="stk-t">' + d.t + '</span></span></button>';
 }).join('');
 var lede = hero.querySelector('.lede');
 hero.insertBefore(wrap, lede.nextSibling);
@@ -7145,6 +7290,8 @@ now.textContent = 'Now flying past: ' + b.textContent.trim() + ' ads.';
 b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
 }
 stks.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+function names() { var hi = document.documentElement.dataset.lang === 'hi'; stks.forEach(function (b, i) { b.querySelector('.stk-t').textContent = hi ? LIST[i].hi : LIST[i].t; b.__hx = null; }); }
+document.addEventListener('langchange', names); names();
 
 var S = function () { return (window.__adstudio && window.__adstudio.S) || {}; };
 var free = fine && !reduce;
