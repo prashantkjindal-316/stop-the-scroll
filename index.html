@@ -114,6 +114,7 @@ box-shadow: 0 0 40px rgba(126,240,255,.08), 0 10px 40px rgba(0,0,0,.4); transfor
 .ready .nav { transform: none; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; letter-spacing: -.01em; }
 .links { display: flex; gap: 26px; }
+@media (min-width: 961px) { .links .m-only { display: none; } }
 .links a { text-decoration: none; font: 400 13px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
 .nav-r { display: flex; align-items: center; gap: 10px; }
 .sound { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.04); border-radius: 999px; padding: 10px 14px; font: 400 12px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
@@ -364,6 +365,8 @@ display: flex; flex-direction: column; overflow: hidden; }
 .st-msg p { margin: 8px 0 10px; line-height: 1.55; }
 .st-cal { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .st-cal li { padding: 14px; border-radius: 14px; background: rgba(255,255,255,.03); box-shadow: inset 0 0 0 1px var(--line); }
+.st-cal li.fest { box-shadow: inset 0 0 0 1.5px #ffc76b; }
+.st-cal .st-copy { margin-top: 10px; }
 .st-cal b { display: block; font: 700 14px/1.3 var(--f-head); margin: 8px 0 4px; }
 .st-cal p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
 .st-lead { max-width: 440px; padding: 20px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 0 0 1px var(--line); }
@@ -1043,6 +1046,7 @@ html.locked #stream { opacity: 0; } #stream { transition: opacity .8s; }
     <a href="#ideas" data-roll>Ad ideas</a>
     <a href="#enquiries" data-roll>Enquiry list</a>
     <a href="#packages" data-roll>Packages</a>
+    <a class="m-only" href="contact">Contact</a>
   </nav>
   <div class="nav-r">
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span class="menu-i" aria-hidden="true"><i></i><i></i></span><span class="menu-t">Menu</span></button>
@@ -1073,7 +1077,7 @@ html.locked #stream { opacity: 0; } #stream { transition: opacity .8s; }
       <div class="mk-more" id="mkMore" hidden>
         <div class="mk-grid">
           <label class="field sel"><span>Type of business</span><select id="mkType"></select></label>
-          <label class="field sel"><span>City</span><select id="mkCity"><option value="">Choose a city</option><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Pune</option><option>Hyderabad</option><option>Chennai</option><option>Kolkata</option><option>Ahmedabad</option><option>Jaipur</option><option>Indore</option><option>Kota</option><option>Lucknow</option><option>Chandigarh</option><option>Surat</option><option value="other">Somewhere else</option></select></label>
+          <label class="field sel"><span>City</span><select id="mkCity"><option value="">Choose a city</option><option>Lucknow</option><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Pune</option><option>Hyderabad</option><option>Chennai</option><option>Kolkata</option><option>Ahmedabad</option><option>Jaipur</option><option>Indore</option><option>Kota</option><option>Chandigarh</option><option>Surat</option><option value="other">Somewhere else</option></select></label>
           <label class="field"><span>Area or locality <em>optional</em></span><input id="mkArea" maxlength="32" placeholder="e.g. Baner" spellcheck="false"></label>
           <label class="field sel"><span>What you want most</span><select id="mkGoal"><option value="walkin">More people walking in</option><option value="calls" selected>More calls and WhatsApp chats</option><option value="book">More online bookings</option><option value="launch">Launch something new</option></select></label>
           <label class="field sel"><span>Start with</span><select id="mkBudget"><option value="">Not sure yet</option><option value="starter">4 posts, ₹499 once</option><option value="growth">12 posts, ₹1,499 a month</option><option value="page">12 posts and page setup, ₹1,999 a month</option><option value="premium">A website, ₹3,999 once</option></select></label>
@@ -1264,6 +1268,7 @@ html.locked #stream { opacity: 0; } #stream { transition: opacity .8s; }
       <h3>Before you choose</h3>
       <details><summary>Who puts the posts up?</summary><p>You do, from your own Instagram, on the dates we give you. If you add posting for ₹999 a month, we do it with the access you choose to give. We never ask for a password.</p></details>
       <details><summary>Do I see everything first?</summary><p>Yes. Nothing goes live until you approve it.</p></details>
+      <details><summary>Why not just use Canva or a festival post app?</summary><p>If you like designing, or only want daily greetings, those are good and some cost less. You still pick the design, write the words and check them yourself. Here the words are written for your trade, risky claims are caught before you post, and the pack also has WhatsApp replies, your bio and dates to post on. We do not make videos.</p></details>
       <details><summary>Can you promise enquiries or sales?</summary><p>No. Results depend on your offer, your area and your budget. Anyone who promises a number is guessing.</p></details>
       <details><summary>Are reels included?</summary><p>No. You get pictures, captions, stories and WhatsApp replies; the Monthly plan adds a carousel and posting dates. In the studio, each ad also comes with a short video idea you can film yourself.</p></details>
       <details><summary>What are stories, carousels and highlight covers?</summary><p>A post stays on your page. A story fills the screen and goes after 24 hours. A carousel is one post with several pictures you swipe through. Highlight covers are the small round buttons under your bio, for things like your offer or timings.</p></details>
@@ -1337,7 +1342,7 @@ html.locked #stream { opacity: 0; } #stream { transition: opacity .8s; }
       <form class="st-form" id="stForm" novalidate>
         <fieldset class="st-fs"><legend><i>01</i> The brief</legend>
           <label class="st-f"><span>Business name</span><input name="business" maxlength="80" autocomplete="organization" required></label>
-          <div class="st-f st-ac"><label for="stCity"><span>Area and city</span></label><input id="stCity" name="city" maxlength="60" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="stCityList" placeholder="Start typing: Baner, Indore, Koramangala…"><ul class="st-acl" id="stCityList" role="listbox" hidden></ul><div class="st-ideas" id="stAreas"></div></div>
+          <div class="st-f st-ac"><label for="stCity"><span>Area and city</span></label><input id="stCity" name="city" maxlength="60" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="stCityList" placeholder="Start typing: Gomti Nagar, Aliganj, Kanpur…"><ul class="st-acl" id="stCityList" role="listbox" hidden></ul><div class="st-ideas" id="stAreas"></div></div>
           <div class="st-f"><label for="stOffer"><span>The offer <small>optional</small></span></label><input id="stOffer" name="offer" maxlength="200"><div class="st-ideas" id="stOfferIdeas"></div></div>
           <div class="st-f"><span>Your photo <small>optional, your shop, dish or work</small></span><div class="ph-add"><label class="btn ghost ph-l"><input class="ph-in" type="file" accept="image/*"><span class="ph-t">Add your photo</span></label><button type="button" class="ph-x" hidden>Remove</button><small class="ph-n">Your photo stays on this device.</small></div></div>
           <div class="st-f"><label for="stAud"><span>Who it is for <small>optional</small></span></label><input id="stAud" name="audience" maxlength="120"><div class="st-ideas" id="stAudIdeas"></div></div>
@@ -1465,12 +1470,12 @@ skin:       { type: 'clinic', label: 'Skin clinics', art: 'sparkle', pal: ['#DB5
 physio:     { type: 'clinic', label: 'Physio', art: 'figure', pal: ['#2F6FED', '#A9C8FF', '#0F2557', '#F1F5FF'], brief: { business: 'MoveWell Physio', city: 'Andheri West, Mumbai', offer: 'Physiotherapy by appointment', audience: 'office workers in Andheri' } },
 builder:    { type: 'realestate', label: 'Builders', art: 'tower', pal: ['#0F766E', '#F2C85B', '#0B2E2B', '#F3F7F1'], brief: { business: 'Skyline Homes', city: 'Wakad, Pune', offer: 'Site visit this weekend', audience: 'young families', rera: 'Sample RERA number' } },
 agent:      { type: 'realestate', label: 'Property agents', art: 'house', pal: ['#1F3A5F', '#D8B878', '#14243B', '#F8F4EA'], brief: { business: 'Keystone Realty', city: 'Sector 56, Gurugram', offer: 'Free home valuation this month', audience: 'families looking to buy or sell', rera: 'Sample RERA number' } },
-tuition:    { type: 'coaching', label: 'Tuition', art: 'book', pal: ['#6D4AFF', '#FFCF5C', '#24145E', '#F5F2FF'], brief: { business: 'Bright Minds Tuition', city: 'Talwandi, Kota', offer: 'Free demo class this Saturday', audience: 'Class 11 and 12 students' } },
+tuition:    { type: 'coaching', label: 'Tuition', art: 'book', pal: ['#6D4AFF', '#FFCF5C', '#24145E', '#F5F2FF'], brief: { business: 'Bright Minds Tuition', city: 'Kapoorthala, Lucknow', offer: 'Free demo class this Saturday', audience: 'Class 11 and 12 students' } },
 online:     { type: 'coaching', label: 'Online courses', art: 'laptop', pal: ['#0E7490', '#7EE7F5', '#0B1E2A', '#EEF9FC'], brief: { business: 'CodeSprint Academy', city: 'Hyderabad', offer: 'Free live demo class', audience: 'college students learning to code' } },
-restaurant: { type: 'hospitality', label: 'Restaurants', art: 'bowl', pal: ['#D9480F', '#FFC14D', '#3B1404', '#FFF5EA'], brief: { business: 'Spice Route Kitchen', city: 'Koramangala, Bengaluru', offer: 'Weekend thali for two', audience: 'families and friends' } },
-cafe:       { type: 'hospitality', label: 'Cafés', art: 'cup', pal: ['#7A4E2D', '#E9C46A', '#2E1B0E', '#FBF3E8'], brief: { business: 'Brew Lane Cafe', city: 'Bandra West, Mumbai', offer: 'Free cookie with every coffee this week', audience: 'students and remote workers' } },
-salon:      { type: 'hospitality', label: 'Salons', art: 'scissors', pal: ['#B5179E', '#F5B4F0', '#3A0B33', '#FFF2FC'], brief: { business: 'Studio Luxe Salon', city: 'Salt Lake, Kolkata', offer: 'Free hair spa with any haircut', audience: 'people living in Salt Lake' } },
-gym:        { type: 'fitness', label: 'Gyms', art: 'dumbbell', pal: ['#E11D48', '#FDA4AF', '#3F0716', '#FFF1F3'], brief: { business: 'Iron Core Fitness', city: 'Vijay Nagar, Indore', offer: 'Free trial week', audience: 'people starting their fitness journey' } },
+restaurant: { type: 'hospitality', label: 'Restaurants', art: 'bowl', pal: ['#D9480F', '#FFC14D', '#3B1404', '#FFF5EA'], brief: { business: 'Spice Route Kitchen', city: 'Hazratganj, Lucknow', offer: 'Weekend thali for two', audience: 'families and friends' } },
+cafe:       { type: 'hospitality', label: 'Cafés', art: 'cup', pal: ['#7A4E2D', '#E9C46A', '#2E1B0E', '#FBF3E8'], brief: { business: 'Brew Lane Cafe', city: 'Indira Nagar, Lucknow', offer: 'Free cookie with every coffee this week', audience: 'students and remote workers' } },
+salon:      { type: 'hospitality', label: 'Salons', art: 'scissors', pal: ['#B5179E', '#F5B4F0', '#3A0B33', '#FFF2FC'], brief: { business: 'Studio Luxe Salon', city: 'Gomti Nagar, Lucknow', offer: 'Free hair spa with any haircut', audience: 'people living in Gomti Nagar' } },
+gym:        { type: 'fitness', label: 'Gyms', art: 'dumbbell', pal: ['#E11D48', '#FDA4AF', '#3F0716', '#FFF1F3'], brief: { business: 'Iron Core Fitness', city: 'Aliganj, Lucknow', offer: 'Free trial week', audience: 'people starting their fitness journey' } },
 yoga:       { type: 'fitness', label: 'Yoga studios', art: 'lotus', pal: ['#65A30D', '#D9F99D', '#1A2E05', '#F7FEE7'], brief: { business: 'Prana Yoga Studio', city: 'Rajpur Road, Dehradun', offer: 'First yoga class free', audience: 'beginners and working adults' } },
 jewellery:  { type: 'retail', label: 'Jewellers', art: 'ring', pal: ['#B45309', '#FCD34D', '#3B1D02', '#FFFBEB'], brief: { business: 'Swarn Jewellers', city: 'Karol Bagh, New Delhi', offer: 'New festive collection in store', audience: 'families shopping for weddings' } },
 boutique:   { type: 'retail', label: 'Fashion boutiques', art: 'dress', pal: ['#9333EA', '#E9D5FF', '#2E0A4D', '#FAF5FF'], brief: { business: 'Mira Boutique', city: 'C-Scheme, Jaipur', offer: 'New kurta collection just in', audience: 'women who love ethnic wear' } },
@@ -1521,7 +1526,7 @@ events: { edit: 'Every detail, taken care of.', q: 'Planning something big?', a:
 var OVER = {
 cafe: { edit: 'Your new favourite corner.', q: 'Need a place to work today?', a: 'Come in and find your corner.', steps: ['Find us on Maps', 'Grab a seat by the window', 'Order at the counter'], cta: 'Find us on Maps', meet: 'Meet the baristas' },
 yoga: { edit: 'Breathe in. Slow down.', q: 'Stiff back from long days?', a: 'Try a beginner class with us.', steps: ['Message us on WhatsApp', 'Pick a morning or evening batch', 'Bring a mat, we do the rest'], cta: 'Ask about batches', meet: 'Meet the teachers' },
-bakery: { edit: 'Baked fresh every morning.', q: 'Birthday coming up?', a: 'Tell us the theme and we will bake it.', steps: ['Send your idea on WhatsApp', 'Pick size and flavour', 'Collect it when it is ready'], cta: 'Ask about cakes', meet: 'Meet the bakers' },
+bakery: { edit: 'Something sweet, close to home.', q: 'Something to celebrate?', a: 'Tell us what you need and we will keep it ready.', steps: ['Tell us on WhatsApp', 'Pick the size or weight', 'Collect it when it is ready'], cta: 'Place an order', meet: 'Meet the makers' },
 travel: { edit: 'Trips planned around you.', q: 'Where to this holiday?', a: 'Tell us your dates and we will plan it with you.', steps: ['Share your dates and budget', 'Get a plan on WhatsApp', 'Pack your bags'], cta: 'Plan a trip', meet: 'Meet your trip planner' },
 finance: { edit: 'Your paperwork, handled calmly.', q: 'Filing deadline close?', a: 'Message us and tell us what you need.', steps: ['Message us on WhatsApp', 'Share your documents safely', 'We file and confirm'], cta: 'Ask a question', meet: 'Meet the CA' },
 homeservice: { edit: 'One message, and it is on our list.', q: 'Something at home not working?', a: 'Send us a photo and tell us what is wrong.', steps: ['Send a photo on WhatsApp', 'We tell you the visit time', 'We come and look at it'], cta: 'Send a photo', meet: 'Meet the team' },
@@ -2036,7 +2041,7 @@ var SP = window.SP; if (!SP) return;
 var WA = 'Message us on WhatsApp', C = {
 restaurant: ['Book a table', WA, 'Ask about timings'], cafe: ['Come in this week', WA, 'Ask about timings'], salon: ['Book a slot', WA, 'Ask about timings'],
 gym: ['Plan a visit', WA, 'Ask about timings'], yoga: ['Ask about batches', WA, 'Plan a visit'], jewellery: ['See the collection', WA, 'Visit the store'],
-boutique: ['See the collection', WA, 'Visit the store'], mobile: ['Ask about a model', WA, 'Visit the store'], bakery: ['Ask about cakes', WA, 'Visit the shop'],
+boutique: ['See the collection', WA, 'Visit the store'], mobile: ['Ask about a model', WA, 'Visit the store'], bakery: ['Place an order', WA, 'Visit the shop'],
 autoservice: ['Book a slot', WA, 'Get a call back'], interior: ['Talk about your home', WA, 'Get a call back'], finance: ['Ask a question', WA, 'Get a call back'],
 pets: ['Book a slot', WA, 'Ask about timings'], travel: ['Plan a trip', WA, 'Get a call back'], wedding: ['Share your dates', WA, 'Get a call back'],
 homeservice: ['Send a photo', WA, 'Get a call back'], grocery: ['Send your list', WA, 'Visit the store'], other: [WA, 'Ask us a question', 'Get a call back'],
@@ -2815,7 +2820,7 @@ list.push({ n: list.length, paint: ly[1], look: lk[1] });
 SP.CATALOG.push({ id: id, family: 'drop-' + date, layout: ly[0], name: lk[0] + ' · ' + ly[0], dark: !!lk[2], src: 'new', added: date });
 });
 });
-if (!SP.FAMILIES.some(function (f) { return f.id === 'drop-' + date; })) SP.FAMILIES.push({ id: 'drop-' + date, label: 'New ' + date, dark: false, src: 'new' });
+if (!SP.FAMILIES.some(function (f) { return f.id === 'drop-' + date; })) SP.FAMILIES.push({ id: 'drop-' + date, label: 'New, ' + new Date(date + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }), dark: false, src: 'new' });
 };
 })();
 
@@ -3709,6 +3714,78 @@ var a = String(place || '').split(',')[0].trim() || 'your area';
 return (AUD[niche] || []).map(function (t) { return t.replace('{a}', a); });
 }
 window.IN = { searchPlaces: searchPlaces, areasOf: areasOf, cityOf: cityOf, languageFor: languageFor, offersFor: offersFor, audiencesFor: audiencesFor, stateOf: function (t) { var c = cityOf(t); return c ? STATE_OF[c] || '' : ''; }, count: PLACES.length };
+})();
+
+</script>
+<script>
+(function () {
+var SP = window.SP;
+SP.FESTIVALS = [
+['2027-01-01', 'New Year', 'Your timings for the first week of the year.'], ['2027-01-15', 'Makar Sankranti', 'Khichdi, kites or til sweets. A photo from your own shop is best.'],
+['2027-01-26', 'Republic Day', 'Say if you are open. Do not print the flag on something people will throw away.'], ['2027-02-11', 'Vasant Panchami', 'Yellow clothes or marigolds in the photo are enough.'],
+['2027-02-14', 'Valentine’s Day', 'Something for two, or a gift people can pick up on the way.'], ['2027-03-06', 'Maha Shivratri', 'Say if your timings change for the day.'],
+['2027-03-08', 'Women’s Day', 'Introduce a woman who works with you. Ask her first.'], ['2027-03-10', 'Eid', 'The date depends on the moon. Post when Eid is announced.'],
+['2027-03-22', 'Holi', 'Say which days you are closed, so nobody comes for nothing.'], ['2027-04-07', 'Navratri', 'Mention anything you have for people who are fasting.'],
+['2027-04-15', 'Ram Navami', 'A simple wish with your timings.'], ['2027-05-09', 'Mother’s Day', 'One idea for a gift or a visit with her.'],
+['2027-08-15', 'Independence Day', 'Say if you are open. Keep the flag clean and complete in the picture.'], ['2027-08-17', 'Raksha Bandhan', 'Gifts, visits home, last orders: say your last date.'],
+['2027-08-25', 'Janmashtami', 'A simple wish with your timings.'], ['2027-09-04', 'Ganesh Chaturthi', 'A photo of your own Ganpati, if you bring one.'],
+['2027-09-30', 'Navratri', 'Mention anything you have for people who are fasting.'], ['2027-10-09', 'Dussehra', 'Say your festival timings for the week.'],
+['2027-10-18', 'Karwa Chauth', 'Say your last booking or order time.'], ['2027-10-27', 'Dhanteras', 'Say how late you are open.'],
+['2027-10-29', 'Diwali', 'Put this up two days early. People plan before the day.'], ['2027-10-31', 'Bhai Dooj', 'One idea for a gift or a family visit.'],
+['2027-11-04', 'Chhath Puja', 'Say which days you are closed.'], ['2027-12-25', 'Christmas', 'Say your timings until New Year.']
+];
+function day(iso) { var p = iso.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+SP.dayName = function (s) { return day(s).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); };
+SP.festivals = function (n, now) {
+now = now || new Date(); var from = iso(now), to = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + n));
+return SP.FESTIVALS.filter(function (f) { return f[0] > from && f[0] <= to; }).map(function (f) { return { on: f[0], name: f[1], idea: f[2] }; });
+};
+SP.wish = function (name, business) { return 'Happy ' + name + ' from ' + business; };
+
+var WORK = { clinic: 'Your treatment room, clean and ready. No patients in the picture.', realestate: 'One room, or the view from one window.', coaching: 'A classroom five minutes before the class starts.', hospitality: 'The thing people ask for most, from close up.', fitness: 'Your floor or mat space, ready before the first batch.', retail: 'Three things that came in this week, side by side.', services: 'One job, before and after, from the same spot.', events: 'One corner of an event you did, with permission.' };
+function themes(niche, b) {
+var t = SP.NICHES[niche].type, c = SP.copyFor(niche), area = SP.area(b.city), med = t === 'clinic', none = SP.isNoOffer && SP.isNoOffer(b.offer);
+return [
+med ? ['Services, timings and fees', 'What you treat, when you sit and the fee. Plain facts only.'] : ['Your offer', none ? 'Add one real offer to the brief, or say in one line what you do.' : '“' + b.offer + '”, big, on one picture.'],
+['Show the work', niche === 'salon' ? 'One finished look, in daylight. Ask before you post a customer.' : WORK[t]],
+['Ask a question', '“' + c.q + '” Reply to every comment the same day.'],
+['Meet the people', 'The face customers see first, with a name and one line about them.'],
+['How it works', c.steps.join(' → ')],
+['Find us', 'The front of your place, with the landmark people use in ' + area + '.'],
+['The question you hear most', 'Write down what people asked you this week and answer it in two lines.'],
+['Behind the scenes', 'A 10-second clip of getting ready in the morning. No talking needed.'],
+med ? ['First visit', 'What to bring, and how long it takes.'] : ['A customer’s own words', 'Ask one happy customer if you may share what they said. Never write it yourself.'],
+['Timings', 'Opening hours, weekly off, and the best time to come without waiting.'],
+['One useful tip', 'Something you tell customers for free, in one line.'],
+['Say thank you', 'A photo of the team or the shop, and what is coming next month.']
+];
+}
+SP.dayPlan = function (niche, b, monthly, now) {
+now = now || new Date(); var n = monthly ? 12 : 4, out = [], d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), T = themes(niche, b);
+while (out.length < n) {
+if (!monthly || [1, 3, 5].indexOf(d.getDay()) > -1) { out.push({ on: iso(d), theme: T[out.length][0], idea: T[out.length][1] }); if (!monthly) d.setDate(d.getDate() + 1); }
+d.setDate(d.getDate() + 1);
+}
+SP.festivals(monthly ? 28 : 8, now).forEach(function (f) {
+var best = -1, gap = 9e9; out.forEach(function (x, i) { var g = Math.abs(day(x.on) - day(f.on)); if (!x.fest && (i || !g) && g < gap) { gap = g; best = i; } });
+if (best > -1) out[best] = { on: f.on, theme: f.name, idea: f.idea, fest: f.name };
+});
+return out.sort(function (x, y) { return x.on < y.on ? -1 : 1; }).map(function (x, i) { x.day = i + 1; return x; });
+};
+
+function caps(s) { return s.replace(/(^|[\s,&/-])([a-z])/g, function (m, a, c) { return a + c.toUpperCase(); }); }
+SP.neatName = function (s) { s = String(s || '').replace(/\s+/g, ' ').trim(); return /[A-Z]/.test(s) || !/[a-z]{3}/.test(s) ? s : caps(s); };
+SP.neatPlace = function (s) {
+s = SP.neatName(s); if (!s || s.indexOf(',') > -1 || !window.IN) return s;
+var w = s.split(' '), k, c; for (k = 1; k < Math.min(3, w.length); k++) { c = w.slice(-k).join(' '); if (IN.cityOf(c).toLowerCase() === c.toLowerCase()) return w.slice(0, -k).join(' ') + ', ' + IN.cityOf(c); }
+return s;
+};
+SP.neatOffer = function (s) {
+s = String(s || '').replace(/\s+/g, ' ').trim();
+s = s.replace(/\b(?:rs\.?|inr|rupees)\s*(\d[\d,]*)(?:\s*\/-)?/gi, '₹$1').replace(/(^|[^₹\d.,])(\d[\d,]*)\s*(?:rs\b\.?|rupees\b|\/-)/gi, '$1₹$2').replace(/(^|[^₹\d.,])(\d{2,}[\d,]*)(?= only\b)/gi, '$1₹$2');
+return s.replace(/^[a-z]/, function (c) { return c.toUpperCase(); });
+};
 })();
 
 </script>
@@ -4640,8 +4717,8 @@ $('#endBody').textContent = S.business
 }
 document.addEventListener('langchange', words);
 function onInput() {
-S.business = nameIn.value.replace(/\s+/g, ' ').trim().slice(0, 48);
-S.offer = offerIn.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+S.business = SP.neatName(nameIn.value).slice(0, 48);
+S.offer = SP.neatOffer(offerIn.value).slice(0, 60);
 words();
 if (!S.nicheManual) {
 var guess = SP.detectNiche(S.business + ' ' + S.offer);
@@ -6197,8 +6274,8 @@ v.status = r.level === 'block' ? 'BLOCK' : v.flags.length ? 'REVIEW' : 'OK';
 });
 if (GUARD.MEDICAL.indexOf(st.niche) >= 0) {
 pack.packFlags.unshift({ level: 'warn', msg: GUARD.medicalNote });
-pack.calendar.forEach(function (c) { if (/offer/i.test(c.theme)) { c.idea = c.idea.replace(c.theme, 'Services, timings and fees'); c.theme = 'Services, timings and fees'; } });
 }
+pack.calendar = SP.dayPlan(st.niche, pack.brief, st.tier !== 'starter');
 pack.notes = pack.notes.filter(function (n) { return !/^Demo mode/.test(n); });
 return pack;
 }
@@ -6228,7 +6305,7 @@ var tabs = TABS.filter(function (t) { return t[0] !== 'lead' || pack.leadForm.le
 out.innerHTML =
 '<div class="st-sum">' +
 '<div><p class="eyebrow">' + esc(pack.tier) + ' pack · ' + esc(SP.NICHES[st.niche].label) + '</p>' +
-'<h3 class="st-h3">' + pack.variants.length + ' ads for <span class="hi">' + esc(b.business) + '</span></h3></div>' +
+'<h3 class="st-h3">' + pack.variants.length + ' free samples for <span class="hi">' + esc(b.business) + '</span></h3><p class="st-small">' + (st.tier === 'starter' ? 'The First pack has 4 posts.' : 'The plan has 12 posts a month.') + ' You choose them after you pay.</p></div>' +
 '<div class="st-counts"><span class="pill ok">' + counts.OK + ' ready</span><span class="pill rv">' + (counts.REVIEW || 0) + ' to review</span>' +
 (counts.BLOCK ? '<span class="pill bk">' + counts.BLOCK + ' blocked</span>' : '') + '</div>' +
 '</div>' +
@@ -6361,8 +6438,8 @@ return '<div class="st-msg"><small>' + esc(f.when) + '</small><p>' + esc(f.messa
 }
 function calHtml(p) {
 return '<ol class="st-cal">' + p.calendar.map(function (c) {
-return '<li><span class="mono">Day ' + c.day + '</span><b>' + esc(c.theme) + '</b><p>' + esc(c.idea) + '</p></li>';
-}).join('') + '</ol>';
+return '<li' + (c.fest ? ' class="fest"' : '') + '><span class="mono">' + esc(SP.dayName(c.on)) + '</span><b>' + esc(c.theme) + '</b><p>' + esc(c.idea) + '</p>' + (c.fest ? '<button type="button" class="st-copy" data-fest="' + esc(c.fest) + '">Make the ' + esc(c.fest) + ' post</button>' : '') + '</li>';
+}).join('') + '</ol><p class="st-small">Festivals in this period are already in. Move a day if it does not suit you.</p>';
 }
 function leadHtml(p) {
 return '<div class="st-lead"><p class="mono">Instant form · ' + esc(p.brief.business) + '</p>' + p.leadForm.map(function (q) {
@@ -6428,13 +6505,14 @@ paintPreview(); initGallery();
 
 form.addEventListener('submit', function (e) {
 e.preventDefault();
+form.business.value = SP.neatName(form.business.value); form.city.value = SP.neatPlace(form.city.value); form.offer.value = SP.neatOffer(form.offer.value);
 var b = brief(), err = $('#stErr', root), btn = $('button[type="submit"]', form);
 $$('.st-fe', form).forEach(function (x) { x.remove(); });
 if (!b.offer) { form.offer.value = b.offer = SP.NO_OFFER[b.language] || SP.NO_OFFER.English; }
 var missing = ['business', 'city', 'offer'].filter(function (k) { return !b[k]; });
 $$('input', form).forEach(function (i) { i.removeAttribute('aria-invalid'); });
 if (missing.length) {
-missing.forEach(function (k) { form[k].setAttribute('aria-invalid', 'true'); var fe = document.createElement('p'); fe.className = 'st-fe'; fe.textContent = k === 'city' ? 'Add your area and city, for example Baner, Pune.' : 'Add your business name.'; form[k].after(fe); });
+missing.forEach(function (k) { form[k].setAttribute('aria-invalid', 'true'); var fe = document.createElement('p'); fe.className = 'st-fe'; fe.textContent = k === 'city' ? 'Add your area and city, for example Aliganj, Lucknow.' : 'Add your business name.'; form[k].after(fe); });
 err.textContent = 'Add your ' + missing.map(function (k) { return k === 'city' ? 'area and city' : k === 'business' ? 'business name' : 'offer'; }).join(', ') + '.';
 if (st.pack) emptyState();
 form[missing[0]].focus(); SFX.thud(); return;
@@ -6462,11 +6540,11 @@ function adTypeOver(o) {
 var nb = SP.briefFor(st.niche, o), c = SP.copyFor(st.niche), area = SP.area(nb.city), biz = nb.business, offer = nb.offer;
 var t = st.adType;
 if (SP.lang === 'Hinglish') {
-o.headline = { open: 'Ab ' + area + ' mein khul gaya', festive: 'Festive special: ' + offer, new: biz + ' mein kuch naya', book: 'Is hafte ka slot book kijiye', ask: c.q, steps: c.steps.join(' → '), hiring: area + ' mein hiring chal rahi hai' }[t] || o.headline;
+o.headline = { open: 'Ab ' + area + ' mein khul gaya', festive: st.fest ? SP.wish(st.fest, biz) : 'Festive special: ' + offer, new: biz + ' mein kuch naya', book: 'Is hafte ka slot book kijiye', ask: c.q, steps: c.steps.join(' → '), hiring: area + ' mein hiring chal rahi hai' }[t] || o.headline;
 if (t === 'hiring') o.cta = 'WhatsApp par apply karein'; return o;
 }
 if (t === 'open') { o.headline = 'Now open in ' + area; o.cta = o.cta || 'Visit us'; }
-else if (t === 'festive') { o.headline = 'Festive special: ' + offer; }
+else if (t === 'festive') { o.headline = st.fest ? SP.wish(st.fest, biz) : 'Festive special: ' + offer; }
 else if (t === 'new') { o.headline = 'Something new at ' + biz; }
 else if (t === 'book') { o.headline = 'Book your slot this week'; o.cta = o.cta || c.cta; }
 else if (t === 'ask') { o.headline = c.q; }
@@ -6526,11 +6604,12 @@ items.forEach(function (it) { io.observe(it); });
 }
 out.addEventListener('click', function (e) {
 var fb = e.target.closest('.st-fam[data-fam]'); if (fb) { st.fam = fb.dataset.fam; $$('.st-fam[data-fam]', out).forEach(function (x) { x.setAttribute('aria-pressed', x === fb); }); initGallery(); SFX.tick(); return; }
-var at = e.target.closest('[data-adt]'); if (at) { st.adType = at.dataset.adt; $$('[data-adt]', out).forEach(function (x) { x.setAttribute('aria-pressed', x === at); }); initGallery(); SFX.tick(); return; }
+var at = e.target.closest('[data-adt]'); if (at) { st.adType = at.dataset.adt; st.fest = ''; $$('[data-adt]', out).forEach(function (x) { x.setAttribute('aria-pressed', x === at); }); initGallery(); SFX.tick(); return; }
 if (e.target.closest('#stGModels [data-own]')) { ownPhoto(); return; }
 if (e.target.closest('#stGModels [data-shuffle]')) { st.model = shuffled(st.model); $$('#stGModels [data-model]', out).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.model === String(st.model)); }); showModel($('#stGModels', out)); initGallery(); SFX.tick(); return; }
 var mo = e.target.closest('#stGModels [data-model]'); if (mo) { st.model = mo.dataset.model === '' ? null : +mo.dataset.model; $$('#stGModels [data-model]', out).forEach(function (x) { x.setAttribute('aria-pressed', x === mo); }); initGallery(); SFX.tick(); return; }
 var fm = e.target.closest('[data-fmt]'); if (fm) { st.fmt = fm.dataset.fmt; $$('[data-fmt]', out).forEach(function (x) { x.setAttribute('aria-pressed', x === fm); }); initGallery(); SFX.tick(); return; }
+var fe = e.target.closest('[data-fest]'); if (fe) { st.fest = fe.dataset.fest; st.adType = 'festive'; $$('[data-adt]', out).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.adt === 'festive'); }); $('#tab-designs', out).click(); initGallery(); $('#tab-designs', out).scrollIntoView({ block: 'center' }); SFX.tick(); return; }
 if (e.target.closest('#stMore')) { var was = st.show; initGallery(true); var nx = $$('.st-g', out)[was]; if (nx) nx.focus({ preventScroll: true }); return; }
 if (e.target.closest('[data-first]')) { openEditor(firstId()); return; }
 var g = e.target.closest('.st-g'); if (g) openEditor(+g.dataset.id);
