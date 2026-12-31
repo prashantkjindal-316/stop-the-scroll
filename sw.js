@@ -1,9 +1,9 @@
 /* Ad Studio offline support. Always asks the network first, so a new version shows at once;
    the saved copy is used only when there is no connection. */
-const CACHE = 'adstudio-v1';
+const CACHE = 'adstudio-v2';
 const CORE = ['./', 'offline.html', 'icon-192.png', 'manifest.webmanifest'];
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => fetch(u, { cache: 'reload' }).then((res) => { if (!res.ok) throw new Error(u); return res.redirected ? res.blob().then((b) => c.put(u, new Response(b, { headers: res.headers }))) : c.put(u, res); })))).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('adstudio-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
   const r = e.request;
   if (r.method !== 'GET' || r.headers.has('range') || new URL(r.url).origin !== location.origin) return;
