@@ -1250,7 +1250,7 @@ html.locked #stream { opacity: 0; } #stream { transition: opacity .8s; }
         <a class="ask" href="#samples" data-tier="premium">See sample websites</a>
       </article>
     </div>
-    <p class="fine" data-reveal>No contract. We never ask for your password. You pay before each month and can stop before the next one. Want us to put the posts up and boost one? Add ₹999 a month. Ad money is separate and goes to Meta directly.</p>
+    <p class="fine" data-reveal>No contract. We never ask for your password. You pay before each month and can stop before the next one. Want us to put the posts up and boost one? Add ₹999 a month. Ad money is separate and goes to Meta directly. <b>No refunds:</b> payments are final, except the few cases on our <a href="refunds">refunds page</a>. Paying means you agree to our <a href="terms">terms</a>.</p>
     <div class="steps" data-reveal>
       <h3>How it works</h3>
       <ol>
@@ -1303,6 +1303,10 @@ html.locked #stream { opacity: 0; } #stream { transition: opacity .8s; }
     <span>Sample businesses shown here are fictional and labelled as samples.</span>
     <a href="how-it-works">How it works</a>
     <a href="about">About</a>
+    <a href="terms">Terms</a>
+    <a href="refunds">No refunds</a>
+    <a href="delivery">Delivery</a>
+    <a href="contact">Contact</a>
     <a href="privacy">Privacy</a>
     <a href="tel:+917016401347">Call +91 70164 01347</a>
     <span>Made and run by <a href="https://www.prashantkjindal.com/" target="_blank" rel="noopener">Prashant Kumar Jindal</a></span>
@@ -5318,7 +5322,7 @@ body.innerHTML = '<div class="pv-plans" role="group" aria-label="Plan">' + ORDER
 (monthly ? '<h3>How you pay</h3><div class="pv-plans">' + pill(!st.three, 'data-pay="1"', rs(p.price) + ' every month') + pill(st.three, 'data-pay="3"', rs(p.three) + ' for 3 months, you save ' + rs(p.price * 3 - p.three)) + '</div><label class="pd-add"><input type="checkbox" id="pdPost"' + (st.post ? ' checked' : '') + '> Post for me and set up one boost: ₹999 a month extra. Ad money goes to Meta directly.</label>' : '') +
 '<h3>What happens next</h3><ol class="pd-steps">' + (p.stories ? '<li>Try it first: see every post, story and message with your own shop name. Free, no sign-up.</li><li>Pay securely on Razorpay. You get a private link that opens your plan, so there is no password to remember.</li><li>Choose your designs, change any word, add your photos. Or tap “Choose for me”, or “Do it for me” and we make it.</li><li>Download your pack and post it. A guide inside tells you what goes where.</li>' : '<li>Tell us what the page should say. Nothing is charged by sending it.</li><li>Pay half to start. The other half is due when you approve the page.</li><li>You see a private preview and ask for changes. One round is included.</li><li>We put it live after you approve it.</li>') + '</ol><p><a class="pd-designs pd-try" href="my-pack?plan=' + st.plan + '">' + (p.stories ? 'Try it with my shop name, free' : 'Fill in my website details') + '</a></p>' +
 '<h3>All plans side by side</h3><div class="pd-scroll" tabindex="0" role="region" aria-label="Plan comparison"><table><thead><tr><th scope="col">What</th>' + ORDER.map(function (k) { return '<th scope="col"' + (k === st.plan ? ' class="on"' : '') + '>' + P[k].name + '<span>' + rs(P[k].price) + '</span></th>'; }).join('') + '</tr></thead><tbody>' + TABLE.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(function (v, i) { return '<td' + (ORDER[i] === st.plan ? ' class="on"' : '') + '>' + (v === '·' ? '<span aria-label="not included">–</span>' : v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
-'<p class="pd-for">No contract. We never ask for your password. We cannot promise enquiries or sales.' + (C.payLinks && C.payLinks[st.plan] ? ' <a href="' + encodeURI(C.payLinks[st.plan]) + '" target="_blank" rel="noopener">' + (st.plan === 'premium' ? 'Pay the first half, ₹2,000.' : 'Pay ₹' + P[st.plan].price.toLocaleString('en-IN') + ' securely.') + '</a> Payments are final. No refunds, unless charged twice, not delivered, late, or not as described.' : '') + '</p>';
+'<p class="pd-for">No contract. We never ask for your password. We cannot promise enquiries or sales. No refunds: <a href="refunds">see the few exceptions</a>. Paying means you agree to the <a href="terms">terms</a>.' + (C.payLinks && C.payLinks[st.plan] ? ' <a href="' + encodeURI(C.payLinks[st.plan]) + '" target="_blank" rel="noopener">' + (st.plan === 'premium' ? 'Pay the first half, ₹2,000.' : 'Pay ₹' + P[st.plan].price.toLocaleString('en-IN') + ' securely.') + '</a> Payments are final. No refunds, unless charged twice, not delivered, late, or not as described.' : '') + '</p>';
 drawStories(); body.scrollTop = top ? 0 : y;
 if (key) { var f = $(key, dlg); if (f) f.focus({ preventScroll: true }); }
 var total = rs(price) + ' ' + per + (add ? ' + ₹999 a month for posting' : '');
