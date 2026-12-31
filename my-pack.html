@@ -37,7 +37,7 @@ p{margin:0 0 12px;max-width:62ch}.soft{color:var(--soft)}.small{font-size:15px}
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--mint);color:#05271d;font:800 17px/1.2 Figtree;text-decoration:none;cursor:pointer}.cta[disabled]{opacity:.5;cursor:default}.cta.alt{background:none;border:1px solid #ffffff55;color:var(--ink)}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#0b0b16f2;border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:5}.bar span{color:var(--soft);font-size:15px;line-height:1.3}.bar div{display:flex;gap:10px;flex:none}
 dialog{background:#0d0d19;color:var(--ink);border:1px solid var(--violet);border-radius:22px;width:min(860px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:0}dialog::backdrop{background:#000c}.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0d0d19;z-index:2}.dh button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff3d;background:none;color:var(--ink);font-size:18px;cursor:pointer}.db{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:22px;padding:18px}.big{position:relative}.big canvas{width:100%;display:block;border-radius:14px}@media(max-width:640px){.db{grid-template-columns:1fr}.big{max-width:210px;margin:0 auto}.bar span{font-size:14px}.bar .cta{padding:0 18px;min-height:48px}}
-.ph{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.ph img{width:74px;height:74px;object-fit:cover;border-radius:12px}progress{width:100%;height:12px;accent-color:var(--mint)}ol.how{padding-left:22px}ol.how li{margin-bottom:8px}
+.xt{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}.xt .m{margin:0}.xt .big{max-width:250px;margin:0 auto 12px;overflow:hidden;border-radius:14px}.ph{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.ph img{width:74px;height:74px;object-fit:cover;border-radius:12px}progress{width:100%;height:12px;accent-color:var(--mint)}ol.how{padding-left:22px}ol.how li{margin-bottom:8px}
 @media(prefers-reduced-motion:no-preference){section:not([hidden]){animation:up .35s ease both}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
 </style>
 </head>
@@ -70,9 +70,10 @@ dialog{background:#0d0d19;color:var(--ink);border:1px solid var(--violet);border
 <section id="s5" hidden><h2>Choose your carousel</h2><p class="soft">One post made of five pictures. They run on into each other, so people keep swiping. Slide each one sideways to see all five.</p><div id="cars"></div></section>
 <section id="s3" hidden><h2 id="h3p"></h2><p class="soft">Written for your kind of shop, in your name. Change anything that does not sound like you. [name] and [time] are for you to fill in when you send.</p><div class="chips" id="tones" role="group" aria-label="Tone"></div><div id="msgs"></div><h3>Your Instagram bio</h3><label class="small">Copy this under Edit profile<textarea id="bio" maxlength="150"></textarea></label></section>
 <section id="s4" hidden><h2>Your pack is ready</h2><p class="soft" id="readyNote"></p><div class="sum" id="sum"></div>
+<div class="xt" id="xt" hidden><div class="m" id="xm" hidden><h3 style="margin-top:0">Moving posts</h3><p class="soft small">The first four posts you chose also come as 6-second videos, for reels and WhatsApp Status. Add a song in Instagram when you post.</p><div class="big"><canvas id="xmC" width="450" height="800" role="img" aria-label="Moving post preview"></canvas></div><div class="chips" id="xmB" role="group" aria-label="Play a moving post"></div></div><div class="m"><h3 style="margin-top:0">Counter poster</h3><p class="soft small">Print it on A4 and keep it at your counter or door. A customer points a phone camera at it and your WhatsApp opens.</p><div class="big"><canvas id="xpC" width="620" height="877" role="img" aria-label="Counter poster preview"></canvas></div></div></div>
 <label class="small" style="display:flex;gap:12px;align-items:flex-start;max-width:62ch"><input type="checkbox" id="okTrue" style="width:24px;min-height:24px;height:24px;flex:none;margin:0"> <span>I have read the words. The offer, timings and details are true for my shop, and I may use the photos I added.</span></label>
-<p class="err" id="getErr" role="alert"></p><p><button class="cta" id="get" type="button">Download my pack</button> <button class="cta alt" id="ask" type="button">Send my choices on WhatsApp</button></p><progress id="pg" max="100" value="0" hidden></progress><p id="pgT" role="status"></p>
-<h3>How to use it</h3><ol class="how"><li>Open the downloaded file. On a phone, tap it in Files and it opens as a folder.</li><li>Post the pictures in order. Captions are in <b>captions.txt</b>: copy, paste, post.</li><li>Put the story up on a busy day. <b>HOW-TO-POST.txt</b> says which sticker to add to it.</li><li>Save the WhatsApp messages as Quick replies in WhatsApp Business: Settings, Business tools, Quick replies.</li></ol></section>
+<p class="err" id="getErr" role="alert"></p><p><button class="cta" id="get" type="button">Download my pack</button> <button class="cta alt" id="ask" type="button">Send my choices on WhatsApp</button> <button class="cta alt" id="remind" type="button" hidden>Add my posting days to my calendar</button></p><progress id="pg" max="100" value="0" hidden></progress><p id="pgT" role="status"></p>
+<h3>How to use it</h3><ol class="how"><li>Open the downloaded file. On a phone, tap it in Files and it opens as a folder.</li><li>Post the pictures in order. Captions are in <b>captions.txt</b>: copy, paste, post.</li><li>Put the story up on a busy day. <b>HOW-TO-POST.txt</b> says which sticker to add to it.</li><li>Save the WhatsApp messages as Quick replies in WhatsApp Business: Settings, Business tools, Quick replies.</li><li>Print <b>poster/counter-poster-A4.pdf</b> at any print shop and try the code with your own phone before you put it up.</li></ol></section>
 </main></div>
 <div class="bar"><span id="barT" role="status"></span><div><button class="cta alt" id="back" type="button">Back</button><button class="cta" id="next" type="button">Next</button></div></div>
 <dialog id="ed" aria-labelledby="edT"><div class="dh"><b id="edT"></b><button type="button" id="edX" aria-label="Close">✕</button></div><div class="db"><div class="big"><canvas id="edC"></canvas><div class="sw" id="edS" hidden></div></div><div id="edF"></div></div></dialog>
@@ -2618,6 +2619,168 @@ window.CAPTION_DATA={"ideas":{"dental":[["Be honest. Last check-up *when*?","If 
 
 </script>
 <script>
+/* Extras inside a pack, all made on the customer's own phone: a printable QR poster, moving posts (MP4) and calendar reminders.
+   No library and no server, so they cost nothing to run. */
+(function () {
+  'use strict';
+  var X = window.PackExtras = {}, SP = window.SP;
+
+  /* ---- QR code: byte mode, medium error correction, versions 1 to 10 (up to 213 characters) ---- */
+  var ECC = [10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BLK = [1, 1, 1, 2, 2, 4, 4, 4, 5, 5], TOTAL = [26, 44, 70, 100, 134, 172, 196, 242, 292, 346];
+  var ALIGN = [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+  function mul(a, b) { var z = 0, i; for (i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((b >>> i) & 1) * a; } return z; }
+  function divisor(n) { var r = [], i, j, root = 1; for (i = 0; i < n - 1; i++) r.push(0); r.push(1); for (i = 0; i < n; i++) { for (j = 0; j < n; j++) { r[j] = mul(r[j], root); if (j + 1 < n) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; }
+  function remainder(d, g) { var r = g.map(function () { return 0; }); d.forEach(function (b) { var f = b ^ r.shift(); r.push(0); g.forEach(function (c, i) { r[i] ^= mul(c, f); }); }); return r; }
+  X.qr = function (text) {
+    var data = Array.from(new TextEncoder().encode(text)), v = 1, cap, bits = [], i, j;
+    for (; v <= 10; v++) { cap = TOTAL[v - 1] - ECC[v - 1] * BLK[v - 1]; if (data.length * 8 + 4 + (v < 10 ? 8 : 16) <= cap * 8) break; }
+    if (v > 10) throw new Error('QR text too long');
+    function put(x, n) { for (var k = n - 1; k >= 0; k--) bits.push((x >>> k) & 1); }
+    put(4, 4); put(data.length, v < 10 ? 8 : 16); data.forEach(function (b) { put(b, 8); });
+    put(0, Math.min(4, cap * 8 - bits.length)); put(0, (8 - bits.length % 8) % 8); for (i = 0xEC; bits.length < cap * 8; i ^= 0xEC ^ 0x11) put(i, 8);
+    var words = []; for (i = 0; i < bits.length; i += 8) words.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+    /* split into blocks, add the correction words, then weave them together */
+    var nb = BLK[v - 1], ne = ECC[v - 1], short = nb - TOTAL[v - 1] % nb, len = Math.floor(TOTAL[v - 1] / nb), g = divisor(ne), blocks = [], at = 0, all = [];
+    for (i = 0; i < nb; i++) { var d = words.slice(at, at + len - ne + (i < short ? 0 : 1)); at += d.length; var e = remainder(d, g); if (i < short) d.push(null); blocks.push(d.concat(e)); }
+    for (i = 0; i < blocks[0].length; i++) blocks.forEach(function (b) { if (b[i] !== null) all.push(b[i]); });
+
+    var n = v * 4 + 17, m = [], fn = []; for (i = 0; i < n; i++) { m.push(new Array(n).fill(false)); fn.push(new Array(n).fill(false)); }
+    function set(x, y, on) { m[y][x] = !!on; fn[y][x] = true; }
+    for (i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    [[3, 3], [n - 4, 3], [3, n - 4]].forEach(function (c) { for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var x = c[0] + dx, y = c[1] + dy, r = Math.max(Math.abs(dx), Math.abs(dy)); if (x >= 0 && x < n && y >= 0 && y < n) set(x, y, r !== 2 && r !== 4); } });
+    var A = ALIGN[v - 1], L = A.length - 1; A.forEach(function (ax, p) { A.forEach(function (ay, q) { if ((p === 0 && q === 0) || (p === 0 && q === L) || (p === L && q === 0)) return; for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }); });
+    function format(mask) {
+      var d = mask, r = d, k; for (k = 0; k < 10; k++) r = (r << 1) ^ ((r >>> 9) * 0x537); var b = (d << 10 | r) ^ 0x5412, bit = function (q) { return (b >>> q) & 1; };
+      for (k = 0; k <= 5; k++) set(8, k, bit(k)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (k = 9; k < 15; k++) set(14 - k, 8, bit(k));
+      for (k = 0; k < 8; k++) set(n - 1 - k, 8, bit(k)); for (k = 8; k < 15; k++) set(8, n - 15 + k, bit(k)); set(8, n - 8, true);
+    }
+    format(0);
+    if (v >= 7) { var rem = v; for (i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25); var vb = v << 12 | rem; for (i = 0; i < 18; i++) { var a = n - 11 + i % 3, c = Math.floor(i / 3); set(a, c, (vb >>> i) & 1); set(c, a, (vb >>> i) & 1); } }
+    var k = 0; for (var right = n - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (i = 0; i < n; i++) for (j = 0; j < 2; j++) { var x = right - j, y = ((right + 1) & 2) === 0 ? n - 1 - i : i; if (!fn[y][x] && k < all.length * 8) { m[y][x] = !!((all[k >>> 3] >>> (7 - (k & 7))) & 1); k++; } } }
+    var MASK = [function (x, y) { return (x + y) % 2; }, function (x, y) { return y % 2; }, function (x) { return x % 3; }, function (x, y) { return (x + y) % 3; }, function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2; }, function (x, y) { return x * y % 2 + x * y % 3; }, function (x, y) { return (x * y % 2 + x * y % 3) % 2; }, function (x, y) { return ((x + y) % 2 + x * y % 3) % 2; }];
+    function flip(q) { for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (!fn[y][x] && MASK[q](x, y) === 0) m[y][x] = !m[y][x]; }
+    function score() {
+      var s = 0, dark = 0, x, y, d, run, row; for (d = 0; d < 2; d++) for (y = 0; y < n; y++) { run = 0; row = ''; for (x = 0; x < n; x++) { var c = d ? m[x][y] : m[y][x]; row += c ? 1 : 0; run = x && row[x] === row[x - 1] ? run + 1 : 1; if (run === 5) s += 3; else if (run > 5) s++; } s += 40 * ((row.match(/(?=10111010000)/g) || []).length + (row.match(/(?=00001011101)/g) || []).length); }
+      for (y = 0; y < n; y++) for (x = 0; x < n; x++) { if (m[y][x]) dark++; if (y && x && m[y][x] === m[y - 1][x] && m[y][x] === m[y][x - 1] && m[y][x] === m[y - 1][x - 1]) s += 3; }
+      return s + Math.floor(Math.abs(dark * 20 - n * n * 10) / (n * n)) * 10;
+    }
+    var best = 0, low = Infinity; for (i = 0; i < 8; i++) { flip(i); format(i); var sc = score(); if (sc < low) { low = sc; best = i; } flip(i); } flip(best); format(best);
+    return m;
+  };
+
+  /* ---- shared drawing ---- */
+  function colours(niche) { return SP.NICHES[niche].pal; }
+  function round(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function lines(g, text, max) { var out = [], cur = ''; text.split(/\s+/).forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (cur && g.measureText(t).width > max) { out.push(cur); cur = w; } else cur = t; }); if (cur) out.push(cur); return out; }
+  function fit(g, text, font, size, max, rows) { var z = size, L; for (; z > size * 0.25; z *= 0.95) { g.font = font.replace('{}', z + 'px'); L = lines(g, text, max); if (L.length <= rows && L.every(function (l) { return g.measureText(l).width <= max; })) break; } return { size: z, rows: L }; }
+  var HEAD = '400 {} Anton, Mukta, sans-serif', HEADHI = '800 {} Mukta, sans-serif', BODY = '700 {} Figtree, Mukta, sans-serif';
+  function head(t) { return /[\u0900-\u097F]/.test(t) ? HEADHI : HEAD; }
+  function up(t) { return /[\u0900-\u097F]/.test(t) ? t : t.toUpperCase(); }
+
+  /* ---- the poster: the code sits in one big chat bubble ---- */
+  var SAY = { en: ['Ask us on WhatsApp', 'Prices, timings, bookings. Point your phone camera here.', 'Or message', 'Hi, I saw your poster.'], hg: ['WhatsApp par poochhiye', 'Daam, timing, booking. Phone ka camera yahan rakhiye.', 'Ya message kijiye', 'Namaste, aapka poster dekha.'], hi: ['WhatsApp पर पूछिए', 'दाम, समय, बुकिंग। फ़ोन का कैमरा यहाँ रखिए।', 'या मैसेज कीजिए', 'Namaste, aapka poster dekha.'] };
+  X.digits = function (p) { return String(p || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''); };
+  X.chatLink = function (f) { return 'https://wa.me/91' + X.digits(f.phone) + '?text=' + encodeURIComponent((SAY[f.lang] || SAY.en)[3]); };
+  X.poster = function (g, w, h, niche, f, sample) {
+    var P = colours(niche), S = SAY[f.lang] || SAY.en, u = w / 100, q = X.qr(sample ? 'SAMPLE' : X.chatLink(f)), n = q.length, d = X.digits(f.phone);
+    g.fillStyle = P[3]; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillStyle = P[2]; var a = fit(g, up(S[0]), head(S[0]), 15 * u, 88 * u, 1); g.fillText(a.rows[0], w / 2, 21 * u);
+    g.font = BODY.replace('{}', 3.4 * u + 'px'); lines(g, S[1], 84 * u).forEach(function (l, i) { g.fillText(l, w / 2, (28 + i * 4.6) * u); });
+    var bx = 12 * u, by = 38 * u, bw = 76 * u, bh = 66 * u; g.fillStyle = P[0]; round(g, bx, by, bw, bh, 7 * u); g.fill();
+    g.beginPath(); g.moveTo(26 * u, by + bh - u); g.lineTo(20 * u, by + bh + 9 * u); g.lineTo(42 * u, by + bh - u); g.fill();
+    /* white card with the quiet margin a scanner needs: 4 squares on every side */
+    var z = Math.floor(54 * u / (n + 8)), side = z * (n + 8), qx = Math.round((w - side) / 2), qy = Math.round(by + (bh - side) / 2); g.fillStyle = '#fff'; g.fillRect(qx, qy, side, side);
+    g.fillStyle = '#000'; q.forEach(function (r, y) { r.forEach(function (on, x) { if (on) g.fillRect(qx + (x + 4) * z, qy + (y + 4) * z, z, z); }); });
+    g.fillStyle = P[2]; g.font = BODY.replace('{}', 3.2 * u + 'px'); g.textAlign = 'right'; g.fillText(S[2], 88 * u, 110 * u); g.font = HEAD.replace('{}', 7 * u + 'px'); g.fillText(d.slice(0, 5) + ' ' + d.slice(5), 88 * u, 118.5 * u);
+    g.textAlign = 'center'; g.fillRect(12 * u, 123 * u, 76 * u, 0.35 * u);
+    var b = fit(g, f.business, BODY.replace('700', '800'), 6 * u, 76 * u, 1); g.fillText(b.rows[0], w / 2, 131 * u);
+    g.font = BODY.replace('700', '600').replace('{}', 2.9 * u + 'px'); g.fillText([f.city, f.hours].filter(Boolean).join('   |   '), w / 2, 136.5 * u, 84 * u);
+  };
+  /* One A4 page holding the picture, so a print shop gets the right size. */
+  X.pdf = function (jpg, w, h) {
+    var te = new TextEncoder(), parts = [], at = 0, off = []; function add(x) { var b = typeof x === 'string' ? te.encode(x) : x; parts.push(b); at += b.length; } function obj(s) { off.push(at); add(off.length + ' 0 obj\n' + s + '\nendobj\n'); }
+    var body = 'q 595.28 0 0 841.89 0 0 cm /I Do Q'; add('%PDF-1.4\n'); obj('<</Type/Catalog/Pages 2 0 R>>'); obj('<</Type/Pages/Kids[3 0 R]/Count 1>>'); obj('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>'); obj('<</Length ' + body.length + '>>stream\n' + body + '\nendstream');
+    off.push(at); add('5 0 obj\n<</Type/XObject/Subtype/Image/Width ' + w + '/Height ' + h + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + jpg.length + '>>stream\n'); add(jpg); add('\nendstream\nendobj\n');
+    var x = at; add('xref\n0 6\n0000000000 65535 f \n' + off.map(function (o) { return ('000000000' + o).slice(-10) + ' 00000 n \n'; }).join('') + 'trailer<</Size 6/Root 1 0 R>>\nstartxref\n' + x + '\n%%EOF');
+    return join(parts);
+  };
+  function join(p) { var n = p.reduce(function (a, b) { return a + b.length; }, 0), o = new Uint8Array(n), at = 0; p.forEach(function (b) { o.set(b, at); at += b.length; }); return o; }
+
+  /* ---- moving posts: the headline lands word by word over the photo, colour sweeps up, and the finished design is underneath ---- */
+  X.SECONDS = 6;
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return 1 - Math.pow(1 - t, 3); }
+  function smooth(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  X.scene = function (w, h, niche, f, headline, photo, design) {
+    var P = colours(niche), u = w / 100, D = document.createElement('canvas'); D.width = w; D.height = h; design(D.getContext('2d'), w, h);
+    var m = document.createElement('canvas').getContext('2d'), text = up(headline), H = fit(m, text, head(text), 19 * u, 80 * u, 5), words = [], dev = head(text) === HEADHI, lh = H.size * (dev ? 1.34 : 1.14), y0 = h * (H.rows.length > 2 ? 0.75 : 0.7) - lh * (H.rows.length - 1) /* below the face, above Instagram's buttons */; m.font = head(text).replace('{}', H.size + 'px');
+    H.rows.forEach(function (row, r) { var x = 9 * u; row.split(' ').forEach(function (t) { words.push({ t: t, x: x, y: y0 + r * lh, w: m.measureText(t).width }); x += m.measureText(t + ' ').width; }); });
+    var gap = Math.min(0.2, 1.1 / words.length);
+    return function (g, t) {
+      if (t < 3.2) {
+        var k = 1.04 + 0.05 * t; g.fillStyle = P[2]; g.fillRect(0, 0, w, h);
+        if (photo) { var pw = photo.naturalWidth || photo.width, ph = photo.naturalHeight || photo.height, s = Math.max(w / pw, h / ph) * k, fy = photo.faceY == null ? 0.35 : photo.faceY, py = Math.max(h - ph * s, Math.min(0, h * 0.24 - ph * s * fy)); g.drawImage(photo, (w - pw * s) / 2, py, pw * s, ph * s); }
+        var G = g.createLinearGradient(0, h * 0.3, 0, h * 0.7); G.addColorStop(0, 'rgba(0,0,0,.08)'); G.addColorStop(1, 'rgba(0,0,0,.82)'); g.fillStyle = G; g.fillRect(0, 0, w, h);
+        g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = BODY.replace('{}', 4.4 * u + 'px'); var nw = Math.min(g.measureText(f.business).width, 70 * u); g.fillStyle = P[0]; round(g, 9 * u, h * 0.125, nw + 8 * u, 9 * u, 4.5 * u); g.fill(); g.fillStyle = '#fff'; g.fillText(f.business, 13 * u, h * 0.125 + 6.1 * u, 70 * u);
+        g.font = head(text).replace('{}', H.size + 'px');
+        words.forEach(function (o, i) { var p = ease((t + 0.22 - i * gap) / 0.42); if (p <= 0) return; g.save(); g.beginPath(); g.rect(0, o.y - H.size * 1.05, w, H.size * (dev ? 1.62 : 1.36)); g.clip(); g.fillStyle = /[₹\d]/.test(o.t) ? P[1] : '#fff'; g.fillText(o.t, o.x, o.y + (1 - p) * H.size * 1.6); g.restore(); });
+        var bar = ease((t - words.length * gap) / 0.6); if (bar > 0) { g.fillStyle = P[1]; g.fillRect(9 * u, words[words.length - 1].y + H.size * (dev ? 0.62 : 0.42), 34 * u * bar, 1.5 * u); }
+      }
+      if (t > 2.3) {
+        /* two colour sheets, then the design, each a beat behind the last */
+        [[P[1], 2.3], [P[0], 2.42]].forEach(function (s) { var y = h * (1 - smooth((t - s[1]) / 0.6)); if (t < 3.3) { g.fillStyle = s[0]; g.beginPath(); g.moveTo(0, y + 14 * u); g.lineTo(w, y - 14 * u); g.lineTo(w, h); g.lineTo(0, h); g.fill(); } });
+        var q = smooth((t - 2.55) / 0.65), top = h * (1 - q) + 14 * u * (1 - q) - 14 * u * q, z = 1.07 - 0.07 * ease((t - 2.55) / 1.4); if (q > 0) { g.save(); g.beginPath(); g.moveTo(0, top + 14 * u); g.lineTo(w, top - 14 * u); g.lineTo(w, h); g.lineTo(0, h); g.clip(); g.drawImage(D, (w - w * z) / 2, (h - h * z) / 2, w * z, h * z); g.restore(); }
+      }
+    };
+  };
+  X.canFilm = function () {
+    if (!window.VideoEncoder || !window.VideoFrame) return Promise.resolve(null);
+    var t = [['avc1.42e028', 1080, 1920], ['avc1.4d0028', 1080, 1920], ['avc1.42e01f', 720, 1280]]; if (navigator.deviceMemory && navigator.deviceMemory <= 2) t = [t[2]];
+    return t.reduce(function (q, c) { return q.then(function (ok) { if (ok) return ok; var cfg = { codec: c[0], width: c[1], height: c[2], bitrate: c[1] === 1080 ? 6e6 : 3e6, framerate: 30, avc: { format: 'avc' } }; return VideoEncoder.isConfigSupported(cfg).then(function (r) { return r.supported ? cfg : null; }, function () { return null; }); }); }, Promise.resolve(null));
+  };
+  X.film = function (cfg, paint, tick) {
+    return new Promise(function (ok, no) {
+      var N = X.SECONDS * 30, c = document.createElement('canvas'), chunks = [], desc = null, i = 0, last = -1, bad = null, enc; c.width = cfg.width; c.height = cfg.height; var g = c.getContext('2d', { alpha: false });
+      function fail(e) { if (bad) return; bad = e; try { enc.close(); } catch (x) {} no(e); }
+      enc = new VideoEncoder({ error: fail, output: function (ch, meta) { if (meta && meta.decoderConfig && meta.decoderConfig.description) { var s = meta.decoderConfig.description; desc = new Uint8Array(s.buffer ? s.buffer.slice(s.byteOffset, s.byteOffset + s.byteLength) : s.slice(0)); } if (ch.timestamp <= last) return fail(new Error('order')); last = ch.timestamp; var b = new Uint8Array(ch.byteLength); ch.copyTo(b); chunks.push({ d: b, key: ch.type === 'key' }); } });
+      try { enc.configure(cfg); } catch (e) { return fail(e); }
+      (function next() {
+        if (bad) return; try { while (i < N && enc.encodeQueueSize < 5) { paint(g, i / 30); var fr = new VideoFrame(c, { timestamp: Math.round(i * 1e6 / 30), duration: Math.round(1e6 / 30) }); enc.encode(fr, { keyFrame: i % 60 === 0 }); fr.close(); i++; if (i % 6 === 0) break; } } catch (e) { return fail(e); }
+        if (tick) tick(i / N); if (i < N) return setTimeout(next, 0);
+        enc.flush().then(function () { enc.close(); if (chunks.length !== N || !desc) throw new Error('frames'); c.width = c.height = 1; ok(X.mp4(cfg.width, cfg.height, desc, chunks)); }).catch(fail);
+      })();
+    });
+  };
+  /* A minimal MP4 file: one H.264 picture track, index first so it plays while loading. */
+  X.mp4 = function (w, h, avcC, chunks) {
+    function n32() { var a = [].slice.call(arguments), v = new DataView(new ArrayBuffer(a.length * 4)); a.forEach(function (x, i) { v.setUint32(i * 4, x); }); return new Uint8Array(v.buffer); }
+    function n16() { var a = [].slice.call(arguments), v = new DataView(new ArrayBuffer(a.length * 2)); a.forEach(function (x, i) { v.setUint16(i * 2, x); }); return new Uint8Array(v.buffer); }
+    function box(name) { var p = [].slice.call(arguments, 1).map(function (x) { return typeof x === 'string' ? new TextEncoder().encode(x) : x; }), b = join(p); return join([n32(b.length + 8), new TextEncoder().encode(name), b]); }
+    var N = chunks.length, TS = 30000, STEP = 1000, dur = N * STEP, MX = n32(0x10000, 0, 0, 0, 0x10000, 0, 0, 0, 0x40000000), keys = []; chunks.forEach(function (c, i) { if (c.key) keys.push(i + 1); });
+    var stsd = box('stsd', n32(0, 1), box('avc1', n32(0), n16(0, 1), n32(0, 0, 0, 0), n16(w, h), n32(0x480000, 0x480000, 0), n16(1), new Uint8Array(32), n16(24, 0xFFFF), box('avcC', avcC)));
+    var ftyp = box('ftyp', 'isom', n32(512), 'isomiso2avc1mp41');
+    function moov(at) {
+      return box('moov', box('mvhd', n32(0, 0, 0, TS, dur, 0x10000), n16(0x100, 0), n32(0, 0), MX, n32(0, 0, 0, 0, 0, 0, 2)),
+        box('trak', box('tkhd', n32(3, 0, 0, 1, 0, dur, 0, 0), n16(0, 0, 0, 0), MX, n32(w * 65536, h * 65536)),
+          box('mdia', box('mdhd', n32(0, 0, 0, TS, dur), n16(0x55C4, 0)), box('hdlr', n32(0, 0), 'vide', n32(0, 0, 0), 'video\0'),
+            box('minf', box('vmhd', n32(1), n16(0, 0, 0, 0)), box('dinf', box('dref', n32(0, 1), box('url ', n32(1)))),
+              box('stbl', stsd, box('stts', n32(0, 1, N, STEP)), box('stss', n32.apply(null, [0, keys.length].concat(keys))), box('stsc', n32(0, 1, 1, N, 1)), box('stsz', n32.apply(null, [0, 0, N].concat(chunks.map(function (c) { return c.d.length; })))), box('stco', n32(0, 1, at)))))));
+    }
+    var size = moov(0).length, body = join(chunks.map(function (c) { return c.d; }));
+    return join([ftyp, moov(ftyp.length + size + 8), n32(body.length + 8), new TextEncoder().encode('mdat'), body]);
+  };
+
+  /* ---- reminders: one calendar entry for each posting day, 10 in the morning on the phone's own clock ---- */
+  X.ics = function (id, list) {
+    var te = new TextEncoder(); function esc(s) { return String(s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
+    function fold(l) { var out = '', n = 0; Array.from(l).forEach(function (c) { var b = te.encode(c).length; if (n + b > 73) { out += '\r\n '; n = 1; } out += c; n += b; }); return out; }
+    var stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, ''), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ad Studio//Posting days//EN', 'CALSCALE:GREGORIAN'];
+    list.forEach(function (e, i) { var d = e.on.replace(/-/g, ''); L.push('BEGIN:VEVENT', 'UID:' + id + '-' + d + '-' + (i + 1) + '@adstudiolucknow.com', 'DTSTAMP:' + stamp, 'DTSTART:' + d + 'T100000', 'DTEND:' + d + 'T101500', 'SUMMARY:' + esc(e.title), 'DESCRIPTION:' + esc(e.text), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(e.title), 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'); });
+    return te.encode(L.concat('END:VCALENDAR').map(fold).join('\r\n') + '\r\n');
+  };
+})();
+
+</script>
+<script>
 /* Public halves of the signing keys, safe to publish. Made by tools/new-customer.mjs. */
 window.PACK_KEYS = {"E":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDa7meZHMQVUFdIKcJEwcOOgOQa1lH2TvMcwGaSc7jOQalyquDf3F5dR2ZwzJWtp1P1en55jYqWRHwvwB54kL0g","R":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3-m-OOEBW3nvVoxQQ5h6RsPxeAEYl_5Tzd_IyW8xjyOGr8-OQddcyQKY3oAv4dHK_6SuLY-L7Kwb4aUwQvueLEwIVGHKjqxqDfJc4bbAM7OUbC84BJNwDSZ0fwx2HdE4SWp9-YCgFnYJ93IJiyezRoCwrf9dirm5piWMsA-2fQabHHkUiPI_Np1PW_Th0FwPm0oBVWTp2rjJ4fyyk0HpaoC8HWfQG8dZxjR6GYluaTuMW2fA851SsTRFAm_0BLlagzCVo-epaLlaxH1CYDxnmTNp-8L6QbfuEz6EQ4mREGmYiaqAscYQdHzY2Dch9m48hKcoCwURspunS0tAq6tsKwIDAQAB"};
 
@@ -2680,7 +2843,7 @@ window.PACK_KEYS = {"E":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDa7meZHMQVUFdIKcJEw
   function drawCar(g, w, h, id, i) { var e = st.ce[id] || {}, f = facts(); f.words = e.words; if (e.shift != null) f.shift = e.shift; SP.paintSwipe(g, w, h, st.f.niche, id, i, e.mood == null ? null : e.mood, f); }
   function paint(cv, kind, id, w) { var h = kind === 's' ? Math.round(w * 16 / 9) : Math.round(w * 1.25); if (cv.width !== w) { cv.width = w; cv.height = h; } var g = cv.getContext('2d'); g.clearRect(0, 0, w, h); if (kind === 'c') drawCar(g, w, h, Math.floor(id / 10), id % 10); else (kind === 's' ? drawStory : drawPost)(g, w, h, id); }
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.seen = e.isIntersecting; if (e.isIntersecting && e.target.stale) { e.target.stale = false; paint(e.target, e.target.dataset.k, +e.target.dataset.id, 420); } }); }, { rootMargin: '300px' }) : null;
-  function repaint() { clearTimeout(timer); timer = setTimeout(function () { document.querySelectorAll('section:not([hidden]) canvas[data-k]').forEach(function (c) { if (c.seen || !io) paint(c, c.dataset.k, +c.dataset.id, 420); else c.stale = true; }); if ($('#ed').open) edPaint(); }, 160); }
+  function repaint() { clearTimeout(timer); timer = setTimeout(function () { document.querySelectorAll('section:not([hidden]) canvas[data-k]').forEach(function (c) { if (c.seen || !io) paint(c, c.dataset.k, +c.dataset.id, 420); else c.stale = true; }); if ($('#ed').open) edPaint(); if (!$('#s4').hidden && !document.querySelector('#xmB [aria-pressed="true"]')) extras(facts()); }, 160); }
   document.addEventListener('stockchange', repaint); if (document.fonts) document.fonts.addEventListener('loadingdone', repaint);
 
   /* ---- lists ---- */
@@ -2761,9 +2924,33 @@ window.PACK_KEYS = {"E":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDa7meZHMQVUFdIKcJEw
   function ready() {
     var p = P(), f = facts(); $('#getErr').textContent = ''; $('#get').hidden = !!p.site; $('#s4 h2').textContent = p.site ? 'Send us your details' : 'Your pack is ready';
     $('#readyNote').textContent = p.site ? 'We build your page from this and send you a private preview. Nothing goes live until you approve it.' : order && !order.expired ? 'Large, sharp files without the SAMPLE mark.' : 'Your choices are saved on this phone. Downloads open as soon as your private link is active.';
-    $('#sum').innerHTML = (p.site ? [['Shop', f.business], ['Area', f.city], ['For the page', st.f.site || 'Nothing added yet']] : [['Posts', st.posts.map(function (i) { return post(i).h; }).join(' · ')], ['Stories', st.stories.map(function (i) { return SP.STORY_LAYOUTS[i].name; }).join(' · ')], ].concat(p.month ? [['Carousel', SP.CAROUSELS[st.car == null ? 0 : st.car].name + ', 5 slides']] : [], [['WhatsApp', (st.msgs || []).length + ' messages in your words'], ['Also inside', p.month ? 'Posting dates, Instagram bio' + (p.kit ? ', profile picture, 5 highlight covers, 3 pinned posts' : '') : 'Instagram bio, how-to guide']])).map(function (x) { return '<div><b>' + x[0] + '</b><span class="soft small">' + esc(x[1]) + '</span></div>'; }).join('');
-    $('#get').disabled = !(order && !order.expired);
+    $('#sum').innerHTML = (p.site ? [['Shop', f.business], ['Area', f.city], ['For the page', st.f.site || 'Nothing added yet']] : [['Posts', st.posts.map(function (i) { return post(i).h; }).join(' · ')], ['Stories', st.stories.map(function (i) { return SP.STORY_LAYOUTS[i].name; }).join(' · ')], ].concat(p.month ? [['Carousel', SP.CAROUSELS[st.car == null ? 0 : st.car].name + ', 5 slides']] : [], [['WhatsApp', (st.msgs || []).length + ' messages in your words'], ['Also inside', p.month ? 'Posting dates, calendar reminders, 4 moving posts, counter poster, Instagram bio' + (p.kit ? ', profile picture, 5 highlight covers, 3 pinned posts' : '') : 'Counter poster with a WhatsApp code, Instagram bio, how-to guide']])).map(function (x) { return '<div><b>' + x[0] + '</b><span class="soft small">' + esc(x[1]) + '</span></div>'; }).join('');
+    $('#get').disabled = !(order && !order.expired); extras(f);
   }
+  /* ---- extras: poster, moving posts and reminders (drawn by pack-extras.js) ---- */
+  var EX = window.PackExtras, run = 0;
+  function isoDay(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  /* The day for each chosen post. A festival wish keeps its own day and no other post lands on it. */
+  function postDays() {
+    var p = P(), own = st.posts.map(function (i) { return (st.pe[i] || {}).on || ''; }), d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    return own.map(function (o) { if (o) return o; for (;;) { var s = isoDay(d), ok = (!p.month || [1, 3, 5].indexOf(d.getDay()) > -1) && own.indexOf(s) < 0; d.setDate(d.getDate() + (ok && !p.month ? 2 : 1)); if (ok) return s; } });
+  }
+  function sceneOf(i, w, h) { var x = post(i), f = facts(); return EX.scene(w, h, st.f.niche, f, x.h, photos.length ? photos[x.model % photos.length] : SP.stock(st.f.niche, x.model % SP.photoCount(st.f.niche), w), function (g, a, b) { drawPost(g, a, b, i); }); }
+  function play(n) {
+    var c = $('#xmC'), g = c.getContext('2d'), draw = sceneOf(st.posts[n], c.width, c.height), me = ++run, t0 = performance.now();
+    document.querySelectorAll('#xmB button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.play === String(n)); });
+    (function go() { if (me !== run || $('#s4').hidden) return; var t = Math.min(EX.SECONDS, (performance.now() - t0) / 1000); draw(g, t); if (t < EX.SECONDS) requestAnimationFrame(go); })();
+  }
+  function extras(f) {
+    var p = P(), paid = order && !order.expired; run++; $('#xt').hidden = !!p.site; $('#remind').hidden = !p.month || !paid; if (p.site) return;
+    var c = $('#xpC'); EX.poster(c.getContext('2d'), c.width, c.height, st.f.niche, f, !paid);
+    $('#xm').hidden = !p.month || !st.posts.length; if ($('#xm').hidden) return;
+    $('#xmB').innerHTML = st.posts.slice(0, 4).map(function (i, n) { return '<button type="button" data-play="' + n + '" aria-label="Play moving post ' + (n + 1) + '">▶ ' + (n + 1) + '</button>'; }).join('');
+    sceneOf(st.posts[0], 450, 800)($('#xmC').getContext('2d'), EX.SECONDS);
+  }
+  function reminders() { var D = postDays(), f = facts(); caps = SP.captions(st.f.niche, st.f.lang, MONTH, f); return EX.ics(order.o, st.posts.map(function (i, n) { var x = post(i); return { on: D[n], title: 'Post ' + (n + 1) + ' for ' + f.business + ': ' + x.h, text: 'Put up post-' + ('0' + (n + 1)).slice(-2) + ' from your pack.\n\n' + x.t + (f.phone ? '\n\nWhatsApp: ' + f.phone : '') + '\n' + x.tags }; }).sort(function (a, b) { return a.on < b.on ? -1 : 1; })); }
+  function saveAs(data, type, name) { var a = document.createElement('a'), u = URL.createObjectURL(new Blob([data], { type: type })); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }
+  document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-play],#remind'); if (!t) return; if (t.id === 'remind') { saveAs(reminders(), 'text/calendar', 'posting-days.ics'); $('#pgT').textContent = 'Open the downloaded file and your calendar adds the days.'; } else play(+t.dataset.play); });
 
   /* ---- the editor ---- */
   var ed = null;
@@ -2854,18 +3041,23 @@ window.PACK_KEYS = {"E":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDa7meZHMQVUFdIKcJEw
     st.stories.forEach(function (i, n) { jobs.push(['stories/story-' + (n + 1) + '.jpg', W, W * 16 / 9, function (g, w, h) { drawStory(g, w, h, i); }]); });
     if (p.month) [0, 1, 2, 3, 4].forEach(function (i) { jobs.push(['carousel/slide-' + (i + 1) + '.jpg', W, W * 1.25, function (g, w, h) { drawCar(g, w, h, st.car, i); }]); });
     if (p.kit) jobs = jobs.concat(kitShots(f));
-    var days = [], d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1); while (days.length < p.posts) { if (!p.month || [1, 3, 5].indexOf(d.getDay()) > -1) { days.push(d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })); if (!p.month) d.setDate(d.getDate() + 1); } d.setDate(d.getDate() + 1); }
+    var PW = low ? 1654 : 2480, PH = low ? 2339 : 3508, days = postDays().map(SP.dayName), movie = null; jobs.push(['poster/counter-poster.jpg', PW, PH, function (g, w, h) { EX.poster(g, w, h, st.f.niche, f); }]);
     var txt = function (n, s) { files.push([n, te.encode('\ufeff' + s.replace(/\n/g, '\r\n'))]); };
-    txt('captions.txt', st.posts.map(function (i, n) { var x = post(i); return 'POST ' + (n + 1) + '  (' + ((st.pe[i] || {}).on ? SP.dayName(st.pe[i].on) + ', ' + st.pe[i].fest : days[n]) + ')\n\n' + x.t + (f.phone ? '\n\nWhatsApp: ' + f.phone : '') + '\n' + x.tags; }).join('\n\n--------------------\n\n'));
+    txt('captions.txt', st.posts.map(function (i, n) { var x = post(i); return 'POST ' + (n + 1) + '  (' + days[n] + ((st.pe[i] || {}).fest ? ', ' + st.pe[i].fest : '') + ')\n\n' + x.t + (f.phone ? '\n\nWhatsApp: ' + f.phone : '') + '\n' + x.tags; }).join('\n\n--------------------\n\n'));
     txt('whatsapp-messages.txt', drafts().filter(function (m) { return st.msgs.indexOf(m.id) > -1; }).map(function (m) { return m.title.toUpperCase() + '\n\n' + m.text; }).join('\n\n--------------------\n\n')); txt('instagram-bio.txt', $('#bio').value || bio());
-    txt('HOW-TO-POST.txt', ['YOUR ' + p.name.toUpperCase() + (order ? '  ' + order.o : ''), '', 'POSTS', 'Put up post-01 first. Copy its caption from captions.txt.', p.month ? 'Three a week works well. The dates are next to each caption.' : 'One every other day works well.', '', 'STORIES'].concat(st.stories.map(function (i, n) { var s = SP.STORY_LAYOUTS[i]; return 'story-' + (n + 1) + ' (' + s.name + ')' + (s.sticker ? ': add this sticker in Instagram: ' + s.sticker : ''); }), ['The same picture works on WhatsApp Status.', '', 'WHATSAPP', 'Save the messages as Quick replies in WhatsApp Business. Fill in [name] and [time] each time.', 'Send the follow-up only once, and only to people who wrote to you first.'], p.month ? ['', 'CAROUSEL', 'Choose all five slides together in one post, in order.'] : [], p.kit ? ['', 'YOUR PAGE', '1. Edit profile: paste instagram-bio.txt and set page/profile.jpg as the photo.', '2. Post each cover as a story, add it to a highlight with that name, and set it as the cover.', '3. Post pinned-3, then pinned-2, then pinned-1, and pin all three.'] : [], photos.length ? [] : ['', 'The people in these pictures are sample models. Your own photos always work better.']).join('\n'));
+    if (p.month) files.push(['posting-days.ics', reminders()]);
+    function guide() { txt('HOW-TO-POST.txt', ['YOUR ' + p.name.toUpperCase() + (order ? '  ' + order.o : ''), '', 'POSTS', 'Put up post-01 first. Copy its caption from captions.txt.', p.month ? 'Three a week works well. The dates are next to each caption.' : 'One every other day works well.', '', 'STORIES'].concat(st.stories.map(function (i, n) { var s = SP.STORY_LAYOUTS[i]; return 'story-' + (n + 1) + ' (' + s.name + ')' + (s.sticker ? ': add this sticker in Instagram: ' + s.sticker : ''); }), ['The same picture works on WhatsApp Status.', '', 'WHATSAPP', 'Save the messages as Quick replies in WhatsApp Business. Fill in [name] and [time] each time.', 'Send the follow-up only once, and only to people who wrote to you first.'], p.month && movie ? ['', 'MOVING POSTS', 'moving/post-01.mp4 is the same post as a 6-second video. Put it up as a reel instead of the picture, or on WhatsApp Status.', 'There is no sound in it: add a song in Instagram.'] : p.month ? ['', 'MOVING POSTS', 'This browser could not make the videos. Open your private link in Chrome or Safari and download again, or ask us on WhatsApp.'] : [], p.month ? ['', 'REMINDERS', 'Open posting-days.ics and your calendar adds a reminder for every posting day.'] : [], ['', 'COUNTER POSTER', 'Print poster/counter-poster-A4.pdf on A4. Scan it with your own phone before you put it up.'], p.month ? ['', 'CAROUSEL', 'Choose all five slides together in one post, in order.'] : [], p.kit ? ['', 'YOUR PAGE', '1. Edit profile: paste instagram-bio.txt and set page/profile.jpg as the photo.', '2. Post each cover as a story, add it to a highlight with that name, and set it as the cover.', '3. Post pinned-3, then pinned-2, then pinned-1, and pin all three.'] : [], photos.length ? [] : ['', 'The people in these pictures are sample models. Your own photos always work better.']).join('\n')); }
     $('#pg').hidden = false; $('#pgT').textContent = 'Getting the large photos...';
-    return letters().then(big).then(function () { return jobs.reduce(function (q, j, n) { return q.then(function () { $('#pg').value = Math.round(n / jobs.length * 100); $('#pgT').textContent = 'Making picture ' + (n + 1) + ' of ' + jobs.length; return new Promise(function (r) { setTimeout(r, 20); }); }).then(function () { return shot(j[1], Math.round(j[2]), j[3]); }).then(function (a) { files.push([j[0], a]); }); }, Promise.resolve()); }).then(function () { $('#pg').value = 100; return zip(files); });
+    return letters().then(big).then(function () { return jobs.reduce(function (q, j, n) { return q.then(function () { $('#pg').value = Math.round(n / jobs.length * 100); $('#pgT').textContent = 'Making picture ' + (n + 1) + ' of ' + jobs.length; return new Promise(function (r) { setTimeout(r, 20); }); }).then(function () { return shot(j[1], Math.round(j[2]), j[3]); }).then(function (a) { files.push([j[0], a]); if (j[0].indexOf('poster/') === 0) files.push(['poster/counter-poster-A4.pdf', EX.pdf(a, PW, PH)]); }); }, Promise.resolve()); }).then(function () { return p.month ? films() : null; }).then(function () { guide(); $('#pg').value = 100; var z = zip(files); z.films = !!movie; return z; });
+    /* If one phone cannot film, the rest of the pack must still arrive. */
+    function films() {
+      return EX.canFilm().then(function (cfg) { if (!cfg) return; var L = st.posts.slice(0, 4), made = []; return L.reduce(function (q, i, n) { return q.then(function () { var draw = sceneOf(i, cfg.width, cfg.height); return EX.film(cfg, draw, function (x) { $('#pg').value = Math.round((n + x) / L.length * 100); $('#pgT').textContent = 'Making moving post ' + (n + 1) + ' of ' + L.length + '. Keep this page open.'; }); }).then(function (a) { made.push(['moving/post-0' + (n + 1) + '.mp4', a]); }); }, Promise.resolve()).then(function () { files = files.concat(made); movie = true; }); }).catch(function () { movie = null; });
+    }
   }
   function download() {
     $('#getErr').textContent = ''; if (!order || order.expired) return; if (!$('#okTrue').checked) { $('#getErr').textContent = 'Please tick the box first.'; $('#okTrue').focus(); return; }
-    var b = $('#get'); b.disabled = true;
-    build().then(function (z) { var a = document.createElement('a'), u = URL.createObjectURL(z); a.href = u; a.download = (st.f.business.trim().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'my') + '-pack.zip'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); $('#pgT').textContent = 'Done. Your pack is in Downloads.'; send('order', {}).catch(function () {}); }, function (e) { $('#getErr').textContent = e.message === 'picture' ? 'Your phone ran out of room for the pictures. Close other apps and try again, or tap "Send my choices on WhatsApp" and we will make it.' : e.message; $('#pgT').textContent = ''; $('#pg').hidden = true; }).then(function () { b.disabled = false; });
+    var b = $('#get'), p0 = P(); b.disabled = true;
+    build().then(function (z) { var a = document.createElement('a'), u = URL.createObjectURL(z); a.href = u; a.download = (st.f.business.trim().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'my') + '-pack.zip'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); $('#pgT').textContent = 'Done. Your pack is in Downloads.'; if (p0.month && !z.films) $('#getErr').textContent = 'Everything is in your pack except the moving posts: this browser could not make them. Open your link in Chrome or Safari, or ask us on WhatsApp.'; send('order', {}).catch(function () {}); }, function (e) { $('#getErr').textContent = e.message === 'picture' ? 'Your phone ran out of room for the pictures. Close other apps and try again, or tap "Send my choices on WhatsApp" and we will make it.' : e.message; $('#pgT').textContent = ''; $('#pg').hidden = true; }).then(function () { b.disabled = false; });
   }
 
   /* ---- payment and access ---- */
@@ -2873,7 +3065,7 @@ window.PACK_KEYS = {"E":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDa7meZHMQVUFdIKcJEw
   /* What a login would give, without a password: who, which plan, until when, and the private link to come back with */
   function access() {
     var p = P(), row = function (a, b) { return '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>'; };
-    return '<details class="acc"' + (st.step ? '' : ' open') + '><summary>Your access details</summary><dl>' + row('Customer ID', esc(order.o)) + row('Shop', esc(order.b)) + row('Plan', p.name) + row('You can use', p.site ? 'Website details form and private preview' : p.posts + ' posts, ' + p.stories + (p.stories > 1 ? ' stories' : ' story') + (p.month ? ', 1 carousel' : '') + ', ' + p.msgs + ' messages' + (p.kit ? ', page kit' : '')) + row('Open until', new Date(order.u + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })) + '</dl><p class="small soft">This private link is your key, so do not share it. Save it to open your plan on any phone.</p><div class="chips"><button type="button" id="cpLink">Copy my link</button><a class="b2 lk" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('My Ad Studio plan (' + p.name + ', ' + order.o + '): ' + A.link()) + '">Save it on WhatsApp</a></div></details>';
+    return '<details class="acc"' + (st.step ? '' : ' open') + '><summary>Your access details</summary><dl>' + row('Customer ID', esc(order.o)) + row('Shop', esc(order.b)) + row('Plan', p.name) + row('You can use', p.site ? 'Website details form and private preview' : p.posts + ' posts, ' + p.stories + (p.stories > 1 ? ' stories' : ' story') + (p.month ? ', 1 carousel' : '') + ', ' + p.msgs + ' messages' + (p.month ? ', 4 moving posts, reminders' : '') + ', counter poster' + (p.kit ? ', page kit' : '')) + row('Open until', new Date(order.u + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })) + '</dl><p class="small soft">This private link is your key, so do not share it. Save it to open your plan on any phone.</p><div class="chips"><button type="button" id="cpLink">Copy my link</button><a class="b2 lk" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('My Ad Studio plan (' + p.name + ', ' + order.o + '): ' + A.link()) + '">Save it on WhatsApp</a></div></details>';
   }
   /* ---- login: only when the order desk is connected ---- */
   var WHO = 'adstudio.login';
