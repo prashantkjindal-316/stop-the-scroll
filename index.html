@@ -4560,7 +4560,7 @@ fb.appendChild(c);
 }
 }
 
-var dpr = Math.min(window.devicePixelRatio || 1, 1.25), W = 1, H = 1;
+var dpr = Math.min(window.devicePixelRatio || 1, Math.min(innerWidth, innerHeight) < 700 ? 1 : 1.25), W = 1, H = 1;
 function resize() {
 W = innerWidth; H = innerHeight;
 var k = Math.min(dpr, Math.sqrt(2.2e6 / (W * H))); /* a big retina window does not need four million pixels of background */
@@ -4837,15 +4837,15 @@ var last = performance.now(), slow = 0, frames = 0, tick = 0, weak = false;
 function frame(now) {
 requestAnimationFrame(frame);
 var gap = now - tick; tick = now; /* time between screen frames shows whether the device keeps up */
-var rest = weak ? 66 : (phone && !S.holding && Math.abs(scrollY - S.sy) < 2 ? 30 : 10);
+var rest = weak ? 160 : (phone && !S.holding && Math.abs(scrollY - S.sy) < 2 ? 30 : 10);
 if (now - last < rest) return; /* 120 and 144 Hz screens draw every second frame; 60 and 90 Hz screens draw every one */
 var dt = Math.min(0.05, (now - last) / 1000); S.lastNow = last; last = now;
 if (document.hidden || S.intro || html.classList.contains('st-lock')) return;
 S.time += dt;
 frames++;
-if (gap > 34 && frames > 20) slow++; else slow = Math.max(0, slow - 0.5);
-if (slow > 12 && dpr > 0.6) { dpr = Math.max(0.6, dpr - 0.25); slow = 0; resize(); }
-else if (slow > 30) weak = true; /* a slower graphics chip gets a lighter background */
+if (gap > 34 && frames > 2) slow += gap > 90 ? 4 : 1; else slow = Math.max(0, slow - 0.5);
+if (slow > 6 && dpr > 0.6) { dpr = Math.max(0.6, dpr - 0.4); slow = 0; resize(); }
+else if (slow > 10) weak = true; /* a slower graphics chip gets a lighter background */
 
 if (S.gate) {
 var rdt = Math.min(0.25, (now - (S.lastNow || now)) / 1000);
